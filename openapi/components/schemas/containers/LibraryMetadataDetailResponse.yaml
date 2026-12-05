@@ -2,4 +2,15 @@ description: Metadata detail within its library section. The item may include ex
 type: object
 properties:
   MediaContainer:
-    $ref: ./LibraryMetadataContext.yaml
+    allOf:
+      - $ref: ./LibraryMetadataContext.yaml
+      - type: object
+        properties:
+          Metadata:
+            $ref: ../metadata/fields/detail-metadata-items.yaml
+          Directory:
+            $ref: ../metadata/fields/detail-metadata-items.yaml
+          Photo:
+            $ref: ../metadata/fields/detail-metadata-items.yaml
+          Video:
+            $ref: ../metadata/fields/detail-metadata-items.yaml

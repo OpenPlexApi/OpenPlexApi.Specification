@@ -1,0 +1,24 @@
+description: A library item returned by a section listing. Attribute selection can leave empty tag objects or parts with only their size.
+allOf:
+  - $ref: ./MetadataFields.yaml
+  - type: object
+    properties:
+      Autotag:
+        $ref: ./fields/listed-tags.yaml
+      Country:
+        $ref: ./fields/listed-tags.yaml
+      Director:
+        $ref: ./fields/listed-tags.yaml
+      Genre:
+        $ref: ./fields/listed-tags.yaml
+      Media:
+        $ref: ./fields/listed-media.yaml
+      rating:
+        $ref: ./fields/meta-item-rating.yaml
+      Rating:
+        $ref: ./fields/external-ratings.yaml
+        x-speakeasy-name-override: RatingArray
+      Role:
+        $ref: ./fields/listed-tags.yaml
+      Writer:
+        $ref: ./fields/listed-tags.yaml

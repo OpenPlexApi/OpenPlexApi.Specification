@@ -1,0 +1,10 @@
+description: A rating from an external source, distinct from a metadata tag or scalar item rating.
+type: object
+properties:
+  image:
+    $ref: ./fields/external-rating-image.yaml
+  type:
+    $ref: ./fields/external-rating-type.yaml
+  value:
+    $ref: ./fields/external-rating-value.yaml
+additionalProperties: true

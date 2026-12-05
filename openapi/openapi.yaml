@@ -1105,6 +1105,28 @@ components:
       $ref: ./components/schemas/common/BinaryResponse.yaml
     'BoolInt':
       $ref: ./components/schemas/common/BoolInt.yaml
+    'BoolIntOrString':
+      $ref: ./components/schemas/common/BoolIntOrString.yaml
+    DetailMedia:
+      $ref: ./components/schemas/media/DetailMedia.yaml
+    DetailPart:
+      $ref: ./components/schemas/media/DetailPart.yaml
+    DetailMetadata:
+      $ref: ./components/schemas/metadata/DetailMetadata.yaml
+    ExternalRating:
+      $ref: ./components/schemas/metadata/ExternalRating.yaml
+    ListedMetadata:
+      $ref: ./components/schemas/metadata/ListedMetadata.yaml
+    MetadataFields:
+      $ref: ./components/schemas/metadata/MetadataFields.yaml
+    MetadataMedia:
+      $ref: ./components/schemas/media/MetadataMedia.yaml
+    MetadataPart:
+      $ref: ./components/schemas/media/MetadataPart.yaml
+    MetadataStream:
+      $ref: ./components/schemas/media/MetadataStream.yaml
+    MetadataTag:
+      $ref: ./components/schemas/metadata/MetadataTag.yaml
     'ButlerTask':
       $ref: ./components/schemas/server/ButlerTask.yaml
     'Channel':

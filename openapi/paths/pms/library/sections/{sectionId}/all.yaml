@@ -224,7 +224,7 @@ get:
         With PMS API version 1.0.0 or later, this projection also applies to container attributes.
         Include size,totalSize,offset alongside item fields when paging, for example ratingKey,updatedAt,size,totalSize,offset.
         Otherwise the response may omit the pagination attributes needed to determine whether the complete result has been retrieved.
-        This does not necessarily remove nested elements; use excludeElements to request their exclusion.
+        This filters attributes on nested objects too. For example, Genre can contain an empty object, and Media can contain only Part with its size. Use excludeElements to omit the elements themselves.
       in: query
       schema:
         type: string
@@ -361,6 +361,10 @@ get:
                   Metadata:
                     - ratingKey: '42'
                       updatedAt: 1700000000
+                      Genre: [{}]
+                      Media:
+                        - Part:
+                            - size: 1048576
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

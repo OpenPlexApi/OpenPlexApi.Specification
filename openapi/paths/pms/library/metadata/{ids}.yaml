@@ -201,6 +201,20 @@ get:
                       guid: plex://movie/example
                       Guid:
                         - id: tmdb://123
+                      Rating:
+                        - image: 'imdb://image.rating'
+                          type: audience
+                          value: 7.5
+                      Media:
+                        - id: 1
+                          Part:
+                            - id: 2
+                              key: /library/parts/2/file.mkv
+                              Stream:
+                                - id: 3
+                                  streamType: 1
+                                  codec: h264
+                                  displayTitle: 1080p
             noExternalIds:
               summary: Detail for an item without external IDs
               value:

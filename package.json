@@ -4,6 +4,7 @@
     "bundle": "redocly bundle plex --component-renaming-conflicts-severity=error && redocly bundle plex --component-renaming-conflicts-severity=error --dereferenced --output dist/plex-open-api.dereferenced.yaml"
   },
   "devDependencies": {
-    "@redocly/cli": "^2.87.0"
+    "@redocly/cli": "^2.87.0",
+    "@stoplight/prism-cli": "5.16.0"
   }
 }

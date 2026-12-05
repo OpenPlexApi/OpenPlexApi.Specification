@@ -6,6 +6,14 @@ properties:
       - $ref: ./LibraryMetadataContext.yaml
       - type: object
         properties:
+          Metadata:
+            $ref: ../metadata/fields/listed-metadata-items.yaml
+          Directory:
+            $ref: ../metadata/fields/listed-metadata-items.yaml
+          Photo:
+            $ref: ../metadata/fields/listed-metadata-items.yaml
+          Video:
+            $ref: ../metadata/fields/listed-metadata-items.yaml
           Meta:
             $ref: ./fields/result-meta.yaml
           viewGroup:

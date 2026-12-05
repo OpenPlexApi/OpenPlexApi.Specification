@@ -37,7 +37,7 @@ get:
                   createdAt: 1
                   directory: true
                   filters: true
-                  hidden: true
+                  hidden: 0
                   key: string value
                   language: string value
                   Location:

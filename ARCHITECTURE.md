@@ -29,9 +29,13 @@ When a referenced array contains objects, give its item type a domain name (`Dir
 
 **PMS returns a selection of fields, not a complete record.** Within the same Plex object and representation, a field keeps its wire name, type and meaning when the query changes. The query controls whether it is sent. An omitted `Guid` array says nothing about whether a movie has external IDs; it is not `[]` or `null`. Clients merging a listing into cached detail must not erase known IDs just because the listing omitted them. Do not introduce defaults to make missing fields look populated.
 
+**Requiredness follows evidence and scope.** `required` means present in every response that the schema describes; it is not a synonym for non-null or non-empty. Omitted optional fields, explicit `null`, empty arrays and populated values are distinct. A sparse/listing projection may require fewer fields than detail, and a detail projection may include fields omitted from listings. Keep these response models scoped rather than treating one broad object as proof of all operation shapes.
+
+Plex wire casing is significant: `rating` is numeric, while `Rating` in the [library detail projection](openapi/components/schemas/metadata/DetailMetadata.yaml) is an array of external ratings. Likewise `guid` is a string and `Guid` an array of external identifiers. Preserve both in generated clients, regardless of payload order. [BoolIntOrString](openapi/components/schemas/common/BoolIntOrString.yaml) describes a boolean encoded as integer `0`/`1` or string `'0'`/`'1'`; it is not a coercion rule for other booleans. A media `Part` is a file or playable unit; a `Stream` is an audio, video, or subtitle track within it.
+
 The [PMS API Info](https://developer.plex.tv/pms/#section/API-Info) distinguishes selecting attributes (`includeFields`), selecting child elements (`includeElements`) and requesting additions (`includeOptionalFields` / `includeOptionalElements`). Availability and API-version semantics matter; some operations ignore a selection or always send particular fields. Document a flag only on operations known to support it. A result filter or page-size limit changes *which items* are returned, not necessarily the fields of each item.
 
-For example, the [metadata model](openapi/components/schemas/metadata/Metadata.yaml) selects two distinct wire fields:
+For example, the [shared metadata fields](openapi/components/schemas/metadata/MetadataFields.yaml) select two distinct wire names:
 
 ```yaml
 type: object
@@ -70,7 +74,7 @@ Prefer an example that teaches the operation over a dump of every optional field
 
 ## Validation and coverage
 
-**Existing baseline:** [PR validation](.github/workflows/validate.yml) lints, produces referenced and dereferenced YAML, and compares the referenced contract against the PR base for breaking changes and new warnings. [Release automation](.github/workflows/spec-release.yml) publishes both representations with individual checksums. SDKs receive the referenced bundle so named models and recursive links survive JSON processing. See the [bundle compatibility policy](README.md#validate-and-bundle). These are useful checks, not evidence of live behavior. Add the following layers incrementally:
+**Current proof boundary:** CI resolves and lints the contract, checks diffs, and compares a synthetic PMS HAR with the referenced bundle. The C# library pilot checks selected generated-client behavior. Neither establishes that every schema matches a live Plex server; live scenarios remain separately evidenced and scoped. See [README validation details](README.md#validate-and-bundle) for current commands and coverage.
 
 | Layer | What it should prove |
 | --- | --- |

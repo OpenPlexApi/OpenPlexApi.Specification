@@ -1,0 +1,35 @@
+description: A variety of extra information about a metadata item is included as tags. These tags use their own element names such as `Genre`, `Writer`, `Directory`, and `Role`. Individual tag types may introduce their own extra attributes.
+type: object
+example:
+  confidence: 1
+  context: string value
+  filter: string value
+  id: 1
+  ratingKey: string value
+  role: string value
+  tag: string value
+  tagKey: string value
+  tagType: 1
+  thumb: string value
+properties:
+  confidence:
+    $ref: ./fields/tag-confidence.yaml
+  context:
+    $ref: ./fields/tag-context.yaml
+  filter:
+    $ref: ./fields/tag-filter.yaml
+  id:
+    $ref: ./fields/tag-id.yaml
+  ratingKey:
+    $ref: ./fields/tag-ratingKey.yaml
+  role:
+    $ref: ./fields/tag-role.yaml
+  tag:
+    $ref: ./fields/tag-name.yaml
+  tagKey:
+    $ref: ./fields/tag-key.yaml
+  tagType:
+    $ref: ./fields/tag-tagType.yaml
+  thumb:
+    $ref: ./fields/tag-thumb.yaml
+additionalProperties: true

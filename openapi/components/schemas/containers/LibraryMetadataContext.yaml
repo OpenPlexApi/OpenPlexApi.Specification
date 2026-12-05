@@ -1,5 +1,5 @@
 allOf:
-  - $ref: ./MetadataPage.yaml
+  - $ref: ./MediaContainer.yaml
   - type: object
     properties:
       librarySectionID:

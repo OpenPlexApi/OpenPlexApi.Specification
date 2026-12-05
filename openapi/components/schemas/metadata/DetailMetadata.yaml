@@ -1,0 +1,24 @@
+description: Library metadata detail. External ratings are distinct from tags; media streams may not have their own key.
+allOf:
+  - $ref: ./MetadataFields.yaml
+  - type: object
+    properties:
+      Autotag:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Country:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Director:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Genre:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Media:
+        $ref: ./fields/detail-media.yaml
+      rating:
+        $ref: ./fields/meta-item-rating.yaml
+      Rating:
+        $ref: ./fields/external-ratings.yaml
+        x-speakeasy-name-override: RatingArray
+      Role:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Writer:
+        $ref: ./fields/meta-item-tag-array.yaml

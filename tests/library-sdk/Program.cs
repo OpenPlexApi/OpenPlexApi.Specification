@@ -16,27 +16,29 @@ transport.Expect("/library/sections/7/all?includeGuids=1", """
     """);
 var page = (await listing.GetAsync(c => c.QueryParameters.IncludeGuids = 1))?.MediaContainer;
 Require(page is { Size: 1, Offset: 2, TotalSize: 5, LibrarySectionID: 7, ViewGroup: "movie" }, "listing lost paging or section context");
-Require(page!.Metadata is [{ Guid: "plex://movie/test", MetadataGuid: [{ Id: "future-provider://42" }] }], "listing lost or conflated guid/Guid");
+Require(page!.Metadata is [{ Guid: "plex://movie/test", MetadataFieldsGuid: [{ Id: "future-provider://42" }] }], "listing lost or conflated guid/Guid");
 Require(page.Metadata![0].AdditionalData.TryGetValue("newField", out var extra) && Equals(extra, "sentinel"), "unknown field lost");
 
 transport.Expect("/library/sections/7/all?includeFields=ratingKey", """
-    {"MediaContainer":{"Metadata":[{"ratingKey":"42"}]}}
+    {"MediaContainer":{"Metadata":[{"ratingKey":"42","Genre":[{}],"Media":[{"Part":[{"size":1048576}]}]}]}}
     """);
 var sparse = (await listing.GetAsync(c => c.QueryParameters.IncludeFields = "ratingKey"))?.MediaContainer;
-Require(sparse?.Metadata is [{ RatingKey: "42", Key: null, Title: null, Guid: null, MetadataGuid: null }], "sparse item did not preserve omitted fields");
+Require(sparse?.Metadata is [{ RatingKey: "42", Key: null, Title: null, Guid: null, MetadataFieldsGuid: null,
+    Genre: [{ Tag: null }], Media: [{ Id: null, Part: [{ Id: null, Key: null, Size: 1048576 }] }] }], "sparse listing lost nested elements or populated omitted attributes");
 
 var detail = client.Library.Metadata["42"];
 transport.Expect("/library/metadata/42", """
-    {"MediaContainer":{"librarySectionTitle":"Movies","size":1,"Metadata":[{"Guid":[{"id":"tmdb://42"}],"guid":"plex://movie/test"}]}}
+    {"MediaContainer":{"librarySectionTitle":"Movies","size":1,"Metadata":[{"Guid":[{"id":"tmdb://42"}],"guid":"plex://movie/test","rating":8,"Rating":[{"image":"imdb://image.rating","type":"audience","value":7.5}],"Media":[{"id":1,"Part":[{"id":2,"key":"/library/parts/2/file.mkv","Stream":[{"id":3,"streamType":1,"codec":"h264","displayTitle":"1080p"}]}]}]}]}}
     """);
 var item = (await detail.GetAsync())?.MediaContainer;
-Require(item is { LibrarySectionTitle: "Movies", Size: 1, Metadata: [{ Guid: "plex://movie/test", MetadataGuid: [{ Id: "tmdb://42" }] }] }, "detail lost section fields or reversed-order identifiers");
+Require(item is { LibrarySectionTitle: "Movies", Size: 1, Metadata: [{ Guid: "plex://movie/test", MetadataFieldsGuid: [{ Id: "tmdb://42" }],
+    Rating: 8, DetailMetadataRating: [{ Type: "audience", Value: 7.5 }], Media: [{ Part: [{ Stream: [{ Codec: "h264", Key: null }] }] }] }] }, "detail lost identifiers, external rating, or keyless stream");
 
 transport.Expect("/library/metadata/42?includeGuids=true", """
     {"MediaContainer":{"Metadata":[{"ratingKey":"42","Guid":[]},{"ratingKey":"43"}]}}
     """);
 var unmatched = (await detail.GetAsync(c => c.QueryParameters.IncludeGuids = true))?.MediaContainer;
-Require(unmatched?.Metadata is [{ RatingKey: "42", MetadataGuid: [] }, { RatingKey: "43", MetadataGuid: null }], "empty and omitted external IDs became indistinguishable");
+Require(unmatched?.Metadata is [{ RatingKey: "42", MetadataFieldsGuid: [] }, { RatingKey: "43", MetadataFieldsGuid: null }], "empty and omitted external IDs became indistinguishable");
 Console.WriteLine("PASS: expanded and sparse listing, detail, empty vs omitted IDs, unknown provider and field, request URLs.");
 
 static void Require(bool condition, string message)
