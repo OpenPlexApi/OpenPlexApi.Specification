@@ -54,6 +54,15 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      description: This route was not found. The account-scoped route is `/user/webhooks`.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/cloud/CloudRouteNotFoundResponse.yaml
+          example:
+            error: Not Found
+            status: 404
 post:
   operationId: addWebhook
   summary: Add Webhook

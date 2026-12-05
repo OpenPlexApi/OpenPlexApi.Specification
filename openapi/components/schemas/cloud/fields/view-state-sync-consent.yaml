@@ -1,0 +1,2 @@
+type: boolean
+description: Whether the account consents to syncing watch state and ratings.

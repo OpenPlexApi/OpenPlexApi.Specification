@@ -48,3 +48,9 @@ get:
         text/html:
           schema:
             type: string
+    '405':
+      description: GET is not accepted for this route on Plex.tv v2.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/BadRequestErrorResponse.yaml

@@ -1,3 +1,22 @@
+get:
+  operationId: getViewStateSync
+  summary: Get View State Sync
+  tags:
+    - Plex.tv v2 - Users
+  description: Read watch-state sync consent for the logged-in user.
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+  responses:
+    '200':
+      description: Current consent setting.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/cloud/ViewStateSyncResponse.yaml
+    '401':
+      description: Authentication token is missing or invalid.
 put:
   operationId: updateViewStateSync
   summary: Update View State Sync
@@ -18,15 +37,14 @@ put:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: consent
+      in: query
+      required: true
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/view-state-sync-consent.yaml
   responses:
-    '200':
-      description: OK
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+    '204':
+      description: Consent setting accepted. No response body.
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

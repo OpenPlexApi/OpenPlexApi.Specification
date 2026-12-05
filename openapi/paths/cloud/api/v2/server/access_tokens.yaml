@@ -42,3 +42,9 @@ get:
         text/html:
           schema:
             type: string
+    '403':
+      description: The authenticated account is not permitted to list server access tokens.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/BadRequestErrorResponse.yaml

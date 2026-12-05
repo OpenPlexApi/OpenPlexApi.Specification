@@ -5,7 +5,7 @@ get:
     - Plex.tv v2 - General
   description: List webhook URLs for the logged-in user.
   servers:
-    - url: https://plex.tv/api/v2
+    - url: https://plex.tv
   responses:
     '200':
       description: OK
@@ -42,6 +42,17 @@ get:
         text/html:
           schema:
             type: string
+    '403':
+      description: The authenticated account does not have access to webhooks.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/BadRequestErrorResponse.yaml
+          example:
+            errors:
+              - code: 1043
+                message: Webhooks are not available to this account.
+                status: 403
 post:
   operationId: addUserWebhook
   summary: Add User Webhook
@@ -49,7 +60,7 @@ post:
     - Plex.tv v2 - General
   description: Add a webhook URL for the logged-in user.
   servers:
-    - url: https://plex.tv/api/v2
+    - url: https://plex.tv
   parameters:
     - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml

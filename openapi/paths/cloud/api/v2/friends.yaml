@@ -4,6 +4,7 @@ get:
   tags:
     - Plex.tv v2 - Users
   description: Get the list of friends and shared users.
+  deprecated: true
   servers:
     - url: https://plex.tv/api/v2
   parameters:
@@ -45,3 +46,5 @@ get:
         text/html:
           schema:
             type: string
+    '410':
+      description: This endpoint is no longer available on Plex.tv v2.

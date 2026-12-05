@@ -39,3 +39,9 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      description: IP lookup route not found.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/cloud/CloudRouteNotFoundResponse.yaml

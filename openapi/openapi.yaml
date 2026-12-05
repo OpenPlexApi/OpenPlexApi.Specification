@@ -1,7 +1,7 @@
 openapi: 3.1.2
 info:
   title: Plex Media Server
-  version: 0.1.0
+  version: 0.2.0
   description: |-
     OpenAPI specification for the Plex Media Server (PMS) API and the plex.tv cloud API.
 
@@ -973,6 +973,18 @@ components:
       $ref: ./components/schemas/cloud/SigninRequest.yaml
     CloudFeaturesResponse:
       $ref: ./components/schemas/cloud/CloudFeaturesResponse.yaml
+    CloudFeature:
+      $ref: ./components/schemas/cloud/CloudFeature.yaml
+    CloudRouteNotFoundResponse:
+      $ref: ./components/schemas/cloud/CloudRouteNotFoundResponse.yaml
+    DiscoverError:
+      $ref: ./components/schemas/cloud/DiscoverError.yaml
+    DiscoverErrorResponse:
+      $ref: ./components/schemas/cloud/DiscoverErrorResponse.yaml
+    WatchlistMutationResponse:
+      $ref: ./components/schemas/cloud/WatchlistMutationResponse.yaml
+    ViewStateSyncResponse:
+      $ref: ./components/schemas/cloud/ViewStateSyncResponse.yaml
     CloudResourcesResponse:
       $ref: ./components/schemas/cloud/CloudResourcesResponse.yaml
     ActivityListResponse:

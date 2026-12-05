@@ -1,1 +1,2 @@
-type: boolean
+type: [boolean, 'null']
+description: Whether the linked device is newly registered; null was observed for unlinked PINs.

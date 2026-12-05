@@ -32,11 +32,13 @@ get:
     - name: searchTypes
       description: Types of content to search for
       in: query
+      required: true
       schema:
         type: string
         example: movies,tv
     - name: searchProviders
       description: Providers to include in the search
+      required: true
       in: query
       schema:
         type: string
@@ -380,9 +382,14 @@ get:
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
-        text/html:
+        application/json:
           schema:
-            type: string
+            $ref: ../../../../components/schemas/cloud/DiscoverErrorResponse.yaml
+          example:
+            Error:
+              error: Bad Request
+              message: Missing required param searchTypes!
+              statusCode: 400
     '401':
       description: Unauthorized - Authentication token is missing or invalid
       content:

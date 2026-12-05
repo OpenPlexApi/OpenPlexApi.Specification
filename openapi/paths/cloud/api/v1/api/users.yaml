@@ -5,7 +5,7 @@ get:
     - Plex.tv v1 - Users
   description: Get legacy friends list (XML).
   servers:
-    - url: https://plex.tv/api
+    - url: https://plex.tv
   responses:
     '200':
       description: OK

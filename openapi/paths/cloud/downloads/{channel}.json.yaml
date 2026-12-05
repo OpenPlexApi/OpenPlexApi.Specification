@@ -68,3 +68,9 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      description: Download catalog not found for the requested channel.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/cloud/CloudRouteNotFoundResponse.yaml

@@ -1,0 +1,6 @@
+type: object
+properties:
+  error:
+    $ref: ../common/fields/error-message.yaml
+  status:
+    $ref: ../common/fields/error-status.yaml

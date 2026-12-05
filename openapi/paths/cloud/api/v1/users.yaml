@@ -20,7 +20,7 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
   responses:
     '200':
-      description: Successful response with media container data in JSON
+      description: Successful response with the user list.
       content:
         application/json:
           schema:
@@ -47,6 +47,10 @@ get:
                   allowSubtitleAdmin: 0
                   restricted: 1
                   Server: []
+        application/xml:
+          schema:
+            type: string
+          example: '<MediaContainer size="1"><User id="1" title="Example" /></MediaContainer>'
     '400':
       description: Bad Request - A parameter was not specified, or was specified incorrectly.
       content:

@@ -42,3 +42,9 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      description: Plex Cloud server route not found.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/cloud/CloudRouteNotFoundResponse.yaml

@@ -1,0 +1,30 @@
+base-url = "${PMS_URL}"
+headers = { Accept = "application/json", "X-Plex-Token" = "${PLEX_TOKEN}", "X-Plex-Client-Identifier" = "openplex-local-verification", "X-Plex-Pms-Api-Version" = "1.0.0" }
+request-timeout = 5.0
+max-redirects = 0
+
+[output.sanitization]
+keys-to-sanitize = ["X-Plex-Token"]
+
+[phases]
+enabled = false
+examples.enabled = true
+examples.fill-missing = true
+
+[checks]
+enabled = false
+positive_data_acceptance.enabled = true
+positive_data_acceptance.expected-statuses = [200]
+status_code_conformance.enabled = true
+content_type_conformance.enabled = true
+response_headers_conformance.enabled = true
+response_schema_conformance.enabled = true
+
+# Some PMS GET routes trigger work, so use an exact method-and-path allowlist.
+[[operations]]
+exclude-name-regex = '^GET /(|identity|activities|clients|library|library/sections/|library/sections/all|library/recentlyAdded|media/providers|playlists|servers|status/sessions|devices)$'
+enabled = false
+
+[[operations]]
+include-name-regex = '^GET /(library/recentlyAdded|playlists)$'
+headers = { "X-Plex-Container-Start" = "0", "X-Plex-Container-Size" = "1" }

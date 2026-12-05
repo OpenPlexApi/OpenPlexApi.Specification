@@ -31,11 +31,6 @@ get:
         application/json:
           schema:
             $ref: ../../../../../../../components/schemas/server/UserOptOutsResponse.yaml
-          example:
-            optOuts:
-              - type: string value
-                id: string value
-                value: true
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

@@ -7,12 +7,12 @@ post:
   servers:
     - url: https://plex.tv
   responses:
-    '200':
-      description: OK
+    '201':
+      description: Legacy PIN created. The XML response has a `pin` root element.
       content:
         application/xml:
           schema:
-            $ref: ../../components/schemas/authentication/LegacyPinResponse.yaml
+            type: string
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

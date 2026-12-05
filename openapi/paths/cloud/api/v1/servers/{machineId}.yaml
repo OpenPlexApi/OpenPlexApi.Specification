@@ -101,3 +101,9 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      description: Server not found or not visible to the authenticated account.
+      content:
+        application/xml:
+          schema:
+            type: string

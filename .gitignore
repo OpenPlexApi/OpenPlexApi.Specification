@@ -1,3 +1,4 @@
+/.env
 /import/
 /node_modules/
 /dist/

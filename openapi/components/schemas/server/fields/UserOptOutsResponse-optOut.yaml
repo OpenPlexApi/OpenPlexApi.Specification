@@ -1,8 +1,0 @@
-type: object
-properties:
-  type:
-    $ref: ./UserOptOutsResponse-optOut-type.yaml
-  id:
-    $ref: ./UserOptOutsResponse-optOut-id.yaml
-  value:
-    $ref: ./UserOptOutsResponse-optOut-value.yaml

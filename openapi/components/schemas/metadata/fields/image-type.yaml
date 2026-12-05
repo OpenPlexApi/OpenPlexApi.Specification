@@ -1,9 +1,5 @@
-description: Describes both the purpose and intended presentation of the image.
+description: >-
+  Purpose and intended presentation of the image. Known roles include background,
+  backgroundSquare, banner, clearLogo, clearLogoWide, coverArt, coverPoster,
+  coverSquare, and snapshot. Other roles may be returned.
 type: string
-enum:
-  - background
-  - backgroundSquare
-  - banner
-  - clearLogo
-  - coverPoster
-  - snapshot

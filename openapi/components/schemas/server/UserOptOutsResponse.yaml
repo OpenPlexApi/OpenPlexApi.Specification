@@ -1,11 +1,7 @@
 type: object
+description: Map from an online service or preference key to its opt-out state.
+additionalProperties:
+  $ref: ./fields/UserOptOutsResponse-optOut-value.yaml
 example:
-  optOuts:
-    - type: string value
-      id: string value
-      value: true
-properties:
-  optOuts:
-    type: array
-    items:
-      $ref: ./fields/UserOptOutsResponse-optOut.yaml
+  includeDiscoverSource: opt_in
+  tv.plex.provider.vod: opt_out

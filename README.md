@@ -39,13 +39,38 @@ Pull requests compare the merged result with the exact base commit and block bre
 
 To reproduce the comparison after bundling, use `bash scripts/check-contract.sh /path/to/base-checkout`. It uses `jq` and `oasdiff` (on Linux x86-64 it downloads a checksum-pinned CLI if none is installed).
 
-PR validation also runs the installed [Redocly `drift` CLI](https://redocly.com/docs/cli/commands/drift) against the [synthetic PMS exchanges](tests/fixtures/pms/library.har). It reads HAR locally, without contacting a server or needing credentials. CI checks the JSON report as well as the command's exit status: an empty capture, an unmatched exchange, or a finding must not pass. For the same coverage report locally, after bundling run:
+PR validation also runs the installed [Redocly `drift` CLI](https://redocly.com/docs/cli/commands/drift) against the [synthetic PMS exchanges](tests/fixtures/pms/library.har). It reads HAR locally, without contacting a server or needing credentials. CI checks the JSON report as well as the command's exit status: an empty capture, an unmatched exchange, or a finding must not pass. From the repository root, run the full offline check (lint, bundle, and fixture drift; requires `jq`):
 
 ```sh
-bunx --no-install redocly drift tests/fixtures/pms/library.har --api dist/plex-open-api.yaml --server https://pms.example.test --rules undocumented-endpoint,schema-consistency --coverage
+bun --no-env-file run test:spec
 ```
 
 **Live evidence is separate.** On PMS `1.43.5.11079-b3b13e506`, section discovery returned numeric `0` for `Directory[].hidden` on all 21 sections. Sparse movie and show listings retained tag objects with no attributes; a movie part retained just `size`. Default movie detail included streams without `key` and external `Rating` objects with `image`, `type`, and numeric `value`. The listing and detail projections describe these separately from full media and tag objects. The HAR exercises these shapes with synthetic data, not private server captures.
+
+### Optional live check: Schemathesis
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for `uvx`, and create a root `.env` readable only by you (`chmod 600 .env`). Set both values for an authorized HTTPS PMS; `.env` is ignored by Git.
+
+```dotenv
+PMS_URL=https://pms.example.test
+PLEX_TOKEN=replace-with-your-server-access-token
+```
+
+```sh
+bun --no-env-file run test:pms
+```
+
+This command rebuilds the spec and tests the explicit read-only PMS allowlist in [`schemathesis.toml`](schemathesis.toml). It expects HTTP 200 and validates the JSON responses. It does not run coverage, fuzzing, stateful tests, authentication probes, or follow redirects. For a shared PMS, use a TLS-valid connection URL and the server-specific access token returned by Plex resource discovery. Admin-only operations may still reject a non-owner token. Keep failure output private: it can contain server data even when the token is redacted. Cloud routes and operations that modify state or trigger work are not run. Public CI still runs only offline validation.
+
+### Cloud contract evidence
+
+The [synthetic cloud HAR](tests/fixtures/cloud/plex.har) replays JSON cases observed on Plex.tv v2 and Discover on 2026-12-05 with a throwaway account. The flags endpoint returned an array of feature records; `/webhooks` returned 404 and `/user/webhooks` returned 403 for this account, so webhook success is not verified. Discover required both search selectors for the tested catalog search. Watchlist add and remove both accepted `PUT` with a catalog `ratingKey`, returned a `MediaContainer` acknowledgement, and changed then restored the throwaway watchlist. Run `bun --no-env-file run test:drift:cloud` after bundling to check these cases offline.
+
+A subsequent cloud batch observed XML on the legacy Home and users lists, and a string-valued preference map on the account opt-out route. It also observed JSON `404` on `/ip`, Plex Cloud server lookup, and the public download catalog; JSON `403` on server user features and access tokens; and JSON `405` on `GET /api/v2/server`. These errors are documented without treating them as proof that the success cases work.
+
+Both legacy XML and v2 JSON PIN creation returned `201 Created`. Polling an unlinked v2 PIN returned `200` with null `authToken` and `newRegistration`; no PIN was linked. Legacy resource and friend lists returned XML at `/api/resources` and `/api/users/`, without a duplicated `/api` prefix.
+
+For the throwaway account, reading view-state sync consent returned JSON. Writing the same consent value with `PUT ?consent=<boolean>` returned an empty `204`, and a subsequent read confirmed the value was unchanged. Claim token issuance returned JSON `200`; no server was claimed.
 
 ### Optional live check: Prism and curl
 

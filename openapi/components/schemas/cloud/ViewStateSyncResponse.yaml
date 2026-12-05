@@ -1,0 +1,8 @@
+type: object
+properties:
+  consent:
+    $ref: ./fields/view-state-sync-consent.yaml
+  updatedAt:
+    $ref: ./fields/view-state-sync-updated-at.yaml
+  deletionRequestedAt:
+    $ref: ./fields/view-state-sync-deletion-requested-at.yaml

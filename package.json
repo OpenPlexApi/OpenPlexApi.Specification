@@ -1,6 +1,11 @@
 {
   "scripts": {
     "lint": "redocly lint",
+    "test:spec": "bun --no-env-file run lint && bun --no-env-file run bundle && bun --no-env-file run test:drift && bun --no-env-file run test:drift:cloud",
+    "test:drift": "redocly drift tests/fixtures/pms/library.har --api dist/plex-open-api.yaml --server https://pms.example.test --rules undocumented-endpoint,schema-consistency --coverage --format json --output dist/pms-drift.json && jq -e '.run.totalExchanges > 0 and .run.documentedExchanges == .run.totalExchanges and .run.skippedExchanges == 0 and .run.totalProblems == 0' dist/pms-drift.json",
+    "test:drift:cloud": "redocly drift tests/fixtures/cloud/plex.har --api dist/plex-open-api.yaml --rules undocumented-endpoint,schema-consistency --format json --output dist/cloud-drift.json && jq -e '.run.totalExchanges > 0 and .run.documentedExchanges == .run.totalExchanges and .run.skippedExchanges == 0 and .run.totalProblems == 0' dist/cloud-drift.json",
+    "test:pms": "bun --no-env-file run bundle && env -u PMS_URL -u PLEX_TOKEN bun --env-file=.env run test:pms:live",
+    "test:pms:live": "uvx schemathesis@4.35.0 --config-file schemathesis.toml run dist/plex-open-api.yaml",
     "bundle": "redocly bundle plex --component-renaming-conflicts-severity=error && redocly bundle plex --component-renaming-conflicts-severity=error --dereferenced --output dist/plex-open-api.dereferenced.yaml"
   },
   "devDependencies": {

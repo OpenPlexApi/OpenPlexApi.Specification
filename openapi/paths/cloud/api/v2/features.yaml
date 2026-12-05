@@ -14,30 +14,8 @@ get:
           schema:
             $ref: ../../../../components/schemas/cloud/CloudFeaturesResponse.yaml
           example:
-            type: string value
-            Directory:
-              - title: string value
-                type: string value
-                art: string value
-                content: true
-                filter: string value
-                hasPrefs: true
-                hasStoreServices: true
-                hubKey: string value
-                identifier: string value
-                key: string value
-                lastAccessedAt: 1
-                Pivot:
-                  - title: string value
-                    type: string value
-                    context: string value
-                    id: string value
-                    key: string value
-                    symbol: string value
-                share: 1
-                thumb: string value
-                titleBar: string value
-            key: string value
+            - id: example-feature
+              uuid: 00000000-0000-4000-8000-000000000001
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

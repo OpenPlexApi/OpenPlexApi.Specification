@@ -21,7 +21,7 @@ post:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
   responses:
-    '200':
+    '201':
       description: PIN created successfully
       content:
         application/json:
