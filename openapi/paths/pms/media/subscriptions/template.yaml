@@ -48,46 +48,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      SubscriptionTemplate:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            MediaSubscription:
-                              type: array
-                              items:
-                                allOf:
-                                  - $ref: ../../../../components/schemas/media/MediaSubscription.yaml
-                                  - type: object
-                                    properties:
-                                      title:
-                                        description: The title of this subscription type
-                                        type: string
-                                        example: This Episode
-                                      type:
-                                        description: Metadata type number
-                                        type: integer
-                                      airingsType:
-                                        type: string
-                                      librarySectionTitle:
-                                        type: string
-                                      locationPath:
-                                        type: string
-                                      parameters:
-                                        description: Parameter string for creating this subscription
-                                        type: string
-                                      selected:
-                                        type: boolean
-                                      targetLibrarySectionID:
-                                        description: Where this subscription will record to
-                                        type: integer
+            $ref: ../../../../components/schemas/tv/SubscriptionTemplateResponse.yaml
           example:
             MediaContainer:
               identifier: example

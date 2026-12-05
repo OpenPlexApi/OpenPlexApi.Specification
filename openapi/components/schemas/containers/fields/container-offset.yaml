@@ -1,0 +1,2 @@
+description: The offset of where this container page starts among the total objects available. Also provided in the `X-Plex-Container-Start` header.
+type: integer

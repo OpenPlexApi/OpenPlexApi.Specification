@@ -28,66 +28,46 @@ example:
   uuid: string value
 properties:
   title:
-    description: Display title for the device.
-    type: string
-    example: Living Room Tuner
+    $ref: ./fields/tuner-device-title.yaml
   ChannelMapping:
-    type: array
-    items:
-      $ref: ../media/ChannelMapping.yaml
+    $ref: ./fields/tuner-device-ChannelMapping.yaml
   deviceIdentifier:
-    description: Distinct hardware identifier for the device.
-    type: string
-    example: HDHomeRun-1234ABCD
+    $ref: ./fields/tuner-device-deviceIdentifier.yaml
   enabled:
-    description: Whether the device is enabled.
-    type: boolean
-    example: true
+    $ref: ./fields/tuner-device-enabled.yaml
   id:
-    description: Unique device ID.
-    type: integer
-    example: 42
+    $ref: ./fields/tuner-device-id.yaml
   key:
-    type: string
+    $ref: ./fields/tuner-device-key.yaml
   lastSeenAt:
-    type: integer
+    $ref: ./fields/tuner-device-lastSeenAt.yaml
   lineup:
-    description: EPG lineup association.
-    type: string
-    example: OTA
+    $ref: ./fields/tuner-device-lineup.yaml
   lineupType:
-    description: Type of EPG lineup.
-    type: string
-    example: Antenna
+    $ref: ./fields/tuner-device-lineupType.yaml
   make:
-    type: string
+    $ref: ./fields/tuner-device-make.yaml
   model:
-    type: string
+    $ref: ./fields/tuner-device-model.yaml
   modelNumber:
-    type: string
+    $ref: ./fields/tuner-device-modelNumber.yaml
   name:
-    description: Human-readable device name.
-    type: string
-    example: HDHomeRun CONNECT
+    $ref: ./fields/tuner-device-name.yaml
   protocol:
-    type: string
+    $ref: ./fields/tuner-device-protocol.yaml
   sources:
-    type: string
+    $ref: ./fields/tuner-device-sources.yaml
   state:
-    type: string
+    $ref: ./fields/tuner-device-state.yaml
   status:
-    type: string
+    $ref: ./fields/tuner-device-status.yaml
   thumb:
-    description: URL to the device thumbnail image.
-    type: string
-    example: https://plex.tv/devices/42/thumb
+    $ref: ./fields/tuner-device-thumb.yaml
   thumbVersion:
-    description: Version of the device thumbnail.
-    type: integer
-    example: 1
+    $ref: ./fields/tuner-device-thumbVersion.yaml
   tuners:
-    type: string
+    $ref: ./fields/tuner-device-tuners.yaml
   uri:
-    type: string
+    $ref: ./fields/tuner-device-uri.yaml
   uuid:
-    type: string
+    $ref: ./fields/tuner-device-uuid.yaml

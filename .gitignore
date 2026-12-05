@@ -3,3 +3,5 @@
 /dist/
 /.kiota/
 /sdk/csharp/
+/tests/library-sdk/bin/
+/tests/library-sdk/obj/

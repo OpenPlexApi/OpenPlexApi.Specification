@@ -2,7 +2,7 @@ post:
   operationId: shareServerLegacy
   summary: Share Server (Legacy v1)
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Share a library with a friend (legacy v1 XML endpoint).
   servers:
     - url: https://plex.tv/api

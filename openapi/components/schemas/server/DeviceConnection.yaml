@@ -1,0 +1,17 @@
+type: object
+properties:
+  address:
+    $ref: ./fields/connection-address.yaml
+  IPv6:
+    $ref: ./fields/plexDevice-connection-IPv6.yaml
+  local:
+    $ref: ./fields/connection-local.yaml
+  port:
+    $ref: ./fields/plexDevice-connection-port.yaml
+  protocol:
+    $ref: ./fields/plexDevice-connection-protocol.yaml
+  relay:
+    $ref: ./fields/connection-relay.yaml
+  uri:
+    $ref: ./fields/connection-uri.yaml
+required: [protocol, address, port, uri, local, relay, IPv6]

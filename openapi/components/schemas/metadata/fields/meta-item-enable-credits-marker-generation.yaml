@@ -1,0 +1,3 @@
+description: Whether credits marker generation is enabled for this item.
+type: boolean
+example: true

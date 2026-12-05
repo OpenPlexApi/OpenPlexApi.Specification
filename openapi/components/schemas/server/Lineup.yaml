@@ -9,36 +9,16 @@ example:
   uuid: string value
 properties:
   title:
-    type: string
+    $ref: fields/server-lineup-title.yaml
   type:
-    description: The type of this object (`lineup` in this case)
-    type: string
+    $ref: fields/server-lineup-type.yaml
   identifier:
-    description: Lineup identifier.
-    type: string
-    example: OTA
+    $ref: fields/server-lineup-identifier.yaml
   key:
-    description: API key for this lineup.
-    type: string
-    example: /tv.plex.lineup.ota
+    $ref: fields/server-lineup-key.yaml
   lineupType:
-    description: |-
-      - `-1`: N/A
-      - `0`: Over the air
-      - `1`: Cable
-      - `2`: Satellite
-      - `3`: IPTV
-      - `4`: Virtual
-    type: integer
-    enum:
-      - -1
-      - 0
-      - 1
-      - 2
-      - 3
-      - 4
+    $ref: fields/server-lineup-lineupType.yaml
   location:
-    type: string
+    $ref: fields/server-lineup-location.yaml
   uuid:
-    description: The uuid of this lineup
-    type: string
+    $ref: fields/server-lineup-uuid.yaml

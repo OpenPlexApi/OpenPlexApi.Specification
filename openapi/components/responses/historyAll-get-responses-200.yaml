@@ -7,14 +7,4 @@ headers:
 content:
   application/json:
     schema:
-      properties:
-        MediaContainer:
-          allOf:
-            - $ref: ../schemas/containers/MediaContainer.yaml
-            - properties:
-                Metadata:
-                  items:
-                    $ref: ../schemas/metadata/PlaybackHistoryMetadata.yaml
-                  type: array
-              type: object
-      type: object
+      $ref: ../schemas/media/PlaybackHistoryResponse.yaml

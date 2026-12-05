@@ -1,0 +1,7 @@
+description: The type of the value of this setting
+type: string
+enum:
+  - bool
+  - int
+  - text
+  - double

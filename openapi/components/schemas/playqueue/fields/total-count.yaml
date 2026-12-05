@@ -1,0 +1,3 @@
+description: The total number of items in the play queue.
+type: integer
+example: 1

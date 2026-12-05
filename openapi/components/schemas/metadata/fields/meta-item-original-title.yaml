@@ -1,0 +1,2 @@
+description: When present, used to indicate an item's original title, e.g. a movie's foreign title.
+type: string

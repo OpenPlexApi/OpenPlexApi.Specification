@@ -6,18 +6,8 @@ example:
   url: string value
 properties:
   type:
-    description: Describes both the purpose and intended presentation of the image.
-    type: string
-    enum:
-      - background
-      - backgroundSquare
-      - banner
-      - clearLogo
-      - coverPoster
-      - snapshot
+    $ref: ./fields/image-type.yaml
   alt:
-    description: Title to use for accessibility.
-    type: string
+    $ref: ./fields/image-alt.yaml
   url:
-    description: The relative path or absolute url for the image.
-    type: string
+    $ref: ./fields/image-url.yaml

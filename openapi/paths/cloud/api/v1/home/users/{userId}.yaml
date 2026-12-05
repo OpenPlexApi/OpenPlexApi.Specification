@@ -2,7 +2,7 @@ delete:
   operationId: deleteHomeUser
   summary: Delete Home User
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Remove a Plex Home user.
   servers:
     - url: https://plex.tv/api
@@ -49,7 +49,7 @@ put:
   operationId: updateHomeUser
   summary: Update Home User
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Update a Plex Home user.
   servers:
     - url: https://plex.tv/api

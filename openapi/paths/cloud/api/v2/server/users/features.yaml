@@ -2,7 +2,7 @@ get:
   operationId: getServerUserFeatures
   summary: Get Server User Features
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Get features enabled per shared user for the server.
   servers:
     - url: https://plex.tv/api/v2

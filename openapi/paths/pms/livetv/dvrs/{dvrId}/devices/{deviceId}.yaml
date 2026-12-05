@@ -46,17 +46,7 @@ delete:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../../components/schemas/containers/MediaContainerWithStatus.yaml
-                  - type: object
-                    properties:
-                      DVR:
-                        type: array
-                        items:
-                          $ref: ../../../../../../components/schemas/server/DVR.yaml
+            $ref: ../../../../../../components/schemas/tv/DVRDeviceMutationResponse.yaml
           example:
             MediaContainer:
               DVR:
@@ -151,17 +141,7 @@ put:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../../components/schemas/containers/MediaContainerWithStatus.yaml
-                  - type: object
-                    properties:
-                      DVR:
-                        type: array
-                        items:
-                          $ref: ../../../../../../components/schemas/server/DVR.yaml
+            $ref: ../../../../../../components/schemas/tv/DVRDeviceMutationResponse.yaml
           example:
             MediaContainer:
               DVR:

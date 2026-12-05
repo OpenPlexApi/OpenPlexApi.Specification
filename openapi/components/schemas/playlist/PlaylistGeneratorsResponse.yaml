@@ -1,0 +1,26 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          PlayQueueGenerator:
+            type: array
+            items:
+              type: object
+              properties:
+                type:
+                  $ref: ./fields/generator-type.yaml
+                changedAt:
+                  $ref: ./fields/generator-changed-at.yaml
+                createdAt:
+                  $ref: ./fields/generator-created-at.yaml
+                id:
+                  $ref: ./fields/generator-id.yaml
+                playlistID:
+                  $ref: ./fields/generator-playlist-id.yaml
+                updatedAt:
+                  $ref: ./fields/generator-updated-at.yaml
+                uri:
+                  $ref: ./fields/generator-uri.yaml

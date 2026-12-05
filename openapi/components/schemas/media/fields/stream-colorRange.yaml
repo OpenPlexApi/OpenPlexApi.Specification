@@ -1,0 +1,3 @@
+description: Color range (e.g., tv).
+type: string
+example: tv

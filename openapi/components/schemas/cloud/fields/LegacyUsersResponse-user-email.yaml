@@ -1,0 +1,3 @@
+description: User's email address.
+type: string
+example: alex@example.test

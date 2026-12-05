@@ -14,34 +14,26 @@ example:
   thumb: string value
 properties:
   title:
-    type: string
+    $ref: ../tv/fields/channel-title.yaml
   callSign:
-    type: string
+    $ref: ../tv/fields/channel-call-sign.yaml
   channelVcn:
-    type: string
+    $ref: ../tv/fields/channel-channel-vcn.yaml
   drm:
-    description: Whether the channel requires DRM.
-    type: boolean
-    example: false
+    $ref: ../tv/fields/channel-drm.yaml
   favorite:
-    description: Whether the channel is marked as a favorite.
-    type: boolean
-    example: true
+    $ref: ../tv/fields/channel-favorite.yaml
   hd:
-    type: boolean
+    $ref: ../tv/fields/channel-hd.yaml
   identifier:
-    type: string
+    $ref: ../tv/fields/channel-identifier.yaml
   key:
-    type: string
+    $ref: ../tv/fields/channel-key.yaml
   language:
-    type: string
+    $ref: ../tv/fields/channel-language.yaml
   signalQuality:
-    description: Signal quality percentage (0-100).
-    type: integer
-    example: 85
+    $ref: ../tv/fields/channel-signal-quality.yaml
   signalStrength:
-    description: Signal strength percentage (0-100).
-    type: integer
-    example: 90
+    $ref: ../tv/fields/channel-signal-strength.yaml
   thumb:
-    type: string
+    $ref: ../tv/fields/channel-thumb.yaml

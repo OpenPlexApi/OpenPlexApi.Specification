@@ -4,5 +4,4 @@ example:
   success: true
 properties:
   success:
-    type: boolean
-    example: true
+    $ref: ./fields/operation-success.yaml

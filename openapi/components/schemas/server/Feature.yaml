@@ -26,10 +26,8 @@ example:
   key: string value
 properties:
   type:
-    type: string
+    $ref: fields/server-feature-type.yaml
   Directory:
-    type: array
-    items:
-      $ref: ../library/Directory.yaml
+    $ref: fields/server-feature-Directory.yaml
   key:
-    type: string
+    $ref: fields/server-feature-key.yaml

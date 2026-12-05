@@ -14,14 +14,12 @@ example:
 properties:
   checkedAt:
     description: Timestamp of the last update check.
-    type: integer
+    $ref: ./fields/updater-checked-at.yaml
   downloadURL:
     description: The URL where the update is available.
-    type: string
+    $ref: ./fields/updater-download-url.yaml
   Release:
-    type: array
-    items:
-      $ref: ./Release.yaml
+    $ref: ./fields/updater-releases.yaml
   status:
     description: The current error code (0 means no error).
-    type: integer
+    $ref: ./fields/updater-status-code.yaml

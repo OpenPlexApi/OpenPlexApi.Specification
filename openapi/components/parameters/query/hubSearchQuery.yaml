@@ -1,0 +1,6 @@
+name: query
+description: The query term
+in: query
+required: true
+schema:
+  type: string

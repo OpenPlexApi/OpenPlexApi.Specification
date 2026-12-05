@@ -2,7 +2,7 @@ get:
   operationId: getLegacyUsers
   summary: Get Legacy Users
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Get legacy friends list (XML).
   servers:
     - url: https://plex.tv/api

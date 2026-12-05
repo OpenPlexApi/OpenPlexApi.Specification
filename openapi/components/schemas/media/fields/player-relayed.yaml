@@ -1,0 +1,2 @@
+description: Indicating if the client is playing over a relay connection
+type: boolean

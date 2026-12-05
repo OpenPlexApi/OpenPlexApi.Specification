@@ -33,6 +33,12 @@ post:
             $ref: ../../../../components/schemas/common/SuccessResponse.yaml
           example:
             success: true
+    '404':
+      description: PMS 1.43.5.11079 returned Not Found for this POST when presented with an invalid token.
+      content:
+        text/html:
+          schema:
+            type: string
     '503':
       description: Server cannot refresh a music library when not signed in
       content:

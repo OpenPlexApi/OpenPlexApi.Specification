@@ -23,35 +23,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Directory:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            filter:
-                              description: The filter string to view metadata wit this tag
-                              type: string
-                            id:
-                              type: integer
-                            tag:
-                              description: The name of the tag
-                              type: string
-                            tagKey:
-                              description: The key of this tag.  This is a universal key across all PMS instances and plex.tv services
-                              type: string
-                            tagType:
-                              description: The type of the tag
-                              type: integer
-                            thumb:
-                              description: The URL to a thumbnail for this tag
-                              type: string
+            $ref: ../../../components/schemas/library/projections/LibraryTagsResponse.yaml
           example:
             MediaContainer:
               identifier: example

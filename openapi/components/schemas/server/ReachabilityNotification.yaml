@@ -4,4 +4,4 @@ example:
   status: string value
 properties:
   status:
-    type: string
+    $ref: ./fields/reachability-status.yaml

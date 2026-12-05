@@ -6,10 +6,10 @@ example:
   lineupIdentifier: string value
 properties:
   channelKey:
-    type: string
+    $ref: ../tv/fields/channel-mapping-channel-key.yaml
   deviceIdentifier:
-    type: string
+    $ref: ../tv/fields/channel-mapping-device-identifier.yaml
   enabled:
-    type: string
+    $ref: ../tv/fields/channel-mapping-enabled.yaml
   lineupIdentifier:
-    type: string
+    $ref: ../tv/fields/channel-mapping-lineup-identifier.yaml

@@ -2,7 +2,7 @@ put:
   operationId: updateRestrictedUser
   summary: Update Restricted User
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Update restricted (managed) home user settings.
   servers:
     - url: https://plex.tv/api/v2

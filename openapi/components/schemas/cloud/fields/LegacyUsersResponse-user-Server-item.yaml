@@ -1,0 +1,21 @@
+type: object
+properties:
+  allLibraries:
+    $ref: ./LegacyUsersResponse-user-Server-item-allLibraries.yaml
+  id:
+    $ref: ./LegacyUsersResponse-user-Server-item-id.yaml
+  lastSeenAt:
+    $ref: ../../common/PlexDateTime.yaml
+  machineIdentifier:
+    $ref: ./LegacyUsersResponse-user-Server-item-machineIdentifier.yaml
+  name:
+    $ref: ./LegacyUsersResponse-user-Server-item-name.yaml
+  numLibraries:
+    $ref: ./LegacyUsersResponse-user-Server-item-numLibraries.yaml
+  owned:
+    $ref: ./LegacyUsersResponse-user-Server-item-owned.yaml
+  pending:
+    $ref: ./LegacyUsersResponse-user-Server-item-pending.yaml
+  serverId:
+    $ref: ./LegacyUsersResponse-user-Server-item-serverId.yaml
+required: [id, serverId, machineIdentifier, name, lastSeenAt, numLibraries, allLibraries, owned, pending]

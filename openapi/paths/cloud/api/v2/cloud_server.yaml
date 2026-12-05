@@ -2,7 +2,7 @@ get:
   operationId: getCloudServer
   summary: Get Cloud Server
   tags:
-    - General
+    - Plex.tv v2 - General
   description: Get Plex Cloud server status for the logged-in user.
   servers:
     - url: https://plex.tv/api/v2

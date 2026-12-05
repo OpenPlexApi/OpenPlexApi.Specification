@@ -2,7 +2,7 @@ get:
   operationId: getWatchlist
   summary: Get Watchlist
   tags:
-    - Provider
+    - Discover - Provider
   description: Get the user's Plex Discover watchlist.
   servers:
     - url: https://discover.provider.plex.tv

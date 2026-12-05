@@ -3,7 +3,7 @@ example:
   MediaContainer:
     identifier: com.plexapp.system
     size: 1
-    Status: []
+    status: 0
 properties:
   MediaContainer:
     allOf:
@@ -11,5 +11,4 @@ properties:
       - type: object
         properties:
           status:
-            description: A status indicator. If present and non-zero, indicates an error
-            type: integer
+            $ref: ./fields/container-status.yaml

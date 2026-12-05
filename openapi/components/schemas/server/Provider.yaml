@@ -7,18 +7,10 @@ example:
   types: string value
 properties:
   title:
-    description: Human-readable provider title.
-    type: string
-    example: Plex VOD
+    $ref: fields/server-provider-title.yaml
   identifier:
-    description: Unique provider identifier.
-    type: string
-    example: tv.plex.provider.vod
+    $ref: fields/server-provider-identifier.yaml
   Protocol:
-    description: Protocol version used by the provider.
-    type: string
-    example: '1.0'
+    $ref: fields/server-provider-Protocol.yaml
   types:
-    description: Content types provided.
-    type: string
-    example: movie,show
+    $ref: fields/server-provider-types.yaml

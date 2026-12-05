@@ -2,7 +2,7 @@ get:
   operationId: getAuthKeys
   summary: Get Auth Keys
   tags:
-    - Authentication
+    - Client Identity - Authentication
   description: Get Plex public JWKs for signature verification.
   servers:
     - url: https://clients.plex.tv/api/v2

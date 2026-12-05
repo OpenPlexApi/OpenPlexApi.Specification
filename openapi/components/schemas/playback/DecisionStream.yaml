@@ -1,0 +1,8 @@
+allOf:
+  - $ref: ../media/Stream.yaml
+  - type: object
+    properties:
+      decision:
+        $ref: ./fields/stream-decision.yaml
+      location:
+        $ref: ./fields/stream-location.yaml

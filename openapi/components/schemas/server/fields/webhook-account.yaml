@@ -1,0 +1,11 @@
+type: object
+properties:
+  title:
+    example: Plex User
+    $ref: ./webhook-account-title.yaml
+  id:
+    example: 1
+    $ref: ./webhook-account-id.yaml
+  thumb:
+    example: https://plex.tv/users/1/thumb
+    $ref: ./webhook-account-thumb.yaml

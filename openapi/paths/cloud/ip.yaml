@@ -2,7 +2,7 @@ get:
   operationId: getIP
   summary: Get IP
   tags:
-    - General
+    - Plex.tv - General
   description: Get the public IP address detected by Plex.
   servers:
     - url: https://plex.tv

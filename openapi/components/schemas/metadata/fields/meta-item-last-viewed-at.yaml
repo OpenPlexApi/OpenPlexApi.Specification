@@ -1,0 +1,3 @@
+allOf:
+  - $ref: ../../common/PlexDateTime.yaml
+  - description: When a user has watched or listened to an item, this contains a timestamp (epoch seconds) for that last consumption time.

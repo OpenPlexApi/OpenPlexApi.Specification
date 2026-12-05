@@ -1,0 +1,3 @@
+description: Mobile sync item association ID.
+type: integer
+example: 12345

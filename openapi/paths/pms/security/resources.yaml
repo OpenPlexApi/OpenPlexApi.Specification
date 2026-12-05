@@ -33,12 +33,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - $ref: ../../../components/schemas/server/ConnectionInfoWrapper.yaml
+            $ref: ../../../components/schemas/pms/SourceConnectionInformationResponse.yaml
           example:
             MediaContainer:
               identifier: example

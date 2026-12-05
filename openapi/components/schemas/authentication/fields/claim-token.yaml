@@ -1,0 +1,2 @@
+description: The claim token for server authentication
+type: string

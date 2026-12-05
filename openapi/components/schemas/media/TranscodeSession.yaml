@@ -17,32 +17,30 @@ example:
   transcodeHwRequested: true
 properties:
   complete:
-    type: boolean
+    $ref: ./fields/transcode-session-complete.yaml
   context:
-    type: string
+    $ref: ./fields/transcode-session-context.yaml
   duration:
-    type: integer
+    $ref: ./fields/transcode-session-duration.yaml
   error:
-    type: boolean
+    $ref: ./fields/transcode-session-error.yaml
   key:
-    type: string
+    $ref: ./fields/transcode-session-key.yaml
   progress:
-    type: number
-    minimum: 0
-    maximum: 100
+    $ref: ./fields/transcode-session-progress.yaml
   protocol:
-    type: string
+    $ref: ./fields/transcode-session-protocol.yaml
   size:
-    type: integer
+    $ref: ./fields/transcode-session-size.yaml
   sourceAudioCodec:
-    type: string
+    $ref: ./fields/transcode-session-source-audio-codec.yaml
   sourceVideoCodec:
-    type: string
+    $ref: ./fields/transcode-session-source-video-codec.yaml
   speed:
-    type: number
+    $ref: ./fields/transcode-session-speed.yaml
   throttled:
-    type: boolean
+    $ref: ./fields/transcode-session-throttled.yaml
   transcodeHwFullPipeline:
-    type: boolean
+    $ref: ./fields/transcode-session-hw-full-pipeline.yaml
   transcodeHwRequested:
-    type: boolean
+    $ref: ./fields/transcode-session-hw-requested.yaml

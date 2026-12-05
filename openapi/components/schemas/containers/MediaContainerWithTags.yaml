@@ -3,7 +3,7 @@ example:
   MediaContainer:
     identifier: com.plexapp.plugins.library
     size: 1
-    Tag: []
+    Directory: []
 properties:
   MediaContainer:
     allOf:
@@ -11,6 +11,4 @@ properties:
       - type: object
         properties:
           Directory:
-            type: array
-            items:
-              $ref: ../metadata/Tag.yaml
+            $ref: ./fields/container-tag-directories.yaml

@@ -1,0 +1,14 @@
+type: object
+properties:
+  alg:
+    $ref: ./key-algorithm.yaml
+  e:
+    $ref: ./key-exponent.yaml
+  kid:
+    $ref: ./key-identifier.yaml
+  kty:
+    $ref: ./key-type.yaml
+  'n':
+    $ref: ./key-modulus.yaml
+  use:
+    $ref: ./key-use.yaml

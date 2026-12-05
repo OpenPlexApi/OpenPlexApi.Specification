@@ -4,6 +4,6 @@ example:
   id: 1
 properties:
   globalViewCount:
-    type: integer
+    $ref: ./fields/top-user-global-view-count.yaml
   id:
-    type: integer
+    $ref: ./fields/top-user-id.yaml

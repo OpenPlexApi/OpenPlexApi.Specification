@@ -1,0 +1,3 @@
+description: Content types provided.
+type: string
+example: movie,show

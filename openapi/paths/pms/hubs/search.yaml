@@ -30,28 +30,10 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: query
-      description: The query term
-      in: query
-      required: true
-      schema:
-        type: string
-    - name: sectionId
-      description: This gives context to the search, and can result in re-ordering of search result hubs.
-      in: query
-      schema:
-        type: integer
-      example: 1
-    - name: limit
-      description: The number of items to return per hub.  3 if not specified
-      in: query
-      schema:
-        type: integer
-    - name: includeCollections
-      description: Include collection results in search hubs
-      in: query
-      schema:
-        type: boolean
+    - $ref: ../../../components/parameters/query/hubSearchQuery.yaml
+    - $ref: ../../../components/parameters/query/hubSearchSectionId.yaml
+    - $ref: ../../../components/parameters/query/hubSearchLimit.yaml
+    - $ref: ../../../components/parameters/query/hubSearchIncludeCollections.yaml
   responses:
     '200':
       description: OK

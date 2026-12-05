@@ -3,7 +3,7 @@ example:
   MediaContainer:
     identifier: com.plexapp.plugins.library
     size: 1
-    Metadata: []
+    MetadataItem: []
 properties:
   MediaContainer:
     allOf:
@@ -11,16 +11,4 @@ properties:
       - type: object
         properties:
           MetadataItem:
-            type: array
-            items:
-              type: object
-              allOf:
-                - $ref: ../metadata/Metadata.yaml
-                - type: object
-                  properties:
-                    MetadataItem:
-                      type: array
-                      items:
-                        $ref: ../media/Items.yaml
-                        description: Nested metadata items
-                        type: object
+            $ref: ./fields/container-nested-items.yaml

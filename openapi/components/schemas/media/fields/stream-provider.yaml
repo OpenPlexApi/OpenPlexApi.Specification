@@ -1,0 +1,3 @@
+description: Lyric or subtitle provider name.
+type: string
+example: OpenSubtitles

@@ -1,0 +1,5 @@
+description: When present, the rating for the item. The exact meaning and representation depends on where the rating was sourced from.
+type: number
+format: float
+minimum: 0
+maximum: 10

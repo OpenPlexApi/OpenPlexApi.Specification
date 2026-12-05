@@ -1,0 +1,2 @@
+description: Overall playback decision. The 1xxx range indicates playback can succeed; 2xxx indicates a general error, 3xxx a direct-play error, and 4xxx a transcode error.
+type: integer

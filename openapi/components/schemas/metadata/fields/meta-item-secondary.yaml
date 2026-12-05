@@ -1,0 +1,2 @@
+description: Used by old clients to provide nested menus allowing for primative (but structured) navigation.
+type: boolean

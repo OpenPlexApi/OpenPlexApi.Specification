@@ -6,18 +6,13 @@ example:
 properties:
   level:
     description: Log level (DEBUG, INFO, WARN, ERROR)
-    type: string
-    enum:
-      - DEBUG
-      - INFO
-      - WARN
-      - ERROR
     example: INFO
+    $ref: ./fields/log-message-level.yaml
   message:
     description: The log message content
-    type: string
     example: Server started successfully
+    $ref: ./fields/log-message-message.yaml
   source:
     description: Source of the log message
-    type: string
     example: PlexMediaServer
+    $ref: ./fields/log-message-source.yaml

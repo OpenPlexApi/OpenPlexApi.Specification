@@ -28,24 +28,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Directory:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            title:
-                              type: string
-                            fastKey:
-                              type: string
-                            key:
-                              type: string
+            $ref: ../../../../../components/schemas/library/projections/LibraryLocationsResponse.yaml
           example:
             MediaContainer:
               identifier: example

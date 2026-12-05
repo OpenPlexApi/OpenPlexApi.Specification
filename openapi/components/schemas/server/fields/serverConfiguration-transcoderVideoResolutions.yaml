@@ -1,0 +1,4 @@
+description: List of supported transcoder video resolutions.
+type: array
+items:
+  type: string

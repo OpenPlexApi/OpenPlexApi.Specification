@@ -1,0 +1,42 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Item:
+            type: array
+            items:
+              type: object
+              properties:
+                title:
+                  $ref: ./fields/generator-title.yaml
+                type:
+                  $ref: ./fields/generator-type.yaml
+                composite:
+                  $ref: ./fields/generator-composite.yaml
+                Device:
+                  type: object
+                  properties:
+                    profile:
+                      $ref: ./fields/generator-device-profile.yaml
+                id:
+                  $ref: ./fields/generator-id.yaml
+                Location:
+                  type: object
+                  properties:
+                    librarySectionID:
+                      $ref: ./fields/generator-location-library-section-id.yaml
+                    uri:
+                      $ref: ./fields/generator-location-uri.yaml
+                MediaSettings:
+                  $ref: ./PlaylistGeneratorSettings.yaml
+                Policy:
+                  $ref: ./PlaylistGeneratorPolicy.yaml
+                Status:
+                  $ref: ./PlaylistGeneratorStatus.yaml
+                target:
+                  $ref: ./fields/generator-target.yaml
+                targetTagID:
+                  $ref: ./fields/generator-target-tag-id.yaml

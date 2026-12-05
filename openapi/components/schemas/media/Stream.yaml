@@ -76,346 +76,149 @@ example:
 additionalProperties: true
 properties:
   title:
-    description: Optional title for the stream (e.g., language variant).
-    type: string
-    example: SDH
+    $ref: fields/stream-title.yaml
   format:
-    description: Format of the stream (e.g., srt).
-    type: string
-    example: srt
+    $ref: fields/stream-format.yaml
   default:
-    description: Indicates if this stream is default.
-    type: boolean
-    example: true
+    $ref: fields/stream-default.yaml
   albumGain:
-    description: ReplayGain album gain in dB.
-    type: number
-    example: -8.5
+    $ref: fields/stream-albumGain.yaml
   albumPeak:
-    description: ReplayGain album peak amplitude.
-    type: number
-    example: 0.95
+    $ref: fields/stream-albumPeak.yaml
   albumRange:
-    description: ReplayGain album dynamic range in dB.
-    type: number
-    example: 12.3
+    $ref: fields/stream-albumRange.yaml
   audioChannelLayout:
-    description: Audio channel layout.
-    type: string
-    example: 5.1(side)
+    $ref: fields/stream-audioChannelLayout.yaml
   bitDepth:
-    description: Bit depth of the video stream.
-    type: integer
-    format: int32
-    example: 10
+    $ref: fields/stream-bitDepth.yaml
   bitrate:
-    description: Bitrate of the stream.
-    type: integer
-    format: int32
-    example: 24743
+    $ref: fields/stream-bitrate.yaml
   bitrateMode:
-    description: Audio bitrate mode (cbr or vbr).
-    type: string
-    enum:
-      - cbr
-      - vbr
-    example: vbr
+    $ref: fields/stream-bitrateMode.yaml
   canAutoSync:
-    description: Indicates if the stream can auto-sync.
-    example: false
-    oneOf:
-      - type: boolean
-      - type: string
-        enum:
-          - '0'
-          - '1'
+    $ref: fields/stream-canAutoSync.yaml
   channels:
-    description: Number of audio channels (for audio streams).
-    type: integer
-    format: int32
-    example: 6
+    $ref: fields/stream-channels.yaml
   chromaLocation:
-    description: Chroma sample location.
-    type: string
-    example: topleft
+    $ref: fields/stream-chromaLocation.yaml
   chromaSubsampling:
-    description: Chroma subsampling format.
-    type: string
-    example: '4:2:0'
+    $ref: fields/stream-chromaSubsampling.yaml
   closedCaptions:
-    type: boolean
-    example: true
+    $ref: fields/stream-closedCaptions.yaml
   codec:
-    description: Codec used by the stream.
-    type: string
-    example: hevc
+    $ref: fields/stream-codec.yaml
   codedHeight:
-    description: Coded video height.
-    type: integer
-    format: int32
-    example: 1608
+    $ref: fields/stream-codedHeight.yaml
   codedWidth:
-    description: Coded video width.
-    type: integer
-    format: int32
-    example: 3840
+    $ref: fields/stream-codedWidth.yaml
   colorPrimaries:
-    description: Color primaries used.
-    type: string
-    example: bt2020
+    $ref: fields/stream-colorPrimaries.yaml
   colorRange:
-    description: Color range (e.g., tv).
-    type: string
-    example: tv
+    $ref: fields/stream-colorRange.yaml
   colorSpace:
-    description: Color space.
-    type: string
-    example: bt2020nc
+    $ref: fields/stream-colorSpace.yaml
   colorTrc:
-    description: Color transfer characteristics.
-    type: string
-    example: smpte2084
+    $ref: fields/stream-colorTrc.yaml
   displayTitle:
-    description: Display title for the stream.
-    type: string
-    example: 4K DoVi/HDR10 (HEVC Main 10)
+    $ref: fields/stream-displayTitle.yaml
   DOVIBLCompatID:
-    description: Dolby Vision BL compatibility ID.
-    type: integer
-    format: int32
-    example: 1
+    $ref: fields/stream-DOVIBLCompatID.yaml
   DOVIBLPresent:
-    description: Indicates if Dolby Vision BL is present.
-    type: boolean
-    example: true
+    $ref: fields/stream-DOVIBLPresent.yaml
   DOVIELPresent:
-    description: Indicates if Dolby Vision EL is present.
-    type: boolean
-    example: false
+    $ref: fields/stream-DOVIELPresent.yaml
   DOVILevel:
-    description: Dolby Vision level.
-    type: integer
-    format: int32
-    example: 6
+    $ref: fields/stream-DOVILevel.yaml
   DOVIPresent:
-    description: Indicates if Dolby Vision is present.
-    type: boolean
-    example: true
+    $ref: fields/stream-DOVIPresent.yaml
   DOVIProfile:
-    description: Dolby Vision profile.
-    type: integer
-    format: int32
-    example: 8
+    $ref: fields/stream-DOVIProfile.yaml
   DOVIRPUPresent:
-    description: Indicates if Dolby Vision RPU is present.
-    type: boolean
-    example: true
+    $ref: fields/stream-DOVIRPUPresent.yaml
   DOVIVersion:
-    description: Dolby Vision version.
-    type: string
-    example: '1.0'
+    $ref: fields/stream-DOVIVersion.yaml
   dub:
-    description: Indicates if the stream is a dub.
-    type: boolean
-    example: true
+    $ref: fields/stream-dub.yaml
   embeddedInVideo:
-    type: string
-    example: progressive
+    $ref: fields/stream-embeddedInVideo.yaml
   endRamp:
-    description: Loudness ramp end type.
-    type: string
-    example: none
+    $ref: fields/stream-endRamp.yaml
   extendedDisplayTitle:
-    description: Extended display title for the stream.
-    type: string
-    example: 4K DoVi/HDR10 (HEVC Main 10)
+    $ref: fields/stream-extendedDisplayTitle.yaml
   forced:
-    type: boolean
-    example: true
+    $ref: fields/stream-forced.yaml
   frameRate:
-    description: Frame rate of the stream.
-    type: number
-    format: float
-    example: 23.976
+    $ref: fields/stream-frameRate.yaml
   gain:
-    description: Track replay gain in dB.
-    type: number
-    example: -6.2
+    $ref: fields/stream-gain.yaml
   hasScalingMatrix:
-    type: boolean
-    example: false
+    $ref: fields/stream-hasScalingMatrix.yaml
   headerCompression:
-    description: Indicates whether header compression is enabled.
-    type: boolean
-    example: true
+    $ref: fields/stream-headerCompression.yaml
   hearingImpaired:
-    description: Indicates if the stream is for the hearing impaired.
-    type: boolean
-    example: true
+    $ref: fields/stream-hearingImpaired.yaml
   height:
-    description: Height of the video stream.
-    type: integer
-    format: int32
-    example: 1602
+    $ref: fields/stream-height.yaml
   id:
-    description: Unique stream identifier.
-    type: integer
-    format: int32
-    example: 1002625
+    $ref: fields/stream-id.yaml
   index:
-    description: Index of the stream.
-    type: integer
-    format: int32
-    example: 0
+    $ref: fields/stream-index.yaml
   key:
-    description: Key to access this stream part.
-    type: string
-    example: /library/streams/216389
+    $ref: fields/stream-key.yaml
   language:
-    description: Language of the stream.
-    type: string
-    example: English
+    $ref: fields/stream-language.yaml
   languageCode:
-    description: ISO language code.
-    type: string
-    example: eng
+    $ref: fields/stream-languageCode.yaml
   languageTag:
-    description: Language tag (e.g., en).
-    type: string
-    example: en
+    $ref: fields/stream-languageTag.yaml
   level:
-    description: Video level.
-    type: integer
-    format: int32
-    example: 150
+    $ref: fields/stream-level.yaml
   loudness:
-    description: Integrated loudness in LUFS. Plex may return a numeric value as a number or numeric string, or the sentinel string "-inf".
-    oneOf:
-      - type: number
-      - type: string
-        pattern: ^(-?[0-9]+(\.[0-9]+)?|-inf)$
+    $ref: fields/stream-loudness.yaml
   lra:
-    description: Loudness range in LU.
-    type: number
-    example: 8.5
+    $ref: fields/stream-lra.yaml
   minLines:
-    description: Minimum lines in the lyric file.
-    type: integer
-    example: 10
+    $ref: fields/stream-minLines.yaml
   original:
-    description: Indicates if this is the original stream.
-    type: boolean
-    example: true
+    $ref: fields/stream-original.yaml
   peak:
-    description: Track peak amplitude. Plex may return a numeric value as a number or numeric string, or the sentinel string "-inf".
-    example: 0.98
-    oneOf:
-      - type: number
-      - type: string
-        pattern: ^(-?[0-9]+(\.[0-9]+)?|-inf)$
+    $ref: fields/stream-peak.yaml
   perfectMatch:
-    description: Whether the subtitle is an exact match.
-    example: true
-    oneOf:
-      - type: boolean
-      - type: string
-        enum:
-          - '0'
-          - '1'
+    $ref: fields/stream-perfectMatch.yaml
   profile:
-    description: Video profile.
-    type: string
-    example: main 10
+    $ref: fields/stream-profile.yaml
   provider:
-    description: Lyric or subtitle provider name.
-    type: string
-    example: OpenSubtitles
+    $ref: fields/stream-provider.yaml
   providerTitle:
-    description: Subtitle provider display name.
-    type: string
-    example: OpenSubtitles.org
+    $ref: fields/stream-providerTitle.yaml
   refFrames:
-    description: Number of reference frames.
-    type: integer
-    format: int32
-    example: 1
+    $ref: fields/stream-refFrames.yaml
   samplingRate:
-    description: Sampling rate for the audio stream.
-    type: integer
-    format: int32
-    example: 48000
+    $ref: fields/stream-samplingRate.yaml
   scanType:
-    type: string
-    example: progressive
+    $ref: fields/stream-scanType.yaml
   score:
-    description: Subtitle match confidence score (0-100).
-    type: number
-    example: 95.5
+    $ref: fields/stream-score.yaml
   selected:
-    description: Indicates if this stream is selected (applicable for audio streams).
-    type: boolean
-    example: true
+    $ref: fields/stream-selected.yaml
   sourceKey:
-    description: Source identifier for the subtitle.
-    type: string
-    example: opensubtitles
+    $ref: fields/stream-sourceKey.yaml
   startRamp:
-    description: Loudness ramp start type.
-    type: string
-    example: none
+    $ref: fields/stream-startRamp.yaml
   streamIdentifier:
-    type: integer
-    format: int32
-    example: 1
+    $ref: fields/stream-streamIdentifier.yaml
   streamType:
-    allOf:
-      - type: integer
-        format: int32
-        enum:
-          - 1
-          - 2
-          - 3
-        example: 1
-        x-speakeasy-enums:
-          - VIDEO
-          - AUDIO
-          - SUBTITLE
-      - description: |-
-          Stream type:
-            - VIDEO = 1 (Video stream)
-            - AUDIO = 2 (Audio stream)
-            - SUBTITLE = 3 (Subtitle stream)
+    $ref: fields/stream-streamType.yaml
   timed:
-    description: Whether lyrics are timestamped.
-    example: true
-    oneOf:
-      - type: boolean
-      - type: string
-        enum:
-          - '0'
-          - '1'
+    $ref: fields/stream-timed.yaml
   transient:
-    description: Whether the subtitle is temporary or downloaded.
-    example: false
-    oneOf:
-      - type: boolean
-      - type: string
-        enum:
-          - '0'
-          - '1'
+    $ref: fields/stream-transient.yaml
   userID:
-    description: ID of the user who added the subtitle.
-    type: integer
-    example: 12345
+    $ref: fields/stream-userID.yaml
   visualImpaired:
-    description: Whether this audio track is an audio description track.
-    type: boolean
-    example: false
+    $ref: fields/stream-visualImpaired.yaml
   width:
-    description: Width of the video stream.
-    type: integer
-    format: int32
-    example: 3840
+    $ref: fields/stream-width.yaml
 required:
   - id
   - key

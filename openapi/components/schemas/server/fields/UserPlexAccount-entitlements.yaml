@@ -1,0 +1,5 @@
+description: List of devices your allowed to use with this account
+type: array
+example: []
+items:
+  type: string

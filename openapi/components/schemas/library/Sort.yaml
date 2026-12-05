@@ -9,26 +9,19 @@ allOf:
     type: object
     properties:
       title:
-        description: The title of the field.
-        type: string
+        $ref: ./fields/sort-title.yaml
       default:
+        $ref: ./fields/sort-default.yaml
         description: If present, this sort is the default and in this direction
-        type: string
-        enum:
-          - asc
-          - desc
       defaultDirection:
+        $ref: ./fields/sort-default-direction.yaml
         description: This default diction of this sort
-        type: string
-        enum:
-          - asc
-          - desc
       descKey:
+        $ref: ./fields/sort-desc-key.yaml
         description: The key for sorting this field in reverse order
-        type: string
       firstCharacterKey:
+        $ref: ./fields/sort-first-character-key.yaml
         description: The key to use to get items sorted by this field and indexed by the first character
-        type: string
       key:
+        $ref: ./fields/directory-key.yaml
         description: The key to use in the sort field to make items sort by this item
-        type: string

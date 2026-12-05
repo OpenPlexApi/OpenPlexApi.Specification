@@ -1,0 +1,3 @@
+description: The original URI used to create the play queue.
+type: string
+example: string value

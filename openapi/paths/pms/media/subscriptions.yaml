@@ -497,17 +497,7 @@ post:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      MediaSubscription:
-                        type: array
-                        items:
-                          $ref: ../../../components/schemas/media/MediaSubscription.yaml
+            $ref: ../../../components/schemas/tv/SubscriptionsResponse.yaml
           example:
             MediaContainer:
               identifier: example

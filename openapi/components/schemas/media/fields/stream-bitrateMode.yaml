@@ -1,0 +1,6 @@
+description: Audio bitrate mode (cbr or vbr).
+type: string
+enum:
+  - cbr
+  - vbr
+example: vbr

@@ -11,6 +11,4 @@ properties:
       - type: object
         properties:
           Hub:
-            type: array
-            items:
-              $ref: ../library/Hub.yaml
+            $ref: ./fields/container-hubs.yaml

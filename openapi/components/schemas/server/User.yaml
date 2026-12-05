@@ -7,10 +7,10 @@ example:
 properties:
   title:
     description: The username
-    type: string
+    $ref: ./fields/user-title.yaml
   id:
     description: The id of the user
-    type: string
+    $ref: ./fields/user-id.yaml
   thumb:
     description: Thumb image to display for the user
-    type: string
+    $ref: ./fields/user-thumb.yaml

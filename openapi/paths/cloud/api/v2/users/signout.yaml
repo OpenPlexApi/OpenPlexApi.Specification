@@ -2,7 +2,7 @@ delete:
   operationId: signOut
   summary: Sign Out
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Invalidate the current authentication token.
   servers:
     - url: https://plex.tv/api/v2

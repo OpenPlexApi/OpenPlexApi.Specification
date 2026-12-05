@@ -1,0 +1,3 @@
+description: The state of processing if this generator is part of an optimizer playlist.
+type: string
+enum: [processed, completed, tombstoned, disabled, error, pending]

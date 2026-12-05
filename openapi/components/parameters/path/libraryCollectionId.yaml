@@ -1,0 +1,7 @@
+name: collectionId
+description: The collection ID.
+in: path
+required: true
+schema:
+  type: integer
+example: 42

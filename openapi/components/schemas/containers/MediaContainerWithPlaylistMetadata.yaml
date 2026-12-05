@@ -13,43 +13,4 @@ properties:
           Metadata:
             type: array
             items:
-              allOf:
-                - type: object
-                  properties:
-                    readOnly:
-                      description: If we return this as true then this playlist cannot be altered or deleted directly by the client.
-                      type: boolean
-                    composite:
-                      description: A composite image for the playlist.
-                      type: string
-                    duration:
-                      description: The total duration of the playlist in ms
-                      type: integer
-                    durationInSeconds:
-                      description: Total duration in seconds (redundant but present in XML).
-                      type: integer
-                      example: 7200
-                    key:
-                      description: Leads to a list of items in the playlist.
-                      type: string
-                    leafCount:
-                      description: The number of items in the playlist.
-                      type: integer
-                    playlistType:
-                      description: The type of the playlist.
-                      type: string
-                      enum:
-                        - audio
-                        - video
-                        - photo
-                    radio:
-                      description: Whether this is a generated radio playlist.
-                      type: boolean
-                      example: false
-                    smart:
-                      description: Whether or not the playlist is smart.
-                      type: boolean
-                    specialPlaylistType:
-                      description: If this is a special playlist, this returns its type (e.g. favorites).
-                      type: string
-                - $ref: ../metadata/Metadata.yaml
+              $ref: ../playlist/PlaylistMetadataItem.yaml

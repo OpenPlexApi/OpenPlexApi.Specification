@@ -1,0 +1,3 @@
+description: Subscription end time in Unix seconds, or null.
+type: [integer, 'null']
+format: int64

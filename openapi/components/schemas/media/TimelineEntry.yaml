@@ -9,14 +9,14 @@ example:
   state: 1
 properties:
   title:
-    type: string
+    $ref: ./fields/timeline-entry-title.yaml
   type:
-    type: integer
+    $ref: ./fields/timeline-entry-type.yaml
   itemID:
-    type: integer
+    $ref: ./fields/timeline-entry-item-id.yaml
   metadataState:
-    type: string
+    $ref: ./fields/timeline-entry-metadata-state.yaml
   playQueueItemID:
-    type: integer
+    $ref: ./fields/timeline-entry-play-queue-item-id.yaml
   state:
-    type: integer
+    $ref: ./fields/timeline-entry-state.yaml

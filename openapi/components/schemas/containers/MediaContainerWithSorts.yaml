@@ -3,7 +3,7 @@ example:
   MediaContainer:
     identifier: com.plexapp.plugins.library
     size: 1
-    Sort: []
+    Directory: []
 properties:
   MediaContainer:
     allOf:
@@ -11,6 +11,4 @@ properties:
       - type: object
         properties:
           Directory:
-            type: array
-            items:
-              $ref: ../library/Sort.yaml
+            $ref: ./fields/container-sort-directories.yaml

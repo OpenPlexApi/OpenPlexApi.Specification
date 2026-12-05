@@ -2,7 +2,7 @@ post:
   operationId: postUsersSignInData
   summary: Get User Sign In Data
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Sign in user with username and password and return user data with Plex authentication token
   security: []
   servers:
@@ -29,200 +29,44 @@ post:
           rememberMe: true
           verificationCode: '123456'
         schema:
-          type: object
-          properties:
-            login:
-              type: string
-              format: email
-              example: username@email.com
-            password:
-              type: string
-              format: password
-              example: password123
-            rememberMe:
-              type: boolean
-              default: false
-            verificationCode:
-              type: string
-              example: '123456'
-          required:
-            - login
-            - password
+          $ref: ../../../../../components/schemas/cloud/SigninRequest.yaml
   responses:
     '201':
       description: Returns the user account data with a valid auth token
       content:
         application/json:
           schema:
-            allOf:
-              - $ref: ../../../../../components/schemas/server/UserPlexAccount.yaml
-              - type: object
-                properties:
-                  pastSubscriptions:
-                    type: array
-                    items:
-                      title: PastSubscription
-                      type: object
-                      properties:
-                        type:
-                          type: string
-                          example: plexpass
-                        billing:
-                          type: object
-                          properties:
-                            internalPaymentMethod:
-                              type: object
-                            paymentMethodId:
-                              type:
-                                - integer
-                                - 'null'
-                          required:
-                            - internalPaymentMethod
-                            - paymentMethodId
-                        canceled:
-                          type: boolean
-                          default: false
-                          example: false
-                        canConvert:
-                          type: boolean
-                          default: false
-                          example: false
-                        canDowngrade:
-                          type: boolean
-                          default: false
-                          example: false
-                        canReactivate:
-                          type: boolean
-                          default: false
-                          example: false
-                        canUpgrade:
-                          type: boolean
-                          default: false
-                          example: false
-                        endsAt:
-                          description: Subscription end time in Unix seconds, or null.
-                          type: [integer, 'null']
-                          format: int64
-                        gracePeriod:
-                          type: boolean
-                          default: false
-                          example: false
-                        id:
-                          type:
-                            - string
-                            - 'null'
-                        mode:
-                          type:
-                            - string
-                            - 'null'
-                        onHold:
-                          type: boolean
-                          default: false
-                          example: false
-                        renewsAt:
-                          description: Subscription renewal time in Unix seconds, or null.
-                          type: [integer, 'null']
-                          format: int64
-                        state:
-                          type: string
-                          enum:
-                            - ended
-                          example: ended
-                          x-speakeasy-unknown-values: allow
-                        transfer:
-                          type:
-                            - string
-                            - 'null'
-                      required:
-                        - id
-                        - mode
-                        - renewsAt
-                        - endsAt
-                        - canceled
-                        - gracePeriod
-                        - onHold
-                        - canReactivate
-                        - canUpgrade
-                        - canDowngrade
-                        - canConvert
-                        - type
-                        - transfer
-                        - state
-                        - billing
-                  trials:
-                    type: array
-                    items:
-                      type: object
-                required:
-                  - pastSubscriptions
-                  - trials
+            $ref: ../../../../../components/schemas/cloud/SigninAccountResponse.yaml
           example:
-            title: string value
-            adsConsentReminderAt: 1
-            adsConsentSetAt: 1
-            authToken: string value
-            backupCodesCreated: false
-            confirmed: false
-            country: string value
-            email: user@example.com
-            emailOnlyAuth: false
-            entitlements:
-              - string value
-            experimentalFeatures: false
-            friendlyName: string value
-            guest: false
+            id: 42
+            uuid: example-account-42
+            username: alex
+            title: Alex
+            friendlyName: Alex
+            email: alex@example.test
+            authToken: example-account-token
             hasPassword: true
-            home: false
-            homeAdmin: false
-            homeSize: 1
-            id: 1
-            joinedAt: 1
-            mailingListActive: false
-            mailingListStatus: active
-            maxHomeSize: 1
-            pin: string value
-            profile:
-              autoSelectAudio: true
-            protected: false
-            rememberExpiresAt: 1
-            restricted: false
-            roles:
-              - string value
-            scrobbleTypes: string value
-            services:
-              - endpoint: https://plex.tv
-                identifier: string value
-                status: online
-            subscription:
-              active: true
-              features:
-                - string value
-              status: Inactive
-            subscriptions:
-              - active: true
-                features:
-                  - string value
-                status: Inactive
-            thumb: https://plex.tv
+            joinedAt: 1704067200
             twoFactorEnabled: false
-            username: string value
-            uuid: string value
             pastSubscriptions:
-              - type: plexpass
+              - id: example-subscription
+                type: plexpass
+                mode: null
+                state: ended
                 billing:
                   internalPaymentMethod: {}
-                canceled: false
+                  paymentMethodId: null
+                canceled: true
                 canConvert: false
                 canDowngrade: false
                 canReactivate: false
                 canUpgrade: false
-                endsAt: 1556281940
+                endsAt: 1735689600
                 gracePeriod: false
                 onHold: false
-                renewsAt: 1556281940
-                state: ended
-            trials:
-              - {}
+                renewsAt: null
+                transfer: null
+            trials: []
     '400':
       description: Bad Request - A parameter was not specified, or was specified incorrectly.
       content:

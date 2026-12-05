@@ -1,0 +1,3 @@
+description: If the two-factor authentication backup codes have been created
+type: boolean
+default: false

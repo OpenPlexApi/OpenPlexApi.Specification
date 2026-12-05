@@ -1,0 +1,9 @@
+type: object
+properties:
+  MediaContainer:
+    type: object
+    properties:
+      Activity:
+        type: array
+        items:
+          $ref: ../server/Activity.yaml

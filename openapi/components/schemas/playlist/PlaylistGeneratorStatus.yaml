@@ -1,0 +1,12 @@
+type: object
+properties:
+  itemsCompleteCount:
+    $ref: ./fields/generator-status-items-complete-count.yaml
+  itemsCount:
+    $ref: ./fields/generator-status-items-count.yaml
+  itemsSuccessfulCount:
+    $ref: ./fields/generator-status-items-successful-count.yaml
+  state:
+    $ref: ./fields/generator-status-state.yaml
+  totalSize:
+    $ref: ./fields/generator-status-total-size.yaml

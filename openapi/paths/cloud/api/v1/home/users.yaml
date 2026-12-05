@@ -2,7 +2,7 @@ get:
   operationId: getHomeUsers
   summary: Get home hubs Users
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Get the list of Plex Home users.
   servers:
     - url: https://plex.tv/api
@@ -69,7 +69,7 @@ post:
   operationId: createHomeUser
   summary: Create Home User
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Create a new Plex Home user.
   servers:
     - url: https://plex.tv/api

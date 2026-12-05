@@ -1,0 +1,4 @@
+type: object
+properties:
+  file:
+    $ref: ./fields/artwork-upload-file.yaml

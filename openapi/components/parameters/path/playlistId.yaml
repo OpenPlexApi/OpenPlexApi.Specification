@@ -1,0 +1,7 @@
+name: playlistId
+description: The ID of the playlist.
+in: path
+required: true
+schema:
+  type: integer
+example: 42

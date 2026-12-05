@@ -2,7 +2,7 @@ post:
   operationId: registerDeviceJWK
   summary: Register Device JWK
   tags:
-    - Authentication
+    - Client Identity - Authentication
   description: Register a device public key (JWK) for JWT-based authentication.
   servers:
     - url: https://clients.plex.tv/api/v2

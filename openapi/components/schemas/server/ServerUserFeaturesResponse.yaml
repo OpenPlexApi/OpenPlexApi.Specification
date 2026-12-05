@@ -27,6 +27,4 @@ example:
       key: string value
 properties:
   features:
-    type: array
-    items:
-      $ref: ./Feature.yaml
+    $ref: ./fields/server-users-features.yaml

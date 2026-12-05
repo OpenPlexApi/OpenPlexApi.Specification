@@ -10,17 +10,7 @@ get:
       content:
         application/json:
           schema:
-            allOf:
-              - type: object
-                properties:
-                  MediaContainer:
-                    type: object
-                    properties:
-                      Provider:
-                        type: array
-                        items:
-                          $ref: ../../../components/schemas/server/Provider.yaml
-              - $ref: ../../../components/schemas/server/ProviderFeature.yaml
+            $ref: ../../../components/schemas/tv/ProvidersResponse.yaml
           example:
             MediaContainer:
               Provider:

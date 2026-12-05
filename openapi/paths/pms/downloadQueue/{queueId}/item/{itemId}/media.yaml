@@ -19,19 +19,8 @@ get:
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: queueId
-      description: The queue id
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: itemId
-      description: The item ids
-      in: path
-      required: true
-      schema:
-        type: integer
-      example: 32
+    - $ref: ../../../../../../components/parameters/path/downloadQueueQueueId.yaml
+    - $ref: ../../../../../../components/parameters/path/downloadQueueItemId.yaml
   responses:
     '200':
       description: The raw media file
@@ -39,6 +28,12 @@ get:
         application/octet-stream:
           schema:
             $ref: ../../../../../../components/schemas/common/BinaryResponse.yaml
+    '404':
+      description: No media was found for the requested queue and item IDs (observed on PMS 1.43.5.11079).
+      content:
+        text/html:
+          schema:
+            type: string
     '503':
       description: |-
         ![503](https://http.cat/503.jpg)

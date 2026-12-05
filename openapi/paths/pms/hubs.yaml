@@ -17,18 +17,8 @@ get:
     - $ref: ../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Marketplace.yaml
     - $ref: ../../components/parameters/query/count.yaml
-    - name: onlyTransient
-      description: Only return hubs which are "transient", meaning those which are prone to changing after media playback or addition (e.g. On Deck, or Recently Added)
-      in: query
-      schema:
-        $ref: ../../components/schemas/common/BoolInt.yaml
-    - name: identifier
-      description: If provided, limit to only specified hubs
-      in: query
-      schema:
-        type: array
-        items:
-          type: string
+    - $ref: ../../components/parameters/query/hubOnlyTransient.yaml
+    - $ref: ../../components/parameters/query/hubIdentifiers.yaml
   responses:
     '200':
       description: OK

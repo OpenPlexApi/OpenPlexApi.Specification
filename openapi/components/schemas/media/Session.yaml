@@ -11,31 +11,17 @@ example:
 additionalProperties: true
 properties:
   title:
-    description: Title of the media being played.
-    type: string
-    example: The Matrix
+    $ref: ./fields/playback-session-title.yaml
   bandwidth:
-    description: The bandwidth used by this client's playback in kbps
-    type: integer
+    $ref: ./fields/playback-session-bandwidth.yaml
   id:
-    description: The id of the playback session
-    type: string
+    $ref: ./fields/playback-session-id.yaml
   location:
-    description: The location of the client
-    type: string
-    enum:
-      - lan
-      - wan
+    $ref: ./fields/playback-session-location.yaml
   sessionKey:
-    description: Unique session key for this playback session.
-    type: string
-    example: abc123
+    $ref: ./fields/playback-session-key.yaml
   userID:
-    description: ID of the user owning this session.
-    type: integer
-    example: 12345
+    $ref: ./fields/playback-session-user-id.yaml
   uuid:
-    description: UUID of the playback session.
-    type: string
-    example: 5d776d057ae4e7001f65e7d0
+    $ref: ./fields/playback-session-uuid.yaml
 x-speakeasy-unknown-fields: true

@@ -31,11 +31,7 @@ post:
         example:
           file: example
         schema:
-          type: object
-          properties:
-            file:
-              type: string
-              format: binary
+          $ref: ../../../../../components/schemas/library/ArtworkUploadRequest.yaml
   responses:
     '200':
       description: OK

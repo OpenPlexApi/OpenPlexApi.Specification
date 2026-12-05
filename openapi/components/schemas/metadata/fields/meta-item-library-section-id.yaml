@@ -1,0 +1,4 @@
+description: The library section containing this metadata item, when reported by the server.
+type: integer
+format: int64
+example: 3

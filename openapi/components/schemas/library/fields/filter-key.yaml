@@ -1,0 +1,2 @@
+type: string
+description: This provides the endpoint where the possible range of values for the filter can be retrieved.

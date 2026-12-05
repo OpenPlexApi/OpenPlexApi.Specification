@@ -1,0 +1,3 @@
+description: The account username
+type: string
+example: Username

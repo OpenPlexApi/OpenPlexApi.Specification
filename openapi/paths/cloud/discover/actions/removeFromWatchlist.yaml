@@ -2,7 +2,7 @@ post:
   operationId: removeFromWatchlist
   summary: Remove from Watchlist
   tags:
-    - Provider
+    - Discover - Provider
   description: Remove an item from the user's Plex Discover watchlist.
   servers:
     - url: https://discover.provider.plex.tv

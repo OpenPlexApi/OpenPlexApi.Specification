@@ -13,32 +13,25 @@ example:
   thumb: string value
 properties:
   title:
-    type: string
+    $ref: ./fields/transcode-job-title.yaml
   type:
-    type: string
-    enum:
-      - transcode
+    $ref: ./fields/transcode-job-type.yaml
   generatorID:
-    type: integer
+    $ref: ./fields/transcode-job-generator-id.yaml
   key:
-    type: string
+    $ref: ./fields/transcode-job-key.yaml
   progress:
-    type: number
-    minimum: 0
-    maximum: 100
+    $ref: ./fields/transcode-job-progress.yaml
   ratingKey:
-    type: string
+    $ref: ./fields/transcode-job-rating-key.yaml
   remaining:
-    description: The number of seconds remaining in this job
-    type: integer
+    $ref: ./fields/transcode-job-remaining.yaml
   size:
-    description: The size of the result so far
-    type: integer
+    $ref: ./fields/transcode-job-size.yaml
   speed:
-    description: The speed of the transcode; 1.0 means real-time
-    type: number
+    $ref: ./fields/transcode-job-speed.yaml
   targetTagID:
     description: The tag associated with the job.  This could be the tag containing the optimizer settings.
-    type: integer
+    $ref: ./fields/transcode-job-target-tag-id.yaml
   thumb:
-    type: string
+    $ref: ./fields/transcode-job-thumb.yaml

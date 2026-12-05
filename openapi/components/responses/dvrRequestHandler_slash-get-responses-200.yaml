@@ -7,14 +7,4 @@ headers:
 content:
   application/json:
     schema:
-      properties:
-        MediaContainer:
-          allOf:
-            - $ref: ../schemas/containers/MediaContainerWithStatus.yaml
-            - properties:
-                DVR:
-                  items:
-                    $ref: ../schemas/server/DVR.yaml
-                  type: array
-              type: object
-      type: object
+      $ref: ../schemas/server/DVRResponse.yaml

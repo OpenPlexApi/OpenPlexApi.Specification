@@ -19,60 +19,19 @@ example:
   user: true
 properties:
   Account:
-    type: object
-    properties:
-      title:
-        type: string
-        example: Plex User
-      id:
-        type: integer
-        example: 1
-      thumb:
-        type: string
-        example: https://plex.tv/users/1/thumb
+    $ref: ./fields/webhook-account.yaml
   event:
     description: Event type that triggered the webhook.
-    type: string
-    enum:
-      - media.play
-      - media.pause
-      - media.resume
-      - media.stop
-      - media.scrobble
-      - media.rate
-      - library.new
-      - library.on.deck
     example: media.play
+    $ref: ./fields/webhook-event.yaml
   Metadata:
     description: The media item associated with the event. Shape varies by event type.
-    type: object
+    $ref: ./fields/webhook-metadata.yaml
   owner:
-    type: boolean
-    example: true
+    $ref: ./fields/webhook-owner.yaml
   Player:
-    type: object
-    properties:
-      title:
-        type: string
-        example: Chrome
-      local:
-        type: boolean
-        example: true
-      publicAddress:
-        type: string
-        example: 192.168.1.100
-      uuid:
-        type: string
-        example: player-uuid-123
+    $ref: ./fields/webhook-player.yaml
   Server:
-    type: object
-    properties:
-      title:
-        type: string
-        example: My Server
-      uuid:
-        type: string
-        example: 5d776d057ae4e7001f65e7d0
+    $ref: ./fields/webhook-server.yaml
   user:
-    type: boolean
-    example: true
+    $ref: ./fields/webhook-user.yaml

@@ -1,0 +1,3 @@
+description: Whether this audio track is an audio description track.
+type: boolean
+example: false

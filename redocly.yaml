@@ -10,5 +10,6 @@ rules:
   struct: error
   no-unresolved-refs: error
   spec-ref-siblings: error
-  # Keep the two existing literal paths; changing their trailing slash changes the contract.
-  no-path-trailing-slash: warn
+  # Only the four documented Plex path exceptions are exempt (.redocly.lint-ignore.yaml).
+  no-path-trailing-slash: error
+  no-ambiguous-paths: error

@@ -1,0 +1,3 @@
+description: Filters applied for photos.
+type: ['null', string]
+example: ''

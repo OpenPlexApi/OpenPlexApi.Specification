@@ -8,20 +8,6 @@ example:
   strong: false
 properties:
   jwk:
-    description: JSON Web Key for device authentication
-    type: object
-    properties:
-      crv:
-        type: string
-        example: Ed25519
-      kid:
-        type: string
-      kty:
-        type: string
-        example: OKP
-      x:
-        type: string
+    $ref: ./fields/jwk.yaml
   strong:
-    description: Request strong authentication
-    type: boolean
-    default: false
+    $ref: ./fields/strong.yaml

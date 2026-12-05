@@ -16,25 +16,9 @@ delete:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: queueId
-      description: The queue id
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: itemId
+    - $ref: ../../../../../components/parameters/path/downloadQueueQueueId.yaml
+    - $ref: ../../../../../components/parameters/path/downloadQueueItemIds.yaml
       description: The item id
-      in: path
-      required: true
-      explode: false
-      schema:
-        type: array
-        items:
-          type: integer
-      example:
-        - 32
-        - 345
-        - 23
   responses:
     '200':
       description: Successfully deleted delete download queue items
@@ -75,42 +59,15 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: queueId
-      description: The queue id
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: itemId
-      description: The item ids
-      in: path
-      required: true
-      explode: false
-      schema:
-        type: array
-        items:
-          type: integer
-      example:
-        - 32
-        - 345
-        - 23
+    - $ref: ../../../../../components/parameters/path/downloadQueueQueueId.yaml
+    - $ref: ../../../../../components/parameters/path/downloadQueueItemIds.yaml
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      DownloadQueueItem:
-                        type: array
-                        items:
-                          $ref: ../../../../../components/schemas/media/DownloadQueueItem.yaml
+            $ref: ../../../../../components/schemas/downloadqueue/DownloadItemsResponse.yaml
           example:
             MediaContainer:
               identifier: example

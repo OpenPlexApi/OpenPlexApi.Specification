@@ -6,10 +6,10 @@ example:
   national: true
 properties:
   title:
-    type: string
+    $ref: fields/server-epgRegion-title.yaml
   type:
-    type: string
+    $ref: fields/server-epgRegion-type.yaml
   key:
-    type: string
+    $ref: fields/server-epgRegion-key.yaml
   national:
-    type: boolean
+    $ref: fields/server-epgRegion-national.yaml

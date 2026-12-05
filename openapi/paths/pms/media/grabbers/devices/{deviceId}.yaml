@@ -40,17 +40,7 @@ delete:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      message:
-                        type: string
-                      status:
-                        type: integer
+            $ref: ../../../../../components/schemas/tv/DeviceStatusResponse.yaml
           example:
             MediaContainer:
               identifier: example
@@ -185,17 +175,7 @@ put:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      message:
-                        type: string
-                      status:
-                        type: integer
+            $ref: ../../../../../components/schemas/tv/DeviceStatusResponse.yaml
           example:
             MediaContainer:
               identifier: example

@@ -2,7 +2,7 @@ get:
   operationId: getUsers
   summary: Get list of all connected users
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Get list of all users that are friends and have library access with the provided Plex authentication token
   servers:
     - url: https://plex.tv/api
@@ -24,301 +24,29 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                description: Container holding user and server details.
-                type: object
-                properties:
-                  friendlyName:
-                    description: The friendly name of the Plex instance.
-                    type: string
-                    example: myPlex
-                  identifier:
-                    type: string
-                    example: com.plexapp.plugins.myplex
-                  machineIdentifier:
-                    description: Unique Machine identifier of the Plex server.
-                    type: string
-                    example: 3dff4c4da3b1229a649aa574a9e2b419a684a20e
-                  size:
-                    description: Number of users in the current response.
-                    type: integer
-                    example: 30
-                  totalSize:
-                    description: Total number of users.
-                    type: integer
-                    example: 30
-                  User:
-                    description: List of users with access to the Plex server.
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        title:
-                          description: User's display name.
-                          type: string
-                          example: Plex User
-                        allowCameraUpload:
-                          allOf:
-                            - description: Indicates if the user is allowed to upload from a camera.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        allowChannels:
-                          allOf:
-                            - description: Indicates if the user has access to channels.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        allowSubtitleAdmin:
-                          allOf:
-                            - description: Indicates if the user can manage subtitles.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        allowSync:
-                          allOf:
-                            - description: Indicates if the user is allowed to sync media.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        allowTuners:
-                          allOf:
-                            - description: Indicates if the user is allowed to use tuners.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        email:
-                          description: User's email address.
-                          type: string
-                          example: zgfuc7krcqfimrmb9lsl5j@protonmail.com
-                        filterAll:
-                          description: Filters applied for all content.
-                          type:
-                            - 'null'
-                            - string
-                          example: ''
-                        filterMovies:
-                          description: Filters applied for movies.
-                          type:
-                            - 'null'
-                            - string
-                          example: ''
-                        filterMusic:
-                          description: Filters applied for music.
-                          type:
-                            - 'null'
-                            - string
-                          example: ''
-                        filterPhotos:
-                          description: Filters applied for photos.
-                          type:
-                            - 'null'
-                            - string
-                          example: ''
-                        filterTelevision:
-                          description: Filters applied for television.
-                          type: string
-                          example: ''
-                        home:
-                          allOf:
-                            - description: Indicates if the user is part of a home group.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        id:
-                          description: User's unique ID.
-                          type: integer
-                          example: 22526914
-                        protected:
-                          allOf:
-                            - description: Indicates whether the account is protected.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        recommendationsPlaylistId:
-                          description: ID of the user's recommendation playlist.
-                          type:
-                            - 'null'
-                            - string
-                          example: ''
-                        restricted:
-                          allOf:
-                            - description: Indicates if the user has restricted access.
-                            - type: integer
-                              format: int32
-                              enum:
-                                - 0
-                                - 1
-                              default: 0
-                              example: 1
-                              x-speakeasy-enums:
-                                - DISABLE
-                                - ENABLE
-                        Server:
-                          description: List of servers owned by the user.
-                          type: array
-                          items:
-                            type: object
-                            properties:
-                              allLibraries:
-                                allOf:
-                                  - description: Indicates if the user has access to all libraries.
-                                  - type: integer
-                                    format: int32
-                                    enum:
-                                      - 0
-                                      - 1
-                                    default: 0
-                                    example: 1
-                                    x-speakeasy-enums:
-                                      - DISABLE
-                                      - ENABLE
-                              id:
-                                description: Unique ID of the server of the connected user
-                                type: integer
-                                example: 907759180
-                              lastSeenAt:
-                                $ref: ../../../../components/schemas/common/PlexDateTime.yaml
-                              machineIdentifier:
-                                description: Machine identifier of the Plex server.
-                                type: string
-                                example: fbb8aa6be6e0c997c6268bc2b4431c8807f70a3
-                              name:
-                                description: Name of the Plex server of the connected user.
-                                type: string
-                                example: ConnectedUserFlix
-                              numLibraries:
-                                description: Number of libraries in the server this user has access to.
-                                type: integer
-                                example: 16
-                              owned:
-                                allOf:
-                                  - description: Indicates if the user owns the server.
-                                  - type: integer
-                                    format: int32
-                                    enum:
-                                      - 0
-                                      - 1
-                                    default: 0
-                                    example: 1
-                                    x-speakeasy-enums:
-                                      - DISABLE
-                                      - ENABLE
-                              pending:
-                                allOf:
-                                  - description: Indicates if the server is pending approval.
-                                  - type: integer
-                                    format: int32
-                                    enum:
-                                      - 0
-                                      - 1
-                                    default: 0
-                                    example: 1
-                                    x-speakeasy-enums:
-                                      - DISABLE
-                                      - ENABLE
-                              serverId:
-                                description: ID of the actual Plex server.
-                                type: integer
-                                example: 9999999
-                            required:
-                              - id
-                              - serverId
-                              - machineIdentifier
-                              - name
-                              - lastSeenAt
-                              - numLibraries
-                              - allLibraries
-                              - owned
-                              - pending
-                        thumb:
-                          description: URL to the user's avatar image.
-                          type: string
-                          example: https://plex.tv/users/3346028014e93acd/avatar?c=1731605021
-                        username:
-                          description: User's username.
-                          type: string
-                          example: zgfuc7krcqfimrmb9lsl5j
-                      required:
-                        - id
-                        - title
-                        - username
-                        - email
-                        - thumb
-                        - protected
-                        - home
-                        - allowTuners
-                        - allowSync
-                        - allowCameraUpload
-                        - allowChannels
-                        - allowSubtitleAdmin
-                        - restricted
-                        - Server
-                required:
-                  - friendlyName
-                  - identifier
-                  - machineIdentifier
-                  - totalSize
-                  - size
-                  - User
+            $ref: ../../../../components/schemas/cloud/LegacyUsersResponse.yaml
           example:
             MediaContainer:
               friendlyName: myPlex
               identifier: com.plexapp.plugins.myplex
-              machineIdentifier: 3dff4c4da3b1229a649aa574a9e2b419a684a20e
-              size: 30
-              totalSize: 30
+              machineIdentifier: '0000000000000000000000000000000000000001'
+              size: 1
+              totalSize: 1
+              User:
+                - id: 1
+                  title: Plex User
+                  username: plexuser
+                  email: user@example.test
+                  thumb: https://example.test/avatar.png
+                  protected: 0
+                  home: 0
+                  allowTuners: 0
+                  allowSync: 1
+                  allowCameraUpload: 0
+                  allowChannels: 0
+                  allowSubtitleAdmin: 0
+                  restricted: 1
+                  Server: []
     '400':
       description: Bad Request - A parameter was not specified, or was specified incorrectly.
       content:

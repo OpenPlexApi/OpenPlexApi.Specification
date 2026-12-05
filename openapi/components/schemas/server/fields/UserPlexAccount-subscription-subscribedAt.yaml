@@ -1,0 +1,3 @@
+description: Date the account subscribed to Plex Pass
+type: [string, 'null']
+example: '2021-04-12T18:21:12Z'

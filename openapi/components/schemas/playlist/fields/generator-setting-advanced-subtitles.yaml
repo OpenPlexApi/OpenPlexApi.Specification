@@ -1,0 +1,8 @@
+type: string
+enum:
+  - auto
+  - burn
+  - none
+  - sidecar
+  - embedded
+  - segmented

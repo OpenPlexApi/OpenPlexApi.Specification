@@ -1,0 +1,9 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          AddedQueueItems:
+            $ref: ./fields/added-download-items.yaml

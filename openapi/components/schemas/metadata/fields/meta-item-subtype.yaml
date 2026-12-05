@@ -1,0 +1,2 @@
+description: The subtype of the video item, such as `photo` when the video item is in a photo library
+type: string

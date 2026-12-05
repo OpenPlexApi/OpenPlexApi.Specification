@@ -26,11 +26,4 @@ example:
     size: 1
 properties:
   MediaContainer:
-    type: object
-    properties:
-      Directory:
-        type: array
-        items:
-          $ref: ../library/Directory.yaml
-      size:
-        type: integer
+    $ref: ./fields/PlexDownloadsResponse-MediaContainer.yaml

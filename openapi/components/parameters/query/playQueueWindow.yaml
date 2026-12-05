@@ -1,0 +1,6 @@
+name: window
+description: How many items on each side of the center of the window.
+in: query
+schema:
+  type: integer
+example: 5

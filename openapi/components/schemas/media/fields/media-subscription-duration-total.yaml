@@ -1,0 +1,2 @@
+description: Only included if `includeStorage` is specified
+type: integer

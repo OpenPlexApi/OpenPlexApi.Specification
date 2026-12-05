@@ -1,0 +1,3 @@
+description: Whether the channel requires DRM.
+type: boolean
+example: false

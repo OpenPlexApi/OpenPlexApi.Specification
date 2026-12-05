@@ -2,7 +2,7 @@ get:
   operationId: getPlexDownloads
   summary: Get Plex Downloads
   tags:
-    - General
+    - Plex.tv - General
   description: Get available Plex update downloads for a specific channel (e.g. `plexpass`, `public`).
   servers:
     - url: https://plex.tv

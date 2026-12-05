@@ -1,0 +1,3 @@
+description: Item ID within a playlist.
+type: integer
+example: 42

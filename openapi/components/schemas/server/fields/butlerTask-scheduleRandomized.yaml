@@ -1,0 +1,2 @@
+description: Indicates whether the timing of the task is randomized within the butler interval
+type: boolean

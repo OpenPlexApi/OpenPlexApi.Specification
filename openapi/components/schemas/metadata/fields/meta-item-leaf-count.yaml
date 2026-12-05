@@ -1,0 +1,3 @@
+description: For shows and seasons, contains the number of total episodes.
+type: integer
+format: int32

@@ -33,14 +33,12 @@ example:
   uuid: string value
 properties:
   Device:
-    type: array
-    items:
-      $ref: ./Device.yaml
+    $ref: fields/server-dvr-Device.yaml
   key:
-    type: string
+    $ref: fields/server-dvr-key.yaml
   language:
-    type: string
+    $ref: fields/server-dvr-language.yaml
   lineup:
-    type: string
+    $ref: fields/server-dvr-lineup.yaml
   uuid:
-    type: string
+    $ref: fields/server-dvr-uuid.yaml

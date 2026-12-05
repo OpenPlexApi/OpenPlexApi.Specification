@@ -1,0 +1,3 @@
+description: When present, the URL for the poster or thumbnail for the item. When available for types like movie, it will be the poster graphic, but fall-back to the extracted media thumbnail.
+type: string
+example: /library/metadata/58683/thumb/1703239236

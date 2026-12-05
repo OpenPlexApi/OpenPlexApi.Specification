@@ -8,16 +8,16 @@ example:
   uri: string value
 properties:
   address:
-    type: string
+    $ref: ./fields/connection-address.yaml
   local:
     description: Indicates if the connection is the server's LAN address
-    type: boolean
+    $ref: ./fields/connection-local.yaml
   port:
-    type: integer
+    $ref: ./fields/connection-port.yaml
   protocol:
-    type: string
+    $ref: ./fields/connection-protocol.yaml
   relay:
     description: Indicates the connection is over a relayed connection
-    type: boolean
+    $ref: ./fields/connection-relay.yaml
   uri:
-    type: string
+    $ref: ./fields/connection-uri.yaml

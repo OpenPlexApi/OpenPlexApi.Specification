@@ -1,0 +1,4 @@
+description: List of supported transcoder video bitrates.
+type: array
+items:
+  type: string

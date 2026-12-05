@@ -1,0 +1,7 @@
+type: string
+enum:
+  - intro
+  - commercial
+  - bookmark
+  - resume
+  - credit

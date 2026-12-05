@@ -18,50 +18,34 @@ example:
   viewedAt: 1
 properties:
   title:
-    description: The title of the item played
-    type: string
+    $ref: ./fields/playbackHistory-title.yaml
   type:
-    description: The metadata type of the item played
-    type: string
+    $ref: ./fields/playbackHistory-type.yaml
   accountID:
-    description: The account id of this playback
-    type: integer
+    $ref: ./fields/playbackHistory-accountID.yaml
   deviceID:
-    description: The device id which played the item
-    type: integer
+    $ref: ./fields/playbackHistory-deviceID.yaml
   grandparentRatingKey:
-    description: The rating key of the grandparent item
-    type: string
+    $ref: ./fields/playbackHistory-grandparentRatingKey.yaml
   grandparentTitle:
-    description: The title of the grandparent item (e.g. show name for an episode)
-    type: string
+    $ref: ./fields/playbackHistory-grandparentTitle.yaml
   historyKey:
-    description: The key for this individual history item
-    type: string
+    $ref: ./fields/playbackHistory-historyKey.yaml
   index:
-    description: The index of the item (e.g. episode number)
-    type: integer
+    $ref: ./fields/playbackHistory-index.yaml
   key:
-    description: The metadata key for the item played
-    type: string
+    $ref: ./fields/playbackHistory-key.yaml
   librarySectionID:
-    description: The library section id containing the item played
-    type: string
+    $ref: ./fields/playbackHistory-librarySectionID.yaml
   originallyAvailableAt:
-    description: The originally available at of the item played
-    type: string
+    $ref: ./fields/playbackHistory-originallyAvailableAt.yaml
   parentIndex:
-    description: The index of the parent item (e.g. season number)
-    type: integer
+    $ref: ./fields/playbackHistory-parentIndex.yaml
   parentTitle:
-    description: The title of the parent item (e.g. season name for an episode)
-    type: string
+    $ref: ./fields/playbackHistory-parentTitle.yaml
   ratingKey:
-    description: The rating key for the item played
-    type: string
+    $ref: ./fields/playbackHistory-ratingKey.yaml
   thumb:
-    description: The thumb of the item played
-    type: string
+    $ref: ./fields/playbackHistory-thumb.yaml
   viewedAt:
-    description: The time when the item was played
-    type: integer
+    $ref: ./fields/playbackHistory-viewedAt.yaml

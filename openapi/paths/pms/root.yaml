@@ -22,14 +22,7 @@ get:
       content:
         application/json:
           schema:
-            allOf:
-              - $ref: ../../components/schemas/server/ServerConfiguration.yaml
-              - type: object
-                properties:
-                  Directory:
-                    type: array
-                    items:
-                      $ref: ../../components/schemas/library/Directory.yaml
+            $ref: ../../components/schemas/pms/RootServerInfoResponse.yaml
           example:
             identifier: example
             offset: 1

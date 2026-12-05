@@ -1,0 +1,16 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Metadata:
+            allOf:
+              - $ref: ../metadata/Metadata.yaml
+              - type: object
+                properties:
+                  processingState:
+                    $ref: ./fields/generator-processing-state.yaml
+                  processingStateContext:
+                    $ref: ./fields/generator-processing-state-context.yaml

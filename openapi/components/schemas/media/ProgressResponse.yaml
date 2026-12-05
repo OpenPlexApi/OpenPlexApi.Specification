@@ -324,7 +324,7 @@ properties:
     type: object
     properties:
       size:
-        type: integer
+        $ref: ./fields/progress-container-size.yaml
       Video:
         type: array
         items:

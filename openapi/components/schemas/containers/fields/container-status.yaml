@@ -1,0 +1,2 @@
+description: A status indicator. If present and non-zero, indicates an error.
+type: integer

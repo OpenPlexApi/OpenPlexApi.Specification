@@ -41,16 +41,7 @@ post:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      token:
-                        description: The transient token
-                        type: string
+            $ref: ../../../components/schemas/pms/TransientTokenResponse.yaml
           example:
             MediaContainer:
               identifier: example

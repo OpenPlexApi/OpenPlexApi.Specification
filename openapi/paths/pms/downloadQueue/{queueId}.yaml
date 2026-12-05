@@ -19,29 +19,14 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: queueId
-      description: The queue id
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../components/parameters/path/downloadQueueQueueId.yaml
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      DownloadQueue:
-                        type: array
-                        items:
-                          $ref: ../../../components/schemas/media/DownloadQueue.yaml
+            $ref: ../../../components/schemas/downloadqueue/DownloadQueuesResponse.yaml
           example:
             MediaContainer:
               identifier: example

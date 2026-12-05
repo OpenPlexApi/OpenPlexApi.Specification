@@ -2,7 +2,7 @@ get:
   operationId: getServerResources
   summary: Get Server Resources
   tags:
-    - Plex
+    - Plex.tv v2 - Plex
   description: Get Plex server access tokens and server connections
   servers:
     - url: https://plex.tv/api/v2
@@ -44,33 +44,35 @@ get:
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: ../../../../components/schemas/server/PlexDevice.yaml
+            $ref: ../../../../components/schemas/cloud/CloudResourcesResponse.yaml
           example:
-            - accessToken: string value
-              clientIdentifier: string value
+            - accessToken: synthetic-token
+              clientIdentifier: synthetic-client
               connections:
-                - address: string value
-                  IPv6: true
+                - address: 192.0.2.10
+                  IPv6: false
                   local: true
-                  port: 1
+                  port: 32400
                   protocol: http
-                  relay: true
-                  uri: string value
+                  relay: false
+                  uri: http://192.0.2.10:32400
+              createdAt: '2024-01-01T00:00:00Z'
               dnsRebindingProtection: true
               home: true
-              httpsRequired: true
-              name: string value
+              httpsRequired: false
+              lastSeenAt: '2024-01-02T00:00:00Z'
+              name: Living Room
               natLoopbackSupported: true
               owned: true
+              ownerId: null
               presence: true
-              product: string value
-              productVersion: string value
-              provides: string value
-              publicAddress: string value
+              product: Plex Media Server
+              productVersion: '1.40.0'
+              provides: server
+              publicAddress: 192.0.2.10
               publicAddressMatches: true
-              relay: true
+              relay: false
+              sourceTitle: null
               synced: true
     '400':
       description: Bad Request - Invalid parameters or malformed request

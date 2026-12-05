@@ -1,0 +1,18 @@
+type: object
+properties:
+  directPlayDecisionCode:
+    $ref: ./fields/direct-play-decision-code.yaml
+  directPlayDecisionText:
+    $ref: ./fields/direct-play-decision-text.yaml
+  generalDecisionCode:
+    $ref: ./fields/general-decision-code.yaml
+  generalDecisionText:
+    $ref: ./fields/general-decision-text.yaml
+  mdeDecisionCode:
+    $ref: ./fields/mde-decision-code.yaml
+  mdeDecisionText:
+    $ref: ./fields/mde-decision-text.yaml
+  transcodeDecisionCode:
+    $ref: ./fields/transcode-decision-code.yaml
+  transcodeDecisionText:
+    $ref: ./fields/transcode-decision-text.yaml

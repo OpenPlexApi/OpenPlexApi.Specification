@@ -9,18 +9,18 @@ example:
 properties:
   added:
     description: A list of what has been added in this version
-    type: string
+    $ref: ./fields/release-added.yaml
   downloadURL:
     description: The URL of where this update is available
-    type: string
+    $ref: ./fields/release-download-url.yaml
   fixed:
     description: A list of what has been fixed in this version
-    type: string
+    $ref: ./fields/release-fixed.yaml
   key:
     description: The URL key of the update
-    type: string
+    $ref: ./fields/release-key.yaml
   state:
-    description: |-
+    description: |- 
       The status of this update.
 
       - available - This release is available
@@ -32,17 +32,7 @@ properties:
       - error - This release has an error
       - notify - This release is only notifying it is available (typically because it cannot be installed on this setup)
       - done - This release is complete
-    type: string
-    enum:
-      - available
-      - downloading
-      - downloaded
-      - installing
-      - tonight
-      - skipped
-      - error
-      - notify
-      - done
+    $ref: ./fields/release-state.yaml
   version:
     description: The version available
-    type: string
+    $ref: ./fields/release-version.yaml

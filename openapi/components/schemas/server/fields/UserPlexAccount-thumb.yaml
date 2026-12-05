@@ -1,0 +1,4 @@
+description: URL of the account thumbnail
+type: string
+format: uri
+example: https://plex.tv/users/a4f43c1ebfde43a5/avatar?c=8372075101

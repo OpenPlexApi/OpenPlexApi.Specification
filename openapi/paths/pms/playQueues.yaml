@@ -91,19 +91,18 @@ post:
           schema:
             $ref: ../../components/schemas/containers/MediaContainerWithPlayQueue.yaml
           example:
-            identifier: example
-            offset: 1
-            size: 1
-            totalSize: 1
+            identifier: com.plexapp.plugins.library
+            size: 2
+            totalSize: 2
             playQueueID: 42
-            playQueueLastAddedItemID: 123
-            playQueueSelectedItemID: 1
+            playQueueLastAddedItemID: 124
+            playQueueSelectedItemID: 123
             playQueueSelectedItemOffset: 0
-            playQueueSelectedMetadataItemID: 456
+            playQueueSelectedMetadataItemID: 987
             playQueueShuffled: false
-            playQueueSourceURI: library://abc123/item/%2Flibrary%2Fmetadata%2F1
-            playQueueTotalCount: 50
-            playQueueVersion: 3
+            playQueueSourceURI: library://server/item/%2Flibrary%2Fmetadata%2F987
+            playQueueTotalCount: 2
+            playQueueVersion: 1
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

@@ -1,0 +1,4 @@
+description: The maximum number of accounts allowed in the Plex Home
+type: integer
+format: int32
+example: 15

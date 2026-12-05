@@ -24,23 +24,20 @@ get:
     - $ref: ../../../components/parameters/query/type.yaml
     - $ref: ../../../components/parameters/query/title.yaml
     - name: includeFullMetadata
-      description: Include full metadata in the response
+      description: Request the richest available metadata if the best match scores above 85. Less information in a match does not imply the underlying item lacks those fields.
       in: query
       schema:
         $ref: ../../../components/schemas/common/BoolInt.yaml
-        description: Whether or not to include full metadata on a positive match. When set, and the best match exceeds a score threshold of 85, metadata as rich as possible is sent back.
     - name: includeAncestorMetadata
-      description: Include ancestor metadata in the response
+      description: Request metadata for the item's ancestors, such as the show and season of an episode.
       in: query
       schema:
         $ref: ../../../components/schemas/common/BoolInt.yaml
-        description: Whether or not to include metadata for the item's ancestor (e.g. show and season data for an episode).
     - name: includeAlternateMetadataSources
-      description: Include alternate metadata sources in the response
+      description: Request all sources for each metadata field. This selects a different result structure from the ordinary match projection.
       in: query
       schema:
         $ref: ../../../components/schemas/common/BoolInt.yaml
-        description: Whether or not to return all sources for each metadata field, which results in a different structure being passed back.
     - name: guid
       description: Used for movies, shows, artists, albums, and tracks.  Allowed for various URI schemes, to be defined.
       in: query

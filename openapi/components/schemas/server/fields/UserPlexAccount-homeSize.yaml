@@ -1,0 +1,4 @@
+description: The number of accounts in the Plex Home
+type: integer
+format: int32
+example: 1

@@ -10,29 +10,18 @@ example:
   languageTitle: string value
 properties:
   title:
-    type: string
+    $ref: fields/server-epgCountry-title.yaml
   type:
-    type: string
+    $ref: fields/server-epgCountry-type.yaml
   example:
-    type: string
+    $ref: fields/server-epgCountry-example.yaml
   code:
-    description: Three letter code
-    type: string
+    $ref: fields/server-epgCountry-code.yaml
   flavor:
-    description: |-
-      - `0`: The country is divided into regions, and following the key will lead to a list of regions.
-      - `1`: The county is divided by postal codes, and an example code is returned in `example`.
-      - `2`: The country has a single postal code, returned in `example`.
-    type: integer
-    enum:
-      - 0
-      - 1
-      - 2
+    $ref: fields/server-epgCountry-flavor.yaml
   key:
-    type: string
+    $ref: fields/server-epgCountry-key.yaml
   language:
-    description: Three letter language code
-    type: string
+    $ref: fields/server-epgCountry-language.yaml
   languageTitle:
-    description: The title of the language
-    type: string
+    $ref: fields/server-epgCountry-languageTitle.yaml

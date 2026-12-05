@@ -2,7 +2,7 @@ post:
   operationId: exchangeJWTToken
   summary: Exchange JWT Token
   tags:
-    - Authentication
+    - Client Identity - Authentication
   description: Exchange a signed client JWT for a Plex JWT token.
   servers:
     - url: https://clients.plex.tv/api/v2

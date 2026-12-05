@@ -1,0 +1,8 @@
+type: object
+properties:
+  Directory:
+    type: array
+    items:
+      $ref: ../../library/Directory.yaml
+  size:
+    $ref: ./PlexDownloadsResponse-size.yaml

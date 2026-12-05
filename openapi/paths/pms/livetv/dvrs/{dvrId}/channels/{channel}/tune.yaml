@@ -368,6 +368,12 @@ post:
                       tagType: 1
                       thumb: string value
                   year: 1
+    '403':
+      description: Forbidden. Observed on PMS 1.43.5.11079 with an invalid token and a nonexistent DVR/channel.
+      content:
+        text/html:
+          schema:
+            type: string
     '500':
       description: Tuning failed
       content:

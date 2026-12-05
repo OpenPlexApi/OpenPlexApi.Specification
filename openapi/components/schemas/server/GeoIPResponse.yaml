@@ -8,14 +8,14 @@ example:
   timezone: string value
 properties:
   city:
-    type: string
+    $ref: ./fields/GeoIPResponse-city.yaml
   coordinates:
-    type: string
+    $ref: ./fields/GeoIPResponse-coordinates.yaml
   country:
-    type: string
+    $ref: ./fields/GeoIPResponse-country.yaml
   country_code:
-    type: string
+    $ref: ./fields/GeoIPResponse-country_code.yaml
   subdivisions:
-    type: string
+    $ref: ./fields/GeoIPResponse-subdivisions.yaml
   timezone:
-    type: string
+    $ref: ./fields/GeoIPResponse-timezone.yaml

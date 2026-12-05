@@ -108,17 +108,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Metadata:
-                        type: array
-                        items:
-                          $ref: ../../../../../components/schemas/metadata/PlaybackHistoryMetadata.yaml
+            $ref: ../../../../../components/schemas/media/PlaybackHistoryResponse.yaml
           example:
             MediaContainer:
               identifier: example

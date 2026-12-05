@@ -1,0 +1,6 @@
+allOf:
+  - $ref: ../containers/MediaContainer.yaml
+  - type: object
+    properties:
+      Server:
+        $ref: ./fields/client-list-servers.yaml

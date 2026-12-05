@@ -1,0 +1,4 @@
+description: The size of the media, in bytes
+type: integer
+format: int64
+example: 105355654

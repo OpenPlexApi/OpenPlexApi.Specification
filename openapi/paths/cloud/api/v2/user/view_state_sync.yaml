@@ -2,7 +2,7 @@ put:
   operationId: updateViewStateSync
   summary: Update View State Sync
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Enable or disable watch-state sync consent for the logged-in user.
   servers:
     - url: https://plex.tv/api/v2

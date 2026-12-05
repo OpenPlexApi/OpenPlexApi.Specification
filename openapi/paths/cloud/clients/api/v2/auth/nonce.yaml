@@ -2,7 +2,7 @@ get:
   operationId: getAuthNonce
   summary: Get Auth Nonce
   tags:
-    - Authentication
+    - Client Identity - Authentication
   description: Get a nonce to sign in client JWT authentication flow.
   servers:
     - url: https://clients.plex.tv/api/v2

@@ -2,7 +2,7 @@ get:
   operationId: getFeatures
   summary: Get Features
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Get Plex Pass feature flags for the logged-in user.
   servers:
     - url: https://plex.tv/api/v2
@@ -12,9 +12,7 @@ get:
       content:
         application/json:
           schema:
-            allOf:
-              - type: object
-              - $ref: ../../../../components/schemas/server/Feature.yaml
+            $ref: ../../../../components/schemas/cloud/CloudFeaturesResponse.yaml
           example:
             type: string value
             Directory:

@@ -11,38 +11,18 @@ example:
   userRating: 1
 properties:
   artBlurHash:
-    description: Blur hash for collection art.
-    type: string
-    example: LhE3*HRjR*a#ogWBofj[bbf6ofa#
+    $ref: ./fields/collection-art-blur-hash.yaml
   collectionFilterBasedOnUser:
-    description: Whether the smart collection filter is based on the current user.
-    type: boolean
-    example: false
+    $ref: ./fields/collection-filter-based-on-user.yaml
   collectionMode:
-    description: Display mode for the collection.
-    type: string
-    enum:
-      - default
-      - hideItems
-      - showItems
-    example: default
+    $ref: ./fields/collection-mode.yaml
   collectionPublished:
-    description: Whether the collection is published to Plex Discover.
-    type: boolean
-    example: true
+    $ref: ./fields/collection-published.yaml
   collectionSort:
-    description: Sort order for items in the collection.
-    type: string
-    example: addedAt:desc
+    $ref: ./fields/collection-sort.yaml
   lastRatedAt:
-    description: Timestamp of the last user rating.
-    type: integer
-    example: 1704067200
+    $ref: ./fields/last-rated-at.yaml
   thumbBlurHash:
-    description: Blur hash for collection thumbnail.
-    type: string
-    example: LhE3*HRjR*a#ogWBofj[bbf6ofa#
+    $ref: ./fields/collection-thumb-blur-hash.yaml
   userRating:
-    description: User star rating (0-10).
-    type: number
-    example: 8.5
+    $ref: ./fields/collection-user-rating.yaml

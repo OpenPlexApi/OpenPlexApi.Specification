@@ -1,0 +1,8 @@
+type: object
+properties:
+  scope:
+    $ref: ./fields/generator-policy-scope.yaml
+  unwatched:
+    $ref: ./fields/generator-policy-unwatched.yaml
+  value:
+    $ref: ./fields/generator-policy-value.yaml

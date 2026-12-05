@@ -10,12 +10,10 @@ example:
   totalSize: 100
 properties:
   identifier:
-    type: string
+    $ref: ./fields/container-identifier.yaml
   offset:
-    description: The offset of where this container page starts among the total objects available. Also provided in the `X-Plex-Container-Start` header.
-    type: integer
+    $ref: ./fields/container-offset.yaml
   size:
-    type: integer
+    $ref: ./fields/container-size.yaml
   totalSize:
-    description: The total size of objects available. Also provided in the `X-Plex-Container-Total-Size` header.
-    type: integer
+    $ref: ./fields/container-total-size.yaml

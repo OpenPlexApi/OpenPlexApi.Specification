@@ -1,0 +1,5 @@
+description: String representation of subscriptionActive
+type: string
+enum: [Inactive, Active]
+example: Inactive
+x-speakeasy-unknown-values: allow

@@ -1,0 +1,42 @@
+type: object
+properties:
+  advancedSubtitles:
+    $ref: ./fields/generator-setting-advanced-subtitles.yaml
+  audioBoost:
+    $ref: ./fields/generator-setting-audio-boost.yaml
+  audioChannelCount:
+    $ref: ./fields/generator-setting-audio-channel-count.yaml
+  autoAdjustQuality:
+    $ref: ./fields/generator-setting-auto-adjust-quality.yaml
+  autoAdjustSubtitle:
+    $ref: ./fields/generator-setting-auto-adjust-subtitle.yaml
+  directPlay:
+    $ref: ./fields/generator-setting-direct-play.yaml
+  directStream:
+    $ref: ./fields/generator-setting-direct-stream.yaml
+  directStreamAudio:
+    $ref: ./fields/generator-setting-direct-stream-audio.yaml
+  disableResolutionRotation:
+    $ref: ./fields/generator-setting-disable-resolution-rotation.yaml
+  maxVideoBitrate:
+    $ref: ./fields/generator-setting-max-video-bitrate.yaml
+  musicBitrate:
+    $ref: ./fields/generator-setting-music-bitrate.yaml
+  peakBitrate:
+    $ref: ./fields/generator-setting-peak-bitrate.yaml
+  photoQuality:
+    $ref: ./fields/generator-setting-photo-quality.yaml
+  photoResolution:
+    $ref: ./fields/generator-setting-photo-resolution.yaml
+  secondsPerSegment:
+    $ref: ./fields/generator-setting-seconds-per-segment.yaml
+  subtitles:
+    $ref: ./fields/generator-setting-subtitles-enabled.yaml
+  subtitleSize:
+    $ref: ./fields/generator-setting-subtitle-size.yaml
+  videoBitrate:
+    $ref: ./fields/generator-setting-video-bitrate.yaml
+  videoQuality:
+    $ref: ./fields/generator-setting-video-quality.yaml
+  videoResolution:
+    $ref: ./fields/generator-setting-video-resolution.yaml

@@ -1,0 +1,6 @@
+description: The protocol used for the connection (http, https, etc)
+type: string
+enum:
+  - http
+  - https
+example: http

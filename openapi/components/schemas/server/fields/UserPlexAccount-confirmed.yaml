@@ -1,0 +1,3 @@
+description: If the account has been confirmed
+type: boolean
+default: false

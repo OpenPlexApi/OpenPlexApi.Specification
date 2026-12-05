@@ -11,6 +11,4 @@ properties:
       - type: object
         properties:
           Directory:
-            type: array
-            items:
-              $ref: ../library/Directory.yaml
+            $ref: ./fields/container-navigation-directories.yaml

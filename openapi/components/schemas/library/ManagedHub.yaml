@@ -9,8 +9,7 @@ example:
   recommendationsVisibility: all
 properties:
   title:
-    description: The title of this hub
-    type: string
+    $ref: ./fields/managed-hub-title.yaml
   homeVisibility:
     description: |-
       Whether this hub is visible on the home screen
@@ -18,24 +17,15 @@ properties:
         - none: Visible to no users
         - admin: Visible to only admin users
         - shared: Visible to shared users
-    type: string
-    enum:
-      - all
-      - none
-      - admin
-      - shared
+    $ref: ./fields/managed-hub-home-visibility.yaml
   identifier:
-    description: The identifier for this hub
-    type: string
+    $ref: ./fields/managed-hub-identifier.yaml
   promotedToOwnHome:
-    description: Whether this hub is visible to admin user home
-    type: boolean
+    $ref: ./fields/managed-hub-promoted-to-own-home.yaml
   promotedToRecommended:
-    description: Whether this hub is promoted to all for recommendations
-    type: boolean
+    $ref: ./fields/managed-hub-promoted-to-recommended.yaml
   promotedToSharedHome:
-    description: Whether this hub is visible to shared user's home
-    type: boolean
+    $ref: ./fields/managed-hub-promoted-to-shared-home.yaml
   recommendationsVisibility:
     description: |-
       The visibility of this hub in recommendations:
@@ -43,9 +33,4 @@ properties:
         - none: Visible to no users
         - admin: Visible to only admin users
         - shared: Visible to shared users
-    type: string
-    enum:
-      - all
-      - none
-      - admin
-      - shared
+    $ref: ./fields/managed-hub-recommendations-visibility.yaml

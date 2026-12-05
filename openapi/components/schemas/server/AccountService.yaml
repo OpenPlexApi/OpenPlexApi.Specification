@@ -1,0 +1,13 @@
+type: object
+properties:
+  endpoint:
+    $ref: ./fields/UserPlexAccount-services-endpoint.yaml
+  identifier:
+    $ref: ./fields/UserPlexAccount-services-identifier.yaml
+  secret:
+    $ref: ./fields/UserPlexAccount-services-secret.yaml
+  status:
+    $ref: ./fields/UserPlexAccount-services-status.yaml
+  token:
+    $ref: ./fields/UserPlexAccount-services-token.yaml
+required: [identifier, endpoint, token, secret, status]

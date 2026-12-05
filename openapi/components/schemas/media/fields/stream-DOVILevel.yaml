@@ -1,0 +1,4 @@
+description: Dolby Vision level.
+type: integer
+format: int32
+example: 6

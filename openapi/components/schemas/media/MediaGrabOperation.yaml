@@ -330,33 +330,24 @@ example:
   status: inactive
 properties:
   currentSize:
-    type: integer
+    $ref: ./fields/media-grab-operation-current-size.yaml
   grabberIdentifier:
-    type: string
+    $ref: ./fields/media-grab-operation-grabber-identifier.yaml
   grabberProtocol:
-    type: string
+    $ref: ./fields/media-grab-operation-grabber-protocol.yaml
   id:
-    type: string
+    $ref: ./fields/media-grab-operation-id.yaml
   key:
-    type: string
+    $ref: ./fields/media-grab-operation-key.yaml
   mediaIndex:
-    type: integer
+    $ref: ./fields/media-grab-operation-media-index.yaml
   mediaSubscriptionID:
-    type: integer
+    $ref: ./fields/media-grab-operation-media-subscription-id.yaml
   Metadata:
     $ref: ../metadata/Metadata.yaml
   percent:
-    type: number
+    $ref: ./fields/media-grab-operation-percent.yaml
   provider:
-    type: string
+    $ref: ./fields/media-grab-operation-provider.yaml
   status:
-    type: string
-    enum:
-      - inactive
-      - scheduled
-      - inprogress
-      - complete
-      - cancelled
-      - error
-      - postprocessing
-      - paused
+    $ref: ./fields/media-grab-operation-status.yaml

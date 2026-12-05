@@ -1,0 +1,10 @@
+type: string
+enum:
+  - media.play
+  - media.pause
+  - media.resume
+  - media.stop
+  - media.scrobble
+  - media.rate
+  - library.new
+  - library.on.deck

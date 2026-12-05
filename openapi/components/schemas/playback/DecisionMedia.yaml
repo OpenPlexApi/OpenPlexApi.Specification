@@ -1,0 +1,12 @@
+allOf:
+  - $ref: ../media/Media.yaml
+  - type: object
+    properties:
+      abr:
+        $ref: ./fields/abr.yaml
+      resourceSession:
+        $ref: ./fields/resource-session.yaml
+      Part:
+        type: array
+        items:
+          $ref: ./DecisionPart.yaml

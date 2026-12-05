@@ -1,0 +1,3 @@
+description: Indicates if the stream is for the hearing impaired.
+type: boolean
+example: true

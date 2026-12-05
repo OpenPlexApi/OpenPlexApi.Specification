@@ -16,12 +16,7 @@ put:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playQueueId
-      description: The ID of the play queue.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../components/parameters/path/playQueueId.yaml
   responses:
     '200':
       description: OK

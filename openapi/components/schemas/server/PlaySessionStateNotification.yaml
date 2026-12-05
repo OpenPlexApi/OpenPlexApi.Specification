@@ -14,28 +14,24 @@ example:
   viewOffset: 1
 properties:
   controllable:
-    type: string
+    $ref: ./fields/play-session-controllable.yaml
   guid:
-    type: string
+    $ref: ./fields/play-session-guid.yaml
   key:
-    type: string
+    $ref: ./fields/play-session-key.yaml
   playQueueID:
-    type: integer
+    $ref: ./fields/play-session-queue-id.yaml
   playQueueItemID:
-    type: integer
+    $ref: ./fields/play-session-queue-item-id.yaml
   ratingKey:
-    type: string
+    $ref: ./fields/play-session-rating-key.yaml
   sessionKey:
-    type: string
+    $ref: ./fields/play-session-session-key.yaml
   state:
-    type: string
-    enum:
-      - playing
-      - paused
-      - stopped
+    $ref: ./fields/play-session-state.yaml
   transcodeSession:
-    type: string
+    $ref: ./fields/play-session-transcode-session.yaml
   url:
-    type: string
+    $ref: ./fields/play-session-url.yaml
   viewOffset:
-    type: integer
+    $ref: ./fields/play-session-view-offset.yaml

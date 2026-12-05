@@ -1,0 +1,6 @@
+name: queueId
+description: The queue id
+in: path
+required: true
+schema:
+  type: integer

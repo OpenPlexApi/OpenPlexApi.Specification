@@ -13,17 +13,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Directory:
-                        type: array
-                        items:
-                          $ref: ../../../components/schemas/library/LibrarySection.yaml
+            $ref: ../../../components/schemas/library/projections/LibrarySectionsFallbackResponse.yaml
           example:
             MediaContainer:
               size: 1

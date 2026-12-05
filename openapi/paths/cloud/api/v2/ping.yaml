@@ -2,7 +2,7 @@ get:
   operationId: ping
   summary: Ping the server
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Health / latency check. No authentication required.
   security: []
   servers:

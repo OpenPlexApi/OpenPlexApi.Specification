@@ -1,0 +1,10 @@
+# Keep Plex's literal wire routes. Do not generate a blanket lint baseline here.
+openapi/openapi.yaml:
+  no-path-trailing-slash:
+    - '#/paths/~1api~1users~1' # Legacy plex.tv user listing.
+    - '#/paths/~1library~1sections~1' # PMS library section fallback.
+  no-ambiguous-paths:
+    # PUT on plex.tv v2; the switch operation is POST on plex.tv v1.
+    - '#/paths/~1home~1users~1restricted~1{userId}'
+    # GET augmentation lookup; artwork upload is POST with an integer metadata ID.
+    - '#/paths/~1library~1metadata~1augmentations~1{augmentationId}'

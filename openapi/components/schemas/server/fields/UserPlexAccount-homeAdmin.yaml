@@ -1,0 +1,3 @@
+description: If the account is the Plex Home admin
+type: boolean
+default: false

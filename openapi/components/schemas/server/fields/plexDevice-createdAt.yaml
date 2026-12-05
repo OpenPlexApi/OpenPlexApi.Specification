@@ -1,0 +1,3 @@
+allOf:
+  - $ref: ../../common/PlexDateTimeISO.yaml
+  - description: The time the device was created/registered

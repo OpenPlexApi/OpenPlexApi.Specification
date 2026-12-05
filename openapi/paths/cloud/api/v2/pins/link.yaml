@@ -2,7 +2,7 @@ put:
   operationId: linkOAuthPin
   summary: Link OAuth PIN
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Link a PIN to an account (OAuth completion).
   servers:
     - url: https://plex.tv/api/v2
@@ -13,23 +13,13 @@ put:
           authToken: example
           pin: example
         schema:
-          type: object
-          properties:
-            authToken:
-              type: string
-            pin:
-              type: string
+          $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
       application/x-www-form-urlencoded:
         example:
           authToken: example
           pin: example
         schema:
-          type: object
-          properties:
-            authToken:
-              type: string
-            pin:
-              type: string
+          $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
   responses:
     '200':
       description: OK

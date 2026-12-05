@@ -1,0 +1,9 @@
+description: Playback decision for an individual stream within a part.
+type: string
+enum:
+  - copy
+  - transcode
+  - burn
+  - unavailable
+  - ignore
+  - none

@@ -2,9 +2,4 @@ description: OK
 content:
   application/json:
     schema:
-      properties:
-        MediaContainer:
-          allOf:
-            - $ref: ../schemas/containers/MediaContainer.yaml
-            - $ref: ../schemas/metadata/Marker.yaml
-      type: object
+      $ref: ../schemas/metadata/MarkerResponse.yaml

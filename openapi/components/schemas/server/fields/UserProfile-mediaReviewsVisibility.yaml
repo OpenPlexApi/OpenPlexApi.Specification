@@ -1,0 +1,8 @@
+allOf:
+  - type: integer
+    format: int32
+    enum: [0, 1, 2, 3]
+    default: 0
+    example: 1
+    x-speakeasy-enums: [NO_ONE, CRITICS_ONLY, PLEX_USERS_ONLY, PLEX_USERS_AND_CRITICS]
+  - description: Whether or not the account has media reviews visibility enabled

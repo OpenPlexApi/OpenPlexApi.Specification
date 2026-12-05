@@ -1,0 +1,5 @@
+type: string
+enum: [online, offline]
+example: online
+x-speakeasy-enums: [ONLINE, OFFLINE]
+x-speakeasy-unknown-values: allow

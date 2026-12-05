@@ -1,0 +1,4 @@
+description: Number of reference frames.
+type: integer
+format: int32
+example: 1

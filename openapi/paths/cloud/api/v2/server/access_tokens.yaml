@@ -2,7 +2,7 @@ get:
   operationId: getServerAccessTokens
   summary: Get Server Access Tokens
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: List access tokens for the server.
   servers:
     - url: https://plex.tv/api/v2

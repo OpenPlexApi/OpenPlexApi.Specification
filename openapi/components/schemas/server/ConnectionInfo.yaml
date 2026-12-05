@@ -12,12 +12,12 @@ example:
   name: string value
 properties:
   accessToken:
-    type: string
+    $ref: ./fields/connection-info-access-token.yaml
   clientIdentifier:
-    type: string
+    $ref: ./fields/connection-info-client-identifier.yaml
   Connection:
     type: array
     items:
       $ref: ./Connection.yaml
   name:
-    type: string
+    $ref: ./fields/connection-info-name.yaml

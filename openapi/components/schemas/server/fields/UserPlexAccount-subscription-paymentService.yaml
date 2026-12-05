@@ -1,0 +1,2 @@
+description: Payment service used for your Plex Pass subscription
+type: [string, 'null']

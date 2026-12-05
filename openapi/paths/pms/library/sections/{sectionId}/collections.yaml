@@ -17,12 +17,7 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
     - $ref: ../../../../../components/parameters/query/mediaQuery.yaml
-    - name: sectionId
-      description: Section identifier
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
   responses:
     '200':
       description: OK

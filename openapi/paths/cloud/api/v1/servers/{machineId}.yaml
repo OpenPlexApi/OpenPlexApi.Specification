@@ -2,7 +2,7 @@ get:
   operationId: getServerDetails
   summary: Get Server Details
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Get server details for sharing.
   servers:
     - url: https://plex.tv/api

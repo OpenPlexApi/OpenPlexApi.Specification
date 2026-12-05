@@ -1,10 +1,23 @@
 type: object
 example:
   MediaContainer:
+    identifier: com.plexapp.plugins.library
+    offset: 0
     size: 1
+    totalSize: 1
     Channel:
-      - id: 1
-        title: Example Channel
+      - title: KQED HD
+        callSign: KQED-HD
+        channelVcn: '9.1'
+        drm: false
+        favorite: true
+        hd: true
+        identifier: tv.plex.providers.epg
+        key: /tv.plex.providers.epg/channels/9.1
+        language: en
+        signalQuality: 100
+        signalStrength: 88
+        thumb: https://example.com/channel/kqed-hd.png
 properties:
   MediaContainer:
     allOf:

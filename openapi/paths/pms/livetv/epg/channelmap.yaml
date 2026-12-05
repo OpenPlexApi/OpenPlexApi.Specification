@@ -43,28 +43,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      ChannelMapping:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            channelKey:
-                              type: string
-                            deviceIdentifier:
-                              description: The channel description on the device
-                              type: string
-                            favorite:
-                              type: boolean
-                            lineupIdentifier:
-                              description: The channel identifier in the lineup
-                              type: string
+            $ref: ../../../../components/schemas/tv/EPGChannelMapResponse.yaml
           example:
             MediaContainer:
               identifier: example

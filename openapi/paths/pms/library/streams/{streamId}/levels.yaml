@@ -33,20 +33,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Level:
-                        type: array
-                        items:
-                          $ref: ../../../../../components/schemas/common/Level.yaml
-                      totalSamples:
-                        description: The total number of samples (as a string)
-                        type: string
+            $ref: ../../../../../components/schemas/library/projections/StreamLevelsResponse.yaml
           example:
             MediaContainer:
               identifier: example

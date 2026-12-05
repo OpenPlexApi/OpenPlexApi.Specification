@@ -16,18 +16,8 @@ delete:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: generatorId
-      description: The generator item ID to delete.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../components/parameters/path/playlistId.yaml
+    - $ref: ../../../../../components/parameters/path/playlistGeneratorId.yaml
   responses:
     '200':
       description: Successfully deleted delete a generator
@@ -67,175 +57,43 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: generatorId
-      description: The generator item ID to delete.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../components/parameters/path/playlistId.yaml
+    - $ref: ../../../../../components/parameters/path/playlistGeneratorId.yaml
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Item:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            title:
-                              type: string
-                            type:
-                              description: The type of this generator
-                              type: integer
-                              enum:
-                                - -1
-                                - 42
-                            composite:
-                              description: The composite thumbnail image path
-                              type: string
-                            Device:
-                              type: object
-                              properties:
-                                profile:
-                                  type: string
-                            id:
-                              type: integer
-                            Location:
-                              type: object
-                              properties:
-                                librarySectionID:
-                                  type: integer
-                                uri:
-                                  type: string
-                            MediaSettings:
-                              type: object
-                              properties:
-                                advancedSubtitles:
-                                  type: string
-                                  enum:
-                                    - auto
-                                    - burn
-                                    - none
-                                    - sidecar
-                                    - embedded
-                                    - segmented
-                                audioBoost:
-                                  type: integer
-                                audioChannelCount:
-                                  type: integer
-                                autoAdjustQuality:
-                                  type: boolean
-                                autoAdjustSubtitle:
-                                  type: boolean
-                                directPlay:
-                                  type: boolean
-                                directStream:
-                                  type: boolean
-                                directStreamAudio:
-                                  type: boolean
-                                disableResolutionRotation:
-                                  type: boolean
-                                maxVideoBitrate:
-                                  type: integer
-                                musicBitrate:
-                                  type: integer
-                                peakBitrate:
-                                  type: integer
-                                photoQuality:
-                                  type: integer
-                                  minimum: 0
-                                  maximum: 100
-                                photoResolution:
-                                  type: string
-                                secondsPerSegment:
-                                  type: integer
-                                subtitles:
-                                  type: string
-                                  enum:
-                                    - auto
-                                    - burn
-                                    - none
-                                    - sidecar
-                                    - embedded
-                                    - segmented
-                                subtitleSize:
-                                  type: integer
-                                videoBitrate:
-                                  type: integer
-                                videoQuality:
-                                  type: integer
-                                  minimum: 0
-                                  maximum: 100
-                                videoResolution:
-                                  type: string
-                            Policy:
-                              type: object
-                              properties:
-                                scope:
-                                  type: string
-                                  enum:
-                                    - all
-                                    - count
-                                unwatched:
-                                  description: True if only unwatched items are optimized
-                                  type: boolean
-                                value:
-                                  description: If the scope is count, the number of items to optimize
-                                  type: integer
-                            Status:
-                              type: object
-                              properties:
-                                itemsCompleteCount:
-                                  type: integer
-                                itemsCount:
-                                  type: integer
-                                itemsSuccessfulCount:
-                                  type: integer
-                                state:
-                                  type: string
-                                  enum:
-                                    - pending
-                                    - complete
-                                    - failed
-                                totalSize:
-                                  type: integer
-                            target:
-                              type: string
-                            targetTagID:
-                              description: The tag of this generator's settings
-                              type: integer
+            $ref: ../../../../../components/schemas/playlist/PlaylistGeneratorResponse.yaml
           example:
             MediaContainer:
-              identifier: example
-              offset: 1
+              identifier: com.plexapp.plugins.library
+              offset: 0
               size: 1
               totalSize: 1
               Item:
-                - title: example
-                  type: 1
-                  composite: example
-                  Device: {}
-                  id: 1
-                  Location: {}
-                  MediaSettings: {}
-                  Policy: {}
-                  Status: {}
-                  target: example
+                - title: Jack-Jack Attack
+                  type: 42
+                  composite: /library/metadata/146/composite/1700000000
+                  Device:
+                    profile: Universal
+                  id: 12345
+                  Location:
+                    librarySectionID: 1
+                    uri: library://a1b2c3d4-1111-2222-3333-abcdefabcdef/item/%2Flibrary%2Fmetadata%2F146
+                  MediaSettings:
+                    audioBoost: 100
+                    subtitleSize: 100
+                  Policy:
+                    scope: all
+                    unwatched: false
+                    value: 0
+                  Status:
+                    state: complete
+                    itemsCompleteCount: 1
+                    itemsCount: 1
+                  target: ''
                   targetTagID: 1
     '400':
       description: Bad Request - Invalid parameters or malformed request
@@ -267,18 +125,8 @@ put:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: generatorId
-      description: The generator item ID to modify.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../components/parameters/path/playlistId.yaml
+    - $ref: ../../../../../components/parameters/path/playlistGeneratorId.yaml
     - name: Item
       description: |-
         Note: OpenAPI cannot properly render this query parameter example ([See GHI](https://github.com/OAI/OpenAPI-Specification/issues/1706)).  It should be rendered as:

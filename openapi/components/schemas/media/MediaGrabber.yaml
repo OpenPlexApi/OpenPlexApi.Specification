@@ -5,8 +5,8 @@ example:
   protocol: string value
 properties:
   title:
-    type: string
+    $ref: ./fields/media-grabber-title.yaml
   identifier:
-    type: string
+    $ref: ./fields/media-grabber-identifier.yaml
   protocol:
-    type: string
+    $ref: ./fields/media-grabber-protocol.yaml

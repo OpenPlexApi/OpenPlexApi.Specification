@@ -6,8 +6,8 @@ example:
   type: string value
 properties:
   title:
-    type: string
+    $ref: ./fields/status-notification-title.yaml
   description:
-    type: string
+    $ref: ./fields/status-notification-description.yaml
   type:
-    type: string
+    $ref: ./fields/status-notification-type.yaml

@@ -2,7 +2,7 @@ post:
   operationId: addToWatchlist
   summary: Add to Watchlist
   tags:
-    - Provider
+    - Discover - Provider
   description: Add an item to the user's Plex Discover watchlist.
   servers:
     - url: https://discover.provider.plex.tv

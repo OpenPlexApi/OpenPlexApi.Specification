@@ -1,0 +1,12 @@
+description: A page of library items with section and list-view information.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./LibraryMetadataContext.yaml
+      - type: object
+        properties:
+          Meta:
+            $ref: ./fields/result-meta.yaml
+          viewGroup:
+            $ref: ./fields/view-group.yaml

@@ -1,0 +1,13 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          allowSync:
+            $ref: ../../server/AllowSync.yaml
+          Directory:
+            $ref: ../fields/section-directory.yaml
+          title1:
+            $ref: ../fields/sections-title1.yaml

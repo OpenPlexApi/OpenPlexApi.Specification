@@ -27,18 +27,14 @@ get:
       schema:
         type: string
       example: '3706'
-    - name: includeMeta
-      description: Include the Meta object in the response.
-      in: query
-      schema:
-        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - $ref: ../../../../../components/parameters/query/includeMeta.yaml
   responses:
     '200':
       description: Direct child folders and media items.
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+            $ref: ../../../../../components/schemas/containers/LibraryBrowseResponse.yaml
           example:
             MediaContainer:
               offset: 0

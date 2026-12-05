@@ -1,0 +1,2 @@
+type: string
+description: Field to group results by (similar to SQL GROUP BY)

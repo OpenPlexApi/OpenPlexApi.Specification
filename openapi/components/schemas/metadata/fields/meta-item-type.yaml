@@ -1,0 +1,2 @@
+description: The type of the video item, such as `movie`, `episode`, or `clip`.
+type: string

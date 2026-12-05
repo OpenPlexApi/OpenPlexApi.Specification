@@ -50,16 +50,11 @@ post:
         title: My favorite spot
   responses:
     '200':
-      description: OK
+      description: Marker data in a MediaContainer response.
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - $ref: ../../../../../components/schemas/metadata/Marker.yaml
+            $ref: ../../../../../components/schemas/metadata/MarkerResponse.yaml
           example:
             MediaContainer:
               identifier: example

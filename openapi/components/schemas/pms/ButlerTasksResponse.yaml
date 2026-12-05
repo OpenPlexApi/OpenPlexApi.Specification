@@ -1,0 +1,9 @@
+type: object
+properties:
+  ButlerTasks:
+    type: object
+    properties:
+      ButlerTask:
+        type: array
+        items:
+          $ref: ../server/ButlerTask.yaml

@@ -1,0 +1,5 @@
+name: includeCollections
+description: Include collection results in search hubs
+in: query
+schema:
+  type: boolean

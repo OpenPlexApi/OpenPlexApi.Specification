@@ -1,0 +1,2 @@
+description: When present, the studio or label which produced an item (e.g. movie studio for movies, record label for albums).
+type: string

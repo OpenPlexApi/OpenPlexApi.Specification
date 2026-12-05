@@ -1,7 +1,7 @@
 {
   "scripts": {
     "lint": "redocly lint",
-    "bundle": "redocly bundle --component-renaming-conflicts-severity=error"
+    "bundle": "redocly bundle plex --component-renaming-conflicts-severity=error && redocly bundle plex --component-renaming-conflicts-severity=error --dereferenced --output dist/plex-open-api.dereferenced.yaml"
   },
   "devDependencies": {
     "@redocly/cli": "^2.87.0"

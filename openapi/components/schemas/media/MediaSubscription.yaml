@@ -356,52 +356,38 @@ example:
   Video: {}
 properties:
   title:
-    type: string
+    $ref: ./fields/media-subscription-title.yaml
   type:
-    description: The metadata type of the root item of the subscription
-    type: integer
+    $ref: ./fields/media-subscription-type.yaml
   airingsType:
-    type: string
-    enum:
-      - New Airings Only
-      - New and Repeat Airings
+    $ref: ./fields/media-subscription-airings-type.yaml
   createdAt:
-    type: integer
+    $ref: ./fields/media-subscription-created-at.yaml
   Directory:
-    description: Media Matching Hints
-    type: object
-    additionalProperties: true
+    $ref: ./fields/media-subscription-directory.yaml
   durationTotal:
-    description: Only included if `includeStorage` is specified
-    type: integer
+    $ref: ./fields/media-subscription-duration-total.yaml
   key:
-    type: string
+    $ref: ./fields/media-subscription-key.yaml
   librarySectionTitle:
-    type: string
+    $ref: ./fields/media-subscription-library-section-title.yaml
   locationPath:
-    type: string
+    $ref: ./fields/media-subscription-location-path.yaml
   MediaGrabOperation:
     type: array
     items:
       $ref: ./MediaGrabOperation.yaml
   Playlist:
-    description: Media Matching Hints
-    type: object
-    additionalProperties: true
+    $ref: ./fields/media-subscription-playlist.yaml
   Setting:
     type: array
     items:
       $ref: ../server/Setting.yaml
   storageTotal:
-    description: Only included if `includeStorage` is specified
-    type: integer
+    $ref: ./fields/media-subscription-storage-total.yaml
   targetLibrarySectionID:
-    description: The library section id for where the item is to be recorded
-    type: integer
+    $ref: ./fields/media-subscription-target-library-section-id.yaml
   targetSectionLocationID:
-    description: The library section location id for where the item is to be recorded
-    type: integer
+    $ref: ./fields/media-subscription-target-section-location-id.yaml
   Video:
-    description: Media Matching Hints
-    type: object
-    additionalProperties: true
+    $ref: ./fields/media-subscription-video.yaml

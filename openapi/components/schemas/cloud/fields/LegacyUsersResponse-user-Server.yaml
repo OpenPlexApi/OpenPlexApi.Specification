@@ -1,0 +1,4 @@
+description: List of servers owned by the user.
+type: array
+items:
+  $ref: ./LegacyUsersResponse-user-Server-item.yaml

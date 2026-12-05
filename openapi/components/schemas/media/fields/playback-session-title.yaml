@@ -1,0 +1,3 @@
+description: Title of the media being played.
+type: string
+example: The Matrix

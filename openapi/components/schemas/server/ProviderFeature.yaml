@@ -6,32 +6,8 @@ example:
   key: search
 properties:
   title:
-    description: Human-readable feature title.
-    type: string
-    example: Search
+    $ref: fields/server-providerFeature-title.yaml
   type:
-    description: Feature type.
-    type: string
-    example: content
+    $ref: fields/server-providerFeature-type.yaml
   key:
-    description: Feature key identifier.
-    type: string
-    enum:
-      - search
-      - metadata
-      - content
-      - match
-      - manage
-      - timeline
-      - rate
-      - playqueue
-      - playlist
-      - subscribe
-      - promoted
-      - continuewatching
-      - collection
-      - actions
-      - imagetranscoder
-      - queryParser
-      - grid
-    example: search
+    $ref: fields/server-providerFeature-key.yaml

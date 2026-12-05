@@ -15,5 +15,4 @@ properties:
             items:
               $ref: ../server/Lineup.yaml
           uuid:
-            description: The UUID of this set lineups
-            type: string
+            $ref: ../tv/fields/lineup-uuid.yaml

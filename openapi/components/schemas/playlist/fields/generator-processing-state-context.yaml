@@ -1,0 +1,3 @@
+description: The error which could have occurred (or `good`).
+type: string
+enum: [good, sourceFileUnavailable, sourceFileMetadataError, clientProfileError, ioError, transcoderError, unknownError, mediaAnalysisError, downloadFailed, accessDenied, cannotTranscode, codecInstallError]

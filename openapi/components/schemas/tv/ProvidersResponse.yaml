@@ -1,0 +1,11 @@
+allOf:
+  - type: object
+    properties:
+      MediaContainer:
+        type: object
+        properties:
+          Provider:
+            type: array
+            items:
+              $ref: ../server/Provider.yaml
+  - $ref: ../server/ProviderFeature.yaml

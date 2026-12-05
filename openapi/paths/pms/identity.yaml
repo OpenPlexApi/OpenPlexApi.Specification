@@ -12,22 +12,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                type: object
-                properties:
-                  claimed:
-                    description: Indicates whether this server has been claimed by a user
-                    type: boolean
-                  machineIdentifier:
-                    description: A unique identifier of the computer
-                    type: string
-                  size:
-                    type: integer
-                  version:
-                    description: The full version string of the PMS
-                    type: string
+            $ref: ../../components/schemas/pms/IdentityResponse.yaml
           example:
             MediaContainer:
               claimed: true

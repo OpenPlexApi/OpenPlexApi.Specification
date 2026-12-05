@@ -1,0 +1,3 @@
+description: Request strong authentication
+type: boolean
+default: false

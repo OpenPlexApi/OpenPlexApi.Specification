@@ -2,7 +2,7 @@ get:
   operationId: getAccountXML
   summary: Get Account (XML)
   tags:
-    - Users
+    - Plex.tv - Users
   description: Get the logged-in user's account details in XML format (legacy v1 endpoint).
   servers:
     - url: https://plex.tv

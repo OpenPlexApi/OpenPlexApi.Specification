@@ -9,20 +9,14 @@ example:
 additionalProperties: true
 properties:
   title:
-    type: string
+    $ref: ./fields/marker-title.yaml
   type:
-    type: string
-    enum:
-      - intro
-      - commercial
-      - bookmark
-      - resume
-      - credit
+    $ref: ./fields/marker-type.yaml
   color:
-    type: string
+    $ref: ./fields/marker-color.yaml
   endTimeOffset:
-    type: integer
+    $ref: ./fields/marker-endTimeOffset.yaml
   id:
-    type: integer
+    $ref: ./fields/marker-id.yaml
   startTimeOffset:
-    type: integer
+    $ref: ./fields/marker-startTimeOffset.yaml

@@ -1,0 +1,6 @@
+name: sectionId
+description: The section where this collection will be created.
+in: query
+required: true
+schema:
+  type: string

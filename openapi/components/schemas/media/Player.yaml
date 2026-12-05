@@ -18,47 +18,32 @@ example:
   version: string value
 properties:
   title:
-    description: The title of the client
-    type: string
+    $ref: ./fields/player-title.yaml
   address:
-    description: The remote address
-    type: string
+    $ref: ./fields/player-address.yaml
   local:
-    description: Indicating if the client is playing from the local LAN
-    type: boolean
+    $ref: ./fields/player-local.yaml
   machineIdentifier:
-    description: The identifier of the client
-    type: string
+    $ref: ./fields/player-machine-identifier.yaml
   model:
-    description: The model of the client
-    type: string
+    $ref: ./fields/player-model.yaml
   platform:
-    description: The platform of the client
-    type: string
+    $ref: ./fields/player-platform.yaml
   platformVersion:
-    description: The platformVersion of the client
-    type: string
+    $ref: ./fields/player-platform-version.yaml
   product:
-    description: The product name of the client
-    type: string
+    $ref: ./fields/player-product.yaml
   relayed:
-    description: Indicating if the client is playing over a relay connection
-    type: boolean
+    $ref: ./fields/player-relayed.yaml
   remotePublicAddress:
-    description: The client's public address
-    type: string
+    $ref: ./fields/player-remote-public-address.yaml
   secure:
-    description: Indicating if the client is playing over HTTPS
-    type: boolean
+    $ref: ./fields/player-secure.yaml
   state:
-    description: The client's last reported state
-    type: string
+    $ref: ./fields/player-state.yaml
   userID:
-    description: The id of the user
-    type: integer
+    $ref: ./fields/player-user-id.yaml
   vendor:
-    description: The vendor of the client
-    type: string
+    $ref: ./fields/player-vendor.yaml
   version:
-    description: The version of the client
-    type: string
+    $ref: ./fields/player-version.yaml

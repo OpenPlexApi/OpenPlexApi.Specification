@@ -1,0 +1,5 @@
+description: Your current mailing list status
+type: string
+enum: [active, unsubscribed, removed]
+example: active
+x-speakeasy-enums: [ACTIVE, UNSUBSCRIBED, REMOVED]

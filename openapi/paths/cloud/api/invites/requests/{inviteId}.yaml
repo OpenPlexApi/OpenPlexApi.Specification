@@ -2,7 +2,7 @@ put:
   operationId: acceptInvite
   summary: Accept an Invite
   tags:
-    - Users
+    - Plex.tv - Users
   description: Accept a pending Plex friend, home, or server invitation.
   servers:
     - url: https://plex.tv
@@ -48,8 +48,7 @@ put:
       content:
         application/xml:
           schema:
-            type: object
-            additionalProperties: true
+            $ref: ../../../../../components/schemas/cloud/LegacyInvitationResponse.yaml
     '400':
       $ref: ../../../../../components/responses/400.yaml
       description: Bad Request - Invalid invitation or parameters

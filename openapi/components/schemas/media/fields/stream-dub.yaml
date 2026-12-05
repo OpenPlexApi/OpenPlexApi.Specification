@@ -1,0 +1,3 @@
+description: Indicates if the stream is a dub.
+type: boolean
+example: true

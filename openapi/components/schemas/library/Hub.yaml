@@ -337,61 +337,49 @@ additionalProperties: true
 properties:
   title:
     description: A title for this grouping of content
-    type: string
+    $ref: ./fields/hub-title.yaml
   type:
     description: The type of the items contained in this hub, or possibly `mixed` if there are multiple types
-    type: string
-    example: track
+    $ref: ./fields/hub-type.yaml
   context:
-    type: string
-    example: hub.home.onDeck
+    $ref: ./fields/hub-context.yaml
   hubIdentifier:
     description: A unique identifier for the hub
-    type: string
-    example: home.onDeck
+    $ref: ./fields/hub-identifier.yaml
   hubKey:
     description: A key at which the exact content currently displayed can be fetched again. This is particularly important when a hub is marked as random and requesting the `key` may get different results. It's otherwise optional.
-    type: string
+    $ref: ./fields/hub-key.yaml
   key:
     description: The key at which all of the content for this hub can be retrieved
-    type: string
-    example: /hubs/sections/home/onDeck
+    $ref: ./fields/hub-content-key.yaml
   Metadata:
-    type: array
-    items:
-      $ref: ../metadata/Metadata.yaml
+    $ref: ../metadata/fields/metadata-items.yaml
   more:
     description: '"A boolean indicating that the hub contains more than what''s included in the current response."'
-    type: boolean
+    $ref: ./fields/hub-more.yaml
   promoted:
     description: Indicating if the hub should be promoted to the user's homescreen
-    type: boolean
+    $ref: ./fields/hub-promoted.yaml
   random:
     description: Indicating that the contents of the hub may change on each request
-    type: boolean
+    $ref: ./fields/hub-random.yaml
   reason:
     description: Reason for hub inclusion (e.g. "because you watched").
-    type: string
-    example: becauseYouWatched
+    $ref: ./fields/hub-reason.yaml
   reasonID:
     description: ID of the item that triggered the reason.
-    type: integer
-    example: 12345
+    $ref: ./fields/hub-reason-id.yaml
   reasonTitle:
     description: Human-readable reason title.
-    type: string
-    example: Because You Watched The Matrix
+    $ref: ./fields/hub-reason-title.yaml
   size:
-    type: integer
-    example: 1
+    $ref: ./fields/hub-size.yaml
   style:
     description: A suggestion on how this hub's contents might be displayed by a client. Some examples include `hero`, `list`, `spotlight`, and `upsell`
-    type: string
+    $ref: ./fields/hub-style.yaml
   subtype:
     description: The subtype of the items contained in this hub, or possibly `mixed` if there are multiple types
-    type: string
-    example: podcast
+    $ref: ./fields/hub-subtype.yaml
   totalSize:
-    type: integer
-    example: 8
+    $ref: ./fields/hub-total-size.yaml
 x-speakeasy-unknown-fields: true

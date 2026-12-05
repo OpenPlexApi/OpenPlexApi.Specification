@@ -16,12 +16,7 @@ delete:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../components/parameters/path/playlistId.yaml
   responses:
     '200':
       description: Successfully deleted clearing a playlist
@@ -61,12 +56,7 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../components/parameters/path/playlistId.yaml
     - name: type
       description: The metadata types of the item to return.  Values past the first are only used in fetching items from the background processing playlist.
       in: query

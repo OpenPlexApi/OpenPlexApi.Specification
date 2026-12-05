@@ -2,7 +2,7 @@ get:
   operationId: getOAuthPin
   summary: Get OAuth PIN Status
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Poll the PIN status. Returns authToken when the user has linked the device.
   security:
     - clientIdentifier: []
@@ -32,40 +32,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              authToken:
-                type:
-                  - string
-                  - 'null'
-              clientIdentifier:
-                type: string
-              code:
-                type: string
-              createdAt:
-                type: string
-              expiresAt:
-                type: string
-              expiresIn:
-                type: integer
-              id:
-                type: integer
-              newRegistration:
-                type: boolean
-              pmsIdentifier:
-                type:
-                  - string
-                  - 'null'
-              pmsVersion:
-                type:
-                  - string
-                  - 'null'
-              product:
-                type: string
-              qr:
-                type: string
-              trusted:
-                type: boolean
+            $ref: ../../../../../components/schemas/cloud/OAuthPinStatusResponse.yaml
           example:
             clientIdentifier: example
             code: example

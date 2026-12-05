@@ -2,7 +2,7 @@ delete:
   operationId: removeShare
   summary: Remove Share
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Remove a share / friend.
   servers:
     - url: https://plex.tv/api/v2
@@ -49,7 +49,7 @@ put:
   operationId: updateShare
   summary: Update Share
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Update friend filters (allowSync, filterMovies, etc.).
   servers:
     - url: https://plex.tv/api/v2

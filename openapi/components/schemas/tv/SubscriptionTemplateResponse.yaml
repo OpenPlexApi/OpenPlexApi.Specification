@@ -1,0 +1,35 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          SubscriptionTemplate:
+            type: array
+            items:
+              type: object
+              properties:
+                MediaSubscription:
+                  type: array
+                  items:
+                    allOf:
+                      - $ref: ../media/MediaSubscription.yaml
+                      - type: object
+                        properties:
+                          title:
+                            $ref: ./fields/subscription-template-title.yaml
+                          type:
+                            $ref: ./fields/subscription-template-type.yaml
+                          airingsType:
+                            $ref: ./fields/subscription-template-airings-type.yaml
+                          librarySectionTitle:
+                            $ref: ./fields/subscription-template-library-title.yaml
+                          locationPath:
+                            $ref: ./fields/subscription-template-location-path.yaml
+                          parameters:
+                            $ref: ./fields/subscription-template-parameters.yaml
+                          selected:
+                            $ref: ./fields/subscription-template-selected.yaml
+                          targetLibrarySectionID:
+                            $ref: ./fields/subscription-template-library-section-id.yaml

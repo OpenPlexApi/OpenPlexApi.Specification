@@ -1,0 +1,15 @@
+type: object
+description: Additional information describing the result, when supplied by the provider. Distinct from the Metadata array of library items.
+properties:
+  Type:
+    type: array
+    items:
+      type: object
+      description: A type represented in this result.
+      properties:
+        type:
+          $ref: ./result-type-name.yaml
+        title:
+          $ref: ./result-type-title.yaml
+        key:
+          $ref: ./result-type-key.yaml

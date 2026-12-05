@@ -1,0 +1,4 @@
+description: The duration of the media item, in milliseconds
+type: integer
+format: int32
+example: 150192

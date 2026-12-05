@@ -1,0 +1,3 @@
+description: Whether offline transcoding is enabled.
+type: integer
+format: int32

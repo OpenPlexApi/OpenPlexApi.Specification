@@ -1,0 +1,3 @@
+type: string
+example: User could not be authenticated
+x-speakeasy-error-message: true

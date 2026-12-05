@@ -2,7 +2,7 @@ post:
   operationId: shareServer
   summary: Share Server
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Share a server with a friend or managed user.
   servers:
     - url: https://plex.tv/api/v2

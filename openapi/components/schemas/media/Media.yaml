@@ -116,85 +116,44 @@ example:
 additionalProperties: true
 properties:
   aspectRatio:
-    type: number
-    format: float
-    example: 2.35
+    $ref: ./fields/media-aspectRatio.yaml
   audioChannels:
-    type: integer
-    format: int32
-    example: 2
+    $ref: ./fields/media-audioChannels.yaml
   audioCodec:
-    type: string
-    example: aac
+    $ref: ./fields/media-audioCodec.yaml
   audioProfile:
-    type: string
-    example: lc
+    $ref: ./fields/media-audioProfile.yaml
   bitrate:
-    type: integer
-    format: int32
-    example: 5612
+    $ref: ./fields/media-bitrate.yaml
   container:
-    type: string
-    example: mov
+    $ref: ./fields/media-container.yaml
   duration:
-    type: integer
-    format: int32
-    example: 150192
+    $ref: ./fields/media-duration.yaml
   has64bitOffsets:
-    type: boolean
-    example: false
+    $ref: ./fields/media-has64bitOffsets.yaml
   hasVoiceActivity:
-    description: |-
-      Voice activity detection availability flag returned by PMS.
-      PMS may return this as a boolean or as string values (`"0"` or `"1"`).
-    example: '0'
-    oneOf:
-      - type: boolean
-      - type: string
-        enum:
-          - '0'
-          - '1'
+    $ref: ./fields/media-hasVoiceActivity.yaml
   height:
-    type: integer
-    format: int32
-    example: 544
+    $ref: ./fields/media-height.yaml
   id:
-    type: integer
-    format: int64
-    example: 1
+    $ref: ./fields/media-id.yaml
   optimizedForStreaming:
-    type: integer
-    format: int32
-    enum:
-      - 0
-      - 1
+    $ref: ./fields/media-optimizedForStreaming.yaml
   Part:
-    type: array
-    items:
-      $ref: ./Part.yaml
+    $ref: ./fields/media-Part.yaml
   selected:
-    description: Whether this media version is selected for playback.
-    type: boolean
-    example: true
+    $ref: ./fields/media-selected.yaml
   uuid:
-    description: Unique identifier for this media instance.
-    type: string
-    example: 5d776d057ae4e7001f65e7d0
+    $ref: ./fields/media-uuid.yaml
   videoCodec:
-    type: string
-    example: h264
+    $ref: ./fields/media-videoCodec.yaml
   videoFrameRate:
-    type: string
-    example: 24p
+    $ref: ./fields/media-videoFrameRate.yaml
   videoProfile:
-    type: string
-    example: main
+    $ref: ./fields/media-videoProfile.yaml
   videoResolution:
-    type: string
-    example: '720'
+    $ref: ./fields/media-videoResolution.yaml
   width:
-    type: integer
-    format: int32
-    example: 1280
+    $ref: ./fields/media-width.yaml
 required:
   - id

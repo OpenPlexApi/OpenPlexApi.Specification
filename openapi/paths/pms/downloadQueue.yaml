@@ -13,17 +13,7 @@ post:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      DownloadQueue:
-                        type: array
-                        items:
-                          $ref: ../../components/schemas/media/DownloadQueue.yaml
+            $ref: ../../components/schemas/downloadqueue/DownloadQueuesResponse.yaml
           example:
             MediaContainer:
               identifier: example

@@ -96,82 +96,45 @@ example:
 additionalProperties: true
 properties:
   accessible:
-    description: Indicates if the part is accessible.
-    type: boolean
-    example: true
+    $ref: ./fields/part-accessible.yaml
   audioProfile:
-    type: string
-    example: lc
+    $ref: ./fields/part-audioProfile.yaml
   container:
-    description: The container of the media file, such as `mp4` or `mkv`
-    type: string
-    example: mov
+    $ref: ./fields/part-container.yaml
   deepAnalysisVersion:
-    description: Deep analysis version for this part.
-    type: integer
-    example: 2
+    $ref: ./fields/part-deepAnalysisVersion.yaml
   duration:
-    description: The duration of the media item, in milliseconds
-    type: integer
-    format: int32
-    example: 150192
+    $ref: ./fields/part-duration.yaml
   exists:
-    description: Indicates if the part exists.
-    type: boolean
-    example: true
+    $ref: ./fields/part-exists.yaml
   file:
-    description: The local file path at which the part is stored on the server
-    type: string
-    example: /home/schuyler/Videos/Trailers/Cloud Atlas (2012).mov
+    $ref: ./fields/part-file.yaml
   has64bitOffsets:
-    type: boolean
-    example: false
+    $ref: ./fields/part-has64bitOffsets.yaml
   id:
-    type: integer
-    format: int64
-    example: 1
+    $ref: ./fields/part-id.yaml
   indexes:
-    type: string
-    example: sd
+    $ref: ./fields/part-indexes.yaml
   key:
-    description: The key from which the media can be streamed
-    type: string
-    example: /library/parts/1/1531779263/file.mov
+    $ref: ./fields/part-key.yaml
   optimizedForStreaming:
-    type: boolean
-    example: false
+    $ref: ./fields/part-optimizedForStreaming.yaml
   packetLength:
-    description: RTP packet length for streaming.
-    type: integer
-    example: 188
+    $ref: ./fields/part-packetLength.yaml
   protocol:
-    description: Streaming protocol (e.g. dash, hls, direct).
-    type: string
-    example: dash
+    $ref: ./fields/part-protocol.yaml
   requiredBandwidths:
-    description: Comma-separated list of bandwidth requirements.
-    type: string
-    example: 10000,15000,20000
+    $ref: ./fields/part-requiredBandwidths.yaml
   size:
-    description: The size of the media, in bytes
-    type: integer
-    format: int64
-    example: 105355654
+    $ref: ./fields/part-size.yaml
   Stream:
-    type: array
-    items:
-      $ref: ./Stream.yaml
+    $ref: ./fields/part-Stream.yaml
   syncItemId:
-    description: Mobile sync item association ID.
-    type: integer
-    example: 12345
+    $ref: ./fields/part-syncItemId.yaml
   syncState:
-    description: Sync state (e.g. pending, downloaded, processing).
-    type: string
-    example: pending
+    $ref: ./fields/part-syncState.yaml
   videoProfile:
-    type: string
-    example: main
+    $ref: ./fields/part-videoProfile.yaml
 required:
   - id
   - key

@@ -1,131 +1,83 @@
 title: PlexDevice
 type: object
 example:
-  accessToken: string value
-  clientIdentifier: string value
+  accessToken: synthetic-token
+  clientIdentifier: synthetic-client
   connections:
-    - address: string value
-      IPv6: true
+    - address: 192.0.2.10
+      IPv6: false
       local: true
-      port: 1
+      port: 32400
       protocol: http
-      relay: true
-      uri: string value
+      relay: false
+      uri: http://192.0.2.10:32400
+  createdAt: '2024-01-01T00:00:00Z'
   dnsRebindingProtection: true
   home: true
-  httpsRequired: true
-  name: string value
+  httpsRequired: false
+  lastSeenAt: '2024-01-02T00:00:00Z'
+  name: Living Room
   natLoopbackSupported: true
   owned: true
+  ownerId: null
   presence: true
-  product: string value
-  productVersion: string value
-  provides: string value
-  publicAddress: string value
+  product: Plex Media Server
+  productVersion: '1.40.0'
+  provides: server
+  publicAddress: 192.0.2.10
   publicAddressMatches: true
-  relay: true
+  relay: false
+  sourceTitle: null
   synced: true
 properties:
   accessToken:
-    type: string
+    $ref: ./fields/plexDevice-accessToken.yaml
   clientIdentifier:
-    type: string
+    $ref: ./fields/plexDevice-clientIdentifier.yaml
   connections:
-    type: array
-    items:
-      type: object
-      properties:
-        address:
-          description: The (ip) address or domain name used for the connection
-          type: string
-        IPv6:
-          description: If the connection is using IPv6
-          type: boolean
-        local:
-          description: If the connection is local address
-          type: boolean
-        port:
-          description: The port used for the connection
-          type: integer
-          format: int32
-        protocol:
-          description: The protocol used for the connection (http, https, etc)
-          type: string
-          enum:
-            - http
-            - https
-          example: http
-        relay:
-          description: If the connection is relayed through plex.direct
-          type: boolean
-        uri:
-          description: The full URI of the connection
-          type: string
-      required:
-        - protocol
-        - address
-        - port
-        - uri
-        - local
-        - relay
-        - IPv6
+    $ref: ./fields/plexDevice-connections.yaml
   createdAt:
-    allOf:
-      - $ref: ../common/PlexDateTimeISO.yaml
-      - description: The time the device was created/registered
+    $ref: ./fields/plexDevice-createdAt.yaml
   device:
-    type:
-      - 'null'
-      - string
+    $ref: ./fields/plexDevice-device.yaml
   dnsRebindingProtection:
-    type: boolean
+    $ref: ./fields/plexDevice-dnsRebindingProtection.yaml
   home:
-    type: boolean
+    $ref: ./fields/plexDevice-home.yaml
   httpsRequired:
-    type: boolean
+    $ref: ./fields/plexDevice-httpsRequired.yaml
   lastSeenAt:
-    allOf:
-      - $ref: ../common/PlexDateTimeISO.yaml
-      - description: The last time the device was seen
+    $ref: ./fields/plexDevice-lastSeenAt.yaml
   name:
-    type: string
+    $ref: ./fields/plexDevice-name.yaml
   natLoopbackSupported:
-    type: boolean
+    $ref: ./fields/plexDevice-natLoopbackSupported.yaml
   owned:
-    type: boolean
+    $ref: ./fields/plexDevice-owned.yaml
   ownerId:
-    description: ownerId is null when the device is owned by the token used to send the request
-    type:
-      - 'null'
-      - integer
+    $ref: ./fields/plexDevice-ownerId.yaml
   platform:
-    type:
-      - 'null'
-      - string
+    $ref: ./fields/plexDevice-platform.yaml
   platformVersion:
-    type:
-      - 'null'
-      - string
+    $ref: ./fields/plexDevice-platformVersion.yaml
   presence:
-    type: boolean
+    $ref: ./fields/plexDevice-presence.yaml
   product:
-    type: string
+    $ref: ./fields/plexDevice-product.yaml
   productVersion:
-    type: string
+    $ref: ./fields/plexDevice-productVersion.yaml
   provides:
-    type: string
+    $ref: ./fields/plexDevice-provides.yaml
   publicAddress:
-    type: string
+    $ref: ./fields/plexDevice-publicAddress.yaml
   publicAddressMatches:
-    type: boolean
+    $ref: ./fields/plexDevice-publicAddressMatches.yaml
   relay:
-    type: boolean
+    $ref: ./fields/plexDevice-relay.yaml
   sourceTitle:
-    type:
-      - 'null'
-      - string
+    $ref: ./fields/plexDevice-sourceTitle.yaml
   synced:
-    type: boolean
+    $ref: ./fields/plexDevice-synced.yaml
 required:
   - name
   - product

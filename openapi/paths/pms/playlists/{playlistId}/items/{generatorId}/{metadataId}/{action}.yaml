@@ -16,18 +16,8 @@ put:
     - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: generatorId
-      description: The generator item ID to act on
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../../../components/parameters/path/playlistId.yaml
+    - $ref: ../../../../../../../components/parameters/path/playlistGeneratorId.yaml
     - name: metadataId
       description: The metadata item ID to act on
       in: path

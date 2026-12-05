@@ -16,62 +16,15 @@ get:
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: generatorId
-      description: The generator item ID to delete.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../../components/parameters/path/playlistId.yaml
+    - $ref: ../../../../../../components/parameters/path/playlistGeneratorId.yaml
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Metadata:
-                        allOf:
-                          - $ref: ../../../../../../components/schemas/metadata/Metadata.yaml
-                          - type: object
-                            properties:
-                              processingState:
-                                description: The state of processing if this generator is part of an optimizer playlist
-                                type: string
-                                enum:
-                                  - processed
-                                  - completed
-                                  - tombstoned
-                                  - disabled
-                                  - error
-                                  - pending
-                              processingStateContext:
-                                description: The error which could have occurred (or `good`)
-                                type: string
-                                enum:
-                                  - good
-                                  - sourceFileUnavailable
-                                  - sourceFileMetadataError
-                                  - clientProfileError
-                                  - ioError
-                                  - transcoderError
-                                  - unknownError
-                                  - mediaAnalysisError
-                                  - downloadFailed
-                                  - accessDenied
-                                  - cannotTranscode
-                                  - codecInstallError
+            $ref: ../../../../../../components/schemas/playlist/GeneratorItemsResponse.yaml
           example:
             MediaContainer:
               identifier: example

@@ -3,5 +3,4 @@ example:
   v: 1
 properties:
   v:
-    description: The level in db.
-    type: number
+    $ref: ./fields/audio-level-value.yaml

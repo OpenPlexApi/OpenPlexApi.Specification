@@ -1,0 +1,3 @@
+description: Unique provider identifier.
+type: string
+example: tv.plex.provider.vod

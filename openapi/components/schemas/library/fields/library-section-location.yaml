@@ -1,0 +1,3 @@
+type: array
+items:
+  $ref: ../SectionLocation.yaml

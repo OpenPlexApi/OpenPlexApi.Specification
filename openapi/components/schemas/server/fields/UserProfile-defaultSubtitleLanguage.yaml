@@ -1,0 +1,3 @@
+description: The preferred subtitle language for the account
+type: [string, 'null']
+example: en

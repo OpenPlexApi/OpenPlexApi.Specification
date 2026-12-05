@@ -2,7 +2,7 @@ get:
   operationId: getFriends
   summary: Get Friends
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Get the list of friends and shared users.
   servers:
     - url: https://plex.tv/api/v2
@@ -24,25 +24,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              users:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    title:
-                      type: string
-                    email:
-                      type: string
-                    id:
-                      type: integer
-                    thumb:
-                      type: string
-                    username:
-                      type: string
-                    uuid:
-                      type: string
+            $ref: ../../../../components/schemas/cloud/FriendsResponse.yaml
           example:
             users:
               - title: example

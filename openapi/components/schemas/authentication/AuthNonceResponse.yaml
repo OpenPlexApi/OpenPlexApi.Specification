@@ -3,5 +3,4 @@ example:
   nonce: string value
 properties:
   nonce:
-    description: A random nonce string for authentication
-    type: string
+    $ref: ./fields/nonce.yaml

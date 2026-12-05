@@ -31,17 +31,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Account:
-                        type: array
-                        items:
-                          $ref: ../../../../../../components/schemas/server/TopUserAccount.yaml
+            $ref: ../../../../../../components/schemas/library/projections/MetadataTopUsersResponse.yaml
           example:
             MediaContainer:
               identifier: example

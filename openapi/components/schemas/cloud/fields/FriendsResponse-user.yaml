@@ -1,0 +1,14 @@
+type: object
+properties:
+  title:
+    $ref: ./FriendsResponse-user-title.yaml
+  email:
+    $ref: ./FriendsResponse-user-email.yaml
+  id:
+    $ref: ./FriendsResponse-user-id.yaml
+  thumb:
+    $ref: ./FriendsResponse-user-thumb.yaml
+  username:
+    $ref: ./FriendsResponse-user-username.yaml
+  uuid:
+    $ref: ./FriendsResponse-user-uuid.yaml

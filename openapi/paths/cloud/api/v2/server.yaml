@@ -2,7 +2,7 @@ get:
   operationId: getUserServer
   summary: Get User Server Association
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Get server association information for the logged-in user.
   servers:
     - url: https://plex.tv/api/v2

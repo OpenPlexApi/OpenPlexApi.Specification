@@ -2,7 +2,7 @@ get:
   operationId: getUserOptOuts
   summary: Get User Opt-Outs
   tags:
-    - Users
+    - Plex.tv v2 - Users
   description: Get online media source opt-out settings for a user.
   servers:
     - url: https://plex.tv/api/v2

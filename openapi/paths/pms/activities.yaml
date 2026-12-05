@@ -10,15 +10,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                type: object
-                properties:
-                  Activity:
-                    type: array
-                    items:
-                      $ref: ../../components/schemas/server/Activity.yaml
+            $ref: ../../components/schemas/pms/ActivityListResponse.yaml
           example:
             MediaContainer:
               Activity:

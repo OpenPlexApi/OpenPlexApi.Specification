@@ -45,41 +45,15 @@ post:
     - $ref: ../../../../components/parameters/query/videoBitrate.yaml
     - $ref: ../../../../components/parameters/query/videoQuality.yaml
     - $ref: ../../../../components/parameters/query/videoResolution.yaml
-    - name: queueId
-      description: The queue id
-      in: path
-      required: true
-      schema:
-        type: integer
-    - name: keys
-      description: Keys to add
-      in: query
-      required: true
-      explode: false
-      schema:
-        type: array
-        items:
-          type: string
-      example:
-        - /library/metadata/3
-        - /library/metadata/6
+    - $ref: ../../../../components/parameters/path/downloadQueueQueueId.yaml
+    - $ref: ../../../../components/parameters/query/downloadQueueKeys.yaml
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      AddedQueueItems:
-                        type: array
-                        items:
-                          $ref: ../../../../components/schemas/media/AddedQueueItem.yaml
+            $ref: ../../../../components/schemas/downloadqueue/AddedItemsResponse.yaml
           example:
             MediaContainer:
               identifier: example

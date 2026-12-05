@@ -5,11 +5,9 @@ example:
   scope: string value
 properties:
   clientIdentifier:
-    description: Unique client identifier
-    type: string
+    $ref: ./fields/client-identifier.yaml
   jwt:
-    description: JWT token to exchange for a Plex auth token
-    type: string
+    $ref: ./fields/jwt.yaml
   scope:
-    description: Requested scope for the token
-    type: string
+    $ref: ./fields/scope.yaml
+

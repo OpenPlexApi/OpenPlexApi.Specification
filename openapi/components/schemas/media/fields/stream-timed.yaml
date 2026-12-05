@@ -1,0 +1,8 @@
+description: Whether lyrics are timestamped.
+example: true
+oneOf:
+  - type: boolean
+  - type: string
+    enum:
+      - '0'
+      - '1'

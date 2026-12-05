@@ -2,7 +2,7 @@ post:
   operationId: createOAuthPin
   summary: Create OAuth PIN
   tags:
-    - Authentication
+    - Plex.tv v2 - Authentication
   description: Create a 4-character PIN for device linking via OAuth. The user must visit https://plex.tv/link and enter the PIN to authorize the device.
   security:
     - clientIdentifier: []
@@ -26,32 +26,7 @@ post:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              authToken:
-                type:
-                  - string
-                  - 'null'
-              clientIdentifier:
-                type: string
-              code:
-                type: string
-              createdAt:
-                type: string
-              expiresAt:
-                type: string
-              expiresIn:
-                type: integer
-              id:
-                type: integer
-              newRegistration:
-                type: boolean
-              product:
-                type: string
-              qr:
-                type: string
-              trusted:
-                type: boolean
+            $ref: ../../../../components/schemas/cloud/OAuthPinResponse.yaml
           example:
             clientIdentifier: example
             code: example

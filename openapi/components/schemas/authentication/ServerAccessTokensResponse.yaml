@@ -6,13 +6,4 @@ example:
       token: string value
 properties:
   accessTokens:
-    type: array
-    items:
-      type: object
-      properties:
-        expiresAt:
-          type: string
-        scope:
-          type: string
-        token:
-          type: string
+    $ref: ./fields/server-access-tokens.yaml

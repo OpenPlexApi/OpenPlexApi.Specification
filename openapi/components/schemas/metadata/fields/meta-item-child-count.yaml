@@ -1,0 +1,4 @@
+description: The number of child items associated with this media item.
+type: integer
+format: int32
+example: 1

@@ -8,17 +8,15 @@ example:
   trusted: true
 properties:
   authToken:
-    description: The authentication token
-    type: string
+    $ref: ./fields/auth-token.yaml
   clientIdentifier:
-    type: string
+    $ref: ./fields/client-identifier.yaml
   code:
-    description: The 4-character PIN code
-    type: string
+    $ref: ./fields/pin-code.yaml
   expiresIn:
-    type: integer
+    $ref: ./fields/pin-expires-in.yaml
   id:
-    description: The PIN ID
-    type: integer
+    $ref: ./fields/pin-id.yaml
   trusted:
-    type: boolean
+    $ref: ./fields/pin-trusted.yaml
+

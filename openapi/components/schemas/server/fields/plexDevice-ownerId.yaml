@@ -1,0 +1,4 @@
+description: ownerId is null when the device is owned by the token used to send the request
+type:
+  - 'null'
+  - integer

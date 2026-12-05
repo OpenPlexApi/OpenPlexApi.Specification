@@ -1,0 +1,4 @@
+description: Width of the video stream.
+type: integer
+format: int32
+example: 3840

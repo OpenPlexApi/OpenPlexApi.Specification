@@ -1,0 +1,14 @@
+type: object
+properties:
+  title:
+    example: Chrome
+    $ref: ./webhook-player-title.yaml
+  local:
+    example: true
+    $ref: ./webhook-player-local.yaml
+  publicAddress:
+    example: 192.168.1.100
+    $ref: ./webhook-player-public-address.yaml
+  uuid:
+    example: player-uuid-123
+    $ref: ./webhook-player-uuid.yaml

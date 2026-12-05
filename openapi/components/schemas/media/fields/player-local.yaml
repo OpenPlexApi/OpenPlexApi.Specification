@@ -1,0 +1,2 @@
+description: Indicating if the client is playing from the local LAN
+type: boolean

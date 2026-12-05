@@ -1,0 +1,2 @@
+type: string
+description: The path of where this directory exists on disk

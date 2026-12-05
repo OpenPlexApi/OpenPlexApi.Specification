@@ -2,7 +2,7 @@ get:
   operationId: getLegacyResources
   summary: Get Legacy Resources
   tags:
-    - Users
+    - Plex.tv v1 - Users
   description: Get legacy published server connections (XML).
   servers:
     - url: https://plex.tv/api

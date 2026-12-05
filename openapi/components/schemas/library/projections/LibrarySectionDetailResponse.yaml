@@ -1,0 +1,31 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          allowSync:
+            $ref: ../../server/AllowSync.yaml
+          art:
+            $ref: ../fields/library-section-art.yaml
+          content:
+            $ref: ../fields/section-detail-content.yaml
+          Directory:
+            $ref: ../../metadata/fields/metadata-items.yaml
+          librarySectionID:
+            $ref: ../../containers/fields/library-section-id.yaml
+          mediaTagPrefix:
+            $ref: ../fields/section-media-tag-prefix.yaml
+          mediaTagVersion:
+            $ref: ../fields/section-media-tag-version.yaml
+          sortAsc:
+            $ref: ../fields/section-sort-ascending.yaml
+          thumb:
+            $ref: ../fields/section-thumb.yaml
+          title1:
+            $ref: ../fields/section-title1.yaml
+          viewGroup:
+            $ref: ../../containers/fields/view-group.yaml
+          viewMode:
+            $ref: ../fields/section-view-mode.yaml

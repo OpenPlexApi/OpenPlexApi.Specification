@@ -1,17 +1,16 @@
 type: object
 example:
   MediaContainer:
+    identifier: com.plexapp.system
+    offset: 0
     size: 1
+    totalSize: 1
+    status: 0
     DVR:
       - key: /tv.plex.provider.epg
-        title: HDHomerun
+        language: en
+        lineup: USA-OTA-94105
+        uuid: 12345678-1234-4234-8234-123456789abc
 properties:
   MediaContainer:
-    allOf:
-      - $ref: ../containers/MediaContainerWithStatus.yaml
-      - type: object
-        properties:
-          DVR:
-            type: array
-            items:
-              $ref: ./DVR.yaml
+    $ref: fields/server-dvrResponse-MediaContainer.yaml

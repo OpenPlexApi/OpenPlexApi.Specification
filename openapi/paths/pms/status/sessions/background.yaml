@@ -13,17 +13,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      TranscodeJob:
-                        type: array
-                        items:
-                          $ref: ../../../../components/schemas/media/TranscodeJob.yaml
+            $ref: ../../../../components/schemas/media/BackgroundTasksResponse.yaml
           example:
             MediaContainer:
               identifier: example

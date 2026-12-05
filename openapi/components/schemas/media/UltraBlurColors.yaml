@@ -7,13 +7,13 @@ example:
 properties:
   bottomLeft:
     description: The color (hex) for the bottom left quadrant.
-    type: string
+    $ref: ./fields/ultrablur-bottom-left-color.yaml
   bottomRight:
     description: The color (hex) for the bottom right quadrant.
-    type: string
+    $ref: ./fields/ultrablur-bottom-right-color.yaml
   topLeft:
     description: The color (hex) for the top left quadrant.
-    type: string
+    $ref: ./fields/ultrablur-top-left-color.yaml
   topRight:
     description: The color (hex) for the top right quadrant.
-    type: string
+    $ref: ./fields/ultrablur-top-right-color.yaml

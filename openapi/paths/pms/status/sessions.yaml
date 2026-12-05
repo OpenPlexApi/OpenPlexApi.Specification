@@ -22,26 +22,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Metadata:
-                        type: array
-                        items:
-                          allOf:
-                            - type: object
-                              properties:
-                                Player:
-                                  $ref: ../../../components/schemas/media/Player.yaml
-                                Session:
-                                  $ref: ../../../components/schemas/media/Session.yaml
-                                User:
-                                  $ref: ../../../components/schemas/server/User.yaml
-                            - $ref: ../../../components/schemas/metadata/Metadata.yaml
+            $ref: ../../../components/schemas/media/ActivePlaybackSessionResponse.yaml
           example:
             MediaContainer:
               identifier: example

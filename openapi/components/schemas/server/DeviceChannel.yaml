@@ -10,19 +10,18 @@ example:
   signalStrength: 1
 properties:
   drm:
-    description: Indicates the channel is DRMed and thus may not be playable
-    type: boolean
+    $ref: ./fields/tuner-channel-drm.yaml
   favorite:
-    type: boolean
+    $ref: ./fields/tuner-channel-favorite.yaml
   hd:
-    type: boolean
+    $ref: ./fields/tuner-channel-hd.yaml
   identifier:
-    type: string
+    $ref: ./fields/tuner-channel-identifier.yaml
   key:
-    type: string
+    $ref: ./fields/tuner-channel-key.yaml
   name:
-    type: string
+    $ref: ./fields/tuner-channel-name.yaml
   signalQuality:
-    type: integer
+    $ref: ./fields/tuner-channel-signal-quality.yaml
   signalStrength:
-    type: integer
+    $ref: ./fields/tuner-channel-signal-strength.yaml

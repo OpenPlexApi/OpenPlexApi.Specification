@@ -2,7 +2,7 @@ post:
   operationId: createLegacyPin
   summary: Create Legacy PIN
   tags:
-    - Authentication
+    - Plex.tv - Authentication
   description: Legacy PIN creation (XML).
   servers:
     - url: https://plex.tv

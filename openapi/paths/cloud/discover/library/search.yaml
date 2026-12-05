@@ -2,7 +2,7 @@ get:
   operationId: searchDiscover
   summary: Search Discover
   tags:
-    - Provider
+    - Discover - Provider
   description: Search movies and shows in Plex Discover.
   servers:
     - url: https://discover.provider.plex.tv

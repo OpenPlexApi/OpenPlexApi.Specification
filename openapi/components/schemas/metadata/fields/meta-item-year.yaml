@@ -1,0 +1,3 @@
+description: When present, the year associated with the item's release (e.g. release year for a movie).
+type: integer
+format: int32

@@ -1,0 +1,2 @@
+type: boolean
+description: Indicates whether this section is currently scanning

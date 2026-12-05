@@ -1,0 +1,4 @@
+description: Unique stream identifier.
+type: integer
+format: int32
+example: 1002625

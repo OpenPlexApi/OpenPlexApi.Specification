@@ -17,22 +17,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      allowSync:
-                        $ref: ../../../../components/schemas/server/AllowSync.yaml
-                      Directory:
-                        type: array
-                        items:
-                          $ref: ../../../../components/schemas/library/LibrarySection.yaml
-                      title1:
-                        description: Typically just "Plex Library"
-                        type: string
+            $ref: ../../../../components/schemas/library/projections/LibrarySectionsResponse.yaml
           example:
             MediaContainer:
               identifier: example

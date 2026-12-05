@@ -7,14 +7,4 @@ headers:
 content:
   application/json:
     schema:
-      properties:
-        MediaContainer:
-          allOf:
-            - $ref: ../schemas/containers/MediaContainer.yaml
-            - properties:
-                Hub:
-                  items:
-                    $ref: ../schemas/library/ManagedHub.yaml
-                  type: array
-              type: object
-      type: object
+      $ref: ../schemas/library/ManagedHubsResponse.yaml

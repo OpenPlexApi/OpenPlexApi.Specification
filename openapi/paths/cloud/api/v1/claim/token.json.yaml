@@ -2,7 +2,7 @@ get:
   operationId: getClaimToken
   summary: Get Claim Token
   tags:
-    - Authentication
+    - Plex.tv v1 - Authentication
   description: Get a claim token for new server setup.
   servers:
     - url: https://plex.tv/api

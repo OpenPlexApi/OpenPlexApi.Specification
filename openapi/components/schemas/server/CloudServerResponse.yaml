@@ -6,10 +6,10 @@ example:
   scheme: string value
 properties:
   address:
-    type: string
+    $ref: ./fields/CloudServerResponse-address.yaml
   name:
-    type: string
+    $ref: ./fields/CloudServerResponse-name.yaml
   port:
-    type: integer
+    $ref: ./fields/CloudServerResponse-port.yaml
   scheme:
-    type: string
+    $ref: ./fields/CloudServerResponse-scheme.yaml

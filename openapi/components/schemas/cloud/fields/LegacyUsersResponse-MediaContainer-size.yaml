@@ -1,0 +1,3 @@
+description: Number of users in the current response.
+type: integer
+example: 30

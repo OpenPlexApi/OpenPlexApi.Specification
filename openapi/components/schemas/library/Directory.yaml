@@ -24,47 +24,32 @@ example:
 additionalProperties: true
 properties:
   title:
-    type: string
+    $ref: ./fields/directory-title.yaml
   type:
-    type: string
+    $ref: ./fields/directory-type.yaml
   art:
-    type: string
+    $ref: ./fields/directory-art.yaml
   content:
-    type: boolean
+    $ref: ./fields/directory-content.yaml
   filter:
-    type: string
+    $ref: ./fields/directory-filter.yaml
   hasPrefs:
-    type: boolean
+    $ref: ./fields/directory-has-prefs.yaml
   hasStoreServices:
-    type: boolean
+    $ref: ./fields/directory-has-store-services.yaml
   hubKey:
-    type: string
+    $ref: ./fields/directory-hub-key.yaml
   identifier:
-    type: string
+    $ref: ./fields/directory-identifier.yaml
   key:
-    type: string
+    $ref: ./fields/directory-key.yaml
   lastAccessedAt:
-    type: integer
+    $ref: ./fields/directory-last-accessed-at.yaml
   Pivot:
-    type: array
-    items:
-      type: object
-      properties:
-        title:
-          type: string
-        type:
-          type: string
-        context:
-          type: string
-        id:
-          type: string
-        key:
-          type: string
-        symbol:
-          type: string
+    $ref: ./fields/directory-pivot.yaml
   share:
-    type: integer
+    $ref: ./fields/directory-share.yaml
   thumb:
-    type: string
+    $ref: ./fields/directory-thumb.yaml
   titleBar:
-    type: string
+    $ref: ./fields/directory-title-bar.yaml

@@ -5,10 +5,8 @@ example:
   jwt: string value
 properties:
   authToken:
-    description: The Plex authentication token
-    type: string
+    $ref: ./fields/auth-token.yaml
   clientIdentifier:
-    type: string
+    $ref: ./fields/client-identifier.yaml
   jwt:
-    description: JWT token for device authentication
-    type: string
+    $ref: ./fields/jwt.yaml

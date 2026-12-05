@@ -1,0 +1,2 @@
+description: A URI representing the image to be shown with the audience rating (e.g. rottentomatoes://image.rating.spilled).
+type: string

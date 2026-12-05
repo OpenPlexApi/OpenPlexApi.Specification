@@ -1,0 +1,4 @@
+description: List of supported transcoder video qualities.
+type: array
+items:
+  type: string

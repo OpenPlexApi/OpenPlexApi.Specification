@@ -9,29 +9,28 @@ allOf:
   - type: object
     properties:
       playQueueID:
-        type: integer
+        $ref: ../playqueue/fields/play-queue-id.yaml
         example: 42
       playQueueLastAddedItemID:
-        type: integer
-        example: 123
+        $ref: ../playqueue/fields/last-added-item-id-integer.yaml
       playQueueSelectedItemID:
-        type: integer
+        $ref: ../playqueue/fields/selected-item-id.yaml
         example: 1
       playQueueSelectedItemOffset:
-        type: integer
+        $ref: ../playqueue/fields/selected-item-offset.yaml
         example: 0
       playQueueSelectedMetadataItemID:
-        type: integer
+        $ref: ../playqueue/fields/selected-metadata-item-id.yaml
         example: 456
       playQueueShuffled:
-        type: boolean
+        $ref: ../playqueue/fields/shuffled.yaml
         example: false
       playQueueSourceURI:
-        type: string
+        $ref: ../playqueue/fields/source-uri.yaml
         example: library://abc123/item/%2Flibrary%2Fmetadata%2F1
       playQueueTotalCount:
-        type: integer
+        $ref: ../playqueue/fields/total-count.yaml
         example: 50
       playQueueVersion:
-        type: integer
+        $ref: ../playqueue/fields/version.yaml
         example: 3

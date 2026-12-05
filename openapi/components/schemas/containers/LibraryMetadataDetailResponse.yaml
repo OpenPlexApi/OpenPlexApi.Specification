@@ -1,0 +1,5 @@
+description: Metadata detail within its library section. The item may include external IDs without a query expansion.
+type: object
+properties:
+  MediaContainer:
+    $ref: ./LibraryMetadataContext.yaml

@@ -19,12 +19,7 @@ post:
     - $ref: ../../../components/parameters/query/title.yaml
     - $ref: ../../../components/parameters/query/smart.yaml
     - $ref: ../../../components/parameters/query/type.yaml
-    - name: sectionId
-      description: The section where this collection will be created
-      in: query
-      required: true
-      schema:
-        type: string
+    - $ref: ../../../components/parameters/query/collectionSectionId.yaml
     - name: uri
       description: The URI for processing the smart collection.  Required for a smart collection
       in: query

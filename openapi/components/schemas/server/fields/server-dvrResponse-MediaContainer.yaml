@@ -1,0 +1,6 @@
+allOf:
+  - $ref: ../../containers/MediaContainerWithStatus.yaml
+  - type: object
+    properties:
+      DVR:
+        $ref: server-dvrResponse-MediaContainer-DVR.yaml

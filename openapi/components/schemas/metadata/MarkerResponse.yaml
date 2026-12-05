@@ -1,0 +1,7 @@
+description: MediaContainer response containing a single metadata marker.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - $ref: ./Marker.yaml

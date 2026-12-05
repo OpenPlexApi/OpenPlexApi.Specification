@@ -1,0 +1,2 @@
+description: The speed of the transcode; 1.0 means real-time
+type: number

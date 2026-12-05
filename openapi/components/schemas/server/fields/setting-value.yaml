@@ -1,0 +1,5 @@
+description: The current value of this setting
+oneOf:
+  - type: string
+  - type: number
+  - type: boolean

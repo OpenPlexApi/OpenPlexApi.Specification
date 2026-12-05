@@ -1,0 +1,3 @@
+description: RTP packet length for streaming.
+type: integer
+example: 188

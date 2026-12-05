@@ -9,19 +9,4 @@ example:
       use: string value
 properties:
   keys:
-    type: array
-    items:
-      type: object
-      properties:
-        alg:
-          type: string
-        e:
-          type: string
-        kid:
-          type: string
-        kty:
-          type: string
-        'n':
-          type: string
-        use:
-          type: string
+    $ref: ./fields/keys.yaml

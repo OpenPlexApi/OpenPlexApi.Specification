@@ -29,25 +29,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Directory:
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            title:
-                              type: string
-                            key:
-                              type: string
-                            size:
-                              description: The number of items starting with this character
-                              type: integer
+            $ref: ../../../../../components/schemas/library/projections/LibraryFirstCharactersResponse.yaml
           example:
             MediaContainer:
               identifier: example

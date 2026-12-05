@@ -30,7 +30,7 @@ example:
 properties:
   type:
     description: The notification type
-    type: string
+    $ref: ./fields/notification-container-type.yaml
   PlaySessionStateNotification:
     type: array
     items:
@@ -41,7 +41,7 @@ properties:
       $ref: ./ReachabilityNotification.yaml
   size:
     description: Number of notifications
-    type: integer
+    $ref: ./fields/notification-container-size.yaml
   StatusNotification:
     type: array
     items:

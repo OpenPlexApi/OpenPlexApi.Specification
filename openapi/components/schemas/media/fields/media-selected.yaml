@@ -1,0 +1,3 @@
+description: Whether this media version is selected for playback.
+type: boolean
+example: true

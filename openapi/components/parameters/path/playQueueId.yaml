@@ -1,0 +1,7 @@
+name: playQueueId
+description: The ID of the play queue.
+in: path
+required: true
+schema:
+  type: integer
+example: 42

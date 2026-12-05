@@ -13,38 +13,24 @@ example:
   thumb: string value
 properties:
   confidence:
-    description: Measure of the confidence of an automatic tag
-    type: number
+    $ref: ./fields/tag-confidence.yaml
   context:
-    type: string
+    $ref: ./fields/tag-context.yaml
   filter:
-    description: A filter parameter that can be used to query for more content that matches this tag value.
-    type: string
-    example: actor=49
+    $ref: ./fields/tag-filter.yaml
   id:
-    type: integer
-    format: int32
+    $ref: ./fields/tag-id.yaml
   ratingKey:
-    description: 'The rating key (Media ID) of this media item. Note: Although this is always an integer, it is represented as a string in the API.'
-    type: string
-    example: '58683'
+    $ref: ./fields/tag-ratingKey.yaml
   role:
-    description: The role this actor played
-    type: string
-    example: Secretary
+    $ref: ./fields/tag-role.yaml
   tag:
-    description: The value of the tag (the name)
-    type: string
-    example: Shaun Lawton
+    $ref: ./fields/tag-name.yaml
   tagKey:
-    description: Plex identifier for this tag which can be used to fetch additional information from plex.tv
-    type: string
-    example: 5d3ee12c4cde6a001c3e0b27
+    $ref: ./fields/tag-key.yaml
   tagType:
-    type: integer
-    format: int32
+    $ref: ./fields/tag-tagType.yaml
   thumb:
-    type: string
-    example: http://image.tmdb.org/t/p/original/lcJ8qM51ClAR2UzXU1mkZGfnn3o.jpg
+    $ref: ./fields/tag-thumb.yaml
 required:
   - tag

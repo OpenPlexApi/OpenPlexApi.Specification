@@ -2,7 +2,7 @@ post:
   operationId: switchHomeUser
   summary: Switch Home User
   tags:
-    - Authentication
+    - Plex.tv v1 - Authentication
   description: Switch to a Plex Home user and return a new auth token.
   servers:
     - url: https://plex.tv/api

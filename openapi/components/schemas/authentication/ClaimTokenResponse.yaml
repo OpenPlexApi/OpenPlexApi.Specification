@@ -3,5 +3,4 @@ example:
   token: string value
 properties:
   token:
-    description: The claim token for server authentication
-    type: string
+    $ref: ./fields/claim-token.yaml

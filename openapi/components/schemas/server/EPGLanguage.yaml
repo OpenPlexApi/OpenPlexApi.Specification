@@ -4,7 +4,6 @@ example:
   code: string value
 properties:
   title:
-    type: string
+    $ref: fields/server-epgLanguage-title.yaml
   code:
-    description: 3 letter language code
-    type: string
+    $ref: fields/server-epgLanguage-code.yaml

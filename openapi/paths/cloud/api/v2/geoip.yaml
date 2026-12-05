@@ -2,7 +2,7 @@ get:
   operationId: getGeoIP
   summary: Get GeoIP
   tags:
-    - General
+    - Plex.tv v2 - General
   description: Get GeoIP lookup information for the current request.
   servers:
     - url: https://plex.tv/api/v2

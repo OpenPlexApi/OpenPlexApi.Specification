@@ -6,10 +6,10 @@ example:
 properties:
   bandwidth:
     description: The bandwidth at this time in kbps
-    type: integer
+    $ref: ./fields/bandwidth-value.yaml
   resolution:
     description: The user-friendly resolution at this time
-    type: string
+    $ref: ./fields/bandwidth-resolution.yaml
   time:
     description: Media playback time where this bandwidth started
-    type: integer
+    $ref: ./fields/bandwidth-start-time.yaml

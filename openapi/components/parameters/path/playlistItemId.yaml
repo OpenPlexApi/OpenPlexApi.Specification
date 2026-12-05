@@ -1,0 +1,7 @@
+name: playlistItemId
+description: The ID of this item within the playlist, distinct from its media ratingKey.
+in: path
+required: true
+schema:
+  type: integer
+example: 123

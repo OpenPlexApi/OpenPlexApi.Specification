@@ -1,0 +1,9 @@
+description: Describes both the purpose and intended presentation of the image.
+type: string
+enum:
+  - background
+  - backgroundSquare
+  - banner
+  - clearLogo
+  - coverPoster
+  - snapshot

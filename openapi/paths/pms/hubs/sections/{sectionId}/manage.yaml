@@ -93,17 +93,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              MediaContainer:
-                allOf:
-                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
-                  - type: object
-                    properties:
-                      Hub:
-                        type: array
-                        items:
-                          $ref: ../../../../../components/schemas/library/ManagedHub.yaml
+            $ref: ../../../../../components/schemas/library/ManagedHubsResponse.yaml
           example:
             MediaContainer:
               identifier: example

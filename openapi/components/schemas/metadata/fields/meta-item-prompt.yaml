@@ -1,0 +1,2 @@
+description: Prompt to give the user for this directory (such as `Search Movies`)
+type: string

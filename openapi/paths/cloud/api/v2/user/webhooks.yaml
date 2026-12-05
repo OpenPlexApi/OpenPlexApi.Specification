@@ -2,7 +2,7 @@ get:
   operationId: getUserWebhooks
   summary: User Webhooks
   tags:
-    - General
+    - Plex.tv v2 - General
   description: List webhook URLs for the logged-in user.
   servers:
     - url: https://plex.tv/api/v2
@@ -46,7 +46,7 @@ post:
   operationId: addUserWebhook
   summary: Add User Webhook
   tags:
-    - General
+    - Plex.tv v2 - General
   description: Add a webhook URL for the logged-in user.
   servers:
     - url: https://plex.tv/api/v2

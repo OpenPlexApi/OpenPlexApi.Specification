@@ -1,0 +1,3 @@
+description: The ID of the play queue, which is used in subsequent requests.
+type: integer
+example: 1

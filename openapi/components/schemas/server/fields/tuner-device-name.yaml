@@ -1,0 +1,3 @@
+description: Human-readable device name.
+type: string
+example: HDHomeRun CONNECT

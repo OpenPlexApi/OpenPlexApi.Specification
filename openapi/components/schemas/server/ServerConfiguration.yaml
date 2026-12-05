@@ -6,117 +6,98 @@ allOf:
   - type: object
     properties:
       allowCameraUpload:
-        type: boolean
+        $ref: ./fields/serverConfiguration-allowCameraUpload.yaml
       allowChannelAccess:
-        type: boolean
+        $ref: ./fields/serverConfiguration-allowChannelAccess.yaml
       allowMediaDeletion:
-        type: boolean
+        $ref: ./fields/serverConfiguration-allowMediaDeletion.yaml
       allowSharing:
-        type: boolean
+        $ref: ./fields/serverConfiguration-allowSharing.yaml
       allowSync:
-        type: boolean
+        $ref: ./fields/serverConfiguration-allowSync.yaml
       allowTuners:
-        type: boolean
+        $ref: ./fields/serverConfiguration-allowTuners.yaml
       backgroundProcessing:
-        type: boolean
+        $ref: ./fields/serverConfiguration-backgroundProcessing.yaml
       certificate:
-        type: boolean
+        $ref: ./fields/serverConfiguration-certificate.yaml
       companionProxy:
-        type: boolean
+        $ref: ./fields/serverConfiguration-companionProxy.yaml
       countryCode:
-        type: string
+        $ref: ./fields/serverConfiguration-countryCode.yaml
       diagnostics:
-        description: Comma-separated list of enabled diagnostics modules.
-        type: array
-        items:
-          type: string
+        $ref: ./fields/serverConfiguration-diagnostics.yaml
       eventStream:
-        type: boolean
+        $ref: ./fields/serverConfiguration-eventStream.yaml
       friendlyName:
-        type: string
+        $ref: ./fields/serverConfiguration-friendlyName.yaml
       hubSearch:
-        type: boolean
+        $ref: ./fields/serverConfiguration-hubSearch.yaml
       itemClusters:
-        type: boolean
+        $ref: ./fields/serverConfiguration-itemClusters.yaml
       livetv:
-        type: integer
-        example: 7
+        $ref: ./fields/serverConfiguration-livetv.yaml
       machineIdentifier:
-        example: 0123456789abcdef0123456789abcdef012345678
+        $ref: ./fields/serverConfiguration-machineIdentifier.yaml
       mediaProviders:
-        type: boolean
+        $ref: ./fields/serverConfiguration-mediaProviders.yaml
       multiuser:
-        type: boolean
+        $ref: ./fields/serverConfiguration-multiuser.yaml
       musicAnalysis:
-        type: integer
-        example: 2
+        $ref: ./fields/serverConfiguration-musicAnalysis.yaml
       myPlex:
-        type: boolean
+        $ref: ./fields/serverConfiguration-myPlex.yaml
       myPlexMappingState:
-        example: mapped
+        $ref: ./fields/serverConfiguration-myPlexMappingState.yaml
       myPlexSigninState:
-        example: ok
+        $ref: ./fields/serverConfiguration-myPlexSigninState.yaml
       myPlexSubscription:
-        type: boolean
+        $ref: ./fields/serverConfiguration-myPlexSubscription.yaml
       myPlexUsername:
-        type: string
+        $ref: ./fields/serverConfiguration-myPlexUsername.yaml
       offlineTranscode:
-        description: Whether offline transcoding is enabled.
-        type: integer
-        format: int32
+        $ref: ./fields/serverConfiguration-offlineTranscode.yaml
       ownerFeatures:
-        description: List of enabled owner features.
-        type: array
-        items:
-          type: string
+        $ref: ./fields/serverConfiguration-ownerFeatures.yaml
       platform:
-        type: string
+        $ref: ./fields/serverConfiguration-platform.yaml
       platformVersion:
-        type: string
+        $ref: ./fields/serverConfiguration-platformVersion.yaml
       pluginHost:
-        type: boolean
+        $ref: ./fields/serverConfiguration-pluginHost.yaml
       pushNotifications:
-        type: boolean
+        $ref: ./fields/serverConfiguration-pushNotifications.yaml
       readOnlyLibraries:
-        type: boolean
+        $ref: ./fields/serverConfiguration-readOnlyLibraries.yaml
       streamingBrainABRVersion:
-        type: integer
+        $ref: ./fields/serverConfiguration-streamingBrainABRVersion.yaml
       streamingBrainVersion:
-        type: integer
+        $ref: ./fields/serverConfiguration-streamingBrainVersion.yaml
       sync:
-        type: boolean
+        $ref: ./fields/serverConfiguration-sync.yaml
       transcoderActiveVideoSessions:
-        type: integer
+        $ref: ./fields/serverConfiguration-transcoderActiveVideoSessions.yaml
       transcoderAudio:
-        type: boolean
+        $ref: ./fields/serverConfiguration-transcoderAudio.yaml
       transcoderLyrics:
-        type: boolean
+        $ref: ./fields/serverConfiguration-transcoderLyrics.yaml
       transcoderPhoto:
-        type: boolean
+        $ref: ./fields/serverConfiguration-transcoderPhoto.yaml
       transcoderSubtitles:
-        type: boolean
+        $ref: ./fields/serverConfiguration-transcoderSubtitles.yaml
       transcoderVideo:
-        type: boolean
+        $ref: ./fields/serverConfiguration-transcoderVideo.yaml
       transcoderVideoBitrates:
-        description: List of supported transcoder video bitrates.
-        type: array
-        items:
-          type: string
+        $ref: ./fields/serverConfiguration-transcoderVideoBitrates.yaml
       transcoderVideoQualities:
-        description: List of supported transcoder video qualities.
-        type: array
-        items:
-          type: string
+        $ref: ./fields/serverConfiguration-transcoderVideoQualities.yaml
       transcoderVideoResolutions:
-        description: List of supported transcoder video resolutions.
-        type: array
-        items:
-          type: string
+        $ref: ./fields/serverConfiguration-transcoderVideoResolutions.yaml
       updatedAt:
-        type: integer
+        $ref: ./fields/serverConfiguration-updatedAt.yaml
       updater:
-        type: boolean
+        $ref: ./fields/serverConfiguration-updater.yaml
       version:
-        type: string
+        $ref: ./fields/serverConfiguration-version.yaml
       voiceSearch:
-        type: boolean
+        $ref: ./fields/serverConfiguration-voiceSearch.yaml

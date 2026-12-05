@@ -3,6 +3,4 @@ example:
   ip: 192.168.1.1
 properties:
   ip:
-    description: The public IP address
-    type: string
-    format: ipv4
+    $ref: ./fields/IPResponse-ip.yaml

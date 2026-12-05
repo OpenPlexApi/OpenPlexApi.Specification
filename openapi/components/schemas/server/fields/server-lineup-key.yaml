@@ -1,0 +1,3 @@
+description: API key for this lineup.
+type: string
+example: /tv.plex.lineup.ota

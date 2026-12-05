@@ -1,0 +1,4 @@
+type: string
+enum:
+  - New Airings Only
+  - New and Repeat Airings

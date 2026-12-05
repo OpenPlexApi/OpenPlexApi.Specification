@@ -9,25 +9,9 @@ example:
   mdeDecisionText: string value
   transcodeDecisionCode: 1
   transcodeDecisionText: string value
-properties:
-  availableBandwidth:
-    description: The maximum bitrate set when item was added
-    type: integer
-  directPlayDecisionCode:
-    type: integer
-  directPlayDecisionText:
-    type: string
-  generalDecisionCode:
-    type: integer
-  generalDecisionText:
-    type: string
-  mdeDecisionCode:
-    description: The code indicating the status of evaluation of playback when client indicates `hasMDE=1`
-    type: integer
-  mdeDecisionText:
-    description: Descriptive text for the above code
-    type: string
-  transcodeDecisionCode:
-    type: integer
-  transcodeDecisionText:
-    type: string
+allOf:
+  - $ref: ../playback/PlaybackDecisionCodes.yaml
+  - type: object
+    properties:
+      availableBandwidth:
+        $ref: ../playback/fields/queued-bandwidth.yaml

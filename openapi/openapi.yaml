@@ -1,4 +1,4 @@
-openapi: 3.1.1
+openapi: 3.1.2
 info:
   title: Plex Media Server
   version: 0.1.0
@@ -95,8 +95,39 @@ tags:
       Activities are associated with HTTP replies via a special `X-Plex-Activity` header which contains the UUID of the activity.
 
       Activities are optional cancellable. If cancellable, they may be cancelled via the `DELETE` endpoint.
-  - name: Authentication
-    description: Plex Authentication operations
+  - name: Plex.tv v2 - Authentication
+    x-displayName: Authentication
+    description: PIN linking and account authentication on plex.tv API v2.
+  - name: Plex.tv v2 - General
+    x-displayName: Service information and webhooks
+    description: Service information and webhook configuration on plex.tv API v2.
+  - name: Plex.tv v2 - Plex
+    x-displayName: Resources
+    description: Resources associated with a Plex account.
+  - name: Plex.tv v2 - Users
+    x-displayName: Users and sharing
+    description: Users, sharing, and Plex Home management on plex.tv API v2.
+  - name: Plex.tv v1 - Authentication
+    x-displayName: Authentication
+    description: Authentication on the legacy plex.tv API.
+  - name: Plex.tv v1 - Users
+    x-displayName: Users and resources
+    description: Users, shared servers, and resources on the legacy plex.tv API.
+  - name: Plex.tv - Authentication
+    x-displayName: Authentication
+    description: Authentication operations on the plex.tv root service.
+  - name: Plex.tv - Users
+    x-displayName: Accounts and invitations
+    description: Account details and invitations on the plex.tv root service.
+  - name: Plex.tv - General
+    x-displayName: Service information and downloads
+    description: Public service information and Plex downloads.
+  - name: Client Identity - Authentication
+    x-displayName: Client authentication
+    description: Registration and authentication for clients.plex.tv.
+  - name: Discover - Provider
+    x-displayName: Search and watchlist
+    description: Provider-hosted discovery, search, and watchlist operations.
   - name: Butler
     description: The butler is responsible for running periodic tasks.  Some tasks run daily, others every few days, and some weekly.  These includes database maintenance, metadata updating, thumbnail generation, media analysis, and other tasks.
   - name: Collections
@@ -184,8 +215,6 @@ tags:
     description: Media playlists that can be created and played back
   - name: Playlists
     description: Plex Playlists operations
-  - name: Plex
-    description: Plex Plex operations
   - name: Preferences
     description: API Operations against the Preferences
   - name: Provider
@@ -213,31 +242,24 @@ tags:
   - name: Users
     description: Plex Users operations
 x-tagGroups:
-  - name: Server
-    tags:
-      - General
-      - Activities
-      - Butler
-      - Updater
-      - Log
-      - Preferences
-      - Transcoder
-  - name: Library
-    tags:
-      - Library
-      - Hubs
-      - Search
-  - name: Media
-    tags:
-      - Timeline
-      - DVRs
-      - EPG
-      - Live TV
-      - Subscriptions
-      - Devices
-  - name: System
-    tags:
-      - Download Queue
+  - name: 'Plex Media Server: Server administration'
+    tags: [General, Activities, Butler, Updater, Log, Preferences, Events, Status, Users]
+  - name: 'Plex Media Server: Library'
+    tags: [Library, Content, Provider, Hubs, Search, Collections, Library Collections, Playlist, Playlists, Library Playlists, Rate, UltraBlur]
+  - name: 'Plex Media Server: Playback and downloads'
+    tags: [Playback, Timeline, Transcoder, Play Queue, Download Queue]
+  - name: 'Plex Media Server: Live TV and recording'
+    tags: [DVRs, EPG, Live TV, Subscriptions, Devices]
+  - name: plex.tv API v2
+    tags: [Plex.tv v2 - Authentication, Plex.tv v2 - Users, Plex.tv v2 - Plex, Plex.tv v2 - General]
+  - name: plex.tv API v1
+    tags: [Plex.tv v1 - Authentication, Plex.tv v1 - Users]
+  - name: plex.tv
+    tags: [Plex.tv - Authentication, Plex.tv - Users, Plex.tv - General]
+  - name: Client identity service
+    tags: [Client Identity - Authentication]
+  - name: Discover provider
+    tags: [Discover - Provider]
 paths:
   /:
     $ref: ./paths/pms/root.yaml
@@ -931,6 +953,138 @@ paths:
     $ref: ./paths/pms/playlists/{playlistId}/items/{generatorId}/{metadataId}/{action}.yaml
 components:
   schemas:
+    AccountService:
+      $ref: ./components/schemas/server/AccountService.yaml
+    DeviceConnection:
+      $ref: ./components/schemas/server/DeviceConnection.yaml
+    DirectoryPivot:
+      $ref: ./components/schemas/library/DirectoryPivot.yaml
+    SectionDirectorySummary:
+      $ref: ./components/schemas/library/SectionDirectorySummary.yaml
+    SectionLocation:
+      $ref: ./components/schemas/library/SectionLocation.yaml
+    ArtworkUploadRequest:
+      $ref: ./components/schemas/library/ArtworkUploadRequest.yaml
+    LegacyLibrarySectionResponse:
+      $ref: ./components/schemas/library/projections/LegacyLibrarySectionResponse.yaml
+    OAuthPinLinkRequest:
+      $ref: ./components/schemas/cloud/OAuthPinLinkRequest.yaml
+    SigninRequest:
+      $ref: ./components/schemas/cloud/SigninRequest.yaml
+    CloudFeaturesResponse:
+      $ref: ./components/schemas/cloud/CloudFeaturesResponse.yaml
+    CloudResourcesResponse:
+      $ref: ./components/schemas/cloud/CloudResourcesResponse.yaml
+    ActivityListResponse:
+      $ref: ./components/schemas/pms/ActivityListResponse.yaml
+    ActivePlaybackSessionResponse:
+      $ref: ./components/schemas/media/ActivePlaybackSessionResponse.yaml
+    AddedItemsResponse:
+      $ref: ./components/schemas/downloadqueue/AddedItemsResponse.yaml
+    ApiErrorItem:
+      $ref: ./components/schemas/common/ApiErrorItem.yaml
+    ArtworkEntry:
+      $ref: ./components/schemas/containers/ArtworkEntry.yaml
+    BackgroundTasksResponse:
+      $ref: ./components/schemas/media/BackgroundTasksResponse.yaml
+    ButlerTasksResponse:
+      $ref: ./components/schemas/pms/ButlerTasksResponse.yaml
+    ClientListResponse:
+      $ref: ./components/schemas/pms/ClientListResponse.yaml
+    DeviceChannelsResponse:
+      $ref: ./components/schemas/tv/DeviceChannelsResponse.yaml
+    DeviceStatusResponse:
+      $ref: ./components/schemas/tv/DeviceStatusResponse.yaml
+    DownloadItemsResponse:
+      $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
+    DownloadQueuesResponse:
+      $ref: ./components/schemas/downloadqueue/DownloadQueuesResponse.yaml
+    DVRDeviceMutationResponse:
+      $ref: ./components/schemas/tv/DVRDeviceMutationResponse.yaml
+    EPGChannelMapResponse:
+      $ref: ./components/schemas/tv/EPGChannelMapResponse.yaml
+    EPGCountriesResponse:
+      $ref: ./components/schemas/tv/EPGCountriesResponse.yaml
+    EPGLanguagesResponse:
+      $ref: ./components/schemas/tv/EPGLanguagesResponse.yaml
+    EPGRegionsResponse:
+      $ref: ./components/schemas/tv/EPGRegionsResponse.yaml
+    FriendsResponse:
+      $ref: ./components/schemas/cloud/FriendsResponse.yaml
+    GeneratorItemsResponse:
+      $ref: ./components/schemas/playlist/GeneratorItemsResponse.yaml
+    HubItemsResponse:
+      $ref: ./components/schemas/containers/HubItemsResponse.yaml
+    IdentityResponse:
+      $ref: ./components/schemas/pms/IdentityResponse.yaml
+    LegacyInvitationResponse:
+      $ref: ./components/schemas/cloud/LegacyInvitationResponse.yaml
+    LegacyUsersResponse:
+      $ref: ./components/schemas/cloud/LegacyUsersResponse.yaml
+    LibraryFirstCharactersResponse:
+      $ref: ./components/schemas/library/projections/LibraryFirstCharactersResponse.yaml
+    LibraryLocationsResponse:
+      $ref: ./components/schemas/library/projections/LibraryLocationsResponse.yaml
+    LibraryMetadataContext:
+      $ref: ./components/schemas/containers/LibraryMetadataContext.yaml
+    LibrarySectionDetailResponse:
+      $ref: ./components/schemas/library/projections/LibrarySectionDetailResponse.yaml
+    LibrarySectionsFallbackResponse:
+      $ref: ./components/schemas/library/projections/LibrarySectionsFallbackResponse.yaml
+    LibrarySectionsResponse:
+      $ref: ./components/schemas/library/projections/LibrarySectionsResponse.yaml
+    LibraryTagsResponse:
+      $ref: ./components/schemas/library/projections/LibraryTagsResponse.yaml
+    LineupChannelsResponse:
+      $ref: ./components/schemas/tv/LineupChannelsResponse.yaml
+    ManagedHubsResponse:
+      $ref: ./components/schemas/library/ManagedHubsResponse.yaml
+    MediaGrabbersResponse:
+      $ref: ./components/schemas/tv/MediaGrabbersResponse.yaml
+    MetadataTopUsersResponse:
+      $ref: ./components/schemas/library/projections/MetadataTopUsersResponse.yaml
+    OAuthPinResponse:
+      $ref: ./components/schemas/cloud/OAuthPinResponse.yaml
+    OAuthPinStatusResponse:
+      $ref: ./components/schemas/cloud/OAuthPinStatusResponse.yaml
+    PlaybackHistoryResponse:
+      $ref: ./components/schemas/media/PlaybackHistoryResponse.yaml
+    PlaylistGeneratorPolicy:
+      $ref: ./components/schemas/playlist/PlaylistGeneratorPolicy.yaml
+    PlaylistGeneratorResponse:
+      $ref: ./components/schemas/playlist/PlaylistGeneratorResponse.yaml
+    PlaylistGeneratorSettings:
+      $ref: ./components/schemas/playlist/PlaylistGeneratorSettings.yaml
+    PlaylistGeneratorStatus:
+      $ref: ./components/schemas/playlist/PlaylistGeneratorStatus.yaml
+    PlaylistGeneratorsResponse:
+      $ref: ./components/schemas/playlist/PlaylistGeneratorsResponse.yaml
+    PlaylistMetadataItem:
+      $ref: ./components/schemas/playlist/PlaylistMetadataItem.yaml
+    ProvidersResponse:
+      $ref: ./components/schemas/tv/ProvidersResponse.yaml
+    RootServerInfoResponse:
+      $ref: ./components/schemas/pms/RootServerInfoResponse.yaml
+    SectionDirectorySummaryResponse:
+      $ref: ./components/schemas/library/SectionDirectorySummaryResponse.yaml
+    SigninAccountResponse:
+      $ref: ./components/schemas/cloud/SigninAccountResponse.yaml
+    SourceConnectionInformationResponse:
+      $ref: ./components/schemas/pms/SourceConnectionInformationResponse.yaml
+    StreamLevelsResponse:
+      $ref: ./components/schemas/library/projections/StreamLevelsResponse.yaml
+    SubscriptionsResponse:
+      $ref: ./components/schemas/tv/SubscriptionsResponse.yaml
+    SubscriptionTemplateResponse:
+      $ref: ./components/schemas/tv/SubscriptionTemplateResponse.yaml
+    TimelineReportResponse:
+      $ref: ./components/schemas/pms/TimelineReportResponse.yaml
+    TransientTokenResponse:
+      $ref: ./components/schemas/pms/TransientTokenResponse.yaml
+    UltraBlurColorsResponse:
+      $ref: ./components/schemas/pms/UltraBlurColorsResponse.yaml
+    UpdaterStatusResponse:
+      $ref: ./components/schemas/pms/UpdaterStatusResponse.yaml
     'Activity':
       $ref: ./components/schemas/server/Activity.yaml
     'AddedQueueItem':
@@ -975,8 +1129,16 @@ components:
       $ref: ./components/schemas/server/DVR.yaml
     'DVRResponse':
       $ref: ./components/schemas/server/DVRResponse.yaml
+    'DecisionMedia':
+      $ref: ./components/schemas/playback/DecisionMedia.yaml
+    'DecisionMetadata':
+      $ref: ./components/schemas/playback/DecisionMetadata.yaml
+    'DecisionPart':
+      $ref: ./components/schemas/playback/DecisionPart.yaml
     'DecisionResult':
       $ref: ./components/schemas/media/DecisionResult.yaml
+    'DecisionStream':
+      $ref: ./components/schemas/playback/DecisionStream.yaml
     'Device':
       $ref: ./components/schemas/server/Device.yaml
     'DeviceChannel':
@@ -1017,8 +1179,14 @@ components:
       $ref: ./components/schemas/authentication/LegacyPinResponse.yaml
     'Level':
       $ref: ./components/schemas/common/Level.yaml
+    'LibraryMetadataDetailResponse':
+      $ref: ./components/schemas/containers/LibraryMetadataDetailResponse.yaml
+    'LibraryBrowseResponse':
+      $ref: ./components/schemas/containers/LibraryBrowseResponse.yaml
     'LibrarySection':
       $ref: ./components/schemas/library/LibrarySection.yaml
+    'LibrarySectionListingResponse':
+      $ref: ./components/schemas/containers/LibrarySectionListingResponse.yaml
     'Lineup':
       $ref: ./components/schemas/server/Lineup.yaml
     'LogMessageRequest':
@@ -1027,6 +1195,8 @@ components:
       $ref: ./components/schemas/library/ManagedHub.yaml
     'Marker':
       $ref: ./components/schemas/metadata/Marker.yaml
+    'MarkerResponse':
+      $ref: ./components/schemas/metadata/MarkerResponse.yaml
     'Media':
       $ref: ./components/schemas/media/Media.yaml
     'MediaContainer':
@@ -1075,6 +1245,10 @@ components:
       $ref: ./components/schemas/media/MediaType.yaml
     'MediaTypeString':
       $ref: ./components/schemas/media/MediaTypeString.yaml
+    'MetadataPage':
+      $ref: ./components/schemas/containers/MetadataPage.yaml
+    'ExternalGuid':
+      $ref: ./components/schemas/metadata/ExternalGuid.yaml
     'Metadata':
       $ref: ./components/schemas/metadata/Metadata.yaml
     'NotificationContainer':
@@ -1085,6 +1259,8 @@ components:
       $ref: ./components/schemas/media/PlayQueueResponse.yaml
     'PlaySessionStateNotification':
       $ref: ./components/schemas/server/PlaySessionStateNotification.yaml
+    'PlaybackDecisionCodes':
+      $ref: ./components/schemas/playback/PlaybackDecisionCodes.yaml
     'PlaybackHistoryMetadata':
       $ref: ./components/schemas/metadata/PlaybackHistoryMetadata.yaml
     'Player':
@@ -1196,6 +1372,34 @@ components:
     'slash-post-responses-200':
       $ref: ./components/responses/slash-post-responses-200.yaml
   parameters:
+    libraryCollectionId:
+      $ref: ./components/parameters/path/libraryCollectionId.yaml
+    librarySectionId:
+      $ref: ./components/parameters/path/librarySectionId.yaml
+    playlistGeneratorId:
+      $ref: ./components/parameters/path/playlistGeneratorId.yaml
+    playlistId:
+      $ref: ./components/parameters/path/playlistId.yaml
+    playlistItemId:
+      $ref: ./components/parameters/path/playlistItemId.yaml
+    playlistRatingKey:
+      $ref: ./components/parameters/query/playlistRatingKey.yaml
+    collectionSectionId:
+      $ref: ./components/parameters/query/collectionSectionId.yaml
+    hubIdentifiers:
+      $ref: ./components/parameters/query/hubIdentifiers.yaml
+    hubIdentifiersRequired:
+      $ref: ./components/parameters/query/hubIdentifiersRequired.yaml
+    hubOnlyTransient:
+      $ref: ./components/parameters/query/hubOnlyTransient.yaml
+    hubSearchIncludeCollections:
+      $ref: ./components/parameters/query/hubSearchIncludeCollections.yaml
+    hubSearchLimit:
+      $ref: ./components/parameters/query/hubSearchLimit.yaml
+    hubSearchQuery:
+      $ref: ./components/parameters/query/hubSearchQuery.yaml
+    hubSearchSectionId:
+      $ref: ./components/parameters/query/hubSearchSectionId.yaml
     'X-Plex-Client-Identifier':
       $ref: ./components/parameters/headers/X-Plex-Client-Identifier.yaml
     'X-Plex-Container-Size':
@@ -1246,6 +1450,14 @@ components:
       $ref: ./components/parameters/query/directStreamAudio.yaml
     'disableResolutionRotation':
       $ref: ./components/parameters/query/disableResolutionRotation.yaml
+    'downloadQueueQueueId':
+      $ref: ./components/parameters/path/downloadQueueQueueId.yaml
+    'downloadQueueItemId':
+      $ref: ./components/parameters/path/downloadQueueItemId.yaml
+    'downloadQueueItemIds':
+      $ref: ./components/parameters/path/downloadQueueItemIds.yaml
+    'downloadQueueKeys':
+      $ref: ./components/parameters/query/downloadQueueKeys.yaml
     'hasMDE':
       $ref: ./components/parameters/query/hasMDE.yaml
     'location':
@@ -1254,6 +1466,8 @@ components:
       $ref: ./components/parameters/query/mediaBufferSize.yaml
     'mediaIndex':
       $ref: ./components/parameters/query/mediaIndex.yaml
+    'includeMeta':
+      $ref: ./components/parameters/query/includeMeta.yaml
     'mediaQuery':
       $ref: ./components/parameters/query/mediaQuery.yaml
     'musicBitrate':
@@ -1266,6 +1480,18 @@ components:
       $ref: ./components/parameters/query/path.yaml
     'peakBitrate':
       $ref: ./components/parameters/query/peakBitrate.yaml
+    'playQueueId':
+      $ref: ./components/parameters/path/playQueueId.yaml
+    'playQueueItemId':
+      $ref: ./components/parameters/path/playQueueItemId.yaml
+    'playQueueCenter':
+      $ref: ./components/parameters/query/playQueueCenter.yaml
+    'playQueueWindow':
+      $ref: ./components/parameters/query/playQueueWindow.yaml
+    'playQueueIncludeBefore':
+      $ref: ./components/parameters/query/playQueueIncludeBefore.yaml
+    'playQueueIncludeAfter':
+      $ref: ./components/parameters/query/playQueueIncludeAfter.yaml
     'photoResolution':
       $ref: ./components/parameters/query/photoResolution.yaml
     'protocol':

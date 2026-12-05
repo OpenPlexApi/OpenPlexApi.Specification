@@ -1,0 +1,2 @@
+description: If this is a special playlist, this returns its type (e.g. favorites).
+type: string

@@ -1,0 +1,3 @@
+description: Sort order for items in the collection.
+type: string
+example: addedAt:desc

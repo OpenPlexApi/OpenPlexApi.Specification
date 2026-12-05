@@ -22,22 +22,9 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
     - $ref: ../../../../components/parameters/query/type.yaml
-    - name: query
-      description: The query term
-      in: query
-      required: true
-      schema:
-        type: string
-    - name: limit
-      description: The number of items to return per hub.  3 if not specified
-      in: query
-      schema:
-        type: integer
-    - name: includeCollections
-      description: Include collection results in search hubs
-      in: query
-      schema:
-        type: boolean
+    - $ref: ../../../../components/parameters/query/hubSearchQuery.yaml
+    - $ref: ../../../../components/parameters/query/hubSearchLimit.yaml
+    - $ref: ../../../../components/parameters/query/hubSearchIncludeCollections.yaml
   responses:
     '200':
       description: OK

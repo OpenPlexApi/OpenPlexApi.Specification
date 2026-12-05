@@ -8,20 +8,14 @@ example:
   scheduleRandomized: true
 properties:
   title:
-    description: A user-friendly title of the task
-    type: string
+    $ref: ./fields/butlerTask-title.yaml
   description:
-    description: A user-friendly description of the task
-    type: string
+    $ref: ./fields/butlerTask-description.yaml
   enabled:
-    description: Whether this task is enabled or not
-    type: boolean
+    $ref: ./fields/butlerTask-enabled.yaml
   interval:
-    description: The interval (in days) of when this task is run.  A value of 1 is run every day, 7 is every week, etc.
-    type: integer
+    $ref: ./fields/butlerTask-interval.yaml
   name:
-    description: The name of the task
-    type: string
+    $ref: ./fields/butlerTask-name.yaml
   scheduleRandomized:
-    description: Indicates whether the timing of the task is randomized within the butler interval
-    type: boolean
+    $ref: ./fields/butlerTask-scheduleRandomized.yaml

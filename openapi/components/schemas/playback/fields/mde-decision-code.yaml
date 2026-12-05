@@ -1,0 +1,2 @@
+description: The status of the playback evaluation when the client indicates `hasMDE=1`.
+type: integer

@@ -16,12 +16,7 @@ delete:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../components/parameters/path/playlistId.yaml
   responses:
     '204':
       $ref: ../../../components/responses/204.yaml
@@ -52,12 +47,7 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playlistId
-      description: The ID of the playlist
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../components/parameters/path/playlistId.yaml
   responses:
     '200':
       description: OK

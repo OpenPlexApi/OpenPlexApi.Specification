@@ -24,66 +24,48 @@ example:
   uuid: string value
 properties:
   title:
-    description: The title of the library
-    type: string
+    $ref: ../containers/fields/library-section-title.yaml
     example: Movies
   type:
     $ref: ../media/MediaTypeString.yaml
   agent:
-    type: string
+    $ref: ./fields/library-section-agent.yaml
   allowSync:
-    oneOf:
-      - type: boolean
-      - type: string
-        enum:
-          - '0'
-          - '1'
+    $ref: ../server/AllowSync.yaml
   art:
-    type: string
+    $ref: ./fields/library-section-art.yaml
   composite:
-    type: string
+    $ref: ./fields/library-section-composite.yaml
   content:
-    type: boolean
+    $ref: ./fields/library-section-content.yaml
   contentChangedAt:
     $ref: ../common/PlexDateTime.yaml
   createdAt:
     $ref: ../common/PlexDateTime.yaml
   directory:
-    type: boolean
+    $ref: ./fields/library-section-directory.yaml
   filters:
-    description: Indicates whether this section has filtering capabilities
-    type: boolean
+    $ref: ./fields/library-section-filters.yaml
   hidden:
-    type: boolean
+    $ref: ./fields/library-section-hidden.yaml
   key:
     $ref: ../server/Key.yaml
   language:
-    type: string
+    $ref: ./fields/library-section-language.yaml
   Location:
-    type: array
-    items:
-      description: Represents a top-level location on disk where media in this library section is stored
-      type: object
-      properties:
-        id:
-          type: integer
-        path:
-          description: The path of where this directory exists on disk
-          type: string
+    $ref: ./fields/library-section-location.yaml
   refreshing:
-    description: Indicates whether this library section is currently scanning
-    type: boolean
+    $ref: ./fields/library-section-refreshing.yaml
   scannedAt:
     $ref: ../common/PlexDateTime.yaml
   scanner:
-    type: string
+    $ref: ./fields/library-section-scanner.yaml
   thumb:
     $ref: ../metadata/Thumb.yaml
   updatedAt:
     $ref: ../common/PlexDateTime.yaml
   uuid:
-    description: The universally unique identifier for the library.
-    type: string
+    $ref: ../containers/fields/library-section-uuid.yaml
     example: e69655a2-ef48-4aba-bb19-d3cc3401e7d6
 required:
   - uuid

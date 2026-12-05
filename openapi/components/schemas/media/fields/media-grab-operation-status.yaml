@@ -1,0 +1,10 @@
+type: string
+enum:
+  - inactive
+  - scheduled
+  - inprogress
+  - complete
+  - cancelled
+  - error
+  - postprocessing
+  - paused

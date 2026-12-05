@@ -16,37 +16,16 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playQueueId
-      description: The ID of the play queue.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../components/parameters/path/playQueueId.yaml
     - name: own
       description: If the server should transfer ownership to the requesting client (used in remote control scenarios).
       in: query
       schema:
         $ref: ../../../components/schemas/common/BoolInt.yaml
-    - name: center
-      description: The play queue item ID for the center of the window - this doesn't change the current selected item.
-      in: query
-      schema:
-        type: string
-    - name: window
-      description: How many items on each side of the center of the window
-      in: query
-      schema:
-        type: integer
-    - name: includeBefore
-      description: Whether to include the items before the center (if 0, center is not included either), defaults to 1.
-      in: query
-      schema:
-        $ref: ../../../components/schemas/common/BoolInt.yaml
-    - name: includeAfter
-      description: Whether to include the items after the center (if 0, center is not included either), defaults to 1.
-      in: query
-      schema:
-        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - $ref: ../../../components/parameters/query/playQueueCenter.yaml
+    - $ref: ../../../components/parameters/query/playQueueWindow.yaml
+    - $ref: ../../../components/parameters/query/playQueueIncludeBefore.yaml
+    - $ref: ../../../components/parameters/query/playQueueIncludeAfter.yaml
   responses:
     '200':
       description: The play queue
@@ -55,14 +34,14 @@ get:
           schema:
             $ref: ../../../components/schemas/media/PlayQueueResponse.yaml
           example:
-            playQueueID: 1
-            playQueueLastAddedItemID: string value
-            playQueueSelectedItemID: 1
-            playQueueSelectedItemOffset: 1
-            playQueueSelectedMetadataItemID: 1
-            playQueueShuffled: true
-            playQueueSourceURI: string value
-            playQueueTotalCount: 1
+            playQueueID: 42
+            playQueueLastAddedItemID: '124'
+            playQueueSelectedItemID: 123
+            playQueueSelectedItemOffset: 0
+            playQueueSelectedMetadataItemID: 987
+            playQueueShuffled: false
+            playQueueSourceURI: library://server/item/%2Flibrary%2Fmetadata%2F987
+            playQueueTotalCount: 2
             playQueueVersion: 1
     '400':
       description: Bad Request - Invalid parameters or malformed request
@@ -94,12 +73,7 @@ put:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - name: playQueueId
-      description: The ID of the play queue.
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../components/parameters/path/playQueueId.yaml
     - name: uri
       description: The content URI for what we're adding to the queue.
       in: query

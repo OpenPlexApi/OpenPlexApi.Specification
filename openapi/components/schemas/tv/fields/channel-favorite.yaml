@@ -1,0 +1,3 @@
+description: Whether the channel is marked as a favorite.
+type: boolean
+example: true
