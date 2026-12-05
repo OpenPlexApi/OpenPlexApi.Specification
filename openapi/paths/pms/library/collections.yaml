@@ -1,0 +1,54 @@
+post:
+  operationId: createCollection
+  summary: Create collection
+  tags:
+    - Collections
+  description: Create a collection in the library
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../components/parameters/query/title.yaml
+    - $ref: ../../../components/parameters/query/smart.yaml
+    - $ref: ../../../components/parameters/query/type.yaml
+    - name: sectionId
+      description: The section where this collection will be created
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: uri
+      description: The URI for processing the smart collection.  Required for a smart collection
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: The created collection
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/library/Collection.yaml
+          example:
+            artBlurHash: string value
+            collectionFilterBasedOnUser: true
+            collectionMode: default
+            collectionPublished: true
+            collectionSort: string value
+            lastRatedAt: 1
+            thumbBlurHash: string value
+            userRating: 1
+    '400':
+      description: The uri is missing for a smart collection or the section could not be found
+      content:
+        text/html:
+          schema:
+            type: string

@@ -1,0 +1,67 @@
+type: object
+example:
+  title: string value
+  type: string value
+  accountID: 1
+  deviceID: 1
+  grandparentRatingKey: string value
+  grandparentTitle: string value
+  historyKey: string value
+  index: 1
+  key: string value
+  librarySectionID: string value
+  originallyAvailableAt: string value
+  parentIndex: 1
+  parentTitle: string value
+  ratingKey: string value
+  thumb: string value
+  viewedAt: 1
+properties:
+  title:
+    description: The title of the item played
+    type: string
+  type:
+    description: The metadata type of the item played
+    type: string
+  accountID:
+    description: The account id of this playback
+    type: integer
+  deviceID:
+    description: The device id which played the item
+    type: integer
+  grandparentRatingKey:
+    description: The rating key of the grandparent item
+    type: string
+  grandparentTitle:
+    description: The title of the grandparent item (e.g. show name for an episode)
+    type: string
+  historyKey:
+    description: The key for this individual history item
+    type: string
+  index:
+    description: The index of the item (e.g. episode number)
+    type: integer
+  key:
+    description: The metadata key for the item played
+    type: string
+  librarySectionID:
+    description: The library section id containing the item played
+    type: string
+  originallyAvailableAt:
+    description: The originally available at of the item played
+    type: string
+  parentIndex:
+    description: The index of the parent item (e.g. season number)
+    type: integer
+  parentTitle:
+    description: The title of the parent item (e.g. season name for an episode)
+    type: string
+  ratingKey:
+    description: The rating key for the item played
+    type: string
+  thumb:
+    description: The thumb of the item played
+    type: string
+  viewedAt:
+    description: The time when the item was played
+    type: integer

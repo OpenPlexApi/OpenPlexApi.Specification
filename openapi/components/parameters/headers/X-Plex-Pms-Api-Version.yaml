@@ -1,0 +1,11 @@
+name: X-Plex-Pms-Api-Version
+description: |-
+  The PMS API version requested by the client. If omitted, the server assumes `0.0`.
+  Use `1.0` for the published PMS API response customization behavior.
+in: header
+required: false
+schema:
+  type: string
+  example: '1.0'
+example: '1.0'
+x-speakeasy-name-override: Pms-Api-Version

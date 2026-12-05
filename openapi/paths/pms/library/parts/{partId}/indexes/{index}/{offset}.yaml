@@ -1,0 +1,52 @@
+get:
+  operationId: getImageFromBif
+  summary: Get an image from part BIF
+  tags:
+    - Library
+  description: Extract an image from the BIF for a part at a particular offset
+  parameters:
+    - $ref: ../../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: partId
+      description: The part id who's index is to be fetched
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: index
+      description: The type of index to grab.
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - sd
+    - name: offset
+      description: The offset to seek in ms.
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        image/jpeg:
+          schema:
+            type: string
+            format: binary
+    '404':
+      description: The part or the index doesn't exist
+      content:
+        text/html:
+          schema:
+            type: string

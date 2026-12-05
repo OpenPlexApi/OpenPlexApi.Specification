@@ -1,0 +1,30 @@
+get:
+  operationId: ping
+  summary: Ping the server
+  tags:
+    - Authentication
+  description: Health / latency check. No authentication required.
+  security: []
+  servers:
+    - url: https://plex.tv/api/v2
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

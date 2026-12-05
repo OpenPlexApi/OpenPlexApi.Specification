@@ -1,0 +1,70 @@
+get:
+  operationId: getStreamLevels
+  summary: Get loudness about a stream in json
+  tags:
+    - Library
+  description: The the loudness of a stream in db, one entry per 100ms
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: streamId
+      description: The id of the stream
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: subsample
+      description: Subsample result down to return only the provided number of samples
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      Level:
+                        type: array
+                        items:
+                          $ref: ../../../../../components/schemas/common/Level.yaml
+                      totalSamples:
+                        description: The total number of samples (as a string)
+                        type: string
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Level:
+                - v: 1
+              totalSamples: example
+    '403':
+      description: Forbidden - User does not have permission to access this resource
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Not Found - The requested resource does not exist
+      content:
+        text/html:
+          schema:
+            type: string

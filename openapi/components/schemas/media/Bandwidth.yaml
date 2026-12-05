@@ -1,0 +1,15 @@
+type: object
+example:
+  bandwidth: 1
+  resolution: string value
+  time: 1
+properties:
+  bandwidth:
+    description: The bandwidth at this time in kbps
+    type: integer
+  resolution:
+    description: The user-friendly resolution at this time
+    type: string
+  time:
+    description: Media playback time where this bandwidth started
+    type: integer

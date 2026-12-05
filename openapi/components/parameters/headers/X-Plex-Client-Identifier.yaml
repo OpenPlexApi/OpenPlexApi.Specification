@@ -1,0 +1,9 @@
+name: X-Plex-Client-Identifier
+description: An opaque identifier unique to the client
+in: header
+required: true
+schema:
+  type: string
+  example: abc123
+example: abc123
+x-speakeasy-name-override: Client-Identifier

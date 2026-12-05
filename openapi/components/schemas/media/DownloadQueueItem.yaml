@@ -1,0 +1,67 @@
+type: object
+example:
+  DecisionResult:
+    availableBandwidth: 1
+    directPlayDecisionCode: 1
+    directPlayDecisionText: string value
+    generalDecisionCode: 1
+    generalDecisionText: string value
+    mdeDecisionCode: 1
+    mdeDecisionText: string value
+    transcodeDecisionCode: 1
+    transcodeDecisionText: string value
+  error: string value
+  id: 1
+  key: string value
+  queueId: 1
+  status: deciding
+  transcode: {}
+  TranscodeSession:
+    complete: true
+    context: string value
+    duration: 1
+    error: true
+    key: string value
+    progress: 1
+    protocol: string value
+    size: 1
+    sourceAudioCodec: string value
+    sourceVideoCodec: string value
+    speed: 1
+    throttled: true
+    transcodeHwFullPipeline: true
+    transcodeHwRequested: true
+properties:
+  DecisionResult:
+    $ref: ./DecisionResult.yaml
+  error:
+    description: The error encountered in transcoding or decision
+    type: string
+  id:
+    type: integer
+  key:
+    type: string
+  queueId:
+    type: integer
+  status:
+    description: |-
+      The state of the item:
+        - deciding: The item decision is pending
+        - waiting: The item is waiting for transcode
+        - processing: The item is being transcoded
+        - available: The item is available for download
+        - error: The item encountered an error in the decision or transcode
+        - expired: The transcoded item has timed out and is no longer available
+    type: string
+    enum:
+      - deciding
+      - waiting
+      - processing
+      - available
+      - error
+      - expired
+  transcode:
+    description: The transcode session object which is not yet documented otherwise it'd be a $ref here.
+    type: object
+  TranscodeSession:
+    $ref: ./TranscodeSession.yaml

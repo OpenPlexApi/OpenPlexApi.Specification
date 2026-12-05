@@ -1,0 +1,6 @@
+name: hasMDE
+description: Ignore client profiles when determining if direct play is possible. Only has an effect when directPlay=1 and both mediaIndex and partIndex are specified and neither are -1
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

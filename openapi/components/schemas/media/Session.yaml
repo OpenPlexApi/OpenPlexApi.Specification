@@ -1,0 +1,41 @@
+description: Information about the playback session
+type: object
+example:
+  title: string value
+  bandwidth: 1
+  id: string value
+  location: lan
+  sessionKey: string value
+  userID: 1
+  uuid: string value
+additionalProperties: true
+properties:
+  title:
+    description: Title of the media being played.
+    type: string
+    example: The Matrix
+  bandwidth:
+    description: The bandwidth used by this client's playback in kbps
+    type: integer
+  id:
+    description: The id of the playback session
+    type: string
+  location:
+    description: The location of the client
+    type: string
+    enum:
+      - lan
+      - wan
+  sessionKey:
+    description: Unique session key for this playback session.
+    type: string
+    example: abc123
+  userID:
+    description: ID of the user owning this session.
+    type: integer
+    example: 12345
+  uuid:
+    description: UUID of the playback session.
+    type: string
+    example: 5d776d057ae4e7001f65e7d0
+x-speakeasy-unknown-fields: true

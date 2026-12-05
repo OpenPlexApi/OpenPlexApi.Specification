@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "devDependencies": {
+        "@redocly/cli": "^2.87.0",
+      },
+    },
+  },
+  "packages": {
+    "@redocly/cli": ["@redocly/cli@2.87.0", "", { "bin": { "openapi": "bin/cli.js", "redocly": "bin/cli.js" } }, "sha512-A9JrwT846WC6ONTtkvxzxE1TXJjMqZQrDRcSTA9VOq9IZyt7oi/W5R+fgLc/aD7MdaQAe8V4s6ogBslAxtiSyQ=="],
+  }
+}

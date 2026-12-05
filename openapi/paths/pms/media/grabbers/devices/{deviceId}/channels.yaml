@@ -1,0 +1,74 @@
+get:
+  operationId: getDevicesChannels
+  summary: Get a device's channels
+  tags:
+    - Devices
+  description: Get a device's channels by its id
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      DeviceChannel:
+                        type: array
+                        items:
+                          $ref: ../../../../../../components/schemas/server/DeviceChannel.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              DeviceChannel:
+                - drm: true
+                  favorite: true
+                  hd: true
+                  identifier: string value
+                  key: string value
+                  name: string value
+                  signalQuality: 1
+                  signalStrength: 1
+    '404':
+      description: Device not found
+      content:
+        text/html:
+          schema:
+            type: string

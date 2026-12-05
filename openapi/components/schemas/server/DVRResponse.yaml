@@ -1,0 +1,17 @@
+type: object
+example:
+  MediaContainer:
+    size: 1
+    DVR:
+      - key: /tv.plex.provider.epg
+        title: HDHomerun
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainerWithStatus.yaml
+      - type: object
+        properties:
+          DVR:
+            type: array
+            items:
+              $ref: ./DVR.yaml

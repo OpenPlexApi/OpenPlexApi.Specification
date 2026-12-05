@@ -1,0 +1,107 @@
+post:
+  operationId: writeLog
+  summary: Logging a multi-line message to the Plex Media Server log
+  tags:
+    - Log
+  description: This endpoint will write multiple lines to the main Plex Media Server log in a single request. It takes a set of query strings as would normally sent to the above PUT endpoint as a linefeed-separated block of POST data. The parameters for each query string match as above.
+  security:
+    - token:
+        - admin
+  requestBody:
+    description: Line separated list of log items
+    required: true
+    content:
+      text/plain:
+        example:
+          level: DEBUG
+          message: string value
+          source: string value
+        schema:
+          $ref: ../../components/schemas/server/LogMessageRequest.yaml
+  responses:
+    '200':
+      description: Successfully created/executed logging a multi-line message to the plex media server log
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: writeMessage
+  summary: Logging a single-line message to the Plex Media Server log
+  tags:
+    - Log
+  description: |-
+    This endpoint will write a single-line log message, including a level and source to the main Plex Media Server log.
+
+    Note: This endpoint responds to all HTTP verbs **except POST** but PUT is preferred
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../components/parameters/headers/accepts.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: level
+      description: |-
+        An integer log level to write to the PMS log with.
+          - 0: Error
+          - 1: Warning
+          - 2: Info
+          - 3: Debug
+          - 4: Verbose
+      in: query
+      schema:
+        type: integer
+        enum:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+    - name: message
+      description: The text of the message to write to the log.
+      in: query
+      schema:
+        type: string
+    - name: source
+      description: A string indicating the source of the message.
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully updated logging a single-line message to the plex media server log
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

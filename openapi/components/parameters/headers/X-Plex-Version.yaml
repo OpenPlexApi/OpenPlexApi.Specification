@@ -1,0 +1,8 @@
+name: X-Plex-Version
+description: The version of the client application
+in: header
+schema:
+  type: string
+  example: 2.4.1
+example: 2.4.1
+x-speakeasy-name-override: Version

@@ -1,0 +1,44 @@
+type: object
+example:
+  title: string value
+  type: string value
+  identifier: string value
+  key: string value
+  lineupType: 1
+  location: string value
+  uuid: string value
+properties:
+  title:
+    type: string
+  type:
+    description: The type of this object (`lineup` in this case)
+    type: string
+  identifier:
+    description: Lineup identifier.
+    type: string
+    example: OTA
+  key:
+    description: API key for this lineup.
+    type: string
+    example: /tv.plex.lineup.ota
+  lineupType:
+    description: |-
+      - `-1`: N/A
+      - `0`: Over the air
+      - `1`: Cable
+      - `2`: Satellite
+      - `3`: IPTV
+      - `4`: Virtual
+    type: integer
+    enum:
+      - -1
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+  location:
+    type: string
+  uuid:
+    description: The uuid of this lineup
+    type: string

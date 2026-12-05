@@ -1,0 +1,8 @@
+name: videoQuality
+description: Target photo quality.
+in: query
+schema:
+  type: integer
+  minimum: 0
+  maximum: 99
+example: 50

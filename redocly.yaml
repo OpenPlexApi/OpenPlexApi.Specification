@@ -1,0 +1,14 @@
+apis:
+  plex:
+    root: openapi/openapi.yaml
+    output: dist/plex-open-api.yaml
+
+extends:
+  - recommended
+
+rules:
+  struct: error
+  no-unresolved-refs: error
+  spec-ref-siblings: error
+  # Keep the two existing literal paths; changing their trailing slash changes the contract.
+  no-path-trailing-slash: warn

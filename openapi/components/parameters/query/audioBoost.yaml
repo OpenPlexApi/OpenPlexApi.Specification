@@ -1,0 +1,7 @@
+name: audioBoost
+description: Percentage of original audio loudness to use when transcoding (100 is equivalent to original volume, 50 is half, 200 is double, etc)
+in: query
+schema:
+  type: integer
+  minimum: 1
+example: 50

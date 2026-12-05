@@ -1,0 +1,23 @@
+description: Images such as movie posters and background artwork are represented by Image elements.
+type: object
+example:
+  type: background
+  alt: string value
+  url: string value
+properties:
+  type:
+    description: Describes both the purpose and intended presentation of the image.
+    type: string
+    enum:
+      - background
+      - backgroundSquare
+      - banner
+      - clearLogo
+      - coverPoster
+      - snapshot
+  alt:
+    description: Title to use for accessibility.
+    type: string
+  url:
+    description: The relative path or absolute url for the image.
+    type: string

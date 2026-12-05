@@ -1,0 +1,9 @@
+type: object
+example:
+  globalViewCount: 1
+  id: 1
+properties:
+  globalViewCount:
+    type: integer
+  id:
+    type: integer

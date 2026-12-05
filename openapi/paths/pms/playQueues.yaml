@@ -1,0 +1,112 @@
+post:
+  operationId: createPlayQueue
+  summary: Create a play queue
+  tags:
+    - Play Queue
+  description: |-
+    Makes a new play queue for a device. The source of the playqueue can either be a URI, or a playlist. The response is a media container with the initial items in the queue. Each item in the queue will be a regular item but with `playQueueItemID` - a unique ID since the queue could have repeated items with the same `ratingKey`.
+    Note: Either `uri` or `playlistID` must be specified
+  parameters:
+    - $ref: ../../components/parameters/headers/accepts.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: uri
+      description: The content URI for what we're playing.
+      in: query
+      schema:
+        type: string
+    - name: playlistID
+      description: the ID of the playlist we're playing.
+      in: query
+      schema:
+        type: integer
+    - name: type
+      description: The type of play queue to create
+      in: query
+      required: true
+      schema:
+        type: string
+        enum:
+          - audio
+          - video
+          - photo
+      x-speakeasy-name-override: mediaType
+    - name: key
+      description: The key of the first item to play, defaults to the first in the play queue.
+      in: query
+      schema:
+        type: string
+    - name: shuffle
+      description: Whether to shuffle the playlist, defaults to 0.
+      in: query
+      schema:
+        $ref: ../../components/schemas/common/BoolInt.yaml
+    - name: repeat
+      description: If the PQ is bigger than the window, fill any empty space with wraparound items, defaults to 0.
+      in: query
+      schema:
+        $ref: ../../components/schemas/common/BoolInt.yaml
+    - name: continuous
+      description: Whether to create a continuous play queue (e.g. from an episode), defaults to 0.
+      in: query
+      schema:
+        $ref: ../../components/schemas/common/BoolInt.yaml
+    - name: extrasPrefixCount
+      description: Number of trailers to prepend a movie with not including the pre-roll. If omitted the pre-roll will not be returned in the play queue. When resuming a movie `extrasPrefixCount` should be omitted as a parameter instead of passing 0.
+      in: query
+      schema:
+        type: integer
+    - name: recursive
+      description: Only applies to queues of type photo, whether to retrieve all descendent photos from an album or section, defaults to 1.
+      in: query
+      schema:
+        $ref: ../../components/schemas/common/BoolInt.yaml
+    - name: onDeck
+      description: Only applies to queues of type show or seasons, whether to return a queue that is started on the On Deck episode if one exists. Otherwise begins the play queue on the beginning of the show or season.
+      in: query
+      schema:
+        $ref: ../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/containers/MediaContainerWithPlayQueue.yaml
+          example:
+            identifier: example
+            offset: 1
+            size: 1
+            totalSize: 1
+            playQueueID: 42
+            playQueueLastAddedItemID: 123
+            playQueueSelectedItemID: 1
+            playQueueSelectedItemOffset: 0
+            playQueueSelectedMetadataItemID: 456
+            playQueueShuffled: false
+            playQueueSourceURI: library://abc123/item/%2Flibrary%2Fmetadata%2F1
+            playQueueTotalCount: 50
+            playQueueVersion: 3
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string

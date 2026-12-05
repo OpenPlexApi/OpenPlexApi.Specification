@@ -1,0 +1,56 @@
+get:
+  operationId: getBackgroundTasks
+  summary: Get background tasks
+  tags:
+    - Status
+  description: Get the list of all background tasks
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      TranscodeJob:
+                        type: array
+                        items:
+                          $ref: ../../../../components/schemas/media/TranscodeJob.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              TranscodeJob:
+                - title: string value
+                  type: transcode
+                  generatorID: 1
+                  key: string value
+                  progress: 1
+                  ratingKey: string value
+                  remaining: 1
+                  size: 1
+                  speed: 1
+                  targetTagID: 1
+                  thumb: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

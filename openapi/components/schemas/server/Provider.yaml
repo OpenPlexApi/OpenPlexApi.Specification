@@ -1,0 +1,24 @@
+description: A media provider registered with the PMS.
+type: object
+example:
+  title: string value
+  identifier: string value
+  Protocol: string value
+  types: string value
+properties:
+  title:
+    description: Human-readable provider title.
+    type: string
+    example: Plex VOD
+  identifier:
+    description: Unique provider identifier.
+    type: string
+    example: tv.plex.provider.vod
+  Protocol:
+    description: Protocol version used by the provider.
+    type: string
+    example: '1.0'
+  types:
+    description: Content types provided.
+    type: string
+    example: movie,show

@@ -1,0 +1,6 @@
+name: offset
+description: Offset from the start of the media (in seconds).
+in: query
+schema:
+  type: number
+example: 90.5

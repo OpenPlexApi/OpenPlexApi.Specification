@@ -1,0 +1,13 @@
+description: Server status notification (e.g. library scan complete)
+type: object
+example:
+  title: string value
+  description: string value
+  type: string value
+properties:
+  title:
+    type: string
+  description:
+    type: string
+  type:
+    type: string

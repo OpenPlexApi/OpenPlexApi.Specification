@@ -1,0 +1,23 @@
+description: OK
+content:
+  application/json:
+    schema:
+      properties:
+        MediaContainer:
+          allOf:
+            - $ref: ../schemas/server/ServerConfiguration.yaml
+            - properties:
+                Directory:
+                  items:
+                    properties:
+                      count:
+                        type: integer
+                      key:
+                        description: The key where this directory is found
+                        type: string
+                      title:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+      type: object

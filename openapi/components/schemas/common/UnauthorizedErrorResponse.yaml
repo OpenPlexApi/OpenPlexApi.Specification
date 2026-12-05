@@ -1,0 +1,25 @@
+type: object
+example:
+  errors:
+    - code: 401
+      message: Unauthorized
+      status: 401
+properties:
+  errors:
+    type: array
+    items:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          example: 1001
+        message:
+          type: string
+          example: User could not be authenticated
+          x-speakeasy-error-message: true
+        status:
+          type: integer
+          format: int32
+          example: 401
+x-speakeasy-name-override: Unauthorized

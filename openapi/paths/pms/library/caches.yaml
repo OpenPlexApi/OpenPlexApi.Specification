@@ -1,0 +1,30 @@
+delete:
+  operationId: deleteCaches
+  summary: Delete library caches
+  tags:
+    - Library
+  description: Delete the hub caches so they are recomputed on next request
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: Successfully deleted delete library caches
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

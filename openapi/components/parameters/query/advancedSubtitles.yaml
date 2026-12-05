@@ -1,0 +1,10 @@
+name: advancedSubtitles
+description: 'Indicates how incompatible advanced subtitles (such as ass/ssa) should be included: * ''burn'' - Burn incompatible advanced text subtitles into the video stream * ''text'' - Transcode incompatible advanced text subtitles to a compatible text format, even if some markup is lost'
+in: query
+schema:
+  type: string
+  enum:
+    - burn
+    - text
+    - unknown
+example: burn

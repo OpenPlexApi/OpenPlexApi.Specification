@@ -1,0 +1,45 @@
+get:
+  operationId: listActivities
+  summary: Get all activities
+  tags:
+    - Activities
+  description: List all activities on the server.  Admins can see all activities but other users can only see their own
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                type: object
+                properties:
+                  Activity:
+                    type: array
+                    items:
+                      $ref: ../../components/schemas/server/Activity.yaml
+          example:
+            MediaContainer:
+              Activity:
+                - title: string value
+                  type: string value
+                  cancellable: true
+                  Context: {}
+                  progress: 1
+                  Response: {}
+                  subtitle: string value
+                  userID: 1
+                  uuid: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

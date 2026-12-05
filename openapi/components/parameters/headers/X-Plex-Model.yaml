@@ -1,0 +1,8 @@
+name: X-Plex-Model
+description: A potentially less friendly identifier for the device model
+in: header
+schema:
+  type: string
+  example: 4200X
+example: 4200X
+x-speakeasy-name-override: Model

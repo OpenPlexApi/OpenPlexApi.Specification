@@ -1,0 +1,53 @@
+get:
+  operationId: getPreference
+  summary: Get a preferences
+  tags:
+    - Preferences
+  description: Get a single preference and value
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: id
+      description: The preference to fetch
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/containers/MediaContainerWithSettings.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Setting:
+                - type: bool
+                  default: string value
+                  advanced: true
+                  enumValues: string value
+                  group: string value
+                  hidden: true
+                  id: string value
+                  label: string value
+                  summary: string value
+                  value: string value
+    '404':
+      description: No preference with the provided name found.
+      content:
+        text/html:
+          schema:
+            type: string

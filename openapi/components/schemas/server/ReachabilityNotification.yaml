@@ -1,0 +1,7 @@
+description: Server reachability status change notification
+type: object
+example:
+  status: string value
+properties:
+  status:
+    type: string

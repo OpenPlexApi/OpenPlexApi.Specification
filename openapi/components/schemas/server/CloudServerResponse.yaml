@@ -1,0 +1,15 @@
+type: object
+example:
+  address: string value
+  name: string value
+  port: 1
+  scheme: string value
+properties:
+  address:
+    type: string
+  name:
+    type: string
+  port:
+    type: integer
+  scheme:
+    type: string

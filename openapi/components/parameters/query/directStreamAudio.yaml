@@ -1,0 +1,6 @@
+name: directStreamAudio
+description: Indicates the client supports direct streaming the audio of the indicated content.
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

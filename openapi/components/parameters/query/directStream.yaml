@@ -1,0 +1,6 @@
+name: directStream
+description: Indicates the client supports direct streaming the video of the indicated content.
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

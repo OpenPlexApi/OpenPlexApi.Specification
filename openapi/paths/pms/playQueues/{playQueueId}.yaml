@@ -1,0 +1,138 @@
+get:
+  operationId: getPlayQueue
+  summary: Retrieve a play queue
+  tags:
+    - Play Queue
+  description: Retrieves the play queue, centered at current item. This can be treated as a regular container by play queue-oblivious clients, but they may wish to request a large window onto the queue since they won't know to refresh.
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: playQueueId
+      description: The ID of the play queue.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: own
+      description: If the server should transfer ownership to the requesting client (used in remote control scenarios).
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - name: center
+      description: The play queue item ID for the center of the window - this doesn't change the current selected item.
+      in: query
+      schema:
+        type: string
+    - name: window
+      description: How many items on each side of the center of the window
+      in: query
+      schema:
+        type: integer
+    - name: includeBefore
+      description: Whether to include the items before the center (if 0, center is not included either), defaults to 1.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - name: includeAfter
+      description: Whether to include the items after the center (if 0, center is not included either), defaults to 1.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: The play queue
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/media/PlayQueueResponse.yaml
+          example:
+            playQueueID: 1
+            playQueueLastAddedItemID: string value
+            playQueueSelectedItemID: 1
+            playQueueSelectedItemOffset: 1
+            playQueueSelectedMetadataItemID: 1
+            playQueueShuffled: true
+            playQueueSourceURI: string value
+            playQueueTotalCount: 1
+            playQueueVersion: 1
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Play queue not found
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: addToPlayQueue
+  summary: Add a generator or playlist to a play queue
+  tags:
+    - Play Queue
+  description: Adds an item to a play queue (e.g. party mode). Increments the version of the play queue. Takes the following parameters (`uri` and `playlistID` are mutually exclusive). Returns the modified play queue.
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: playQueueId
+      description: The ID of the play queue.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: uri
+      description: The content URI for what we're adding to the queue.
+      in: query
+      schema:
+        type: string
+    - name: playlistID
+      description: The ID of the playlist to add to the playQueue.
+      in: query
+      schema:
+        type: string
+    - name: next
+      description: Play this item next (defaults to 0 - queueing at the end of manually queued items).
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully updated add a generator or playlist to a play queue
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Play queue not found
+      content:
+        text/html:
+          schema:
+            type: string

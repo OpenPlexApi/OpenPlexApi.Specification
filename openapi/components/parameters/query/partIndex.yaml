@@ -1,0 +1,6 @@
+name: partIndex
+description: Index of the part to transcode. -1 or not specified indicates the server should join parts together in a transcode
+in: query
+schema:
+  type: integer
+example: 0

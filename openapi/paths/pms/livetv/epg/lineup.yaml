@@ -1,0 +1,69 @@
+get:
+  operationId: getLineup
+  summary: Compute the best lineup
+  tags:
+    - EPG
+  description: Compute the best lineup, given lineup group and device
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: device
+      description: The URI describing the device
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: lineupGroup
+      description: The URI describing the lineupGroup
+      in: query
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Activity:
+          description: The activity of the reload process
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/containers/MediaContainerWithLineup.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Lineup:
+                - title: string value
+                  type: string value
+                  identifier: string value
+                  key: string value
+                  lineupType: 1
+                  location: string value
+                  uuid: string value
+              uuid: example
+    '404':
+      description: No device or provider with the identifier was found
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: Could not get device's channels
+      content:
+        text/html:
+          schema:
+            type: string

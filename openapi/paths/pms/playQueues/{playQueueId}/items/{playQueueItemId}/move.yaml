@@ -1,0 +1,56 @@
+put:
+  operationId: movePlayQueueItem
+  summary: Move an item in a play queue
+  tags:
+    - Play Queue
+  description: Moves an item in a play queue, and increases the version of the play queue. Returns the modified play queue.
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: playQueueId
+      description: The ID of the play queue.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: playQueueItemId
+      description: The play queue item ID to delete.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: after
+      description: The play queue item ID to insert the new item after. If not present, moves to the beginning.
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully updated move an item in a play queue
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Play queue or queue item not found
+      content:
+        text/html:
+          schema:
+            type: string

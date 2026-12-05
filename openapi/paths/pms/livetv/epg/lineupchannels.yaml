@@ -1,0 +1,70 @@
+get:
+  operationId: getLineupChannels
+  summary: Get the channels for multiple lineups
+  tags:
+    - EPG
+  description: Get the channels across multiple lineups
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: lineup
+      description: The URIs describing the lineups
+      in: query
+      required: true
+      schema:
+        type: array
+        items:
+          type: string
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      Lineup:
+                        type: array
+                        items:
+                          allOf:
+                            - $ref: ../../../../components/schemas/server/Lineup.yaml
+                            - type: object
+                              properties:
+                                Channel:
+                                  type: array
+                                  items:
+                                    $ref: ../../../../components/schemas/media/Channel.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Lineup:
+                - title: string value
+                  type: string value
+                  identifier: string value
+                  key: string value
+                  lineupType: 1
+                  location: string value
+                  uuid: string value
+    '404':
+      description: No provider with the identifier was found
+      content:
+        text/html:
+          schema:
+            type: string

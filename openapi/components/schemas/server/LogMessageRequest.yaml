@@ -1,0 +1,23 @@
+type: object
+example:
+  level: DEBUG
+  message: string value
+  source: string value
+properties:
+  level:
+    description: Log level (DEBUG, INFO, WARN, ERROR)
+    type: string
+    enum:
+      - DEBUG
+      - INFO
+      - WARN
+      - ERROR
+    example: INFO
+  message:
+    description: The log message content
+    type: string
+    example: Server started successfully
+  source:
+    description: Source of the log message
+    type: string
+    example: PlexMediaServer

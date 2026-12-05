@@ -1,0 +1,100 @@
+description: |-
+  `MediaContainer` is commonly found as the root of a response and is a pretty generic container. Common attributes include `identifier` and things related to paging (`offset`, `size`, `totalSize`).
+
+  It is also common for a `MediaContainer` to contain attributes "hoisted" from its children. If every element in the container would have had the same attribute, then that attribute can be present on the container instead of being repeated on every element. For example, an album's list of tracks might include `parentTitle` on the container since all of the tracks have the same album title. A container may have a `source` attribute when all of the items came from the same source. Generally speaking, when looking for an attribute on an item, if the attribute wasn't found then the container should be checked for that attribute as well.
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.plugins.library
+    size: 1
+    Decision: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          availableBandwidth:
+            description: The maximum available bitrate when the decision was rendered.
+            type: integer
+          directPlayDecisionCode:
+            type: integer
+          directPlayDecisionText:
+            type: string
+          generalDecisionCode:
+            description: The overall decision. 1xxx are playback can succeed, 2xxx are a general error (such as insufficient bandwidth), 3xxx are errors in direct play, and 4xxx are errors in transcodes. Same codes are used in all.
+            type: integer
+          generalDecisionText:
+            type: string
+          mdeDecisionCode:
+            description: The code indicating the status of evaluation of playback when client indicates `hasMDE=1`
+            type: integer
+          mdeDecisionText:
+            description: Descriptive text for the above code
+            type: string
+          Metadata:
+            type: array
+            items:
+              allOf:
+                - $ref: ../metadata/Metadata.yaml
+                - type: object
+                  properties:
+                    Media:
+                      type: array
+                      items:
+                        allOf:
+                          - $ref: ../media/Media.yaml
+                          - type: object
+                            properties:
+                              abr:
+                                type: boolean
+                              Part:
+                                type: array
+                                items:
+                                  allOf:
+                                    - $ref: ../media/Part.yaml
+                                    - type: object
+                                      properties:
+                                        decision:
+                                          type: string
+                                          enum:
+                                            - directplay
+                                            - transcode
+                                            - none
+                                        selected:
+                                          type: boolean
+                                        Stream:
+                                          type: array
+                                          items:
+                                            allOf:
+                                              - $ref: ../media/Stream.yaml
+                                              - type: object
+                                                properties:
+                                                  decision:
+                                                    type: string
+                                                    enum:
+                                                      - copy
+                                                      - transcode
+                                                      - burn
+                                                      - unavailable
+                                                      - ignore
+                                                      - none
+                                                  location:
+                                                    type: string
+                                                    enum:
+                                                      - direct
+                                                      - sidecar-subs
+                                                      - segments-video
+                                                      - segments-audio
+                                                      - segments-av
+                                                      - segments-subs
+                                                      - embedded
+                                                      - sidecar
+                              resourceSession:
+                                type: string
+                              selected:
+                                type: boolean
+          transcodeDecisionCode:
+            type: integer
+          transcodeDecisionText:
+            type: string

@@ -1,0 +1,824 @@
+get:
+  operationId: listContent
+  summary: Get items in the section
+  tags:
+    - Content
+  description: |-
+    Get the items in a section, potentially filtering them.
+    When `includeCollections=1` is passed, the response may also contain `Collection` items.
+    Media filters are top-level query parameters, not a `mediaQuery` parameter.
+    For example, use `type=4&sort=titleSort:asc` to retrieve episodes in title order.
+    Plex also accepts advanced field/operator expressions as additional query keys.
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/query/X-Plex-Container-Start.yaml
+    - $ref: ../../../../../components/parameters/query/X-Plex-Container-Size.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+    - name: sort
+      in: query
+      description: Comma-separated fields to sort by, with optional modifiers such as `:desc` or `:nullsLast`.
+      schema:
+        type: string
+      example: titleSort:asc
+    - name: sourceType
+      in: query
+      description: Default level to which fields refer in hierarchical media queries.
+      schema:
+        type: integer
+    - name: group
+      in: query
+      description: Field to group results by.
+      schema:
+        type: string
+    - name: limit
+      in: query
+      description: Maximum number of results to return.
+      schema:
+        type: integer
+    - name: sectionId
+      description: The id of the section
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: updatedAt>>
+      description: |-
+        Return current items whose updatedAt is strictly greater than this Unix timestamp in seconds.
+        The query key is updatedAt>> (URL-encoded as updatedAt%3E%3E), for example updatedAt%3E%3E=1792000000.
+        Items updated exactly at the supplied timestamp are excluded; overlap polling windows and deduplicate ratingKey values to avoid missing same-second updates.
+        Verified for movies, episodes, and tracks on PMS 1.43.4.10903. Support on other server versions and library types may vary.
+        This filters current items, not a durable change log: deleted items are not returned, and it does not guarantee that every file, part, or stream change updates the parent timestamp.
+      in: query
+      schema:
+        type: integer
+        format: int64
+      example: 1792000000
+      x-speakeasy-name-override: updatedAtAfter
+    - name: updatedAt<<
+      description: |-
+        Return current items whose updatedAt is strictly less than this Unix timestamp in seconds.
+        The query key is updatedAt<< (URL-encoded as updatedAt%3C%3C), for example updatedAt%3C%3C=1792054845.
+        Items updated exactly at the supplied timestamp are excluded. Combine with updatedAt>> to request a bounded interval; both conditions must match.
+        Verified for movies on PMS 1.43.4.10903. Support on other server versions and library types may vary.
+        This filters current items and does not provide an atomic snapshot, a replay cursor, or deleted items.
+      in: query
+      schema:
+        type: integer
+        format: int64
+      example: 1792054845
+      x-speakeasy-name-override: updatedAtBefore
+    - name: addedAt>>
+      description: |-
+        Return current items whose addedAt is strictly greater than this Unix timestamp in seconds.
+        The query key is addedAt>> (URL-encoded as addedAt%3E%3E), for example addedAt%3E%3E=1791200000.
+        Items added exactly at the supplied timestamp are excluded; overlap polling windows and deduplicate ratingKey values to avoid missing same-second additions.
+        Verified for movies on PMS 1.43.4.10903. Support on other server versions and library types may vary.
+        This filters surviving additions only; it does not identify later metadata updates or deleted items.
+      in: query
+      schema:
+        type: integer
+        format: int64
+      example: 1791200000
+      x-speakeasy-name-override: addedAtAfter
+    - name: addedAt<<
+      description: |-
+        Return current items whose addedAt is strictly less than this Unix timestamp in seconds.
+        The query key is addedAt<< (URL-encoded as addedAt%3C%3C), for example addedAt%3C%3C=1791252847.
+        Items added exactly at the supplied timestamp are excluded. Combine with addedAt>> to request a bounded interval; both conditions must match.
+        Support on server versions and library types may vary.
+        This filters surviving additions only; it does not identify later metadata updates or deleted items, or provide an atomic snapshot.
+      in: query
+      schema:
+        type: integer
+        format: int64
+      example: 1791252847
+      x-speakeasy-name-override: addedAtBefore
+    - name: includeMeta
+      description: Adds the Meta object to the response
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeGuids
+      description: Adds the Guid object to the response
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeCollections
+      description: Include collection items in results
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeExternalMedia
+      description: Include external or online media
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeAdvanced
+      description: Include advanced settings
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: checkFiles
+      description: Verify file existence
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeRelated
+      description: Include related items
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeExtras
+      description: Include trailers, behind-the-scenes, etc.
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includePopularLeaves
+      description: Include popular episodes
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeConcerts
+      description: Include concert items
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeOnDeck
+      description: Include On Deck status
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeChapters
+      description: Include chapter markers
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includePreferences
+      description: Include user preferences
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeBandwidths
+      description: Include bandwidth info
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeLoudnessRamps
+      description: Include loudness ramp data
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeStations
+      description: Include radio station data
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeExternalIds
+      description: Include external GUIDs
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeReviews
+      description: Include user reviews
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeCredits
+      description: Include full credits
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeArt
+      description: Force inclusion of artwork fields
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeThumb
+      description: Force inclusion of thumbnail fields
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeBanner
+      description: Force inclusion of banner fields
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeTheme
+      description: Force inclusion of theme fields
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeFields
+      description: |-
+        Comma-separated whitelist of fields to return.
+        With PMS API version 1.0.0 or later, this projection also applies to container attributes.
+        Include size,totalSize,offset alongside item fields when paging, for example ratingKey,updatedAt,size,totalSize,offset.
+        Otherwise the response may omit the pagination attributes needed to determine whether the complete result has been retrieved.
+        This does not necessarily remove nested elements; use excludeElements to request their exclusion.
+      in: query
+      schema:
+        type: string
+      example: ratingKey,updatedAt,size,totalSize,offset
+    - name: excludeFields
+      description: Blacklist of fields to omit
+      in: query
+      schema:
+        type: string
+    - name: asyncAugmentMetadata
+      description: Async metadata augmentation
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: asyncRefreshLocalMediaAgent
+      description: Async local media agent refresh
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: nocache
+      description: Bypass cache
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: skipRefresh
+      description: Skip synchronous refresh
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: includeOptionalElements
+      description: |-
+        Comma-separated list of optional elements to add to the response.
+        Use `Stream` to request stream metadata within returned media parts.
+        Unlike `includeElements`, this adds optional elements without excluding the normal response elements.
+      in: query
+      required: false
+      schema:
+        type: string
+      example: Stream
+    - name: excludeElements
+      description: Comma-separated list of elements to exclude from the response
+      in: query
+      schema:
+        type: string
+    - name: filters
+      description: General filtering expression.
+      in: query
+      schema:
+        type: string
+    - name: unwatched
+      description: Filter to unwatched only (1 = true).
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: genre
+      description: Filter by genre.
+      in: query
+      schema:
+        type: string
+    - name: studio
+      description: Filter by studio.
+      in: query
+      schema:
+        type: string
+    - name: contentRating
+      description: Filter by content rating.
+      in: query
+      schema:
+        type: string
+    - name: resolution
+      description: Filter by resolution.
+      in: query
+      schema:
+        type: string
+    - name: year
+      description: Filter by year.
+      in: query
+      schema:
+        type: integer
+    - name: firstCharacter
+      description: Filter by first character of title.
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../../../components/headers/X-Plex-Container-Total-Size.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Metadata:
+                - title: string value
+                  type: string value
+                  absoluteIndex: 1
+                  addedAt: 1
+                  art: string value
+                  artBlurHash: string value
+                  audienceRating: 1
+                  audienceRatingImage: string value
+                  Autotag:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  banner: string value
+                  chapterSource: string value
+                  childCount: 1
+                  composite: string value
+                  contentRating: string value
+                  Country:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  Director:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  distance: 1
+                  duration: 1
+                  editionTitle: string value
+                  enableCreditsMarkerGeneration: true
+                  Filter:
+                    - title: string value
+                      type: string value
+                      art: string value
+                      content: true
+                      filter: string value
+                      hasPrefs: true
+                      hasStoreServices: true
+                      hubKey: string value
+                      identifier: string value
+                      key: string value
+                      lastAccessedAt: 1
+                      Pivot:
+                        - title: string value
+                          type: string value
+                          context: string value
+                          id: string value
+                          key: string value
+                          symbol: string value
+                      share: 1
+                      thumb: string value
+                      titleBar: string value
+                      filterType: string value
+                  Genre:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  grandparentArt: string value
+                  grandparentGuid: string value
+                  grandparentHero: string value
+                  grandparentKey: string value
+                  grandparentRatingKey: string value
+                  grandparentTheme: string value
+                  grandparentThumb: string value
+                  grandparentTitle: string value
+                  guid: string value
+                  Guid:
+                    - id: imdb://tt13015952
+                  hero: string value
+                  Image:
+                    - type: background
+                      alt: string value
+                      url: string value
+                  index: 1
+                  key: string value
+                  languageOverride: string value
+                  lastRatedAt: 1
+                  leafCount: 1
+                  Media:
+                    - aspectRatio: 1
+                      audioChannels: 1
+                      audioCodec: string value
+                      audioProfile: string value
+                      bitrate: 1
+                      container: string value
+                      duration: 1
+                      has64bitOffsets: true
+                      hasVoiceActivity: true
+                      height: 1
+                      id: 1
+                      optimizedForStreaming: 1
+                      Part:
+                        - accessible: true
+                          audioProfile: string value
+                          container: string value
+                          deepAnalysisVersion: 1
+                          duration: 1
+                          exists: true
+                          file: string value
+                          has64bitOffsets: true
+                          id: 1
+                          indexes: string value
+                          key: string value
+                          optimizedForStreaming: true
+                          packetLength: 1
+                          protocol: string value
+                          requiredBandwidths: string value
+                          size: 1
+                          Stream:
+                            - title: string value
+                              streamType: 1
+                              format: string value
+                              default: true
+                              albumGain: 1
+                              albumPeak: 1
+                              albumRange: 1
+                              audioChannelLayout: string value
+                              bitDepth: 1
+                              bitrate: 1
+                              bitrateMode: cbr
+                              canAutoSync: true
+                              channels: 1
+                              chromaLocation: string value
+                              chromaSubsampling: string value
+                              closedCaptions: true
+                              codec: string value
+                              codedHeight: 1
+                              codedWidth: 1
+                              colorPrimaries: string value
+                              colorRange: string value
+                              colorSpace: string value
+                              colorTrc: string value
+                              displayTitle: string value
+                              DOVIBLCompatID: 1
+                              DOVIBLPresent: true
+                              DOVIELPresent: true
+                              DOVILevel: 1
+                              DOVIPresent: true
+                              DOVIProfile: 1
+                              DOVIRPUPresent: true
+                              DOVIVersion: string value
+                              dub: true
+                              embeddedInVideo: string value
+                              endRamp: string value
+                              extendedDisplayTitle: string value
+                              forced: true
+                              frameRate: 1
+                              gain: 1
+                              hasScalingMatrix: true
+                              headerCompression: true
+                              hearingImpaired: true
+                              height: 1
+                              id: 1
+                              index: 1
+                              key: string value
+                              language: string value
+                              languageCode: string value
+                              languageTag: string value
+                              level: 1
+                              loudness: 1
+                              lra: 1
+                              minLines: 1
+                              original: true
+                              peak: 1
+                              perfectMatch: true
+                              profile: string value
+                              provider: string value
+                              providerTitle: string value
+                              refFrames: 1
+                              samplingRate: 1
+                              scanType: string value
+                              score: 1
+                              selected: true
+                              sourceKey: string value
+                              startRamp: string value
+                              streamIdentifier: 1
+                              timed: true
+                              transient: true
+                              userID: 1
+                              visualImpaired: true
+                              width: 1
+                          syncItemId: 1
+                          syncState: string value
+                          videoProfile: string value
+                      selected: true
+                      uuid: string value
+                      videoCodec: string value
+                      videoFrameRate: string value
+                      videoProfile: string value
+                      videoResolution: string value
+                      width: 1
+                  musicAnalysisVersion: 1
+                  originallyAvailableAt: string value
+                  originalTitle: string value
+                  parentGuid: string value
+                  parentHero: string value
+                  parentIndex: 1
+                  parentKey: string value
+                  parentRatingKey: string value
+                  parentThumb: string value
+                  parentTitle: string value
+                  playlistItemID: 1
+                  primaryExtraKey: string value
+                  prompt: string value
+                  rating: 1
+                  Rating:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  ratingCount: 1
+                  ratingImage: string value
+                  ratingKey: string value
+                  Role:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  search: true
+                  secondary: true
+                  skipChildren: true
+                  skipCount: 1
+                  skipParent: true
+                  slug: string value
+                  Sort:
+                    - title: string value
+                      type: string value
+                      art: string value
+                      content: true
+                      filter: string value
+                      hasPrefs: true
+                      hasStoreServices: true
+                      hubKey: string value
+                      identifier: string value
+                      key: string value
+                      lastAccessedAt: 1
+                      Pivot:
+                        - title: string value
+                          type: string value
+                          context: string value
+                          id: string value
+                          key: string value
+                          symbol: string value
+                      share: 1
+                      thumb: string value
+                      titleBar: string value
+                      default: asc
+                      defaultDirection: asc
+                      descKey: string value
+                      firstCharacterKey: string value
+                  sourceURI: string value
+                  studio: string value
+                  subtype: string value
+                  summary: string value
+                  tagline: string value
+                  theme: string value
+                  thumb: string value
+                  thumbBlurHash: string value
+                  titleSort: string value
+                  updatedAt: 1
+                  useOriginalTitle: true
+                  userRating: 1
+                  viewCount: 1
+                  viewedLeafCount: 1
+                  viewOffset: 1
+                  Writer:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  year: 1
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: updateItems
+  summary: Set the fields of the filtered items
+  tags:
+    - Library
+  description: |-
+    This endpoint takes an large possible set of values.  Here are some examples.
+    - **Parameters, extra documentation**
+      - artist.title.value
+          - When used with track, both artist.title.value and album.title.value need to be specified
+      - title.value usage
+          - Summary
+              - Tracks always rename and never merge
+              - Albums and Artists
+                  - if single item and item without title does not exist, it is renamed.
+                  - if single item and item with title does exist they are merged.
+                  - if multiple they are always merged.
+          - Tracks
+              - Works as expected will update the track's title
+              - Single track:    `/library/sections/{id}/all?type=10&id=42&title.value=NewName`
+              - Multiple tracks: `/library/sections/{id}/all?type=10&id=42,43,44&title.value=NewName`
+              - All tracks:      `/library/sections/{id}/all?type=10&title.value=NewName`
+          - Albums
+              - Functionality changes depending on the existence of an album with the same title
+              - Album exists
+                  - Single album: `/library/sections/{id}/all?type=9&id=42&title.value=Album 2`
+                      - Album with id 42 is merged into album titled "Album 2"
+                  - Multiple/All albums: `/library/sections/{id}/all?type=9&title.value=Moo Album`
+                      - All albums are merged into the existing album titled "Moo Album"
+              - Album does not exist
+                  - Single album: `/library/sections/{id}/all?type=9&id=42&title.value=NewAlbumTitle`
+                      - Album with id 42 has title modified to "NewAlbumTitle"
+                  - Multiple/All albums: `/library/sections/{id}/all?type=9&title.value=NewAlbumTitle`
+                      - All albums are merged into a new album with title="NewAlbumTitle"
+          - Artists
+              - Functionaly changes depending on the existence of an artist with the same title.
+              - Artist exists
+                  - Single artist: `/library/sections/{id}/all?type=8&id=42&title.value=Artist 2`
+                      - Artist with id 42 is merged into existing artist titled "Artist 2"
+                  - Multiple/All artists: `/library/sections/{id}/all?type=8&title.value=Artist 3`
+                      - All artists are merged into the existing artist titled "Artist 3"
+              - Artist does not exist
+                  - Single artist: `/library/sections/{id}/all?type=8&id=42&title.value=NewArtistTitle`
+                      - Artist with id 42 has title modified to "NewArtistTitle"
+                  - Multiple/All artists: `/library/sections/{id}/all?type=8&title.value=NewArtistTitle`
+                      - All artists are merged into a new artist with title="NewArtistTitle"
+
+    - **Notes**
+        - Technically square brackets are not allowed in an URI except the Internet Protocol Literal Address
+        - RFC3513: A host identified by an Internet Protocol literal address, version 6 [RFC3513] or later, is distinguished by enclosing the IP literal within square brackets ("[" and "]"). This is the only place where square bracket characters are allowed in the URI syntax.
+        - Escaped square brackets are allowed, but don't render well
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The id of the section
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: type
+      description: The media type to filter by
+      in: query
+      schema:
+        type: string
+      x-speakeasy-name-override: mediaType
+    - name: filters
+      description: The filters to apply to determine which items should be modified
+      in: query
+      schema:
+        type: string
+    - name: field.value
+      description: Set the specified field to a new value
+      in: query
+      schema:
+        type: string
+    - name: field.locked
+      description: Set the specified field to locked (or unlocked if set to 0)
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: title.value
+      description: This field is treated specially by albums or artists and may be used for implicit reparenting.
+      in: query
+      schema:
+        type: string
+    - name: artist.title.value
+      description: Reparents set of Tracks or Albums - used with album.title.* in the case of tracks
+      in: query
+      schema:
+        type: string
+    - name: artist.title.id
+      description: Reparents set of Tracks or Albums - used with album.title.* in the case of tracks
+      in: query
+      schema:
+        type: string
+    - name: album.title.value
+      description: Reparents set of Tracks - Must be used in conjunction with artist.title.value or id
+      in: query
+      schema:
+        type: string
+    - name: album.title.id
+      description: Reparents set of Tracks - Must be used in conjunction with artist.title.value or id
+      in: query
+      schema:
+        type: string
+    - name: tagtype[idx].tag.tag
+      description: Creates tag and associates it with each item in the set. - [idx] links this and the next parameters together
+      in: query
+      schema:
+        type: string
+    - name: tagtype[idx].tagging.object
+      description: Here `object` may be text/thumb/art/theme - Optionally used in conjunction with tag.tag, to update association info across the set.
+      in: query
+      schema:
+        type: string
+    - name: tagtype[].tag.tag-
+      description: Remove comma separated tags from the set of items
+      in: query
+      schema:
+        type: string
+    - name: tagtype[].tag
+      description: Remove associations of this type (e.g. genre) from the set of items
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully updated set the fields of the filtered items
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: The set of parameters are inconsistent or invalid values
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: A required item could not be found
+      content:
+        text/html:
+          schema:
+            type: string
+    '409':
+      description: Rename of a collection to a name that's already taken
+      content:
+        text/html:
+          schema:
+            type: string

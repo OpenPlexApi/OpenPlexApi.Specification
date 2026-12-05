@@ -1,0 +1,246 @@
+delete:
+  operationId: deleteLibrarySection
+  summary: Delete a library section
+  tags:
+    - Library
+  description: Delete a library section by id
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section identifier
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: async
+      description: If set, response will return an activity with the actual deletion process.  Otherwise request will return when deletion is complete
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully deleted delete a library section
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: getLibraryDetails
+  summary: Get a library section by id
+  tags:
+    - Library
+  description: 'Returns details for the library. This can be thought of as an interstitial endpoint because it contains information about the library, rather than content itself. It often contains a list of `Directory` metadata objects: These used to be used by clients to build a menuing system.'
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section identifier
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: includeDetails
+      description: Whether or not to include details for a section (types, filters, and sorts). Only exists for backwards compatibility, media providers other than the server libraries have it on always.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                type: object
+                properties:
+                  allowSync:
+                    oneOf:
+                      - type: boolean
+                      - type: string
+                        enum:
+                          - '0'
+                          - '1'
+                  art:
+                    type: string
+                  content:
+                    description: |-
+                      The flavors of directory found here:
+                        - Primary: (e.g. all, On Deck) These are still used in some clients to provide "shortcuts" to subsets of media. However, with the exception of On Deck, all of them can be created by media queries, and the desire is to allow these to be customized by users.
+                        - Secondary: These are marked with `"secondary": true` and were used by old clients to provide nested menus allowing for primative (but structured) navigation.
+                        - Special: There is a By Folder entry which allows browsing the media by the underlying filesystem structure, and there's a completely obsolete entry marked `"search": true` which used to be used to allow clients to build search dialogs on the fly.
+                    type: string
+                  Directory:
+                    type: array
+                    items:
+                      $ref: ../../../../components/schemas/metadata/Metadata.yaml
+                  identifier:
+                    type: string
+                  librarySectionID:
+                    type: integer
+                  mediaTagPrefix:
+                    type: string
+                  mediaTagVersion:
+                    type: integer
+                  size:
+                    type: integer
+                  sortAsc:
+                    type: boolean
+                  thumb:
+                    type: string
+                  title1:
+                    type: string
+                  viewGroup:
+                    type: string
+                  viewMode:
+                    type: integer
+          example:
+            MediaContainer:
+              art: example
+              content: example
+              identifier: example
+              librarySectionID: 1
+              mediaTagPrefix: example
+              mediaTagVersion: 1
+              size: 1
+              sortAsc: true
+              thumb: example
+              title1: example
+              viewGroup: example
+              viewMode: 1
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: editSection
+  summary: Edit a library section
+  tags:
+    - Library
+  description: Edit a library section by id setting parameters
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section identifier
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: name
+      description: The name of the new section
+      in: query
+      schema:
+        type: string
+    - name: scanner
+      description: The scanner this section should use
+      in: query
+      schema:
+        type: string
+    - name: agent
+      description: The agent this section should use for metadata
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: metadataAgentProviderGroupId
+      description: The agent group id for this section
+      in: query
+      schema:
+        type: string
+    - name: language
+      description: The language of this section
+      in: query
+      schema:
+        type: string
+    - name: locations
+      description: The locations on disk to add to this section
+      in: query
+      schema:
+        type: array
+        items:
+          type: string
+      example:
+        - O:\fatboy\Media\Ripped\Music
+        - O:\fatboy\Media\My Music
+    - name: prefs
+      description: The preferences for this section
+      in: query
+      style: deepObject
+      schema:
+        type: object
+      example:
+        collectionMode: 2
+        hidden: 0
+  responses:
+    '200':
+      description: Successfully updated edit a library section
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Section cannot be created due to bad parameters in request
+      content:
+        text/html:
+          schema:
+            type: string

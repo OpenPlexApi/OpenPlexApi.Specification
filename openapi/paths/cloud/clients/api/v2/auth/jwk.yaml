@@ -1,0 +1,55 @@
+post:
+  operationId: registerDeviceJWK
+  summary: Register Device JWK
+  tags:
+    - Authentication
+  description: Register a device public key (JWK) for JWT-based authentication.
+  servers:
+    - url: https://clients.plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  requestBody:
+    content:
+      application/json:
+        example:
+          jwk:
+            crv: string value
+            kid: string value
+            kty: string value
+            x: string value
+          strong: false
+        schema:
+          $ref: ../../../../../../components/schemas/authentication/JWKRegistrationRequest.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/authentication/AuthTokenResponse.yaml
+          example:
+            authToken: string value
+            clientIdentifier: string value
+            jwt: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

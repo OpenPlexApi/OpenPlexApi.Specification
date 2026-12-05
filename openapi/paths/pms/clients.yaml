@@ -1,0 +1,74 @@
+get:
+  operationId: getClients
+  summary: Get Clients
+  tags:
+    - General
+  description: Get a list of connected Plex clients.
+  parameters:
+    - $ref: ../../components/parameters/headers/accepts.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: List of clients
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: ../../components/schemas/containers/MediaContainer.yaml
+              - type: object
+                properties:
+                  Server:
+                    type: array
+                    items:
+                      $ref: ../../components/schemas/server/PlexDevice.yaml
+          example:
+            identifier: example
+            offset: 1
+            size: 1
+            totalSize: 1
+            Server:
+              - accessToken: string value
+                clientIdentifier: string value
+                connections:
+                  - address: string value
+                    IPv6: true
+                    local: true
+                    port: 1
+                    protocol: http
+                    relay: true
+                    uri: string value
+                dnsRebindingProtection: true
+                home: true
+                httpsRequired: true
+                name: string value
+                natLoopbackSupported: true
+                owned: true
+                presence: true
+                product: string value
+                productVersion: string value
+                provides: string value
+                publicAddress: string value
+                publicAddressMatches: true
+                relay: true
+                synced: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

@@ -1,0 +1,16 @@
+description: The user playing the content
+type: object
+example:
+  title: string value
+  id: string value
+  thumb: string value
+properties:
+  title:
+    description: The username
+    type: string
+  id:
+    description: The id of the user
+    type: string
+  thumb:
+    description: Thumb image to display for the user
+    type: string

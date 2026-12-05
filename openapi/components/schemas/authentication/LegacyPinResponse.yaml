@@ -1,0 +1,24 @@
+type: object
+example:
+  authToken: string value
+  clientIdentifier: string value
+  code: string value
+  expiresIn: 1
+  id: 1
+  trusted: true
+properties:
+  authToken:
+    description: The authentication token
+    type: string
+  clientIdentifier:
+    type: string
+  code:
+    description: The 4-character PIN code
+    type: string
+  expiresIn:
+    type: integer
+  id:
+    description: The PIN ID
+    type: integer
+  trusted:
+    type: boolean

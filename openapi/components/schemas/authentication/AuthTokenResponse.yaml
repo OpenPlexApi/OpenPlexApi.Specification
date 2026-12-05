@@ -1,0 +1,14 @@
+type: object
+example:
+  authToken: string value
+  clientIdentifier: string value
+  jwt: string value
+properties:
+  authToken:
+    description: The Plex authentication token
+    type: string
+  clientIdentifier:
+    type: string
+  jwt:
+    description: JWT token for device authentication
+    type: string

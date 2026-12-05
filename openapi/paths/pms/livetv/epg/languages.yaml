@@ -1,0 +1,53 @@
+get:
+  operationId: getAllLanguages
+  summary: Get all languages
+  tags:
+    - EPG
+  description: Returns a list of all possible languages for EPG data.
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      Language:
+                        type: array
+                        items:
+                          $ref: ../../../../components/schemas/server/EPGLanguage.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Language:
+                - title: string value
+                  code: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

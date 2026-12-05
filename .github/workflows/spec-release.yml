@@ -1,0 +1,80 @@
+name: Publish spec bundle and notify SDK
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      spec_tag:
+        description: Published spec release tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spec-release-${{ inputs.spec_tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check release tag
+        env:
+          SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SPEC_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$(gh release view "$SPEC_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == false ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.spec_tag || github.event.release.tag_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
+      - run: bun install --frozen-lockfile
+      - run: bun run lint && bun run bundle
+      - name: Publish bundle and checksum
+        id: bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
+        run: |
+          (cd dist && sha256sum plex-open-api.yaml > plex-open-api.yaml.sha256)
+          assets=$(gh release view "$SPEC_TAG" --json assets --jq '.assets[].name')
+          for name in plex-open-api.yaml plex-open-api.yaml.sha256; do
+            if grep -Fxq "$name" <<< "$assets"; then
+              gh release download "$SPEC_TAG" --pattern "$name" --output "$RUNNER_TEMP/$name"
+              cmp "dist/$name" "$RUNNER_TEMP/$name"
+            else
+              gh release upload "$SPEC_TAG" "dist/$name"
+            fi
+          done
+          read -r sha256 _ < dist/plex-open-api.yaml.sha256
+          printf 'sha256=%s\n' "$sha256" >> "$GITHUB_OUTPUT"
+      - name: Create SDK dispatch token
+        id: sdk-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.SDK_DISPATCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_DISPATCH_APP_PRIVATE_KEY }}
+          owner: OpenPlexApi
+          repositories: OpenPlexApi.CSharp.SDK
+          permission-contents: write
+      - name: Notify C# SDK repository
+        env:
+          GH_TOKEN: ${{ steps.sdk-token.outputs.token }}
+          SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
+          SHA256: ${{ steps.bundle.outputs.sha256 }}
+        run: |
+          jq -n --arg tag "$SPEC_TAG" --arg sha "$SHA256" \
+            '{event_type: "spec-released", client_payload: {spec_tag: $tag, sha256: $sha}}' |
+            gh api --method POST repos/OpenPlexApi/OpenPlexApi.CSharp.SDK/dispatches --input -

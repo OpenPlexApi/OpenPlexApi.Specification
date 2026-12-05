@@ -1,0 +1,72 @@
+post:
+  operationId: createTransientToken
+  summary: Get Transient Tokens
+  tags:
+    - General
+  description: |-
+    This endpoint provides the caller with a temporary token with the same access level as the caller's token. These tokens are valid for up to 48 hours and are destroyed if the server instance is restarted.
+    Note: This endpoint responds to all HTTP verbs but POST in preferred
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: type
+      description: The value `delegation` is the only supported `type` parameter.
+      in: query
+      required: true
+      schema:
+        type: string
+        enum:
+          - delegation
+      x-speakeasy-name-override: mediaType
+    - name: scope
+      description: The value `all` is the only supported `scope` parameter.
+      in: query
+      required: true
+      schema:
+        type: string
+        enum:
+          - all
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      token:
+                        description: The transient token
+                        type: string
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              token: example
+    '400':
+      description: A query param is missing or the wrong value
+      content:
+        text/html:
+          schema:
+            type: string
+    '403':
+      description: Invalid or no token provided or a transient token could not be created
+      content:
+        text/html:
+          schema:
+            type: string

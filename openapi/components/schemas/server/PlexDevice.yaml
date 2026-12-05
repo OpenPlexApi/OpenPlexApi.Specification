@@ -1,0 +1,150 @@
+title: PlexDevice
+type: object
+example:
+  accessToken: string value
+  clientIdentifier: string value
+  connections:
+    - address: string value
+      IPv6: true
+      local: true
+      port: 1
+      protocol: http
+      relay: true
+      uri: string value
+  dnsRebindingProtection: true
+  home: true
+  httpsRequired: true
+  name: string value
+  natLoopbackSupported: true
+  owned: true
+  presence: true
+  product: string value
+  productVersion: string value
+  provides: string value
+  publicAddress: string value
+  publicAddressMatches: true
+  relay: true
+  synced: true
+properties:
+  accessToken:
+    type: string
+  clientIdentifier:
+    type: string
+  connections:
+    type: array
+    items:
+      type: object
+      properties:
+        address:
+          description: The (ip) address or domain name used for the connection
+          type: string
+        IPv6:
+          description: If the connection is using IPv6
+          type: boolean
+        local:
+          description: If the connection is local address
+          type: boolean
+        port:
+          description: The port used for the connection
+          type: integer
+          format: int32
+        protocol:
+          description: The protocol used for the connection (http, https, etc)
+          type: string
+          enum:
+            - http
+            - https
+          example: http
+        relay:
+          description: If the connection is relayed through plex.direct
+          type: boolean
+        uri:
+          description: The full URI of the connection
+          type: string
+      required:
+        - protocol
+        - address
+        - port
+        - uri
+        - local
+        - relay
+        - IPv6
+  createdAt:
+    allOf:
+      - $ref: ../common/PlexDateTimeISO.yaml
+      - description: The time the device was created/registered
+  device:
+    type:
+      - 'null'
+      - string
+  dnsRebindingProtection:
+    type: boolean
+  home:
+    type: boolean
+  httpsRequired:
+    type: boolean
+  lastSeenAt:
+    allOf:
+      - $ref: ../common/PlexDateTimeISO.yaml
+      - description: The last time the device was seen
+  name:
+    type: string
+  natLoopbackSupported:
+    type: boolean
+  owned:
+    type: boolean
+  ownerId:
+    description: ownerId is null when the device is owned by the token used to send the request
+    type:
+      - 'null'
+      - integer
+  platform:
+    type:
+      - 'null'
+      - string
+  platformVersion:
+    type:
+      - 'null'
+      - string
+  presence:
+    type: boolean
+  product:
+    type: string
+  productVersion:
+    type: string
+  provides:
+    type: string
+  publicAddress:
+    type: string
+  publicAddressMatches:
+    type: boolean
+  relay:
+    type: boolean
+  sourceTitle:
+    type:
+      - 'null'
+      - string
+  synced:
+    type: boolean
+required:
+  - name
+  - product
+  - productVersion
+  - clientIdentifier
+  - createdAt
+  - lastSeenAt
+  - provides
+  - ownerId
+  - sourceTitle
+  - publicAddress
+  - accessToken
+  - owned
+  - home
+  - synced
+  - relay
+  - presence
+  - httpsRequired
+  - publicAddressMatches
+  - dnsRebindingProtection
+  - natLoopbackSupported
+  - connections

@@ -1,0 +1,21 @@
+type: object
+example:
+  city: string value
+  coordinates: string value
+  country: string value
+  country_code: string value
+  subdivisions: string value
+  timezone: string value
+properties:
+  city:
+    type: string
+  coordinates:
+    type: string
+  country:
+    type: string
+  country_code:
+    type: string
+  subdivisions:
+    type: string
+  timezone:
+    type: string

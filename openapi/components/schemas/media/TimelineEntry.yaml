@@ -1,0 +1,22 @@
+description: A timeline update entry delivered via WebSocket or EventSource
+type: object
+example:
+  title: string value
+  type: 1
+  itemID: 1
+  metadataState: string value
+  playQueueItemID: 1
+  state: 1
+properties:
+  title:
+    type: string
+  type:
+    type: integer
+  itemID:
+    type: integer
+  metadataState:
+    type: string
+  playQueueItemID:
+    type: integer
+  state:
+    type: integer

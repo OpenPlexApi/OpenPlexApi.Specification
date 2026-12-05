@@ -1,0 +1,171 @@
+delete:
+  operationId: deleteStream
+  summary: Delete a stream
+  tags:
+    - Library
+  description: Delete a stream.  Only applies to downloaded subtitle streams or a sidecar subtitle when media deletion is enabled.
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: streamId
+      description: The id of the stream
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: ext
+      description: This is not a part of this endpoint but documented here to satisfy OpenAPI
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully deleted delete a stream
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../components/schemas/common/BinaryResponse.yaml
+    '403':
+      description: This user cannot delete this stream
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: The stream cannot be deleted
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: getStream
+  summary: Get a stream
+  tags:
+    - Library
+  description: Get a stream (such as a sidecar subtitle stream)
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: streamId
+      description: The id of the stream
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: ext
+      description: The extension of the stream.  Required to fetch the `sub` portion of `idx`/`sub` subtitles
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: encoding
+      description: The requested encoding for the subtitle (only used for text subtitles)
+      in: query
+      required: false
+      schema:
+        type: string
+    - name: format
+      description: The requested format for the subtitle to convert the subtitles to (only used for text subtitles)
+      in: query
+      required: false
+      schema:
+        type: string
+    - name: autoAdjustSubtitle
+      description: Whether the server should attempt to automatically adjust the subtitle timestamps to match the media
+      in: query
+      required: false
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: The stream in the requested format.
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../components/schemas/common/BinaryResponse.yaml
+    '403':
+      description: The media is not accessible to the user
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: The stream doesn't exist or has no data
+      content:
+        text/html:
+          schema:
+            type: string
+    '501':
+      description: The stream is not a sidecar subtitle
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: setStreamOffset
+  summary: Set a stream offset
+  tags:
+    - Library
+  description: Set a stream offset in ms.  This may not be respected by all clients
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: streamId
+      description: The id of the stream
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: ext
+      description: This is not a part of this endpoint but documented here to satisfy OpenAPI
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: offset
+      description: The offest in ms
+      in: query
+      required: false
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: The stream in the requested format.
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../components/schemas/common/BinaryResponse.yaml
+    '400':
+      description: The stream doesn't exist
+      content:
+        text/html:
+          schema:
+            type: string

@@ -1,0 +1,5 @@
+name: transcodeSessionId
+description: Transcode session UUID
+in: query
+schema:
+  type: string

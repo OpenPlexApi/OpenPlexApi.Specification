@@ -1,0 +1,15 @@
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.system
+    size: 1
+    Status: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          status:
+            description: A status indicator. If present and non-zero, indicates an error
+            type: integer

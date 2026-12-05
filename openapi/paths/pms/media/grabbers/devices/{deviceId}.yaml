@@ -1,0 +1,212 @@
+delete:
+  operationId: removeDevice
+  summary: Remove a device
+  tags:
+    - Devices
+  description: Remove a devices by its id along with its channel mappings
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      message:
+                        type: string
+                      status:
+                        type: integer
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              message: example
+              status: 1
+    '404':
+      description: Device not found
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: getDeviceDetails
+  summary: Get device details
+  tags:
+    - Devices
+  description: Get a device's details by its id
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithDevice.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Device:
+                - title: string value
+                  ChannelMapping:
+                    - channelKey: string value
+                      deviceIdentifier: string value
+                      enabled: string value
+                      lineupIdentifier: string value
+                  deviceIdentifier: string value
+                  enabled: true
+                  id: 1
+                  key: string value
+                  lastSeenAt: 1
+                  lineup: string value
+                  lineupType: string value
+                  make: string value
+                  model: string value
+                  modelNumber: string value
+                  name: string value
+                  protocol: string value
+                  sources: string value
+                  state: string value
+                  status: string value
+                  thumb: string value
+                  thumbVersion: 1
+                  tuners: string value
+                  uri: string value
+                  uuid: string value
+    '404':
+      description: Device not found
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: modifyDevice
+  summary: Enable or disable a device
+  tags:
+    - Devices
+  description: Enable or disable a device by its id
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: enabled
+      description: Whether to enable the device
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      message:
+                        type: string
+                      status:
+                        type: integer
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              message: example
+              status: 1
+    '404':
+      description: Device not found
+      content:
+        text/html:
+          schema:
+            type: string

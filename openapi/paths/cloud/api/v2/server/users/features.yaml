@@ -1,0 +1,65 @@
+get:
+  operationId: getServerUserFeatures
+  summary: Get Server User Features
+  tags:
+    - Users
+  description: Get features enabled per shared user for the server.
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/server/ServerUserFeaturesResponse.yaml
+          example:
+            features:
+              - type: string value
+                Directory:
+                  - title: string value
+                    type: string value
+                    art: string value
+                    content: true
+                    filter: string value
+                    hasPrefs: true
+                    hasStoreServices: true
+                    hubKey: string value
+                    identifier: string value
+                    key: string value
+                    lastAccessedAt: 1
+                    Pivot:
+                      - title: string value
+                        type: string value
+                        context: string value
+                        id: string value
+                        key: string value
+                        symbol: string value
+                    share: 1
+                    thumb: string value
+                    titleBar: string value
+                key: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

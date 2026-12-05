@@ -1,0 +1,91 @@
+type: object
+example:
+  title: string value
+  type: movie
+  agent: string value
+  allowSync: true
+  art: string value
+  composite: string value
+  content: true
+  contentChangedAt: 1
+  createdAt: 1
+  directory: true
+  filters: true
+  hidden: true
+  key: string value
+  language: string value
+  Location:
+    - id: 1
+  refreshing: true
+  scannedAt: 1
+  scanner: string value
+  thumb: string value
+  updatedAt: 1
+  uuid: string value
+properties:
+  title:
+    description: The title of the library
+    type: string
+    example: Movies
+  type:
+    $ref: ../media/MediaTypeString.yaml
+  agent:
+    type: string
+  allowSync:
+    oneOf:
+      - type: boolean
+      - type: string
+        enum:
+          - '0'
+          - '1'
+  art:
+    type: string
+  composite:
+    type: string
+  content:
+    type: boolean
+  contentChangedAt:
+    $ref: ../common/PlexDateTime.yaml
+  createdAt:
+    $ref: ../common/PlexDateTime.yaml
+  directory:
+    type: boolean
+  filters:
+    description: Indicates whether this section has filtering capabilities
+    type: boolean
+  hidden:
+    type: boolean
+  key:
+    $ref: ../server/Key.yaml
+  language:
+    type: string
+  Location:
+    type: array
+    items:
+      description: Represents a top-level location on disk where media in this library section is stored
+      type: object
+      properties:
+        id:
+          type: integer
+        path:
+          description: The path of where this directory exists on disk
+          type: string
+  refreshing:
+    description: Indicates whether this library section is currently scanning
+    type: boolean
+  scannedAt:
+    $ref: ../common/PlexDateTime.yaml
+  scanner:
+    type: string
+  thumb:
+    $ref: ../metadata/Thumb.yaml
+  updatedAt:
+    $ref: ../common/PlexDateTime.yaml
+  uuid:
+    description: The universally unique identifier for the library.
+    type: string
+    example: e69655a2-ef48-4aba-bb19-d3cc3401e7d6
+required:
+  - uuid
+  - language
+  - type

@@ -1,0 +1,48 @@
+description: The transcode session if item is currently being transcoded
+type: object
+example:
+  complete: true
+  context: string value
+  duration: 1
+  error: true
+  key: string value
+  progress: 1
+  protocol: string value
+  size: 1
+  sourceAudioCodec: string value
+  sourceVideoCodec: string value
+  speed: 1
+  throttled: true
+  transcodeHwFullPipeline: true
+  transcodeHwRequested: true
+properties:
+  complete:
+    type: boolean
+  context:
+    type: string
+  duration:
+    type: integer
+  error:
+    type: boolean
+  key:
+    type: string
+  progress:
+    type: number
+    minimum: 0
+    maximum: 100
+  protocol:
+    type: string
+  size:
+    type: integer
+  sourceAudioCodec:
+    type: string
+  sourceVideoCodec:
+    type: string
+  speed:
+    type: number
+  throttled:
+    type: boolean
+  transcodeHwFullPipeline:
+    type: boolean
+  transcodeHwRequested:
+    type: boolean

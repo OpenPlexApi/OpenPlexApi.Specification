@@ -1,0 +1,87 @@
+post:
+  operationId: createOAuthPin
+  summary: Create OAuth PIN
+  tags:
+    - Authentication
+  description: Create a 4-character PIN for device linking via OAuth. The user must visit https://plex.tv/link and enter the PIN to authorize the device.
+  security:
+    - clientIdentifier: []
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: PIN created successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              authToken:
+                type:
+                  - string
+                  - 'null'
+              clientIdentifier:
+                type: string
+              code:
+                type: string
+              createdAt:
+                type: string
+              expiresAt:
+                type: string
+              expiresIn:
+                type: integer
+              id:
+                type: integer
+              newRegistration:
+                type: boolean
+              product:
+                type: string
+              qr:
+                type: string
+              trusted:
+                type: boolean
+          example:
+            clientIdentifier: example
+            code: example
+            createdAt: example
+            expiresAt: example
+            expiresIn: 1
+            id: 1
+            newRegistration: true
+            product: example
+            qr: example
+            trusted: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+  x-speakeasy-retries:
+    backoff:
+      exponent: 2
+      initialInterval: 1000
+      maxElapsedTime: 300000
+      maxInterval: 30000
+    retryConnectionErrors: true
+    statusCodes:
+      - '429'
+    strategy: backoff

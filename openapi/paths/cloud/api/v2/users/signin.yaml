@@ -1,0 +1,247 @@
+post:
+  operationId: postUsersSignInData
+  summary: Get User Sign In Data
+  tags:
+    - Authentication
+  description: Sign in user with username and password and return user data with Plex authentication token
+  security: []
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  requestBody:
+    description: Login credentials
+    content:
+      application/x-www-form-urlencoded:
+        example:
+          login: username@email.com
+          password: password123
+          rememberMe: true
+          verificationCode: '123456'
+        schema:
+          type: object
+          properties:
+            login:
+              type: string
+              format: email
+              example: username@email.com
+            password:
+              type: string
+              format: password
+              example: password123
+            rememberMe:
+              type: boolean
+              default: false
+            verificationCode:
+              type: string
+              example: '123456'
+          required:
+            - login
+            - password
+  responses:
+    '201':
+      description: Returns the user account data with a valid auth token
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: ../../../../../components/schemas/server/UserPlexAccount.yaml
+              - type: object
+                properties:
+                  pastSubscriptions:
+                    type: array
+                    items:
+                      title: PastSubscription
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          example: plexpass
+                        billing:
+                          type: object
+                          properties:
+                            internalPaymentMethod:
+                              type: object
+                            paymentMethodId:
+                              type:
+                                - integer
+                                - 'null'
+                          required:
+                            - internalPaymentMethod
+                            - paymentMethodId
+                        canceled:
+                          type: boolean
+                          default: false
+                          example: false
+                        canConvert:
+                          type: boolean
+                          default: false
+                          example: false
+                        canDowngrade:
+                          type: boolean
+                          default: false
+                          example: false
+                        canReactivate:
+                          type: boolean
+                          default: false
+                          example: false
+                        canUpgrade:
+                          type: boolean
+                          default: false
+                          example: false
+                        endsAt:
+                          description: Subscription end time in Unix seconds, or null.
+                          type: [integer, 'null']
+                          format: int64
+                        gracePeriod:
+                          type: boolean
+                          default: false
+                          example: false
+                        id:
+                          type:
+                            - string
+                            - 'null'
+                        mode:
+                          type:
+                            - string
+                            - 'null'
+                        onHold:
+                          type: boolean
+                          default: false
+                          example: false
+                        renewsAt:
+                          description: Subscription renewal time in Unix seconds, or null.
+                          type: [integer, 'null']
+                          format: int64
+                        state:
+                          type: string
+                          enum:
+                            - ended
+                          example: ended
+                          x-speakeasy-unknown-values: allow
+                        transfer:
+                          type:
+                            - string
+                            - 'null'
+                      required:
+                        - id
+                        - mode
+                        - renewsAt
+                        - endsAt
+                        - canceled
+                        - gracePeriod
+                        - onHold
+                        - canReactivate
+                        - canUpgrade
+                        - canDowngrade
+                        - canConvert
+                        - type
+                        - transfer
+                        - state
+                        - billing
+                  trials:
+                    type: array
+                    items:
+                      type: object
+                required:
+                  - pastSubscriptions
+                  - trials
+          example:
+            title: string value
+            adsConsentReminderAt: 1
+            adsConsentSetAt: 1
+            authToken: string value
+            backupCodesCreated: false
+            confirmed: false
+            country: string value
+            email: user@example.com
+            emailOnlyAuth: false
+            entitlements:
+              - string value
+            experimentalFeatures: false
+            friendlyName: string value
+            guest: false
+            hasPassword: true
+            home: false
+            homeAdmin: false
+            homeSize: 1
+            id: 1
+            joinedAt: 1
+            mailingListActive: false
+            mailingListStatus: active
+            maxHomeSize: 1
+            pin: string value
+            profile:
+              autoSelectAudio: true
+            protected: false
+            rememberExpiresAt: 1
+            restricted: false
+            roles:
+              - string value
+            scrobbleTypes: string value
+            services:
+              - endpoint: https://plex.tv
+                identifier: string value
+                status: online
+            subscription:
+              active: true
+              features:
+                - string value
+              status: Inactive
+            subscriptions:
+              - active: true
+                features:
+                  - string value
+                status: Inactive
+            thumb: https://plex.tv
+            twoFactorEnabled: false
+            username: string value
+            uuid: string value
+            pastSubscriptions:
+              - type: plexpass
+                billing:
+                  internalPaymentMethod: {}
+                canceled: false
+                canConvert: false
+                canDowngrade: false
+                canReactivate: false
+                canUpgrade: false
+                endsAt: 1556281940
+                gracePeriod: false
+                onHold: false
+                renewsAt: 1556281940
+                state: ended
+            trials:
+              - {}
+    '400':
+      description: Bad Request - A parameter was not specified, or was specified incorrectly.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/BadRequestErrorResponse.yaml
+          example:
+            errors:
+              - code: 1000
+                message: X-Plex-Client-Identifier is missing
+                status: 400
+    '401':
+      description: Unauthorized - Returned if the X-Plex-Token is missing from the header or query.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/UnauthorizedErrorResponse.yaml
+          example:
+            errors:
+              - code: 1001
+                message: User could not be authenticated
+                status: 401

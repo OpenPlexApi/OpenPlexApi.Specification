@@ -1,0 +1,128 @@
+delete:
+  operationId: deleteMarker
+  summary: Delete a marker
+  tags:
+    - Library
+  description: Delete a marker for this user on the metadata item
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: marker
+      description: The marker identifier
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully deleted delete a marker
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Marker is not a bookmark
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Marker could not be found
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: editMarker
+  summary: Edit a marker
+  tags:
+    - Library
+  description: Edit a marker for this user on the metadata item
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: marker
+      description: The id of the marker to edit
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: type
+      description: The type of marker to edit/create
+      in: query
+      required: true
+      schema:
+        type: integer
+      x-speakeasy-name-override: mediaType
+    - name: startTimeOffset
+      description: The start time of the marker
+      in: query
+      required: true
+      schema:
+        type: integer
+    - name: endTimeOffset
+      description: The end time of the marker
+      in: query
+      schema:
+        type: integer
+    - name: attributes
+      description: The attributes to assign to this marker
+      in: query
+      style: deepObject
+      schema:
+        type: object
+      example:
+        title: My favorite spot
+  responses:
+    '200':
+      description: Successfully updated edit a marker
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: The marker could not be found
+      content:
+        text/html:
+          schema:
+            type: string

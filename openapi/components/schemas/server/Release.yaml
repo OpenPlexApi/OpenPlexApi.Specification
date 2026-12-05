@@ -1,0 +1,48 @@
+type: object
+example:
+  added: string value
+  downloadURL: string value
+  fixed: string value
+  key: string value
+  state: available
+  version: string value
+properties:
+  added:
+    description: A list of what has been added in this version
+    type: string
+  downloadURL:
+    description: The URL of where this update is available
+    type: string
+  fixed:
+    description: A list of what has been fixed in this version
+    type: string
+  key:
+    description: The URL key of the update
+    type: string
+  state:
+    description: |-
+      The status of this update.
+
+      - available - This release is available
+      - downloading - This release is downloading
+      - downloaded - This release has been downloaded
+      - installing - This release is installing
+      - tonight - This release will be installed tonight
+      - skipped - This release has been skipped
+      - error - This release has an error
+      - notify - This release is only notifying it is available (typically because it cannot be installed on this setup)
+      - done - This release is complete
+    type: string
+    enum:
+      - available
+      - downloading
+      - downloaded
+      - installing
+      - tonight
+      - skipped
+      - error
+      - notify
+      - done
+  version:
+    description: The version available
+    type: string

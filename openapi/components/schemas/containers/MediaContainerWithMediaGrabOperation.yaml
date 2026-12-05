@@ -1,0 +1,16 @@
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.system
+    size: 1
+    MediaGrabOperation: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          MediaGrabOperation:
+            type: array
+            items:
+              $ref: ../media/MediaGrabOperation.yaml

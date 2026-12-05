@@ -1,0 +1,1309 @@
+openapi: 3.1.1
+info:
+  title: Plex Media Server
+  version: 0.1.0
+  description: |-
+    OpenAPI specification for the Plex Media Server (PMS) API and the plex.tv cloud API.
+
+    ## Base URLs
+
+    - **PMS (local server)**: `http(s)://{host}:{port}` — Most endpoints in this spec target the local PMS.
+    - **plex.tv v2**: `https://plex.tv/api/v2` — Authentication, account, and social endpoints.
+    - **plex.tv v1 (legacy)**: `https://plex.tv/api` — Legacy XML endpoints (friends, home users, claims).
+    - **Cloud providers**: `https://discover.provider.plex.tv`, `https://metadata.provider.plex.tv`, etc.
+
+    Endpoints that target plex.tv or cloud providers declare an override `servers` array.
+
+    ## Authentication
+
+    - **X-Plex-Token**: Pass via the `X-Plex-Token` header on every request. It may also be passed as a query parameter (`?X-Plex-Token=...`) on all endpoints.
+    - **X-Plex-Client-Identifier**: Mandatory for OAuth PIN flow (`/pins`) and JWT device registration. Must be a unique, persistent identifier for the client application.
+    - **OAuth PIN Flow**: `POST /pins` → user visits `https://plex.tv/link` → `GET /pins/{pinId}` → obtain `authToken`.
+
+    ## Response Formats
+
+    - **PMS endpoints**: Return XML by default. Send `Accept: application/json` to receive JSON.
+    - **plex.tv v2**: Returns JSON by default.
+    - **Legacy v1 endpoints** (`/pins.xml`, `/api/resources`, `/api/users/`): Return XML only.
+
+    ## Rate Limiting
+
+    plex.tv auth endpoints (PIN creation, sign-in) enforce rate limits. Clients should implement exponential backoff and reuse tokens rather than re-authenticating on every request.
+  contact:
+    name: Plex API Spec Maintainers
+    url: https://github.com/OpenPlexApi/OpenPlexApi.Specification
+    email: OpenPlexApi@pm.me
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+servers:
+  - url: https://{IP-description}.{identifier}.plex.direct:{port}
+    variables:
+      identifier:
+        description: The unique identifier of this particular PMS
+        default: 0123456789abcdef0123456789abcdef
+      IP-description:
+        description: A `-` separated string of the IPv4 or IPv6 address components
+        default: 1-2-3-4
+      port:
+        description: The Port number configured on the PMS. Typically (`32400`).
+        default: '32400'
+  - url: '{protocol}://{host}:{port}'
+    variables:
+      host:
+        description: |-
+          The Host of the PMS.
+          If using on a local network, this is the internal IP address of the server hosting the PMS.
+          If using on an external network, this is the external IP address for your network, and requires port forwarding.
+          If using a reverse proxy, this would be the external DNS domain for your network, and requires the proxy handle port forwarding.
+        default: localhost
+      port:
+        description: |-
+          The Port number configured on the PMS. Typically (`32400`).
+          If using a reverse proxy, this would be the port number configured on the proxy.
+        default: '32400'
+      protocol:
+        description: The network protocol to use. Typically (`http` or `https`)
+        default: http
+  - url: '{full_server_url}'
+    variables:
+      full_server_url:
+        description: The full manual URL to access the PMS
+        default: http://localhost:32400
+security:
+  - token:
+      - shared user
+      - admin
+x-speakeasy-globals:
+  parameters:
+    - $ref: '#/components/parameters/accepts'
+    - $ref: '#/components/parameters/X-Plex-Client-Identifier'
+    - $ref: '#/components/parameters/X-Plex-Product'
+    - $ref: '#/components/parameters/X-Plex-Version'
+    - $ref: '#/components/parameters/X-Plex-Platform'
+    - $ref: '#/components/parameters/X-Plex-Platform-Version'
+    - $ref: '#/components/parameters/X-Plex-Device'
+    - $ref: '#/components/parameters/X-Plex-Model'
+    - $ref: '#/components/parameters/X-Plex-Device-Vendor'
+    - $ref: '#/components/parameters/X-Plex-Device-Name'
+    - $ref: '#/components/parameters/X-Plex-Marketplace'
+tags:
+  - name: Activities
+    description: |-
+      Activities provide a way to monitor and control asynchronous operations on the server. In order to receive real-time updates for activities, a client would normally subscribe via either EventSource or Websocket endpoints.
+
+      Activities are associated with HTTP replies via a special `X-Plex-Activity` header which contains the UUID of the activity.
+
+      Activities are optional cancellable. If cancellable, they may be cancelled via the `DELETE` endpoint.
+  - name: Authentication
+    description: Plex Authentication operations
+  - name: Butler
+    description: The butler is responsible for running periodic tasks.  Some tasks run daily, others every few days, and some weekly.  These includes database maintenance, metadata updating, thumbnail generation, media analysis, and other tasks.
+  - name: Collections
+    description: API Operations against the Collections
+  - name: Content
+    description: The actual content of the media provider
+  - name: Devices
+    description: |-
+      Media grabbers provide ways for media to be obtained for a given protocol. The simplest ones are `stream` and `download`. More complex grabbers can have associated devices
+
+      Network tuners can present themselves on the network using the Simple Service Discovery Protocol and Plex Media Server will discover them. The following XML is an example of the data returned from SSDP. The `deviceType`, `serviceType`, and `serviceId` values must remain as they are in the example in order for PMS to properly discover the device. Other less-obvious fields are described in the parameters section below.
+
+      Example SSDP output
+      ```
+      <root xmlns="urn:schemas-upnp-org:device-1-0">
+          <specVersion>
+              <major>1</major>
+              <minor>0</minor>
+          </specVersion>
+          <device>
+              <deviceType>urn:plex-tv:device:Media:1</deviceType>
+              <friendlyName>Turing Hopper 3000</friendlyName>
+              <manufacturer>Plex, Inc.</manufacturer>
+              <manufacturerURL>https://plex.tv/</manufacturerURL>
+              <modelDescription>Turing Hopper 3000 Media Grabber</modelDescription>
+              <modelName>Plex Media Grabber</modelName>
+              <modelNumber>1</modelNumber>
+              <modelURL>https://plex.tv</modelURL>
+              <UDN>uuid:42fde8e4-93b6-41e5-8a63-12d848655811</UDN>
+              <serviceList>
+                  <service>
+                      <URLBase>http://10.0.0.5:8088</URLBase>
+                      <serviceType>urn:plex-tv:service:MediaGrabber:1</serviceType>
+                      <serviceId>urn:plex-tv:serviceId:MediaGrabber</serviceId>
+                  </service>
+              </serviceList>
+          </device>
+      </root>
+      ```
+
+        - UDN: (string) A UUID for the device. This should be unique across models of a device at minimum.
+        - URLBase: (string) The base HTTP URL for the device from which all of the other endpoints are hosted.
+
+      Note: This tag covers media grabber and network tuner devices only. For client device discovery, use `/clients` or `/resources`.
+  - name: Download Queue
+    description: |-
+      API Operations against the Download Queue.
+      Note: The Download Queue is distinct from the Play Queue. The Download Queue manages offline/downloaded content, while the Play Queue manages active playback sessions.
+  - name: DVRs
+    description: The DVR provides means to watch and record live TV.  This section of endpoints describes how to setup the DVR itself
+  - name: EPG
+    description: The EPG (Electronic Program Guide) is responsible for obtaining metadata for what is airing on each channel and when
+  - name: Events
+    description: |-
+      The server can notify clients in real-time of a wide range of events, from library scanning, to preferences being modified, to changes to media, and many other things. This is also the mechanism by which activity progress is reported.
+
+      Two protocols for receiving the events are available: EventSource (also known as SSE), and WebSocket.
+  - name: General
+    description: General endpoints for basic PMS operation not specific to any media provider
+  - name: Hubs
+    description: The hubs within a media provider
+  - name: Library
+    description: Library endpoints which are outside of the Media Provider API.  Typically this is manipulation of the library (adding/removing sections, modifying preferences, etc).
+  - name: Library Collections
+    description: Endpoints for manipulating collections.  In addition to these endpoints, `/library/collections/:collectionId/X` will be rerouted to `/library/metadata/:collectionId/X` and respond to those endpoints as well.
+    x-displayName: 'Library: Collections'
+  - name: Library Playlists
+    description: Endpoints for manipulating playlists.
+    x-displayName: 'Library: Playlists'
+  - name: Live TV
+    description: LiveTV contains the playback sessions of a channel from a DVR device
+  - name: Log
+    description: Logging mechanism to allow clients to log to the server
+  - name: Play Queue
+    description: |-
+      The playqueue feature within a media provider
+      A play queue represents the current list of media for playback. Although queues are persisted by the server, they should be regarded by the user as a fairly lightweight, an ephemeral list of items queued up for playback in a session.  There is generally one active queue for each type of media (music, video, photos) that can be added to or destroyed and replaced with a fresh queue.
+      Play Queues has a region, which we refer to in this doc (partially for historical reasons) as "Up Next". This region is defined by `playQueueLastAddedItemID` existing on the media container. This follows iTunes' terminology. It is a special region after the currently playing item but before the originally-played items. This enables "Party Mode" listening/viewing, where items can be added on-the-fly, and normal queue playback resumed when completed.
+      You can visualize the play queue as a sliding window in the complete list of media queued for playback. This model is important when scaling to larger play queues (e.g. shuffling 40,000 audio tracks). The client only needs visibility into small areas of the queue at any given time, and the server can optimize access in this fashion.
+      All created play queues will have an empty "Up Next" area - unless the item is an album and no `key` is provided. In this case the "Up Next" area will be populated by the contents of the album. This is to allow queueing of multiple albums - since the 'Add to Up Next' will insert after all the tracks. This means that If you're creating a PQ from an album, you can only shuffle it if you set `key`. This is due to the above implicit queueing of albums when no `key` is provided as well as the current limitation that you cannot shuffle a PQ with an "Up Next" area.
+      The play queue window advances as the server receives timeline requests. The client needs to retrieve the play queue as the “now playing” item changes. There is no play queue API to update the playing item.
+  - name: Playback
+    description: Plex Playback operations
+  - name: Playlist
+    description: Media playlists that can be created and played back
+  - name: Playlists
+    description: Plex Playlists operations
+  - name: Plex
+    description: Plex Plex operations
+  - name: Preferences
+    description: API Operations against the Preferences
+  - name: Provider
+    description: |-
+      Media providers are the starting points for the entire Plex Media Server media library API.  It defines the paths for the groups of endpoints.  The `/media/providers` should be the only hard-coded path in clients when accessing the media library.  Non-media library endpoints are outside the scope of the media provider.  See the description in See [the section in API Info](#section/API-Info/Media-Providers) for more information on how to use media providers.
+      Note: Dynamic proxy paths such as `/{provider}/search`, `/{provider}/metadata`, and other provider-relative routes are resolved through the media provider API.
+  - name: Rate
+    description: Operations for rating media items (thumbs up/down, star ratings, etc.)
+  - name: Search
+    description: The search feature within a media provider
+  - name: Status
+    description: The status endpoints give you information about current playbacks, play history, and even terminating sessions.
+  - name: Subscriptions
+    description: Subscriptions determine which media will be recorded and the criteria for selecting an airing when multiple are available
+  - name: Timeline
+    description: The actions feature within a media provider
+  - name: Transcoder
+    description: API Operations against the Transcoder
+  - name: UltraBlur
+    description: Service provided to compute UltraBlur colors and images.
+  - name: Updater
+    description: |-
+      This describes the API for searching and applying updates to the Plex Media Server.
+      Updates to the status can be observed via the Event API.
+  - name: Users
+    description: Plex Users operations
+x-tagGroups:
+  - name: Server
+    tags:
+      - General
+      - Activities
+      - Butler
+      - Updater
+      - Log
+      - Preferences
+      - Transcoder
+  - name: Library
+    tags:
+      - Library
+      - Hubs
+      - Search
+  - name: Media
+    tags:
+      - Timeline
+      - DVRs
+      - EPG
+      - Live TV
+      - Subscriptions
+      - Devices
+  - name: System
+    tags:
+      - Download Queue
+paths:
+  /:
+    $ref: ./paths/pms/root.yaml
+  /:/eventsource/notifications:
+    $ref: ./paths/pms/_colon/eventsource/notifications.yaml
+  /:/prefs:
+    $ref: ./paths/pms/_colon/prefs.yaml
+  /:/prefs/get:
+    $ref: ./paths/pms/_colon/prefs/get.yaml
+  /:/progress:
+    $ref: ./paths/pms/_colon/progress.yaml
+  /:/rate:
+    $ref: ./paths/pms/_colon/rate.yaml
+  /:/scrobble:
+    $ref: ./paths/pms/_colon/scrobble.yaml
+  /:/timeline:
+    $ref: ./paths/pms/_colon/timeline.yaml
+  /:/unscrobble:
+    $ref: ./paths/pms/_colon/unscrobble.yaml
+  /:/websocket/notifications:
+    $ref: ./paths/pms/_colon/websocket/notifications.yaml
+  /:/websockets/notifications:
+    $ref: ./paths/pms/_colon/websockets/notifications.yaml
+  /accounts:
+    $ref: ./paths/pms/accounts.yaml
+  /actions/addToWatchlist:
+    $ref: ./paths/cloud/discover/actions/addToWatchlist.yaml
+  /actions/removeFromContinueWatching:
+    $ref: ./paths/pms/actions/removeFromContinueWatching.yaml
+  /actions/removeFromWatchlist:
+    $ref: ./paths/cloud/discover/actions/removeFromWatchlist.yaml
+  /activities:
+    $ref: ./paths/pms/activities.yaml
+  /api/resources:
+    $ref: ./paths/cloud/api/v1/api/resources.yaml
+  /api/users/:
+    $ref: ./paths/cloud/api/v1/api/users.yaml
+  /api/v2/user/webhooks:
+    $ref: ./paths/cloud/api/v2/user/webhooks.yaml
+  /auth/jwk:
+    $ref: ./paths/cloud/clients/api/v2/auth/jwk.yaml
+  /auth/keys:
+    $ref: ./paths/cloud/clients/api/v2/auth/keys.yaml
+  /auth/nonce:
+    $ref: ./paths/cloud/clients/api/v2/auth/nonce.yaml
+  /auth/token:
+    $ref: ./paths/cloud/clients/api/v2/auth/token.yaml
+  /butler:
+    $ref: ./paths/pms/butler.yaml
+  /claim/token.json:
+    $ref: ./paths/cloud/api/v1/claim/token.json.yaml
+  /clients:
+    $ref: ./paths/pms/clients.yaml
+  /cloud_server:
+    $ref: ./paths/cloud/api/v2/cloud_server.yaml
+  /devices:
+    $ref: ./paths/pms/devices.yaml
+  /diagnostics:
+    $ref: ./paths/pms/diagnostics.yaml
+  /diagnostics/databases:
+    $ref: ./paths/pms/diagnostics/databases.yaml
+  /diagnostics/logs:
+    $ref: ./paths/pms/diagnostics/logs.yaml
+  /downloadQueue:
+    $ref: ./paths/pms/downloadQueue.yaml
+  /features:
+    $ref: ./paths/cloud/api/v2/features.yaml
+  /friends:
+    $ref: ./paths/cloud/api/v2/friends.yaml
+  /geoip:
+    $ref: ./paths/cloud/api/v2/geoip.yaml
+  /home:
+    $ref: ./paths/cloud/api/v2/home.yaml
+  /home/users:
+    $ref: ./paths/cloud/api/v1/home/users.yaml
+  /hubs:
+    $ref: ./paths/pms/hubs.yaml
+  /hubs/continueWatching:
+    $ref: ./paths/pms/hubs/continueWatching.yaml
+  /hubs/continueWatching/items:
+    $ref: ./paths/pms/hubs/continueWatching/items.yaml
+  /hubs/home/recentlyAdded:
+    $ref: ./paths/pms/hubs/home/recentlyAdded.yaml
+  /hubs/items:
+    $ref: ./paths/pms/hubs/items.yaml
+  /hubs/promoted:
+    $ref: ./paths/pms/hubs/promoted.yaml
+  /hubs/search:
+    $ref: ./paths/pms/hubs/search.yaml
+  /hubs/search/voice:
+    $ref: ./paths/pms/hubs/search/voice.yaml
+  /identity:
+    $ref: ./paths/pms/identity.yaml
+  /ip:
+    $ref: ./paths/cloud/ip.yaml
+  /library:
+    $ref: ./paths/pms/library.yaml
+  /library/all:
+    $ref: ./paths/pms/library/all.yaml
+  /library/caches:
+    $ref: ./paths/pms/library/caches.yaml
+  /library/clean/bundles:
+    $ref: ./paths/pms/library/clean/bundles.yaml
+  /library/collections:
+    $ref: ./paths/pms/library/collections.yaml
+  /library/file:
+    $ref: ./paths/pms/library/file.yaml
+  /library/matches:
+    $ref: ./paths/pms/library/matches.yaml
+  /library/optimize:
+    $ref: ./paths/pms/library/optimize.yaml
+  /library/randomArtwork:
+    $ref: ./paths/pms/library/randomArtwork.yaml
+  /library/recentlyAdded:
+    $ref: ./paths/pms/library/recentlyAdded.yaml
+  /library/search:
+    $ref: ./paths/cloud/discover/library/search.yaml
+  /library/sections/:
+    $ref: ./paths/pms/library/sections.yaml
+  /library/sections/all:
+    $ref: ./paths/pms/library/sections/all.yaml
+  /library/sections/all/refresh:
+    $ref: ./paths/pms/library/sections/all/refresh.yaml
+  /library/sections/prefs:
+    $ref: ./paths/pms/library/sections/prefs.yaml
+  /library/sections/refresh:
+    $ref: ./paths/pms/library/sections/refresh.yaml
+  /library/sections/watchlist/all:
+    $ref: ./paths/cloud/discover/library/sections/watchlist/all.yaml
+  /library/tags:
+    $ref: ./paths/pms/library/tags.yaml
+  /livetv/dvrs:
+    $ref: ./paths/pms/livetv/dvrs.yaml
+  /livetv/epg/channelmap:
+    $ref: ./paths/pms/livetv/epg/channelmap.yaml
+  /livetv/epg/channels:
+    $ref: ./paths/pms/livetv/epg/channels.yaml
+  /livetv/epg/countries:
+    $ref: ./paths/pms/livetv/epg/countries.yaml
+  /livetv/epg/guide:
+    $ref: ./paths/pms/livetv/epg/guide.yaml
+  /livetv/epg/languages:
+    $ref: ./paths/pms/livetv/epg/languages.yaml
+  /livetv/epg/lineup:
+    $ref: ./paths/pms/livetv/epg/lineup.yaml
+  /livetv/epg/lineupchannels:
+    $ref: ./paths/pms/livetv/epg/lineupchannels.yaml
+  /livetv/epg/search:
+    $ref: ./paths/pms/livetv/epg/search.yaml
+  /livetv/recordings:
+    $ref: ./paths/pms/livetv/recordings.yaml
+  /livetv/sessions:
+    $ref: ./paths/pms/livetv/sessions.yaml
+  /log:
+    $ref: ./paths/pms/log.yaml
+  /log/networked:
+    $ref: ./paths/pms/log/networked.yaml
+  /media/grabbers:
+    $ref: ./paths/pms/media/grabbers.yaml
+  /media/grabbers/devices:
+    $ref: ./paths/pms/media/grabbers/devices.yaml
+  /media/grabbers/devices/discover:
+    $ref: ./paths/pms/media/grabbers/devices/discover.yaml
+  /media/providers:
+    $ref: ./paths/pms/media/providers.yaml
+  /media/providers/refresh:
+    $ref: ./paths/pms/media/providers/refresh.yaml
+  /media/subscriptions:
+    $ref: ./paths/pms/media/subscriptions.yaml
+  /media/subscriptions/process:
+    $ref: ./paths/pms/media/subscriptions/process.yaml
+  /media/subscriptions/scheduled:
+    $ref: ./paths/pms/media/subscriptions/scheduled.yaml
+  /media/subscriptions/template:
+    $ref: ./paths/pms/media/subscriptions/template.yaml
+  /music/:/transcode:
+    $ref: ./paths/pms/music/_colon/transcode.yaml
+  /myplex/account:
+    $ref: ./paths/pms/myplex/account.yaml
+  /myplex/claim:
+    $ref: ./paths/pms/myplex/claim.yaml
+  /myplex/refreshReachability:
+    $ref: ./paths/pms/myplex/refreshReachability.yaml
+  /photo/:/transcode:
+    $ref: ./paths/pms/photo/_colon/transcode.yaml
+  /ping:
+    $ref: ./paths/cloud/api/v2/ping.yaml
+  /pins:
+    $ref: ./paths/cloud/api/v2/pins.yaml
+  /pins.xml:
+    $ref: ./paths/cloud/pins.xml.yaml
+  /pins/link:
+    $ref: ./paths/cloud/api/v2/pins/link.yaml
+  /player/playback/audioStream:
+    $ref: ./paths/pms/player/playback/audioStream.yaml
+  /player/playback/mute:
+    $ref: ./paths/pms/player/playback/mute.yaml
+  /player/playback/pause:
+    $ref: ./paths/pms/player/playback/pause.yaml
+  /player/playback/play:
+    $ref: ./paths/pms/player/playback/play.yaml
+  /player/playback/playMedia:
+    $ref: ./paths/pms/player/playback/playMedia.yaml
+  /player/playback/refreshPlayQueue:
+    $ref: ./paths/pms/player/playback/refreshPlayQueue.yaml
+  /player/playback/seek:
+    $ref: ./paths/pms/player/playback/seek.yaml
+  /player/playback/setParameters:
+    $ref: ./paths/pms/player/playback/setParameters.yaml
+  /player/playback/setRating:
+    $ref: ./paths/pms/player/playback/setRating.yaml
+  /player/playback/setState:
+    $ref: ./paths/pms/player/playback/setState.yaml
+  /player/playback/setStreams:
+    $ref: ./paths/pms/player/playback/setStreams.yaml
+  /player/playback/setTextStream:
+    $ref: ./paths/pms/player/playback/setTextStream.yaml
+  /player/playback/setViewOffset:
+    $ref: ./paths/pms/player/playback/setViewOffset.yaml
+  /player/playback/skipBy:
+    $ref: ./paths/pms/player/playback/skipBy.yaml
+  /player/playback/skipTo:
+    $ref: ./paths/pms/player/playback/skipTo.yaml
+  /player/playback/stepBack:
+    $ref: ./paths/pms/player/playback/stepBack.yaml
+  /player/playback/stepForward:
+    $ref: ./paths/pms/player/playback/stepForward.yaml
+  /player/playback/stop:
+    $ref: ./paths/pms/player/playback/stop.yaml
+  /player/playback/subtitleStream:
+    $ref: ./paths/pms/player/playback/subtitleStream.yaml
+  /player/playback/unmute:
+    $ref: ./paths/pms/player/playback/unmute.yaml
+  /player/playback/videoStream:
+    $ref: ./paths/pms/player/playback/videoStream.yaml
+  /player/playback/volume:
+    $ref: ./paths/pms/player/playback/volume.yaml
+  /player/resources:
+    $ref: ./paths/pms/player/resources.yaml
+  /player/timeline/poll:
+    $ref: ./paths/pms/player/timeline/poll.yaml
+  /playlists:
+    $ref: ./paths/pms/playlists.yaml
+  /playlists/upload:
+    $ref: ./paths/pms/playlists/upload.yaml
+  /playQueues:
+    $ref: ./paths/pms/playQueues.yaml
+  /playQueues/1:
+    $ref: ./paths/pms/playQueues/1.yaml
+  /resources:
+    $ref: ./paths/cloud/api/v2/resources.yaml
+  /security/resources:
+    $ref: ./paths/pms/security/resources.yaml
+  /security/token:
+    $ref: ./paths/pms/security/token.yaml
+  /server:
+    $ref: ./paths/cloud/api/v2/server.yaml
+  /server/access_tokens:
+    $ref: ./paths/cloud/api/v2/server/access_tokens.yaml
+  /server/users/features:
+    $ref: ./paths/cloud/api/v2/server/users/features.yaml
+  /servers:
+    $ref: ./paths/pms/servers.yaml
+  /services/browse:
+    $ref: ./paths/pms/services/browse.yaml
+  /services/ultrablur/colors:
+    $ref: ./paths/pms/services/ultrablur/colors.yaml
+  /services/ultrablur/image:
+    $ref: ./paths/pms/services/ultrablur/image.yaml
+  /shared_servers:
+    $ref: ./paths/cloud/api/v2/shared_servers.yaml
+  /statistics/bandwidth:
+    $ref: ./paths/pms/statistics/bandwidth.yaml
+  /statistics/resources:
+    $ref: ./paths/pms/statistics/resources.yaml
+  /status/sessions:
+    $ref: ./paths/pms/status/sessions.yaml
+  /status/sessions/background:
+    $ref: ./paths/pms/status/sessions/background.yaml
+  /status/sessions/history/all:
+    $ref: ./paths/pms/status/sessions/history/all.yaml
+  /status/sessions/terminate:
+    $ref: ./paths/pms/status/sessions/terminate.yaml
+  /sync:
+    $ref: ./paths/pms/sync.yaml
+  /sync/items:
+    $ref: ./paths/pms/sync/items.yaml
+  /sync/queue:
+    $ref: ./paths/pms/sync/queue.yaml
+  /sync/refreshContent:
+    $ref: ./paths/pms/sync/refreshContent.yaml
+  /sync/refreshSynclists:
+    $ref: ./paths/pms/sync/refreshSynclists.yaml
+  /sync/transcodeQueue:
+    $ref: ./paths/pms/sync/transcodeQueue.yaml
+  /system/agents:
+    $ref: ./paths/pms/system/agents.yaml
+  /system/settings:
+    $ref: ./paths/pms/system/settings.yaml
+  /system/updates:
+    $ref: ./paths/pms/system/updates.yaml
+  /transcode/sessions:
+    $ref: ./paths/pms/transcode/sessions.yaml
+  /updater/apply:
+    $ref: ./paths/pms/updater/apply.yaml
+  /updater/check:
+    $ref: ./paths/pms/updater/check.yaml
+  /updater/status:
+    $ref: ./paths/pms/updater/status.yaml
+  /user:
+    $ref: ./paths/cloud/api/v2/user.yaml
+  /user/view_state_sync:
+    $ref: ./paths/cloud/api/v2/user/view_state_sync.yaml
+  /users:
+    $ref: ./paths/cloud/api/v1/users.yaml
+  /users/account:
+    $ref: ./paths/cloud/users/account.yaml
+  /users/account.json:
+    $ref: ./paths/cloud/users/account.json.yaml
+  /users/password:
+    $ref: ./paths/cloud/api/v2/users/password.yaml
+  /users/signin:
+    $ref: ./paths/cloud/api/v2/users/signin.yaml
+  /users/signout:
+    $ref: ./paths/cloud/api/v2/users/signout.yaml
+  /webhooks:
+    $ref: ./paths/cloud/api/v2/webhooks.yaml
+  /{transcodeType}/:/transcode/universal/decision:
+    $ref: ./paths/pms/{transcodeType}/_colon/transcode/universal/decision.yaml
+  /{transcodeType}/:/transcode/universal/fallback:
+    $ref: ./paths/pms/{transcodeType}/_colon/transcode/universal/fallback.yaml
+  /{transcodeType}/:/transcode/universal/subtitles:
+    $ref: ./paths/pms/{transcodeType}/_colon/transcode/universal/subtitles.yaml
+  /activities/{activityId}:
+    $ref: ./paths/pms/activities/{activityId}.yaml
+  /api/invites/requests/{inviteId}:
+    $ref: ./paths/cloud/api/invites/requests/{inviteId}.yaml
+  /butler/{butlerTask}:
+    $ref: ./paths/pms/butler/{butlerTask}.yaml
+  /downloadQueue/{queueId}:
+    $ref: ./paths/pms/downloadQueue/{queueId}.yaml
+  /downloadQueue/{queueId}/add:
+    $ref: ./paths/pms/downloadQueue/{queueId}/add.yaml
+  /downloadQueue/{queueId}/items:
+    $ref: ./paths/pms/downloadQueue/{queueId}/items.yaml
+  /downloads/{channel}.json:
+    $ref: ./paths/cloud/downloads/{channel}.json.yaml
+  /home/users/{id}/switch:
+    $ref: ./paths/cloud/api/v1/home/users/{id}/switch.yaml
+  /home/users/{userId}:
+    $ref: ./paths/cloud/api/v1/home/users/{userId}.yaml
+  /home/users/restricted/{userId}:
+    $ref: ./paths/cloud/api/v2/home/users/restricted/{userId}.yaml
+  /hubs/metadata/{metadataId}:
+    $ref: ./paths/pms/hubs/metadata/{metadataId}.yaml
+  /hubs/metadata/{metadataId}/postplay:
+    $ref: ./paths/pms/hubs/metadata/{metadataId}/postplay.yaml
+  /hubs/metadata/{metadataId}/related:
+    $ref: ./paths/pms/hubs/metadata/{metadataId}/related.yaml
+  /hubs/sections/{sectionId}:
+    $ref: ./paths/pms/hubs/sections/{sectionId}.yaml
+  /hubs/sections/{sectionId}/manage:
+    $ref: ./paths/pms/hubs/sections/{sectionId}/manage.yaml
+  /hubs/sections/{sectionId}/manage/move:
+    $ref: ./paths/pms/hubs/sections/{sectionId}/manage/move.yaml
+  /library/collections/{collectionId}/items:
+    $ref: ./paths/pms/library/collections/{collectionId}/items.yaml
+  /library/metadata/{id}/arts:
+    $ref: ./paths/pms/library/metadata/{id}/arts.yaml
+  /library/metadata/{id}/children:
+    $ref: ./paths/pms/library/metadata/{id}/children.yaml
+  /library/metadata/{id}/computePath:
+    $ref: ./paths/pms/library/metadata/{id}/computePath.yaml
+  /library/metadata/{id}/grandchildren:
+    $ref: ./paths/pms/library/metadata/{id}/grandchildren.yaml
+  /library/metadata/{id}/grandparent:
+    $ref: ./paths/pms/library/metadata/{id}/grandparent.yaml
+  /library/metadata/{id}/nearest:
+    $ref: ./paths/pms/library/metadata/{id}/nearest.yaml
+  /library/metadata/{id}/onDeck:
+    $ref: ./paths/pms/library/metadata/{id}/onDeck.yaml
+  /library/metadata/{id}/parent:
+    $ref: ./paths/pms/library/metadata/{id}/parent.yaml
+  /library/metadata/{id}/posters:
+    $ref: ./paths/pms/library/metadata/{id}/posters.yaml
+  /library/metadata/{id}/reviews:
+    $ref: ./paths/pms/library/metadata/{id}/reviews.yaml
+  /library/metadata/{ids}:
+    $ref: ./paths/pms/library/metadata/{ids}.yaml
+  /library/metadata/{ids}/addetect:
+    $ref: ./paths/pms/library/metadata/{ids}/addetect.yaml
+  /library/metadata/{ids}/allLeaves:
+    $ref: ./paths/pms/library/metadata/{ids}/allLeaves.yaml
+  /library/metadata/{ids}/analyze:
+    $ref: ./paths/pms/library/metadata/{ids}/analyze.yaml
+  /library/metadata/{ids}/chapterThumbs:
+    $ref: ./paths/pms/library/metadata/{ids}/chapterThumbs.yaml
+  /library/metadata/{ids}/credits:
+    $ref: ./paths/pms/library/metadata/{ids}/credits.yaml
+  /library/metadata/{ids}/extras:
+    $ref: ./paths/pms/library/metadata/{ids}/extras.yaml
+  /library/metadata/{ids}/file:
+    $ref: ./paths/pms/library/metadata/{ids}/file.yaml
+  /library/metadata/{ids}/index:
+    $ref: ./paths/pms/library/metadata/{ids}/index.yaml
+  /library/metadata/{ids}/intro:
+    $ref: ./paths/pms/library/metadata/{ids}/intro.yaml
+  /library/metadata/{ids}/marker:
+    $ref: ./paths/pms/library/metadata/{ids}/marker.yaml
+  /library/metadata/{ids}/match:
+    $ref: ./paths/pms/library/metadata/{ids}/match.yaml
+  /library/metadata/{ids}/matches:
+    $ref: ./paths/pms/library/metadata/{ids}/matches.yaml
+  /library/metadata/{ids}/merge:
+    $ref: ./paths/pms/library/metadata/{ids}/merge.yaml
+  /library/metadata/{ids}/prefs:
+    $ref: ./paths/pms/library/metadata/{ids}/prefs.yaml
+  /library/metadata/{ids}/refresh:
+    $ref: ./paths/pms/library/metadata/{ids}/refresh.yaml
+  /library/metadata/{ids}/related:
+    $ref: ./paths/pms/library/metadata/{ids}/related.yaml
+  /library/metadata/{ids}/similar:
+    $ref: ./paths/pms/library/metadata/{ids}/similar.yaml
+  /library/metadata/{ids}/split:
+    $ref: ./paths/pms/library/metadata/{ids}/split.yaml
+  /library/metadata/{ids}/subtitles:
+    $ref: ./paths/pms/library/metadata/{ids}/subtitles.yaml
+  /library/metadata/{ids}/tree:
+    $ref: ./paths/pms/library/metadata/{ids}/tree.yaml
+  /library/metadata/{ids}/unmatch:
+    $ref: ./paths/pms/library/metadata/{ids}/unmatch.yaml
+  /library/metadata/{ids}/users/top:
+    $ref: ./paths/pms/library/metadata/{ids}/users/top.yaml
+  /library/metadata/{ids}/voiceActivity:
+    $ref: ./paths/pms/library/metadata/{ids}/voiceActivity.yaml
+  /library/metadata/augmentations/{augmentationId}:
+    $ref: ./paths/pms/library/metadata/augmentations/{augmentationId}.yaml
+  /library/parts/{partId}:
+    $ref: ./paths/pms/library/parts/{partId}.yaml
+  /library/people/{personId}:
+    $ref: ./paths/pms/library/people/{personId}.yaml
+  /library/people/{personId}/media:
+    $ref: ./paths/pms/library/people/{personId}/media.yaml
+  /library/sections/{sectionId}:
+    $ref: ./paths/pms/library/sections/{sectionId}.yaml
+  /library/sections/{sectionId}/agents:
+    $ref: ./paths/pms/library/sections/{sectionId}/agents.yaml
+  /library/sections/{sectionId}/albums:
+    $ref: ./paths/pms/library/sections/{sectionId}/albums.yaml
+  /library/sections/{sectionId}/all:
+    $ref: ./paths/pms/library/sections/{sectionId}/all.yaml
+  /library/sections/{sectionId}/allLeaves:
+    $ref: ./paths/pms/library/sections/{sectionId}/allLeaves.yaml
+  /library/sections/{sectionId}/analyze:
+    $ref: ./paths/pms/library/sections/{sectionId}/analyze.yaml
+  /library/sections/{sectionId}/artists:
+    $ref: ./paths/pms/library/sections/{sectionId}/artists.yaml
+  /library/sections/{sectionId}/arts:
+    $ref: ./paths/pms/library/sections/{sectionId}/arts.yaml
+  /library/sections/{sectionId}/autocomplete:
+    $ref: ./paths/pms/library/sections/{sectionId}/autocomplete.yaml
+  /library/sections/{sectionId}/byContentRating:
+    $ref: ./paths/pms/library/sections/{sectionId}/byContentRating.yaml
+  /library/sections/{sectionId}/byDecade:
+    $ref: ./paths/pms/library/sections/{sectionId}/byDecade.yaml
+  /library/sections/{sectionId}/byFolder:
+    $ref: ./paths/pms/library/sections/{sectionId}/byFolder.yaml
+  /library/sections/{sectionId}/byResolution:
+    $ref: ./paths/pms/library/sections/{sectionId}/byResolution.yaml
+  /library/sections/{sectionId}/byYear:
+    $ref: ./paths/pms/library/sections/{sectionId}/byYear.yaml
+  /library/sections/{sectionId}/categories:
+    $ref: ./paths/pms/library/sections/{sectionId}/categories.yaml
+  /library/sections/{sectionId}/clips:
+    $ref: ./paths/pms/library/sections/{sectionId}/clips.yaml
+  /library/sections/{sectionId}/cluster:
+    $ref: ./paths/pms/library/sections/{sectionId}/cluster.yaml
+  /library/sections/{sectionId}/collections:
+    $ref: ./paths/pms/library/sections/{sectionId}/collections.yaml
+  /library/sections/{sectionId}/common:
+    $ref: ./paths/pms/library/sections/{sectionId}/common.yaml
+  /library/sections/{sectionId}/computePath:
+    $ref: ./paths/pms/library/sections/{sectionId}/computePath.yaml
+  /library/sections/{sectionId}/edit:
+    $ref: ./paths/pms/library/sections/{sectionId}/edit.yaml
+  /library/sections/{sectionId}/emptyTrash:
+    $ref: ./paths/pms/library/sections/{sectionId}/emptyTrash.yaml
+  /library/sections/{sectionId}/episodes:
+    $ref: ./paths/pms/library/sections/{sectionId}/episodes.yaml
+  /library/sections/{sectionId}/filters:
+    $ref: ./paths/pms/library/sections/{sectionId}/filters.yaml
+  /library/sections/{sectionId}/firstCharacters:
+    $ref: ./paths/pms/library/sections/{sectionId}/firstCharacters.yaml
+  /library/sections/{sectionId}/folder:
+    $ref: ./paths/pms/library/sections/{sectionId}/folder.yaml
+  /library/sections/{sectionId}/hubs:
+    $ref: ./paths/pms/library/sections/{sectionId}/hubs.yaml
+  /library/sections/{sectionId}/indexes:
+    $ref: ./paths/pms/library/sections/{sectionId}/indexes.yaml
+  /library/sections/{sectionId}/intros:
+    $ref: ./paths/pms/library/sections/{sectionId}/intros.yaml
+  /library/sections/{sectionId}/label:
+    $ref: ./paths/pms/library/sections/{sectionId}/label.yaml
+  /library/sections/{sectionId}/location:
+    $ref: ./paths/pms/library/sections/{sectionId}/location.yaml
+  /library/sections/{sectionId}/match:
+    $ref: ./paths/pms/library/sections/{sectionId}/match.yaml
+  /library/sections/{sectionId}/moment:
+    $ref: ./paths/pms/library/sections/{sectionId}/moment.yaml
+  /library/sections/{sectionId}/move:
+    $ref: ./paths/pms/library/sections/{sectionId}/move.yaml
+  /library/sections/{sectionId}/movies:
+    $ref: ./paths/pms/library/sections/{sectionId}/movies.yaml
+  /library/sections/{sectionId}/nearest:
+    $ref: ./paths/pms/library/sections/{sectionId}/nearest.yaml
+  /library/sections/{sectionId}/newest:
+    $ref: ./paths/pms/library/sections/{sectionId}/newest.yaml
+  /library/sections/{sectionId}/onDeck:
+    $ref: ./paths/pms/library/sections/{sectionId}/onDeck.yaml
+  /library/sections/{sectionId}/optimize:
+    $ref: ./paths/pms/library/sections/{sectionId}/optimize.yaml
+  /library/sections/{sectionId}/photos:
+    $ref: ./paths/pms/library/sections/{sectionId}/photos.yaml
+  /library/sections/{sectionId}/playlists:
+    $ref: ./paths/pms/library/sections/{sectionId}/playlists.yaml
+  /library/sections/{sectionId}/prefs:
+    $ref: ./paths/pms/library/sections/{sectionId}/prefs.yaml
+  /library/sections/{sectionId}/recentlyAdded:
+    $ref: ./paths/pms/library/sections/{sectionId}/recentlyAdded.yaml
+  /library/sections/{sectionId}/refresh:
+    $ref: ./paths/pms/library/sections/{sectionId}/refresh.yaml
+  /library/sections/{sectionId}/search:
+    $ref: ./paths/pms/library/sections/{sectionId}/search.yaml
+  /library/sections/{sectionId}/settings:
+    $ref: ./paths/pms/library/sections/{sectionId}/settings.yaml
+  /library/sections/{sectionId}/shows:
+    $ref: ./paths/pms/library/sections/{sectionId}/shows.yaml
+  /library/sections/{sectionId}/sorts:
+    $ref: ./paths/pms/library/sections/{sectionId}/sorts.yaml
+  /library/sections/{sectionId}/tags:
+    $ref: ./paths/pms/library/sections/{sectionId}/tags.yaml
+  /library/sections/{sectionId}/timeline:
+    $ref: ./paths/pms/library/sections/{sectionId}/timeline.yaml
+  /library/sections/{sectionId}/unmatch:
+    $ref: ./paths/pms/library/sections/{sectionId}/unmatch.yaml
+  /library/sections/{sectionId}/unwatched:
+    $ref: ./paths/pms/library/sections/{sectionId}/unwatched.yaml
+  /library/streams/{streamId}/levels:
+    $ref: ./paths/pms/library/streams/{streamId}/levels.yaml
+  /library/streams/{streamId}/loudness:
+    $ref: ./paths/pms/library/streams/{streamId}/loudness.yaml
+  /livetv/dvrs/{dvrId}:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}.yaml
+  /livetv/dvrs/{dvrId}/channels:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/channels.yaml
+  /livetv/dvrs/{dvrId}/guide:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/guide.yaml
+  /livetv/dvrs/{dvrId}/lineups:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/lineups.yaml
+  /livetv/dvrs/{dvrId}/prefs:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/prefs.yaml
+  /livetv/dvrs/{dvrId}/recordings:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/recordings.yaml
+  /livetv/dvrs/{dvrId}/reloadGuide:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/reloadGuide.yaml
+  /livetv/sessions/{sessionId}:
+    $ref: ./paths/pms/livetv/sessions/{sessionId}.yaml
+  /media/grabbers/devices/{deviceId}:
+    $ref: ./paths/pms/media/grabbers/devices/{deviceId}.yaml
+  /media/grabbers/devices/{deviceId}/channelmap:
+    $ref: ./paths/pms/media/grabbers/devices/{deviceId}/channelmap.yaml
+  /media/grabbers/devices/{deviceId}/channels:
+    $ref: ./paths/pms/media/grabbers/devices/{deviceId}/channels.yaml
+  /media/grabbers/devices/{deviceId}/prefs:
+    $ref: ./paths/pms/media/grabbers/devices/{deviceId}/prefs.yaml
+  /media/grabbers/devices/{deviceId}/scan:
+    $ref: ./paths/pms/media/grabbers/devices/{deviceId}/scan.yaml
+  /media/grabbers/operations/{operationId}:
+    $ref: ./paths/pms/media/grabbers/operations/{operationId}.yaml
+  /media/providers/{provider}:
+    $ref: ./paths/pms/media/providers/{provider}.yaml
+  /media/subscriptions/{subscriptionId}:
+    $ref: ./paths/pms/media/subscriptions/{subscriptionId}.yaml
+  /media/subscriptions/{subscriptionId}/move:
+    $ref: ./paths/pms/media/subscriptions/{subscriptionId}/move.yaml
+  /pins/{pinId}:
+    $ref: ./paths/cloud/api/v2/pins/{pinId}.yaml
+  /playlists/{playlistId}:
+    $ref: ./paths/pms/playlists/{playlistId}.yaml
+  /playlists/{playlistId}/generators:
+    $ref: ./paths/pms/playlists/{playlistId}/generators.yaml
+  /playlists/{playlistId}/items:
+    $ref: ./paths/pms/playlists/{playlistId}/items.yaml
+  /playQueues/{playQueueId}:
+    $ref: ./paths/pms/playQueues/{playQueueId}.yaml
+  /playQueues/{playQueueId}/items:
+    $ref: ./paths/pms/playQueues/{playQueueId}/items.yaml
+  /playQueues/{playQueueId}/reset:
+    $ref: ./paths/pms/playQueues/{playQueueId}/reset.yaml
+  /playQueues/{playQueueId}/shuffle:
+    $ref: ./paths/pms/playQueues/{playQueueId}/shuffle.yaml
+  /playQueues/{playQueueId}/unshuffle:
+    $ref: ./paths/pms/playQueues/{playQueueId}/unshuffle.yaml
+  /servers/{machineId}:
+    $ref: ./paths/cloud/api/v1/servers/{machineId}.yaml
+  /servers/{machineId}/shared_servers:
+    $ref: ./paths/cloud/api/v1/servers/{machineId}/shared_servers.yaml
+  /services/browse/{base64path}:
+    $ref: ./paths/pms/services/browse/{base64path}.yaml
+  /sharings/{userId}:
+    $ref: ./paths/cloud/api/v2/sharings/{userId}.yaml
+  /status/sessions/history/{historyId}:
+    $ref: ./paths/pms/status/sessions/history/{historyId}.yaml
+  /sync/items/{syncId}:
+    $ref: ./paths/pms/sync/items/{syncId}.yaml
+  /system/agents/{agentId}:
+    $ref: ./paths/pms/system/agents/{agentId}.yaml
+  /user/{uuid}/settings/opt_outs:
+    $ref: ./paths/cloud/api/v2/user/{uuid}/settings/opt_outs.yaml
+  /{transcodeType}/:/transcode/universal/start.{extension}:
+    $ref: ./paths/pms/{transcodeType}/_colon/transcode/universal/start.{extension}.yaml
+  /downloadQueue/{queueId}/item/{itemId}/decision:
+    $ref: ./paths/pms/downloadQueue/{queueId}/item/{itemId}/decision.yaml
+  /downloadQueue/{queueId}/item/{itemId}/media:
+    $ref: ./paths/pms/downloadQueue/{queueId}/item/{itemId}/media.yaml
+  /downloadQueue/{queueId}/items/{itemId}:
+    $ref: ./paths/pms/downloadQueue/{queueId}/items/{itemId}.yaml
+  /downloadQueue/{queueId}/items/{itemId}/restart:
+    $ref: ./paths/pms/downloadQueue/{queueId}/items/{itemId}/restart.yaml
+  /hubs/sections/{sectionId}/manage/{identifier}:
+    $ref: ./paths/pms/hubs/sections/{sectionId}/manage/{identifier}.yaml
+  /library/collections/{collectionId}/composite/{updatedAt}:
+    $ref: ./paths/pms/library/collections/{collectionId}/composite/{updatedAt}.yaml
+  /library/collections/{collectionId}/items/{itemId}:
+    $ref: ./paths/pms/library/collections/{collectionId}/items/{itemId}.yaml
+  /library/collections/{collectionId}/items/{itemId}/move:
+    $ref: ./paths/pms/library/collections/{collectionId}/items/{itemId}/move.yaml
+  /library/media/{mediaId}/chapterImages/{chapter}:
+    $ref: ./paths/pms/library/media/{mediaId}/chapterImages/{chapter}.yaml
+  /library/metadata/{ids}/{element}:
+    $ref: ./paths/pms/library/metadata/{ids}/{element}.yaml
+  /library/metadata/{ids}/marker/{marker}:
+    $ref: ./paths/pms/library/metadata/{ids}/marker/{marker}.yaml
+  /library/metadata/{ids}/media/{mediaItem}:
+    $ref: ./paths/pms/library/metadata/{ids}/media/{mediaItem}.yaml
+  /library/parts/{partId}/indexes/{index}:
+    $ref: ./paths/pms/library/parts/{partId}/indexes/{index}.yaml
+  /library/sections/{sectionId}/collection/{collectionId}:
+    $ref: ./paths/pms/library/sections/{sectionId}/collection/{collectionId}.yaml
+  /library/sections/{sectionId}/composite/{updatedAt}:
+    $ref: ./paths/pms/library/sections/{sectionId}/composite/{updatedAt}.yaml
+  /library/streams/{streamId}.{ext}:
+    $ref: ./paths/pms/library/streams/{streamId}.{ext}.yaml
+  /livetv/dvrs/{dvrId}/channels/{channel}/tune:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/channels/{channel}/tune.yaml
+  /livetv/dvrs/{dvrId}/devices/{deviceId}:
+    $ref: ./paths/pms/livetv/dvrs/{dvrId}/devices/{deviceId}.yaml
+  /livetv/epg/countries/{country}/{epgId}/lineups:
+    $ref: ./paths/pms/livetv/epg/countries/{country}/{epgId}/lineups.yaml
+  /livetv/epg/countries/{country}/{epgId}/regions:
+    $ref: ./paths/pms/livetv/epg/countries/{country}/{epgId}/regions.yaml
+  /livetv/sessions/{sessionId}/{consumerId}/index.m3u8:
+    $ref: ./paths/pms/livetv/sessions/{sessionId}/{consumerId}/index.m3u8.yaml
+  /media/grabbers/devices/{deviceId}/thumb/{version}:
+    $ref: ./paths/pms/media/grabbers/devices/{deviceId}/thumb/{version}.yaml
+  /playlists/{playlistId}/items/{generatorId}:
+    $ref: ./paths/pms/playlists/{playlistId}/items/{generatorId}.yaml
+  /playlists/{playlistId}/items/{generatorId}/items:
+    $ref: ./paths/pms/playlists/{playlistId}/items/{generatorId}/items.yaml
+  /playlists/{playlistId}/items/{playlistItemId}/move:
+    $ref: ./paths/pms/playlists/{playlistId}/items/{playlistItemId}/move.yaml
+  /playQueues/{playQueueId}/items/{playQueueItemId}:
+    $ref: ./paths/pms/playQueues/{playQueueId}/items/{playQueueItemId}.yaml
+  /playQueues/{playQueueId}/items/{playQueueItemId}/move:
+    $ref: ./paths/pms/playQueues/{playQueueId}/items/{playQueueItemId}/move.yaml
+  /{transcodeType}/:/transcode/universal/session/{sessionId}/{segmentId}.m4s:
+    $ref: ./paths/pms/{transcodeType}/_colon/transcode/universal/session/{sessionId}/{segmentId}.m4s.yaml
+  /{transcodeType}/:/transcode/universal/session/{sessionId}/{segmentId}.ts:
+    $ref: ./paths/pms/{transcodeType}/_colon/transcode/universal/session/{sessionId}/{segmentId}.ts.yaml
+  /library/metadata/{ids}/{element}/{timestamp}:
+    $ref: ./paths/pms/library/metadata/{ids}/{element}/{timestamp}.yaml
+  /library/parts/{partId}/{changestamp}/{filename}:
+    $ref: ./paths/pms/library/parts/{partId}/{changestamp}/{filename}.yaml
+  /library/parts/{partId}/indexes/{index}/{offset}:
+    $ref: ./paths/pms/library/parts/{partId}/indexes/{index}/{offset}.yaml
+  /livetv/epg/countries/{country}/{epgId}/regions/{region}/lineups:
+    $ref: ./paths/pms/livetv/epg/countries/{country}/{epgId}/regions/{region}/lineups.yaml
+  /livetv/sessions/{sessionId}/{consumerId}/{segmentId}:
+    $ref: ./paths/pms/livetv/sessions/{sessionId}/{consumerId}/{segmentId}.yaml
+  /playlists/{playlistId}/items/{generatorId}/{metadataId}/{action}:
+    $ref: ./paths/pms/playlists/{playlistId}/items/{generatorId}/{metadataId}/{action}.yaml
+components:
+  schemas:
+    'Activity':
+      $ref: ./components/schemas/server/Activity.yaml
+    'AddedQueueItem':
+      $ref: ./components/schemas/media/AddedQueueItem.yaml
+    'AllowSync':
+      $ref: ./components/schemas/server/AllowSync.yaml
+    'AuthKeysResponse':
+      $ref: ./components/schemas/authentication/AuthKeysResponse.yaml
+    'AuthNonceResponse':
+      $ref: ./components/schemas/authentication/AuthNonceResponse.yaml
+    'AuthTokenResponse':
+      $ref: ./components/schemas/authentication/AuthTokenResponse.yaml
+    'BadRequestErrorResponse':
+      $ref: ./components/schemas/common/BadRequestErrorResponse.yaml
+    'Bandwidth':
+      $ref: ./components/schemas/media/Bandwidth.yaml
+    'BinaryResponse':
+      $ref: ./components/schemas/common/BinaryResponse.yaml
+    'BoolInt':
+      $ref: ./components/schemas/common/BoolInt.yaml
+    'ButlerTask':
+      $ref: ./components/schemas/server/ButlerTask.yaml
+    'Channel':
+      $ref: ./components/schemas/media/Channel.yaml
+    'ChannelMapping':
+      $ref: ./components/schemas/media/ChannelMapping.yaml
+    'ChannelResponse':
+      $ref: ./components/schemas/media/ChannelResponse.yaml
+    'ClaimTokenResponse':
+      $ref: ./components/schemas/authentication/ClaimTokenResponse.yaml
+    'CloudServerResponse':
+      $ref: ./components/schemas/server/CloudServerResponse.yaml
+    'Collection':
+      $ref: ./components/schemas/library/Collection.yaml
+    'Connection':
+      $ref: ./components/schemas/server/Connection.yaml
+    'ConnectionInfo':
+      $ref: ./components/schemas/server/ConnectionInfo.yaml
+    'ConnectionInfoWrapper':
+      $ref: ./components/schemas/server/ConnectionInfoWrapper.yaml
+    'DVR':
+      $ref: ./components/schemas/server/DVR.yaml
+    'DVRResponse':
+      $ref: ./components/schemas/server/DVRResponse.yaml
+    'DecisionResult':
+      $ref: ./components/schemas/media/DecisionResult.yaml
+    'Device':
+      $ref: ./components/schemas/server/Device.yaml
+    'DeviceChannel':
+      $ref: ./components/schemas/server/DeviceChannel.yaml
+    'Directory':
+      $ref: ./components/schemas/library/Directory.yaml
+    'DownloadQueue':
+      $ref: ./components/schemas/media/DownloadQueue.yaml
+    'DownloadQueueItem':
+      $ref: ./components/schemas/media/DownloadQueueItem.yaml
+    'EPGCountry':
+      $ref: ./components/schemas/server/EPGCountry.yaml
+    'EPGLanguage':
+      $ref: ./components/schemas/server/EPGLanguage.yaml
+    'EPGRegion':
+      $ref: ./components/schemas/server/EPGRegion.yaml
+    'Error':
+      $ref: ./components/schemas/common/Error.yaml
+    'Feature':
+      $ref: ./components/schemas/server/Feature.yaml
+    'Filter':
+      $ref: ./components/schemas/library/Filter.yaml
+    'GeoIPResponse':
+      $ref: ./components/schemas/server/GeoIPResponse.yaml
+    'Hub':
+      $ref: ./components/schemas/library/Hub.yaml
+    'IPResponse':
+      $ref: ./components/schemas/server/IPResponse.yaml
+    'Image':
+      $ref: ./components/schemas/metadata/Image.yaml
+    'Items':
+      $ref: ./components/schemas/media/Items.yaml
+    'JWKRegistrationRequest':
+      $ref: ./components/schemas/authentication/JWKRegistrationRequest.yaml
+    'Key':
+      $ref: ./components/schemas/server/Key.yaml
+    'LegacyPinResponse':
+      $ref: ./components/schemas/authentication/LegacyPinResponse.yaml
+    'Level':
+      $ref: ./components/schemas/common/Level.yaml
+    'LibrarySection':
+      $ref: ./components/schemas/library/LibrarySection.yaml
+    'Lineup':
+      $ref: ./components/schemas/server/Lineup.yaml
+    'LogMessageRequest':
+      $ref: ./components/schemas/server/LogMessageRequest.yaml
+    'ManagedHub':
+      $ref: ./components/schemas/library/ManagedHub.yaml
+    'Marker':
+      $ref: ./components/schemas/metadata/Marker.yaml
+    'Media':
+      $ref: ./components/schemas/media/Media.yaml
+    'MediaContainer':
+      $ref: ./components/schemas/containers/MediaContainer.yaml
+    'MediaContainerWithArtwork':
+      $ref: ./components/schemas/containers/MediaContainerWithArtwork.yaml
+    'MediaContainerWithDecision':
+      $ref: ./components/schemas/containers/MediaContainerWithDecision.yaml
+    'MediaContainerWithDevice':
+      $ref: ./components/schemas/containers/MediaContainerWithDevice.yaml
+    'MediaContainerWithDirectory':
+      $ref: ./components/schemas/containers/MediaContainerWithDirectory.yaml
+    'MediaContainerWithHubs':
+      $ref: ./components/schemas/containers/MediaContainerWithHubs.yaml
+    'MediaContainerWithLineup':
+      $ref: ./components/schemas/containers/MediaContainerWithLineup.yaml
+    'MediaContainerWithMediaGrabOperation':
+      $ref: ./components/schemas/containers/MediaContainerWithMediaGrabOperation.yaml
+    'MediaContainerWithMetadata':
+      $ref: ./components/schemas/containers/MediaContainerWithMetadata.yaml
+    'MediaContainerWithNestedMetadata':
+      $ref: ./components/schemas/containers/MediaContainerWithNestedMetadata.yaml
+    'MediaContainerWithPlayQueue':
+      $ref: ./components/schemas/containers/MediaContainerWithPlayQueue.yaml
+    'MediaContainerWithPlaylistMetadata':
+      $ref: ./components/schemas/containers/MediaContainerWithPlaylistMetadata.yaml
+    'MediaContainerWithSettings':
+      $ref: ./components/schemas/containers/MediaContainerWithSettings.yaml
+    'MediaContainerWithSorts':
+      $ref: ./components/schemas/containers/MediaContainerWithSorts.yaml
+    'MediaContainerWithStatus':
+      $ref: ./components/schemas/containers/MediaContainerWithStatus.yaml
+    'MediaContainerWithSubscription':
+      $ref: ./components/schemas/containers/MediaContainerWithSubscription.yaml
+    'MediaContainerWithTags':
+      $ref: ./components/schemas/containers/MediaContainerWithTags.yaml
+    'MediaGrabOperation':
+      $ref: ./components/schemas/media/MediaGrabOperation.yaml
+    'MediaGrabber':
+      $ref: ./components/schemas/media/MediaGrabber.yaml
+    'MediaQuery':
+      $ref: ./components/schemas/library/MediaQuery.yaml
+    'MediaSubscription':
+      $ref: ./components/schemas/media/MediaSubscription.yaml
+    'MediaType':
+      $ref: ./components/schemas/media/MediaType.yaml
+    'MediaTypeString':
+      $ref: ./components/schemas/media/MediaTypeString.yaml
+    'Metadata':
+      $ref: ./components/schemas/metadata/Metadata.yaml
+    'NotificationContainer':
+      $ref: ./components/schemas/server/NotificationContainer.yaml
+    'Part':
+      $ref: ./components/schemas/media/Part.yaml
+    'PlayQueueResponse':
+      $ref: ./components/schemas/media/PlayQueueResponse.yaml
+    'PlaySessionStateNotification':
+      $ref: ./components/schemas/server/PlaySessionStateNotification.yaml
+    'PlaybackHistoryMetadata':
+      $ref: ./components/schemas/metadata/PlaybackHistoryMetadata.yaml
+    'Player':
+      $ref: ./components/schemas/media/Player.yaml
+    'PlexDateTime':
+      $ref: ./components/schemas/common/PlexDateTime.yaml
+    'PlexDateTimeISO':
+      $ref: ./components/schemas/common/PlexDateTimeISO.yaml
+    'PlexDevice':
+      $ref: ./components/schemas/server/PlexDevice.yaml
+    'PlexDownloadsResponse':
+      $ref: ./components/schemas/server/PlexDownloadsResponse.yaml
+    'ProgressResponse':
+      $ref: ./components/schemas/media/ProgressResponse.yaml
+    'Provider':
+      $ref: ./components/schemas/server/Provider.yaml
+    'ProviderFeature':
+      $ref: ./components/schemas/server/ProviderFeature.yaml
+    'ReachabilityNotification':
+      $ref: ./components/schemas/server/ReachabilityNotification.yaml
+    'Release':
+      $ref: ./components/schemas/server/Release.yaml
+    'ServerAccessTokensResponse':
+      $ref: ./components/schemas/authentication/ServerAccessTokensResponse.yaml
+    'ServerConfiguration':
+      $ref: ./components/schemas/server/ServerConfiguration.yaml
+    'ServerUserFeaturesResponse':
+      $ref: ./components/schemas/server/ServerUserFeaturesResponse.yaml
+    'Session':
+      $ref: ./components/schemas/media/Session.yaml
+    'Setting':
+      $ref: ./components/schemas/server/Setting.yaml
+    'Sort':
+      $ref: ./components/schemas/library/Sort.yaml
+    'StatusNotification':
+      $ref: ./components/schemas/server/StatusNotification.yaml
+    'Stream':
+      $ref: ./components/schemas/media/Stream.yaml
+    'SuccessResponse':
+      $ref: ./components/schemas/common/SuccessResponse.yaml
+    'Tag':
+      $ref: ./components/schemas/metadata/Tag.yaml
+    'Thumb':
+      $ref: ./components/schemas/metadata/Thumb.yaml
+    'TimelineEntry':
+      $ref: ./components/schemas/media/TimelineEntry.yaml
+    'TokenExchangeRequest':
+      $ref: ./components/schemas/authentication/TokenExchangeRequest.yaml
+    'TopUserAccount':
+      $ref: ./components/schemas/server/TopUserAccount.yaml
+    'TranscodeJob':
+      $ref: ./components/schemas/media/TranscodeJob.yaml
+    'TranscodeSession':
+      $ref: ./components/schemas/media/TranscodeSession.yaml
+    'UltraBlurColors':
+      $ref: ./components/schemas/media/UltraBlurColors.yaml
+    'UnauthorizedErrorResponse':
+      $ref: ./components/schemas/common/UnauthorizedErrorResponse.yaml
+    'UpdaterStatus':
+      $ref: ./components/schemas/server/UpdaterStatus.yaml
+    'User':
+      $ref: ./components/schemas/server/User.yaml
+    'UserOptOutsResponse':
+      $ref: ./components/schemas/server/UserOptOutsResponse.yaml
+    'UserPlexAccount':
+      $ref: ./components/schemas/server/UserPlexAccount.yaml
+    'UserProfile':
+      $ref: ./components/schemas/server/UserProfile.yaml
+    'WebhookPayload':
+      $ref: ./components/schemas/server/WebhookPayload.yaml
+  headers:
+    'X-Plex-Container-Start':
+      $ref: ./components/headers/X-Plex-Container-Start.yaml
+    'X-Plex-Container-Total-Size':
+      $ref: ./components/headers/X-Plex-Container-Total-Size.yaml
+  responses:
+    '200':
+      $ref: ./components/responses/200.yaml
+    '204':
+      $ref: ./components/responses/204.yaml
+    '400':
+      $ref: ./components/responses/400.yaml
+    '401':
+      $ref: ./components/responses/401.yaml
+    '403':
+      $ref: ./components/responses/403.yaml
+    '404':
+      $ref: ./components/responses/404.yaml
+    'LibrarySections':
+      $ref: ./components/responses/LibrarySections.yaml
+    'dvrRequestHandler_slash-get-responses-200':
+      $ref: ./components/responses/dvrRequestHandler_slash-get-responses-200.yaml
+    'get-responses-200':
+      $ref: ./components/responses/get-responses-200.yaml
+    'historyAll-get-responses-200':
+      $ref: ./components/responses/historyAll-get-responses-200.yaml
+    'post-responses-200':
+      $ref: ./components/responses/post-responses-200.yaml
+    'responses-200':
+      $ref: ./components/responses/responses-200.yaml
+    'responses-400':
+      $ref: ./components/responses/responses-400.yaml
+    'responses-403':
+      $ref: ./components/responses/responses-403.yaml
+    'responses-404':
+      $ref: ./components/responses/responses-404.yaml
+    'slash-get-responses-200':
+      $ref: ./components/responses/slash-get-responses-200.yaml
+    'slash-post-responses-200':
+      $ref: ./components/responses/slash-post-responses-200.yaml
+  parameters:
+    'X-Plex-Client-Identifier':
+      $ref: ./components/parameters/headers/X-Plex-Client-Identifier.yaml
+    'X-Plex-Container-Size':
+      $ref: ./components/parameters/query/X-Plex-Container-Size.yaml
+    'X-Plex-Container-Start':
+      $ref: ./components/parameters/query/X-Plex-Container-Start.yaml
+    'X-Plex-Device-Name':
+      $ref: ./components/parameters/headers/X-Plex-Device-Name.yaml
+    'X-Plex-Device-Vendor':
+      $ref: ./components/parameters/headers/X-Plex-Device-Vendor.yaml
+    'X-Plex-Device':
+      $ref: ./components/parameters/headers/X-Plex-Device.yaml
+    'X-Plex-Marketplace':
+      $ref: ./components/parameters/headers/X-Plex-Marketplace.yaml
+    'X-Plex-Model':
+      $ref: ./components/parameters/headers/X-Plex-Model.yaml
+    'X-Plex-Platform-Version':
+      $ref: ./components/parameters/headers/X-Plex-Platform-Version.yaml
+    'X-Plex-Platform':
+      $ref: ./components/parameters/headers/X-Plex-Platform.yaml
+    'X-Plex-Pms-Api-Version':
+      $ref: ./components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    'X-Plex-Product':
+      $ref: ./components/parameters/headers/X-Plex-Product.yaml
+    'X-Plex-Version':
+      $ref: ./components/parameters/headers/X-Plex-Version.yaml
+    'accepts':
+      $ref: ./components/parameters/headers/accepts.yaml
+    'advancedSubtitles':
+      $ref: ./components/parameters/query/advancedSubtitles.yaml
+    'audioBoost':
+      $ref: ./components/parameters/query/audioBoost.yaml
+    'audioChannelCount':
+      $ref: ./components/parameters/query/audioChannelCount.yaml
+    'autoAdjustQuality':
+      $ref: ./components/parameters/query/autoAdjustQuality.yaml
+    'autoAdjustSubtitle':
+      $ref: ./components/parameters/query/autoAdjustSubtitle.yaml
+    'composite':
+      $ref: ./components/parameters/query/composite.yaml
+    'count':
+      $ref: ./components/parameters/query/count.yaml
+    'directPlay':
+      $ref: ./components/parameters/query/directPlay.yaml
+    'directStream':
+      $ref: ./components/parameters/query/directStream.yaml
+    'directStreamAudio':
+      $ref: ./components/parameters/query/directStreamAudio.yaml
+    'disableResolutionRotation':
+      $ref: ./components/parameters/query/disableResolutionRotation.yaml
+    'hasMDE':
+      $ref: ./components/parameters/query/hasMDE.yaml
+    'location':
+      $ref: ./components/parameters/query/location.yaml
+    'mediaBufferSize':
+      $ref: ./components/parameters/query/mediaBufferSize.yaml
+    'mediaIndex':
+      $ref: ./components/parameters/query/mediaIndex.yaml
+    'mediaQuery':
+      $ref: ./components/parameters/query/mediaQuery.yaml
+    'musicBitrate':
+      $ref: ./components/parameters/query/musicBitrate.yaml
+    'offset':
+      $ref: ./components/parameters/query/offset.yaml
+    'partIndex':
+      $ref: ./components/parameters/query/partIndex.yaml
+    'path':
+      $ref: ./components/parameters/query/path.yaml
+    'peakBitrate':
+      $ref: ./components/parameters/query/peakBitrate.yaml
+    'photoResolution':
+      $ref: ./components/parameters/query/photoResolution.yaml
+    'protocol':
+      $ref: ./components/parameters/query/protocol.yaml
+    'secondsPerSegment':
+      $ref: ./components/parameters/query/secondsPerSegment.yaml
+    'smart':
+      $ref: ./components/parameters/query/smart.yaml
+    'subtitleSize':
+      $ref: ./components/parameters/query/subtitleSize.yaml
+    'subtitles':
+      $ref: ./components/parameters/query/subtitles.yaml
+    'title':
+      $ref: ./components/parameters/query/title.yaml
+    'transcodeSessionId':
+      $ref: ./components/parameters/query/transcodeSessionId.yaml
+    'transcodeType':
+      $ref: ./components/parameters/path/transcodeType.yaml
+    'type':
+      $ref: ./components/parameters/query/type.yaml
+    'videoBitrate':
+      $ref: ./components/parameters/query/videoBitrate.yaml
+    'videoQuality':
+      $ref: ./components/parameters/query/videoQuality.yaml
+    'videoResolution':
+      $ref: ./components/parameters/query/videoResolution.yaml
+  securitySchemes:
+    'clientIdentifier':
+      $ref: ./components/securitySchemes/clientIdentifier.yaml
+    'token':
+      $ref: ./components/securitySchemes/token.yaml
+x-speakeasy-retries:
+  backoff:
+    exponent: 2
+    initialInterval: 1000
+    maxElapsedTime: 300000
+    maxInterval: 30000
+  retryConnectionErrors: true
+  statusCodes:
+    - '429'
+  strategy: backoff

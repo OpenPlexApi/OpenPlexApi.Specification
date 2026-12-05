@@ -1,0 +1,36 @@
+type: object
+example:
+  MediaContainer:
+    Directory:
+      - title: string value
+        type: string value
+        art: string value
+        content: true
+        filter: string value
+        hasPrefs: true
+        hasStoreServices: true
+        hubKey: string value
+        identifier: string value
+        key: string value
+        lastAccessedAt: 1
+        Pivot:
+          - title: string value
+            type: string value
+            context: string value
+            id: string value
+            key: string value
+            symbol: string value
+        share: 1
+        thumb: string value
+        titleBar: string value
+    size: 1
+properties:
+  MediaContainer:
+    type: object
+    properties:
+      Directory:
+        type: array
+        items:
+          $ref: ../library/Directory.yaml
+      size:
+        type: integer

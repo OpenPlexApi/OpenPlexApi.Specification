@@ -1,0 +1,7 @@
+name: musicBitrate
+description: Target bitrate for audio only files (in kbps, used to transcode).
+in: query
+schema:
+  type: integer
+  minimum: 0
+example: 5000

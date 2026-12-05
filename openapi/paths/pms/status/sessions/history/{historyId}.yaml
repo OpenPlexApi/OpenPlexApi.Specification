@@ -1,0 +1,116 @@
+delete:
+  operationId: deleteHistory
+  summary: Delete Single History Item
+  tags:
+    - Status
+  description: Delete a single history item by id
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: historyId
+      description: The id of the history item (the `historyKey` from above)
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
+          example:
+            identifier: example
+            offset: 1
+            size: 1
+            totalSize: 1
+    '404':
+      description: History item not found
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: getHistoryItem
+  summary: Get Single History Item
+  tags:
+    - Status
+  description: Get a single history item by id
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: historyId
+      description: The id of the history item (the `historyKey` from above)
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully retrieved get single history item
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/metadata/PlaybackHistoryMetadata.yaml
+          example:
+            title: string value
+            type: string value
+            accountID: 1
+            deviceID: 1
+            grandparentRatingKey: string value
+            grandparentTitle: string value
+            historyKey: string value
+            index: 1
+            key: string value
+            librarySectionID: string value
+            originallyAvailableAt: string value
+            parentIndex: 1
+            parentTitle: string value
+            ratingKey: string value
+            thumb: string value
+            viewedAt: 1
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../../../components/headers/X-Plex-Container-Total-Size.yaml
+    '404':
+      description: History item not found
+      content:
+        text/html:
+          schema:
+            type: string

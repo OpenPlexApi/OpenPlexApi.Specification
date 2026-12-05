@@ -1,0 +1,25 @@
+type: object
+example:
+  errors:
+    - code: 400
+      message: Bad Request
+      status: 400
+properties:
+  errors:
+    type: array
+    items:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          example: 1000
+        message:
+          type: string
+          example: X-Plex-Client-Identifier is missing
+          x-speakeasy-error-message: true
+        status:
+          type: integer
+          format: int32
+          example: 400
+x-speakeasy-name-override: BadRequest

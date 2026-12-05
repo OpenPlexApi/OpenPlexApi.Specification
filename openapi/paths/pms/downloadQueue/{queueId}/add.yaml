@@ -1,0 +1,103 @@
+post:
+  operationId: addDownloadQueueItems
+  summary: Add to download queue
+  tags:
+    - Download Queue
+  description: |-
+    Available: 0.2.0
+
+    Add items to the download queue
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../components/parameters/query/advancedSubtitles.yaml
+    - $ref: ../../../../components/parameters/query/audioBoost.yaml
+    - $ref: ../../../../components/parameters/query/audioChannelCount.yaml
+    - $ref: ../../../../components/parameters/query/autoAdjustQuality.yaml
+    - $ref: ../../../../components/parameters/query/autoAdjustSubtitle.yaml
+    - $ref: ../../../../components/parameters/query/directPlay.yaml
+    - $ref: ../../../../components/parameters/query/directStream.yaml
+    - $ref: ../../../../components/parameters/query/directStreamAudio.yaml
+    - $ref: ../../../../components/parameters/query/disableResolutionRotation.yaml
+    - $ref: ../../../../components/parameters/query/hasMDE.yaml
+    - $ref: ../../../../components/parameters/query/location.yaml
+    - $ref: ../../../../components/parameters/query/mediaBufferSize.yaml
+    - $ref: ../../../../components/parameters/query/mediaIndex.yaml
+    - $ref: ../../../../components/parameters/query/musicBitrate.yaml
+    - $ref: ../../../../components/parameters/query/offset.yaml
+    - $ref: ../../../../components/parameters/query/partIndex.yaml
+    - $ref: ../../../../components/parameters/query/path.yaml
+    - $ref: ../../../../components/parameters/query/peakBitrate.yaml
+    - $ref: ../../../../components/parameters/query/photoResolution.yaml
+    - $ref: ../../../../components/parameters/query/protocol.yaml
+    - $ref: ../../../../components/parameters/query/secondsPerSegment.yaml
+    - $ref: ../../../../components/parameters/query/subtitleSize.yaml
+    - $ref: ../../../../components/parameters/query/subtitles.yaml
+    - $ref: ../../../../components/parameters/query/videoBitrate.yaml
+    - $ref: ../../../../components/parameters/query/videoQuality.yaml
+    - $ref: ../../../../components/parameters/query/videoResolution.yaml
+    - name: queueId
+      description: The queue id
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: keys
+      description: Keys to add
+      in: query
+      required: true
+      explode: false
+      schema:
+        type: array
+        items:
+          type: string
+      example:
+        - /library/metadata/3
+        - /library/metadata/6
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      AddedQueueItems:
+                        type: array
+                        items:
+                          $ref: ../../../../components/schemas/media/AddedQueueItem.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              AddedQueueItems:
+                - id: 1
+                  key: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

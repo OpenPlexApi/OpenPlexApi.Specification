@@ -1,0 +1,19 @@
+type: object
+example:
+  bottomLeft: string value
+  bottomRight: string value
+  topLeft: string value
+  topRight: string value
+properties:
+  bottomLeft:
+    description: The color (hex) for the bottom left quadrant.
+    type: string
+  bottomRight:
+    description: The color (hex) for the bottom right quadrant.
+    type: string
+  topLeft:
+    description: The color (hex) for the top left quadrant.
+    type: string
+  topRight:
+    description: The color (hex) for the top right quadrant.
+    type: string

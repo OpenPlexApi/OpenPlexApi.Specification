@@ -1,0 +1,7 @@
+name: peakBitrate
+description: Maximum bitrate (in kbps) to use in ABR.
+in: query
+schema:
+  type: integer
+  minimum: 0
+example: 12000

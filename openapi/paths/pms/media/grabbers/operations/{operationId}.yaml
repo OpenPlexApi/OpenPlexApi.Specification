@@ -1,0 +1,47 @@
+delete:
+  operationId: cancelGrab
+  summary: Cancel an existing grab
+  tags:
+    - Subscriptions
+  description: |-
+    Cancels an existing media grab (recording). It can be used to resolve a conflict which exists for a rolling subscription.
+    Note: This cancellation does not persist across a server restart, but neither does a rolling subscription itself.
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: operationId
+      description: The ID of the operation.
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully deleted cancel an existing grab
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '403':
+      description: User is not owner of the grab and not the admin
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Not Found - The requested resource does not exist
+      content:
+        text/html:
+          schema:
+            type: string

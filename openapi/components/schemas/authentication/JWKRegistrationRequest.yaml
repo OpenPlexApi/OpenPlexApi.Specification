@@ -1,0 +1,27 @@
+type: object
+example:
+  jwk:
+    crv: string value
+    kid: string value
+    kty: string value
+    x: string value
+  strong: false
+properties:
+  jwk:
+    description: JSON Web Key for device authentication
+    type: object
+    properties:
+      crv:
+        type: string
+        example: Ed25519
+      kid:
+        type: string
+      kty:
+        type: string
+        example: OKP
+      x:
+        type: string
+  strong:
+    description: Request strong authentication
+    type: boolean
+    default: false

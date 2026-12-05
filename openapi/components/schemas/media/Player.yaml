@@ -1,0 +1,64 @@
+description: Information about the player being used for playback
+type: object
+example:
+  title: string value
+  address: string value
+  local: true
+  machineIdentifier: string value
+  model: string value
+  platform: string value
+  platformVersion: string value
+  product: string value
+  relayed: true
+  remotePublicAddress: string value
+  secure: true
+  state: string value
+  userID: 1
+  vendor: string value
+  version: string value
+properties:
+  title:
+    description: The title of the client
+    type: string
+  address:
+    description: The remote address
+    type: string
+  local:
+    description: Indicating if the client is playing from the local LAN
+    type: boolean
+  machineIdentifier:
+    description: The identifier of the client
+    type: string
+  model:
+    description: The model of the client
+    type: string
+  platform:
+    description: The platform of the client
+    type: string
+  platformVersion:
+    description: The platformVersion of the client
+    type: string
+  product:
+    description: The product name of the client
+    type: string
+  relayed:
+    description: Indicating if the client is playing over a relay connection
+    type: boolean
+  remotePublicAddress:
+    description: The client's public address
+    type: string
+  secure:
+    description: Indicating if the client is playing over HTTPS
+    type: boolean
+  state:
+    description: The client's last reported state
+    type: string
+  userID:
+    description: The id of the user
+    type: integer
+  vendor:
+    description: The vendor of the client
+    type: string
+  version:
+    description: The version of the client
+    type: string

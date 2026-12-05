@@ -1,0 +1,70 @@
+type: object
+example:
+  title: string value
+  type: string value
+  art: string value
+  content: true
+  filter: string value
+  hasPrefs: true
+  hasStoreServices: true
+  hubKey: string value
+  identifier: string value
+  key: string value
+  lastAccessedAt: 1
+  Pivot:
+    - title: string value
+      type: string value
+      context: string value
+      id: string value
+      key: string value
+      symbol: string value
+  share: 1
+  thumb: string value
+  titleBar: string value
+additionalProperties: true
+properties:
+  title:
+    type: string
+  type:
+    type: string
+  art:
+    type: string
+  content:
+    type: boolean
+  filter:
+    type: string
+  hasPrefs:
+    type: boolean
+  hasStoreServices:
+    type: boolean
+  hubKey:
+    type: string
+  identifier:
+    type: string
+  key:
+    type: string
+  lastAccessedAt:
+    type: integer
+  Pivot:
+    type: array
+    items:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+        context:
+          type: string
+        id:
+          type: string
+        key:
+          type: string
+        symbol:
+          type: string
+  share:
+    type: integer
+  thumb:
+    type: string
+  titleBar:
+    type: string

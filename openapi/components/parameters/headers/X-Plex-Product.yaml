@@ -1,0 +1,8 @@
+name: X-Plex-Product
+description: The name of the client product
+in: header
+schema:
+  type: string
+  example: Plex for Roku
+example: Plex for Roku
+x-speakeasy-name-override: Product

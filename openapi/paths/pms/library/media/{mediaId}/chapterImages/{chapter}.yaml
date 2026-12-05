@@ -1,0 +1,44 @@
+get:
+  operationId: getChapterImage
+  summary: Get a chapter image
+  tags:
+    - Library
+  description: Get a single chapter image for a piece of media
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: mediaId
+      description: The id of the media item
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: chapter
+      description: The index of the chapter
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        image/jpeg:
+          schema:
+            type: string
+            format: binary
+    '404':
+      description: Either the media item or the chapter image was not found
+      content:
+        text/html:
+          schema:
+            type: string

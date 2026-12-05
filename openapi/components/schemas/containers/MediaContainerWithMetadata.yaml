@@ -1,0 +1,34 @@
+description: |-
+  A MediaContainer that includes metadata items. Photo library responses can also expose items under Directory, Photo, or Video; these optional arrays retain the same item metadata and Media/Part file information.
+  When includeCollections=1 is passed to endpoints such as /library/sections/{sectionId}/all, this container may also include Collection items.
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.plugins.library
+    size: 1
+    Metadata: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Directory:
+            description: Navigation folders or metadata items returned under the Directory element.
+            type: array
+            items:
+              $ref: ../metadata/Metadata.yaml
+          Metadata:
+            type: array
+            items:
+              $ref: ../metadata/Metadata.yaml
+          Photo:
+            description: Photo items returned under the Photo element.
+            type: array
+            items:
+              $ref: ../metadata/Metadata.yaml
+          Video:
+            description: Video items, including photo-library clips, returned under the Video element.
+            type: array
+            items:
+              $ref: ../metadata/Metadata.yaml

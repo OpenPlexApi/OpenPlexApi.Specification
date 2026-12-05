@@ -1,0 +1,27 @@
+type: object
+example:
+  title: string value
+  description: string value
+  enabled: true
+  interval: 1
+  name: string value
+  scheduleRandomized: true
+properties:
+  title:
+    description: A user-friendly title of the task
+    type: string
+  description:
+    description: A user-friendly description of the task
+    type: string
+  enabled:
+    description: Whether this task is enabled or not
+    type: boolean
+  interval:
+    description: The interval (in days) of when this task is run.  A value of 1 is run every day, 7 is every week, etc.
+    type: integer
+  name:
+    description: The name of the task
+    type: string
+  scheduleRandomized:
+    description: Indicates whether the timing of the task is randomized within the butler interval
+    type: boolean

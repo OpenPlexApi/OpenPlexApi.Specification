@@ -1,0 +1,207 @@
+delete:
+  operationId: resetSectionDefaults
+  summary: Reset hubs to defaults
+  tags:
+    - Hubs
+  description: Reset hubs for this section to defaults and delete custom hubs
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section ID for the hubs to reorder
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully deleted reset hubs to defaults
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '403':
+      description: Forbidden - User does not have permission to access this resource
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Section id was not found
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: listHubs
+  summary: Get hubs
+  tags:
+    - Hubs
+  description: Get the list of hubs including both built-in and custom
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section ID for the hubs to reorder
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: metadataItemId
+      description: Restrict hubs to ones relevant to the provided metadata item
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      Hub:
+                        type: array
+                        items:
+                          $ref: ../../../../../components/schemas/library/ManagedHub.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Hub:
+                - title: string value
+                  homeVisibility: all
+                  identifier: string value
+                  promotedToOwnHome: true
+                  promotedToRecommended: true
+                  promotedToSharedHome: true
+                  recommendationsVisibility: all
+    '403':
+      description: Forbidden - User does not have permission to access this resource
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Section id was not found
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: createCustomHub
+  summary: Create a custom hub
+  tags:
+    - Hubs
+  description: Create a custom hub based on a metadata item
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section ID for the hubs to reorder
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: metadataItemId
+      description: The metadata item on which to base this hub.  This must currently be a collection
+      in: query
+      required: true
+      schema:
+        type: integer
+    - name: promotedToRecommended
+      description: Whether this hub should be displayed in recommended
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: promotedToOwnHome
+      description: Whether this hub should be displayed in admin's home
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: promotedToSharedHome
+      description: Whether this hub should be displayed in shared user's home
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully created/executed create a custom hub
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: A hub could not be created with this metadata item
+      content:
+        text/html:
+          schema:
+            type: string
+    '403':
+      description: Forbidden - User does not have permission to access this resource
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Section id or metadata item was not found
+      content:
+        text/html:
+          schema:
+            type: string

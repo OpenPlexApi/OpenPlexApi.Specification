@@ -1,0 +1,90 @@
+get:
+  operationId: computeChannelMap
+  summary: Compute the best channel map
+  tags:
+    - EPG
+  description: Compute the best channel map, given device and lineup
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: device
+      description: The URI describing the device
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: lineup
+      description: The URI describing the lineup
+      in: query
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      ChannelMapping:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            channelKey:
+                              type: string
+                            deviceIdentifier:
+                              description: The channel description on the device
+                              type: string
+                            favorite:
+                              type: boolean
+                            lineupIdentifier:
+                              description: The channel identifier in the lineup
+                              type: string
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              ChannelMapping:
+                - channelKey: example
+                  deviceIdentifier: example
+                  favorite: true
+                  lineupIdentifier: example
+    '404':
+      description: No device or provider with the identifier was found
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: Failed to compute channel map
+      content:
+        text/html:
+          schema:
+            type: string

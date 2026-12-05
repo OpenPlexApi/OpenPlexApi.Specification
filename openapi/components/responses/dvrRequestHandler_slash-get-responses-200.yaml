@@ -1,0 +1,20 @@
+description: OK
+headers:
+  X-Plex-Container-Start:
+    $ref: ../headers/X-Plex-Container-Start.yaml
+  X-Plex-Container-Total-Size:
+    $ref: ../headers/X-Plex-Container-Total-Size.yaml
+content:
+  application/json:
+    schema:
+      properties:
+        MediaContainer:
+          allOf:
+            - $ref: ../schemas/containers/MediaContainerWithStatus.yaml
+            - properties:
+                DVR:
+                  items:
+                    $ref: ../schemas/server/DVR.yaml
+                  type: array
+              type: object
+      type: object

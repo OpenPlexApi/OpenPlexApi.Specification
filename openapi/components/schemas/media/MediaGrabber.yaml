@@ -1,0 +1,12 @@
+type: object
+example:
+  title: string value
+  identifier: string value
+  protocol: string value
+properties:
+  title:
+    type: string
+  identifier:
+    type: string
+  protocol:
+    type: string

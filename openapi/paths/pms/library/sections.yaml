@@ -1,0 +1,50 @@
+get:
+  operationId: getLibrarySectionsFallback
+  summary: Get Library Sections (Fallback)
+  tags:
+    - Library
+  description: Fallback for non-owners to list library sections.
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      Directory:
+                        type: array
+                        items:
+                          $ref: ../../../components/schemas/library/LibrarySection.yaml
+          example:
+            MediaContainer:
+              size: 1
+              Directory:
+                - key: '10'
+                  type: photo
+                  title: Photos
+                  language: en
+                  uuid: 00000000-0000-0000-0000-000000000010
+                  Location:
+                    - id: 34
+                      path: /fixture/photos
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

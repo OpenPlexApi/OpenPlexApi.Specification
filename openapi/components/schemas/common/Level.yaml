@@ -1,0 +1,7 @@
+type: object
+example:
+  v: 1
+properties:
+  v:
+    description: The level in db.
+    type: number

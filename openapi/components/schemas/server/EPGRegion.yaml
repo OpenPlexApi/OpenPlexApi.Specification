@@ -1,0 +1,15 @@
+type: object
+example:
+  title: string value
+  type: string value
+  key: string value
+  national: true
+properties:
+  title:
+    type: string
+  type:
+    type: string
+  key:
+    type: string
+  national:
+    type: boolean

@@ -1,0 +1,44 @@
+type: object
+example:
+  title: string value
+  type: transcode
+  generatorID: 1
+  key: string value
+  progress: 1
+  ratingKey: string value
+  remaining: 1
+  size: 1
+  speed: 1
+  targetTagID: 1
+  thumb: string value
+properties:
+  title:
+    type: string
+  type:
+    type: string
+    enum:
+      - transcode
+  generatorID:
+    type: integer
+  key:
+    type: string
+  progress:
+    type: number
+    minimum: 0
+    maximum: 100
+  ratingKey:
+    type: string
+  remaining:
+    description: The number of seconds remaining in this job
+    type: integer
+  size:
+    description: The size of the result so far
+    type: integer
+  speed:
+    description: The speed of the transcode; 1.0 means real-time
+    type: number
+  targetTagID:
+    description: The tag associated with the job.  This could be the tag containing the optimizer settings.
+    type: integer
+  thumb:
+    type: string

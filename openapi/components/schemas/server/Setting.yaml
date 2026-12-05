@@ -1,0 +1,55 @@
+description: A configuration setting or preference
+type: object
+example:
+  type: bool
+  default: string value
+  advanced: true
+  enumValues: string value
+  group: string value
+  hidden: true
+  id: string value
+  label: string value
+  summary: string value
+  value: string value
+properties:
+  type:
+    description: The type of the value of this setting
+    type: string
+    enum:
+      - bool
+      - int
+      - text
+      - double
+  default:
+    description: The default value of this setting
+    oneOf:
+      - type: string
+      - type: number
+      - type: boolean
+  advanced:
+    description: Whether the setting is considered advanced and normally hidden from the user
+    type: boolean
+  enumValues:
+    description: The possible values for this setting if restricted. The list is `|` separated with `value:name` entries.
+    type: string
+  group:
+    description: The group name of this setting to aid in display of a hierarchy
+    type: string
+  hidden:
+    description: Whether the setting is hidden or not
+    type: boolean
+  id:
+    description: The query parameter name for this setting
+    type: string
+  label:
+    description: A user-friendly name for the setting
+    type: string
+  summary:
+    description: A description of the setting
+    type: string
+  value:
+    description: The current value of this setting
+    oneOf:
+      - type: string
+      - type: number
+      - type: boolean

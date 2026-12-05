@@ -1,0 +1,27 @@
+description: Status of the PMS updater.
+type: object
+example:
+  checkedAt: 1
+  downloadURL: string value
+  Release:
+    - added: string value
+      downloadURL: string value
+      fixed: string value
+      key: string value
+      state: available
+      version: string value
+  status: 1
+properties:
+  checkedAt:
+    description: Timestamp of the last update check.
+    type: integer
+  downloadURL:
+    description: The URL where the update is available.
+    type: string
+  Release:
+    type: array
+    items:
+      $ref: ./Release.yaml
+  status:
+    description: The current error code (0 means no error).
+    type: integer

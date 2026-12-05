@@ -1,0 +1,15 @@
+type: object
+example:
+  clientIdentifier: string value
+  jwt: string value
+  scope: string value
+properties:
+  clientIdentifier:
+    description: Unique client identifier
+    type: string
+  jwt:
+    description: JWT token to exchange for a Plex auth token
+    type: string
+  scope:
+    description: Requested scope for the token
+    type: string

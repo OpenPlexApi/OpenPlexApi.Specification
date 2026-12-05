@@ -1,0 +1,7 @@
+type: object
+example:
+  token: string value
+properties:
+  token:
+    description: The claim token for server authentication
+    type: string

@@ -1,0 +1,34 @@
+example:
+  default: asc
+  defaultDirection: asc
+  descKey: titleSort:desc
+  key: titleSort
+allOf:
+  - $ref: ./Directory.yaml
+  - description: Each `Sort` object contains a description of the sort field.
+    type: object
+    properties:
+      title:
+        description: The title of the field.
+        type: string
+      default:
+        description: If present, this sort is the default and in this direction
+        type: string
+        enum:
+          - asc
+          - desc
+      defaultDirection:
+        description: This default diction of this sort
+        type: string
+        enum:
+          - asc
+          - desc
+      descKey:
+        description: The key for sorting this field in reverse order
+        type: string
+      firstCharacterKey:
+        description: The key to use to get items sorted by this field and indexed by the first character
+        type: string
+      key:
+        description: The key to use in the sort field to make items sort by this item
+        type: string

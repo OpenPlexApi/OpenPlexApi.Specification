@@ -1,0 +1,122 @@
+example:
+  friendlyName: My Plex Server
+  machineIdentifier: abc123
+allOf:
+  - $ref: ../containers/MediaContainer.yaml
+  - type: object
+    properties:
+      allowCameraUpload:
+        type: boolean
+      allowChannelAccess:
+        type: boolean
+      allowMediaDeletion:
+        type: boolean
+      allowSharing:
+        type: boolean
+      allowSync:
+        type: boolean
+      allowTuners:
+        type: boolean
+      backgroundProcessing:
+        type: boolean
+      certificate:
+        type: boolean
+      companionProxy:
+        type: boolean
+      countryCode:
+        type: string
+      diagnostics:
+        description: Comma-separated list of enabled diagnostics modules.
+        type: array
+        items:
+          type: string
+      eventStream:
+        type: boolean
+      friendlyName:
+        type: string
+      hubSearch:
+        type: boolean
+      itemClusters:
+        type: boolean
+      livetv:
+        type: integer
+        example: 7
+      machineIdentifier:
+        example: 0123456789abcdef0123456789abcdef012345678
+      mediaProviders:
+        type: boolean
+      multiuser:
+        type: boolean
+      musicAnalysis:
+        type: integer
+        example: 2
+      myPlex:
+        type: boolean
+      myPlexMappingState:
+        example: mapped
+      myPlexSigninState:
+        example: ok
+      myPlexSubscription:
+        type: boolean
+      myPlexUsername:
+        type: string
+      offlineTranscode:
+        description: Whether offline transcoding is enabled.
+        type: integer
+        format: int32
+      ownerFeatures:
+        description: List of enabled owner features.
+        type: array
+        items:
+          type: string
+      platform:
+        type: string
+      platformVersion:
+        type: string
+      pluginHost:
+        type: boolean
+      pushNotifications:
+        type: boolean
+      readOnlyLibraries:
+        type: boolean
+      streamingBrainABRVersion:
+        type: integer
+      streamingBrainVersion:
+        type: integer
+      sync:
+        type: boolean
+      transcoderActiveVideoSessions:
+        type: integer
+      transcoderAudio:
+        type: boolean
+      transcoderLyrics:
+        type: boolean
+      transcoderPhoto:
+        type: boolean
+      transcoderSubtitles:
+        type: boolean
+      transcoderVideo:
+        type: boolean
+      transcoderVideoBitrates:
+        description: List of supported transcoder video bitrates.
+        type: array
+        items:
+          type: string
+      transcoderVideoQualities:
+        description: List of supported transcoder video qualities.
+        type: array
+        items:
+          type: string
+      transcoderVideoResolutions:
+        description: List of supported transcoder video resolutions.
+        type: array
+        items:
+          type: string
+      updatedAt:
+        type: integer
+      updater:
+        type: boolean
+      version:
+        type: string
+      voiceSearch:
+        type: boolean

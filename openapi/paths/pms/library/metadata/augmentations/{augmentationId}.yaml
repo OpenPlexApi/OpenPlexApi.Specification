@@ -1,0 +1,45 @@
+get:
+  operationId: getAugmentationStatus
+  summary: Get augmentation status
+  tags:
+    - Library
+  description: Get augmentation status and potentially wait for completion
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: augmentationId
+      description: The id of the augmentation
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: wait
+      description: Wait for augmentation completion before returning
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '204':
+      $ref: ../../../../../components/responses/204.yaml
+      description: Successfully completed get augmentation status
+    '401':
+      description: This augmentation is not owned by the requesting user
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: No augmentation found
+      content:
+        text/html:
+          schema:
+            type: string

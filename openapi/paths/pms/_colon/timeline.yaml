@@ -1,0 +1,226 @@
+post:
+  operationId: report
+  summary: Report media timeline
+  tags:
+    - Timeline
+  description: This endpoint is hit during media playback for an item. It must be hit whenever the play state changes, or in the absence of a play state change, in a regular fashion (generally this means every 10 seconds on a LAN/WAN, and every 20 seconds over cellular).
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: key
+      description: The details key for the item.
+      in: query
+      schema:
+        type: string
+      example: /foo
+    - name: ratingKey
+      description: The rating key attribute for the item.
+      in: query
+      schema:
+        type: string
+      example: xyz
+    - name: state
+      description: The current state of the media.
+      in: query
+      schema:
+        type: string
+        enum:
+          - stopped
+          - buffering
+          - playing
+          - paused
+      example: playing
+    - name: playQueueItemID
+      description: If playing media from a play queue, the play queue's ID.
+      in: query
+      schema:
+        type: string
+      example: '123'
+    - name: time
+      description: The current time offset of playback in ms.
+      in: query
+      schema:
+        type: integer
+      example: 0
+    - name: duration
+      description: The total duration of the item in ms.
+      in: query
+      schema:
+        type: integer
+      example: 10000
+    - name: continuing
+      description: When state is `stopped`, a flag indicating whether or not the client is going to continue playing anothe item.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: updated
+      description: Used when a sync client comes online and is syncing media timelines, holds the time at which the playback state was last updated.
+      in: query
+      schema:
+        type: integer
+      example: 14200000
+    - name: offline
+      description: Also used by sync clients, used to indicate that a timeline is being synced from being offline, as opposed to being "live".
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: timeToFirstFrame
+      description: Time in seconds till first frame is displayed.  Sent only on the first playing timeline request.
+      in: query
+      schema:
+        type: integer
+      example: 1000
+    - name: timeStalled
+      description: Time in seconds spent buffering since last request.
+      in: query
+      schema:
+        type: integer
+      example: 1000
+    - name: bandwidth
+      description: Bandwidth in kbps as estimated by the client.
+      in: query
+      schema:
+        type: integer
+      example: 100
+    - name: bufferedTime
+      description: Amount of time in seconds buffered by client.  Omit if computed by `bufferedSize` below.
+      in: query
+      schema:
+        type: integer
+      example: 100
+    - name: bufferedSize
+      description: Size in kilobytes of data buffered by client.  Omit if computed by `bufferedTime` above
+      in: query
+      schema:
+        type: integer
+      example: 1024
+    - name: containerKey
+      description: Groups timeline reports (e.g. /playQueues/123).
+      in: query
+      schema:
+        type: string
+    - name: guid
+      description: Global unique identifier for the item.
+      in: query
+      schema:
+        type: string
+    - name: playQueueID
+      description: Identifies the play queue itself (distinct from playQueueItemID).
+      in: query
+      schema:
+        type: integer
+    - name: url
+      description: Alternative to key/ratingKey (legacy).
+      in: query
+      schema:
+        type: string
+    - name: X-Plex-Session-Identifier
+      description: Unique per client playback session.  Used if a client can playback multiple items at a time (such as a browser with multiple tabs)
+      in: header
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../components/schemas/server/ServerConfiguration.yaml
+                  - type: object
+                    properties:
+                      Bandwidths:
+                        description: A list of media times and bandwidths when trascoding is using with auto adjustment of bandwidth
+                        type: object
+                        properties:
+                          Bandwidth:
+                            type: array
+                            items:
+                              $ref: ../../../components/schemas/media/Bandwidth.yaml
+                      playQueueID:
+                        description: The play queue ID when playback originates from a queue.
+                        type: integer
+                      terminationCode:
+                        description: A code describing why the session was terminated by the server.
+                        type: integer
+                      terminationText:
+                        description: A user friendly and localized text describing why the session was terminated by the server.
+                        type: string
+          example:
+            MediaContainer:
+              allowCameraUpload: true
+              allowChannelAccess: true
+              allowMediaDeletion: true
+              allowSharing: true
+              allowSync: true
+              allowTuners: true
+              backgroundProcessing: true
+              certificate: true
+              companionProxy: true
+              countryCode: example
+              diagnostics: []
+              eventStream: true
+              friendlyName: example
+              hubSearch: true
+              itemClusters: true
+              livetv: 7
+              machineIdentifier: 0123456789abcdef0123456789abcdef012345678
+              mediaProviders: true
+              multiuser: true
+              musicAnalysis: 2
+              myPlex: true
+              myPlexMappingState: mapped
+              myPlexSigninState: ok
+              myPlexSubscription: true
+              myPlexUsername: example
+              offlineTranscode: 1
+              ownerFeatures: []
+              platform: example
+              platformVersion: example
+              pluginHost: true
+              pushNotifications: true
+              readOnlyLibraries: true
+              streamingBrainABRVersion: 1
+              streamingBrainVersion: 1
+              sync: true
+              transcoderActiveVideoSessions: 1
+              transcoderAudio: true
+              transcoderLyrics: true
+              transcoderPhoto: true
+              transcoderSubtitles: true
+              transcoderVideo: true
+              transcoderVideoBitrates: []
+              transcoderVideoQualities: []
+              transcoderVideoResolutions: []
+              updatedAt: 1
+              updater: true
+              version: example
+              voiceSearch: true
+              Bandwidths:
+                Bandwidth:
+                  - bandwidth: 1
+                    resolution: string value
+                    time: 1
+              playQueueID: 1
+              terminationCode: 1
+              terminationText: example
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string

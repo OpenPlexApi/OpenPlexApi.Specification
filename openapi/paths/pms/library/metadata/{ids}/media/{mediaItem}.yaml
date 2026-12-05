@@ -1,0 +1,59 @@
+delete:
+  operationId: deleteMediaItem
+  summary: Delete a media item
+  tags:
+    - Library
+  description: Delete a single media from a metadata item in the library
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: mediaItem
+      description: The mediaItem
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: proxy
+      description: Whether proxy items, such as media optimized versions, should also be deleted.  Defaults to false.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully deleted delete a media item
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Media item could not be deleted
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Media item could not be found
+      content:
+        text/html:
+          schema:
+            type: string

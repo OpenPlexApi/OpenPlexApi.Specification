@@ -1,0 +1,91 @@
+get:
+  operationId: getServerResources
+  summary: Get Server Resources
+  tags:
+    - Plex
+  description: Get Plex server access tokens and server connections
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - name: includeHttps
+      description: Include Https entries in the results
+      in: query
+      schema:
+        allOf:
+          - $ref: ../../../../components/schemas/common/BoolInt.yaml
+          - type: integer
+            default: 0
+      example: 1
+    - name: includeRelay
+      description: |-
+        Include Relay addresses in the results
+        E.g: https://10-0-0-25.bbf8e10c7fa20447cacee74cd9914cde.plex.direct:32400
+      in: query
+      schema:
+        allOf:
+          - $ref: ../../../../components/schemas/common/BoolInt.yaml
+          - type: integer
+            default: 0
+      example: 1
+    - name: includeIPv6
+      description: Include IPv6 entries in the results
+      in: query
+      schema:
+        allOf:
+          - $ref: ../../../../components/schemas/common/BoolInt.yaml
+          - type: integer
+            default: 0
+      example: 1
+  responses:
+    '200':
+      description: List of Plex Devices. This includes Plex hosted servers and clients
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../../../../components/schemas/server/PlexDevice.yaml
+          example:
+            - accessToken: string value
+              clientIdentifier: string value
+              connections:
+                - address: string value
+                  IPv6: true
+                  local: true
+                  port: 1
+                  protocol: http
+                  relay: true
+                  uri: string value
+              dnsRebindingProtection: true
+              home: true
+              httpsRequired: true
+              name: string value
+              natLoopbackSupported: true
+              owned: true
+              presence: true
+              product: string value
+              productVersion: string value
+              provides: string value
+              publicAddress: string value
+              publicAddressMatches: true
+              relay: true
+              synced: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Returned if the X-Plex-Token is missing from the header or query.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/UnauthorizedErrorResponse.yaml
+          example:
+            errors:
+              - code: 1001
+                message: User could not be authenticated
+                status: 401

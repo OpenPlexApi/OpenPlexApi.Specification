@@ -1,0 +1,41 @@
+description: Real-time playback state change notification
+type: object
+example:
+  controllable: string value
+  guid: string value
+  key: string value
+  playQueueID: 1
+  playQueueItemID: 1
+  ratingKey: string value
+  sessionKey: string value
+  state: playing
+  transcodeSession: string value
+  url: string value
+  viewOffset: 1
+properties:
+  controllable:
+    type: string
+  guid:
+    type: string
+  key:
+    type: string
+  playQueueID:
+    type: integer
+  playQueueItemID:
+    type: integer
+  ratingKey:
+    type: string
+  sessionKey:
+    type: string
+  state:
+    type: string
+    enum:
+      - playing
+      - paused
+      - stopped
+  transcodeSession:
+    type: string
+  url:
+    type: string
+  viewOffset:
+    type: integer

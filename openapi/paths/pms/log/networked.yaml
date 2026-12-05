@@ -1,0 +1,44 @@
+post:
+  operationId: enablePapertrail
+  summary: Enabling Papertrail
+  tags:
+    - Log
+  description: |-
+    This endpoint will enable all Plex Media Server logs to be sent to the Papertrail networked logging site for a period of time
+
+    Note: This endpoint responds to all HTTP verbs but POST is preferred
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: minutes
+      description: The number of minutes logging should be sent to Papertrail
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully created/executed enabling papertrail
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '403':
+      description: User doesn't have permission
+      content:
+        text/html:
+          schema:
+            type: string

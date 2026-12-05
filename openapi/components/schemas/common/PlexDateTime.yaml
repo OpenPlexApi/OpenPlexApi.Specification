@@ -1,0 +1,4 @@
+description: Unix epoch datetime in seconds
+type: integer
+format: int64
+example: 1556281940

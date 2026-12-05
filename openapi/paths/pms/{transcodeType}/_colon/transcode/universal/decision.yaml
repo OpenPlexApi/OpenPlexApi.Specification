@@ -1,0 +1,579 @@
+get:
+  operationId: makeDecision
+  summary: Make a decision on media playback
+  tags:
+    - Transcoder
+  description: Make a decision on media playback based on client profile, and requested settings such as bandwidth and resolution.
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../../components/parameters/path/transcodeType.yaml
+    - $ref: ../../../../../../components/parameters/query/transcodeSessionId.yaml
+    - $ref: ../../../../../../components/parameters/query/advancedSubtitles.yaml
+    - name: platform
+      description: Client platform (some clients send this in addition to headers).
+      in: query
+      schema:
+        type: string
+    - name: audioBoost
+      description: Percentage of original audio loudness to use when transcoding (100 is equivalent to original volume, 50 is half, 200 is double, etc)
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+      example: 50
+    - name: audioChannelCount
+      description: Target video number of audio channels.
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 8
+      example: 5
+    - name: autoAdjustQuality
+      description: Indicates the client supports ABR.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: autoAdjustSubtitle
+      description: Indicates if the server should adjust subtitles based on Voice Activity Data.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: directPlay
+      description: Indicates the client supports direct playing the indicated content.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: directStream
+      description: Indicates the client supports direct streaming the video of the indicated content.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: directStreamAudio
+      description: Indicates the client supports direct streaming the audio of the indicated content.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: disableResolutionRotation
+      description: Indicates if resolution should be adjusted for orientation.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: hasMDE
+      description: Ignore client profiles when determining if direct play is possible. Only has an effect when directPlay=1 and both mediaIndex and partIndex are specified and neither are -1
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: location
+      description: Network type of the client, can be used to help determine target bitrate.
+      in: query
+      schema:
+        type: string
+        enum:
+          - lan
+          - wan
+          - cellular
+      example: wan
+    - name: mediaBufferSize
+      description: Buffer size used in playback (in KB). Clients should specify a lower bound if not known exactly. This value could make the difference between transcoding and direct play on bandwidth constrained networks.
+      in: query
+      schema:
+        type: integer
+      example: 102400
+    - name: mediaIndex
+      description: Index of the media to transcode. -1 or not specified indicates let the server choose.
+      in: query
+      schema:
+        type: integer
+      example: 0
+    - name: musicBitrate
+      description: Target bitrate for audio only files (in kbps, used to transcode).
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+      example: 5000
+    - name: offset
+      description: Offset from the start of the media (in seconds).
+      in: query
+      schema:
+        type: number
+      example: 90.5
+    - name: partIndex
+      description: Index of the part to transcode. -1 or not specified indicates the server should join parts together in a transcode
+      in: query
+      schema:
+        type: integer
+      example: 0
+    - name: path
+      description: Internal PMS path of the media to transcode.
+      in: query
+      schema:
+        type: string
+      example: /library/metadata/151671
+    - name: peakBitrate
+      description: Maximum bitrate (in kbps) to use in ABR.
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+      example: 12000
+    - name: photoResolution
+      description: Target photo resolution.
+      in: query
+      schema:
+        type: string
+        pattern: ^\d+[x:]\d+$
+      example: 1080x1080
+    - name: protocol
+      description: 'Indicates the network streaming protocol to be used for the transcode session: * ''http'' - include the file in the http response such as MKV streaming * ''hls'' - hls stream (RFC 8216) * ''dash'' - dash stream (ISO/IEC 23009-1:2022)'
+      in: query
+      schema:
+        type: string
+        enum:
+          - http
+          - hls
+          - dash
+      example: dash
+    - name: secondsPerSegment
+      description: Number of seconds to include in each transcoded segment
+      in: query
+      schema:
+        type: integer
+      example: 5
+    - name: subtitleSize
+      description: Percentage of original subtitle size to use when burning subtitles (100 is equivalent to original size, 50 is half, ect)
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+      example: 50
+    - name: subtitles
+      description: 'Indicates how subtitles should be included: * ''auto'' - Compute the appropriate subtitle setting automatically * ''burn'' - Burn the selected subtitle; auto if no selected subtitle * ''none'' - Ignore all subtitle streams * ''sidecar'' - The selected subtitle should be provided as a sidecar * ''embedded'' - The selected subtitle should be provided as an embedded stream * ''segmented'' - The selected subtitle should be provided as a segmented stream'
+      in: query
+      schema:
+        type: string
+        enum:
+          - auto
+          - burn
+          - none
+          - sidecar
+          - embedded
+          - segmented
+          - unknown
+      example: burn
+    - name: maxVideoBitrate
+      description: Client-side maximum video bitrate cap in kbps
+      in: query
+      schema:
+        type: integer
+    - name: videoResolution
+      description: Cap resolution string (e.g. 1920x1080)
+      in: query
+      schema:
+        type: string
+    - name: copyts
+      description: Copy timestamps instead of re-encoding them
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+    - name: videoBitrate
+      description: Target video bitrate (in kbps).
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+      example: 12000
+    - name: videoQuality
+      description: Target photo quality.
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 99
+      example: 50
+    - name: X-Plex-Client-Profile-Extra
+      description: See [Profile Augmentations](#section/API-Info/Profile-Augmentations) .
+      in: header
+      schema:
+        type: string
+      example: add-limitation(scope=videoCodec&scopeName=*&type=upperBound&name=video.frameRate&value=60&replace=true)+append-transcode-target-codec(type=videoProfile&context=streaming&videoCodec=h264%2Chevc&audioCodec=aac&protocol=dash)
+    - name: X-Plex-Client-Profile-Name
+      description: Which built in Client Profile to use in the decision. Generally should only be used to specify the Generic profile.
+      in: header
+      schema:
+        type: string
+      example: generic
+    - name: X-Plex-Session-Identifier
+      description: Unique per client playback session.  Used if a client can playback multiple items at a time (such as a browser with multiple tabs)
+      in: header
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/containers/MediaContainerWithDecision.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              availableBandwidth: 1
+              directPlayDecisionCode: 1
+              directPlayDecisionText: example
+              generalDecisionCode: 1
+              generalDecisionText: example
+              mdeDecisionCode: 1
+              mdeDecisionText: example
+              Metadata:
+                - title: string value
+                  type: string value
+                  absoluteIndex: 1
+                  addedAt: 1
+                  art: string value
+                  artBlurHash: string value
+                  audienceRating: 1
+                  audienceRatingImage: string value
+                  Autotag:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  banner: string value
+                  chapterSource: string value
+                  childCount: 1
+                  composite: string value
+                  contentRating: string value
+                  Country:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  Director:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  distance: 1
+                  duration: 1
+                  editionTitle: string value
+                  enableCreditsMarkerGeneration: true
+                  Filter:
+                    - title: string value
+                      type: string value
+                      art: string value
+                      content: true
+                      filter: string value
+                      hasPrefs: true
+                      hasStoreServices: true
+                      hubKey: string value
+                      identifier: string value
+                      key: string value
+                      lastAccessedAt: 1
+                      Pivot:
+                        - title: string value
+                          type: string value
+                          context: string value
+                          id: string value
+                          key: string value
+                          symbol: string value
+                      share: 1
+                      thumb: string value
+                      titleBar: string value
+                      filterType: string value
+                  Genre:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  grandparentArt: string value
+                  grandparentGuid: string value
+                  grandparentHero: string value
+                  grandparentKey: string value
+                  grandparentRatingKey: string value
+                  grandparentTheme: string value
+                  grandparentThumb: string value
+                  grandparentTitle: string value
+                  guid: string value
+                  Guid:
+                    - id: imdb://tt13015952
+                  hero: string value
+                  Image:
+                    - type: background
+                      alt: string value
+                      url: string value
+                  index: 1
+                  key: string value
+                  languageOverride: string value
+                  lastRatedAt: 1
+                  leafCount: 1
+                  Media:
+                    - aspectRatio: 1
+                      audioChannels: 1
+                      audioCodec: string value
+                      audioProfile: string value
+                      bitrate: 1
+                      container: string value
+                      duration: 1
+                      has64bitOffsets: true
+                      hasVoiceActivity: true
+                      height: 1
+                      id: 1
+                      optimizedForStreaming: 1
+                      Part:
+                        - accessible: true
+                          audioProfile: string value
+                          container: string value
+                          deepAnalysisVersion: 1
+                          duration: 1
+                          exists: true
+                          file: string value
+                          has64bitOffsets: true
+                          id: 1
+                          indexes: string value
+                          key: string value
+                          optimizedForStreaming: true
+                          packetLength: 1
+                          protocol: string value
+                          requiredBandwidths: string value
+                          size: 1
+                          Stream:
+                            - title: string value
+                              streamType: 1
+                              format: string value
+                              default: true
+                              albumGain: 1
+                              albumPeak: 1
+                              albumRange: 1
+                              audioChannelLayout: string value
+                              bitDepth: 1
+                              bitrate: 1
+                              bitrateMode: cbr
+                              canAutoSync: true
+                              channels: 1
+                              chromaLocation: string value
+                              chromaSubsampling: string value
+                              closedCaptions: true
+                              codec: string value
+                              codedHeight: 1
+                              codedWidth: 1
+                              colorPrimaries: string value
+                              colorRange: string value
+                              colorSpace: string value
+                              colorTrc: string value
+                              displayTitle: string value
+                              DOVIBLCompatID: 1
+                              DOVIBLPresent: true
+                              DOVIELPresent: true
+                              DOVILevel: 1
+                              DOVIPresent: true
+                              DOVIProfile: 1
+                              DOVIRPUPresent: true
+                              DOVIVersion: string value
+                              dub: true
+                              embeddedInVideo: string value
+                              endRamp: string value
+                              extendedDisplayTitle: string value
+                              forced: true
+                              frameRate: 1
+                              gain: 1
+                              hasScalingMatrix: true
+                              headerCompression: true
+                              hearingImpaired: true
+                              height: 1
+                              id: 1
+                              index: 1
+                              key: string value
+                              language: string value
+                              languageCode: string value
+                              languageTag: string value
+                              level: 1
+                              loudness: 1
+                              lra: 1
+                              minLines: 1
+                              original: true
+                              peak: 1
+                              perfectMatch: true
+                              profile: string value
+                              provider: string value
+                              providerTitle: string value
+                              refFrames: 1
+                              samplingRate: 1
+                              scanType: string value
+                              score: 1
+                              selected: true
+                              sourceKey: string value
+                              startRamp: string value
+                              streamIdentifier: 1
+                              timed: true
+                              transient: true
+                              userID: 1
+                              visualImpaired: true
+                              width: 1
+                          syncItemId: 1
+                          syncState: string value
+                          videoProfile: string value
+                      selected: true
+                      uuid: string value
+                      videoCodec: string value
+                      videoFrameRate: string value
+                      videoProfile: string value
+                      videoResolution: string value
+                      width: 1
+                  musicAnalysisVersion: 1
+                  originallyAvailableAt: string value
+                  originalTitle: string value
+                  parentGuid: string value
+                  parentHero: string value
+                  parentIndex: 1
+                  parentKey: string value
+                  parentRatingKey: string value
+                  parentThumb: string value
+                  parentTitle: string value
+                  playlistItemID: 1
+                  primaryExtraKey: string value
+                  prompt: string value
+                  rating: 1
+                  Rating:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  ratingCount: 1
+                  ratingImage: string value
+                  ratingKey: string value
+                  Role:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  search: true
+                  secondary: true
+                  skipChildren: true
+                  skipCount: 1
+                  skipParent: true
+                  slug: string value
+                  Sort:
+                    - title: string value
+                      type: string value
+                      art: string value
+                      content: true
+                      filter: string value
+                      hasPrefs: true
+                      hasStoreServices: true
+                      hubKey: string value
+                      identifier: string value
+                      key: string value
+                      lastAccessedAt: 1
+                      Pivot:
+                        - title: string value
+                          type: string value
+                          context: string value
+                          id: string value
+                          key: string value
+                          symbol: string value
+                      share: 1
+                      thumb: string value
+                      titleBar: string value
+                      default: asc
+                      defaultDirection: asc
+                      descKey: string value
+                      firstCharacterKey: string value
+                  sourceURI: string value
+                  studio: string value
+                  subtype: string value
+                  summary: string value
+                  tagline: string value
+                  theme: string value
+                  thumb: string value
+                  thumbBlurHash: string value
+                  titleSort: string value
+                  updatedAt: 1
+                  useOriginalTitle: true
+                  userRating: 1
+                  viewCount: 1
+                  viewedLeafCount: 1
+                  viewOffset: 1
+                  Writer:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  year: 1
+              transcodeDecisionCode: 1
+              transcodeDecisionText: example
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

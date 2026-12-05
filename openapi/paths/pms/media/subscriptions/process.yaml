@@ -1,0 +1,24 @@
+post:
+  operationId: processSubscriptions
+  summary: Process all subscriptions
+  tags:
+    - Subscriptions
+  description: Process all subscriptions asynchronously
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Activity:
+          description: The activity of the process
+          schema:
+            type: string
+      content:
+        text/html:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+    '403':
+      description: User cannot access DVR on this server
+      content:
+        text/html:
+          schema:
+            type: string

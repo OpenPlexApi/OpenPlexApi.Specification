@@ -1,0 +1,67 @@
+put:
+  operationId: setRating
+  summary: Rate an item
+  tags:
+    - Rate
+  description: |-
+    Set the rating on an item.
+    This API does respond to the GET verb but applications should use PUT
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: identifier
+      description: The identifier of the media provider containing the media to rate.  Typically `com.plexapp.plugins.library`
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: key
+      description: The key of the item to rate.  This is the `ratingKey` found in metadata items
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: rating
+      description: The rating to give the item.
+      in: query
+      required: true
+      schema:
+        type: number
+        minimum: 0
+        maximum: 10
+    - name: ratedAt
+      description: The time when the rating occurred.  If not present, interpreted as now.
+      in: query
+      required: false
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully updated rate an item
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request.  Can occur when parameters are of the wrong type, missing, or if the `ratedAt` is in the future
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Indicates that no library with the provide identifier can be found or no item can be found with the rating key
+      content:
+        text/html:
+          schema:
+            type: string

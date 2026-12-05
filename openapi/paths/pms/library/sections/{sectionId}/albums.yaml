@@ -1,0 +1,88 @@
+get:
+  operationId: getAlbums
+  summary: Set section albums
+  tags:
+    - Content
+  description: Get all albums in a music section
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+          example:
+            MediaContainer:
+              content: secondary
+              allowSync: false
+              art: /:/resources/artist-fanart.jpg
+              identifier: com.plexapp.plugins.library
+              mediaTagPrefix: /system/bundle/media/flags/
+              mediaTagVersion: 1680272530
+              Metadata:
+                - addedAt: 1681152176
+                  allowSync: true
+                  art: /library/metadata/251/art/1716801576
+                  deletedAt: 1682628386
+                  Genre:
+                    - tag: Comedy/Spoken
+                  guid: plex://album/5d07c894403c640290c0e196
+                  index: 1
+                  key: /library/metadata/265/children
+                  leafCount: 12
+                  librarySectionID: 3
+                  librarySectionTitle: Music
+                  librarySectionUUID: d7fd8c81-a345-4e68-8113-92f23cb47e70
+                  loudnessAnalysisVersion: '2'
+                  originallyAvailableAt: '2014-07-15T00:00:00.000Z'
+                  parentGuid: plex://artist/5d07bbfc403c6402904a60e7
+                  parentKey: /library/metadata/251
+                  parentRatingKey: '251'
+                  parentThumb: /library/metadata/251/thumb/1716801576
+                  parentTitle: “Weird Al” Yankovic
+                  rating: 8
+                  ratingKey: '265'
+                  studio: RCA
+                  summary: Already accepted as a bona fide talent in the world of parody -- his musicianship, comedic timing, his pop-culture reference awareness, and his great wordplay are all well-documented -- the only thing that matters when it comes to "Weird Al" Yankovic albums is how inspired the king of novelty songs sounds on any given LP. On his 14th studio album, Mandatory Fun, the inspiration meter goes well into the red, something heard instantly as Iggy Azalea's electro-rap "Fancy" does a complete 180 thematically on the opening "Handy," the song now heading toward the local home improvement store where the craftsmen vogue in their orange vests and blow sweet come-ons like "I'll bring you up to code" and "My socket wrenches are second to none." Pharrell's "Happy" becomes "Tacky" and Al's amazing ability to follow an everyday poke ("Wear my Ed Hardy shirt with fluorescent orange pants") with something brainy and reserved ("Got my new résumé, it's printed in Comic Sans") surprises once more, but for end-to-end "wows," it's his brilliant redo of Robin Thicke's "Blurred Lines," now the smug and twerking "Word Crimes," which gives copy editors, English professors, and grammar nerds a reason to hit the dancefloor ("And listen up when I tell you this/I hope you never use quotation marks for emphasis!"). Hardcore and hilarious musical moments start to happen when Imagine Dragons' "Radioactive" becomes "Inactive," a singalong anthem for the sluggish and the slovenly ("Near comatose, no exercise/Don't tag my toe, I'm still alive") with a dubstep-rock bassline that sounds like Galactus burping. Better still is the every-Al-album pop-polka medley, this time called "Now That's What I Call Polka!" which polkas-up Daft Punk ("Get Lucky"), PSY ("Gangnam Style"), and Miley Cyrus ("Wrecking Ball"), and with more Spike Jones-styled sound effects than usual. As for the originals this time out, the "you suck!"-minded "Sports Song" will be unavoidable under Friday night lights once a teen gets hold of it, while the ranting and wonderfully weird "First World Problems" sounds more like the Pixies than anything the Pixies did in 2014. Wonders never cease on Mandatory Fun, and neither do the laughs. ~ David Jeffries
+                  thumb: /library/metadata/265/thumb/1715112705
+                  title: Mandatory Fun
+                  type: album
+                  updatedAt: 1715112705
+                  year: 2014
+              mixedParents: true
+              nocache: true
+              size: 12
+              thumb: /:/resources/artist.png
+              title1: Music
+              title2: By Album
+              viewGroup: album
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

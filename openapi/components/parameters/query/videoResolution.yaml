@@ -1,0 +1,7 @@
+name: videoResolution
+description: Target maximum video resolution.
+in: query
+schema:
+  type: string
+  pattern: ^\d+[x:]\d+$
+example: 1080x1080

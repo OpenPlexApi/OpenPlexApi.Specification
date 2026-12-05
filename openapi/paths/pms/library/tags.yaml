@@ -1,0 +1,79 @@
+get:
+  operationId: getTags
+  summary: Get all library tags of a type
+  tags:
+    - Library
+  description: Get all library tags of a type
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../components/parameters/query/type.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MediaContainer:
+                allOf:
+                  - $ref: ../../../components/schemas/containers/MediaContainer.yaml
+                  - type: object
+                    properties:
+                      Directory:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            filter:
+                              description: The filter string to view metadata wit this tag
+                              type: string
+                            id:
+                              type: integer
+                            tag:
+                              description: The name of the tag
+                              type: string
+                            tagKey:
+                              description: The key of this tag.  This is a universal key across all PMS instances and plex.tv services
+                              type: string
+                            tagType:
+                              description: The type of the tag
+                              type: integer
+                            thumb:
+                              description: The URL to a thumbnail for this tag
+                              type: string
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Directory:
+                - filter: example
+                  id: 1
+                  tag: example
+                  tagKey: example
+                  tagType: 1
+                  thumb: example
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

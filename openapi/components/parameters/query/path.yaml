@@ -1,0 +1,6 @@
+name: path
+description: Internal PMS path of the media to transcode.
+in: query
+schema:
+  type: string
+example: /library/metadata/151671

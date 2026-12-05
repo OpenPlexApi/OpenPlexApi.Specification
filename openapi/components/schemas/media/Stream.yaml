@@ -1,0 +1,425 @@
+description: '`Stream` represents a particular stream from a media item, such as the video stream, audio stream, or subtitle stream. The stream may either be part of the file represented by the parent `Part` or, especially for subtitles, an external file. The stream contains more detailed information about the specific stream. For example, a video may include the `aspectRatio` at the `Media` level, but detailed information about the video stream like the color space will be included on the `Stream` for the video stream.  Note that photos do not have streams (mostly as an optimization).'
+type: object
+example:
+  title: string value
+  streamType: 1
+  format: string value
+  default: true
+  albumGain: 1
+  albumPeak: 1
+  albumRange: 1
+  audioChannelLayout: string value
+  bitDepth: 1
+  bitrate: 1
+  bitrateMode: cbr
+  canAutoSync: true
+  channels: 1
+  chromaLocation: string value
+  chromaSubsampling: string value
+  closedCaptions: true
+  codec: string value
+  codedHeight: 1
+  codedWidth: 1
+  colorPrimaries: string value
+  colorRange: string value
+  colorSpace: string value
+  colorTrc: string value
+  displayTitle: string value
+  DOVIBLCompatID: 1
+  DOVIBLPresent: true
+  DOVIELPresent: true
+  DOVILevel: 1
+  DOVIPresent: true
+  DOVIProfile: 1
+  DOVIRPUPresent: true
+  DOVIVersion: string value
+  dub: true
+  embeddedInVideo: string value
+  endRamp: string value
+  extendedDisplayTitle: string value
+  forced: true
+  frameRate: 1
+  gain: 1
+  hasScalingMatrix: true
+  headerCompression: true
+  hearingImpaired: true
+  height: 1
+  id: 1
+  index: 1
+  key: string value
+  language: string value
+  languageCode: string value
+  languageTag: string value
+  level: 1
+  loudness: 1
+  lra: 1
+  minLines: 1
+  original: true
+  peak: 1
+  perfectMatch: true
+  profile: string value
+  provider: string value
+  providerTitle: string value
+  refFrames: 1
+  samplingRate: 1
+  scanType: string value
+  score: 1
+  selected: true
+  sourceKey: string value
+  startRamp: string value
+  streamIdentifier: 1
+  timed: true
+  transient: true
+  userID: 1
+  visualImpaired: true
+  width: 1
+additionalProperties: true
+properties:
+  title:
+    description: Optional title for the stream (e.g., language variant).
+    type: string
+    example: SDH
+  format:
+    description: Format of the stream (e.g., srt).
+    type: string
+    example: srt
+  default:
+    description: Indicates if this stream is default.
+    type: boolean
+    example: true
+  albumGain:
+    description: ReplayGain album gain in dB.
+    type: number
+    example: -8.5
+  albumPeak:
+    description: ReplayGain album peak amplitude.
+    type: number
+    example: 0.95
+  albumRange:
+    description: ReplayGain album dynamic range in dB.
+    type: number
+    example: 12.3
+  audioChannelLayout:
+    description: Audio channel layout.
+    type: string
+    example: 5.1(side)
+  bitDepth:
+    description: Bit depth of the video stream.
+    type: integer
+    format: int32
+    example: 10
+  bitrate:
+    description: Bitrate of the stream.
+    type: integer
+    format: int32
+    example: 24743
+  bitrateMode:
+    description: Audio bitrate mode (cbr or vbr).
+    type: string
+    enum:
+      - cbr
+      - vbr
+    example: vbr
+  canAutoSync:
+    description: Indicates if the stream can auto-sync.
+    example: false
+    oneOf:
+      - type: boolean
+      - type: string
+        enum:
+          - '0'
+          - '1'
+  channels:
+    description: Number of audio channels (for audio streams).
+    type: integer
+    format: int32
+    example: 6
+  chromaLocation:
+    description: Chroma sample location.
+    type: string
+    example: topleft
+  chromaSubsampling:
+    description: Chroma subsampling format.
+    type: string
+    example: '4:2:0'
+  closedCaptions:
+    type: boolean
+    example: true
+  codec:
+    description: Codec used by the stream.
+    type: string
+    example: hevc
+  codedHeight:
+    description: Coded video height.
+    type: integer
+    format: int32
+    example: 1608
+  codedWidth:
+    description: Coded video width.
+    type: integer
+    format: int32
+    example: 3840
+  colorPrimaries:
+    description: Color primaries used.
+    type: string
+    example: bt2020
+  colorRange:
+    description: Color range (e.g., tv).
+    type: string
+    example: tv
+  colorSpace:
+    description: Color space.
+    type: string
+    example: bt2020nc
+  colorTrc:
+    description: Color transfer characteristics.
+    type: string
+    example: smpte2084
+  displayTitle:
+    description: Display title for the stream.
+    type: string
+    example: 4K DoVi/HDR10 (HEVC Main 10)
+  DOVIBLCompatID:
+    description: Dolby Vision BL compatibility ID.
+    type: integer
+    format: int32
+    example: 1
+  DOVIBLPresent:
+    description: Indicates if Dolby Vision BL is present.
+    type: boolean
+    example: true
+  DOVIELPresent:
+    description: Indicates if Dolby Vision EL is present.
+    type: boolean
+    example: false
+  DOVILevel:
+    description: Dolby Vision level.
+    type: integer
+    format: int32
+    example: 6
+  DOVIPresent:
+    description: Indicates if Dolby Vision is present.
+    type: boolean
+    example: true
+  DOVIProfile:
+    description: Dolby Vision profile.
+    type: integer
+    format: int32
+    example: 8
+  DOVIRPUPresent:
+    description: Indicates if Dolby Vision RPU is present.
+    type: boolean
+    example: true
+  DOVIVersion:
+    description: Dolby Vision version.
+    type: string
+    example: '1.0'
+  dub:
+    description: Indicates if the stream is a dub.
+    type: boolean
+    example: true
+  embeddedInVideo:
+    type: string
+    example: progressive
+  endRamp:
+    description: Loudness ramp end type.
+    type: string
+    example: none
+  extendedDisplayTitle:
+    description: Extended display title for the stream.
+    type: string
+    example: 4K DoVi/HDR10 (HEVC Main 10)
+  forced:
+    type: boolean
+    example: true
+  frameRate:
+    description: Frame rate of the stream.
+    type: number
+    format: float
+    example: 23.976
+  gain:
+    description: Track replay gain in dB.
+    type: number
+    example: -6.2
+  hasScalingMatrix:
+    type: boolean
+    example: false
+  headerCompression:
+    description: Indicates whether header compression is enabled.
+    type: boolean
+    example: true
+  hearingImpaired:
+    description: Indicates if the stream is for the hearing impaired.
+    type: boolean
+    example: true
+  height:
+    description: Height of the video stream.
+    type: integer
+    format: int32
+    example: 1602
+  id:
+    description: Unique stream identifier.
+    type: integer
+    format: int32
+    example: 1002625
+  index:
+    description: Index of the stream.
+    type: integer
+    format: int32
+    example: 0
+  key:
+    description: Key to access this stream part.
+    type: string
+    example: /library/streams/216389
+  language:
+    description: Language of the stream.
+    type: string
+    example: English
+  languageCode:
+    description: ISO language code.
+    type: string
+    example: eng
+  languageTag:
+    description: Language tag (e.g., en).
+    type: string
+    example: en
+  level:
+    description: Video level.
+    type: integer
+    format: int32
+    example: 150
+  loudness:
+    description: Integrated loudness in LUFS. Plex may return a numeric value as a number or numeric string, or the sentinel string "-inf".
+    oneOf:
+      - type: number
+      - type: string
+        pattern: ^(-?[0-9]+(\.[0-9]+)?|-inf)$
+  lra:
+    description: Loudness range in LU.
+    type: number
+    example: 8.5
+  minLines:
+    description: Minimum lines in the lyric file.
+    type: integer
+    example: 10
+  original:
+    description: Indicates if this is the original stream.
+    type: boolean
+    example: true
+  peak:
+    description: Track peak amplitude. Plex may return a numeric value as a number or numeric string, or the sentinel string "-inf".
+    example: 0.98
+    oneOf:
+      - type: number
+      - type: string
+        pattern: ^(-?[0-9]+(\.[0-9]+)?|-inf)$
+  perfectMatch:
+    description: Whether the subtitle is an exact match.
+    example: true
+    oneOf:
+      - type: boolean
+      - type: string
+        enum:
+          - '0'
+          - '1'
+  profile:
+    description: Video profile.
+    type: string
+    example: main 10
+  provider:
+    description: Lyric or subtitle provider name.
+    type: string
+    example: OpenSubtitles
+  providerTitle:
+    description: Subtitle provider display name.
+    type: string
+    example: OpenSubtitles.org
+  refFrames:
+    description: Number of reference frames.
+    type: integer
+    format: int32
+    example: 1
+  samplingRate:
+    description: Sampling rate for the audio stream.
+    type: integer
+    format: int32
+    example: 48000
+  scanType:
+    type: string
+    example: progressive
+  score:
+    description: Subtitle match confidence score (0-100).
+    type: number
+    example: 95.5
+  selected:
+    description: Indicates if this stream is selected (applicable for audio streams).
+    type: boolean
+    example: true
+  sourceKey:
+    description: Source identifier for the subtitle.
+    type: string
+    example: opensubtitles
+  startRamp:
+    description: Loudness ramp start type.
+    type: string
+    example: none
+  streamIdentifier:
+    type: integer
+    format: int32
+    example: 1
+  streamType:
+    allOf:
+      - type: integer
+        format: int32
+        enum:
+          - 1
+          - 2
+          - 3
+        example: 1
+        x-speakeasy-enums:
+          - VIDEO
+          - AUDIO
+          - SUBTITLE
+      - description: |-
+          Stream type:
+            - VIDEO = 1 (Video stream)
+            - AUDIO = 2 (Audio stream)
+            - SUBTITLE = 3 (Subtitle stream)
+  timed:
+    description: Whether lyrics are timestamped.
+    example: true
+    oneOf:
+      - type: boolean
+      - type: string
+        enum:
+          - '0'
+          - '1'
+  transient:
+    description: Whether the subtitle is temporary or downloaded.
+    example: false
+    oneOf:
+      - type: boolean
+      - type: string
+        enum:
+          - '0'
+          - '1'
+  userID:
+    description: ID of the user who added the subtitle.
+    type: integer
+    example: 12345
+  visualImpaired:
+    description: Whether this audio track is an audio description track.
+    type: boolean
+    example: false
+  width:
+    description: Width of the video stream.
+    type: integer
+    format: int32
+    example: 3840
+required:
+  - id
+  - key
+  - codec
+  - displayTitle
+  - streamType
+x-speakeasy-unknown-fields: true

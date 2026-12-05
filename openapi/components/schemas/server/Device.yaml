@@ -1,0 +1,93 @@
+type: object
+example:
+  title: string value
+  ChannelMapping:
+    - channelKey: string value
+      deviceIdentifier: string value
+      enabled: string value
+      lineupIdentifier: string value
+  deviceIdentifier: string value
+  enabled: true
+  id: 1
+  key: string value
+  lastSeenAt: 1
+  lineup: string value
+  lineupType: string value
+  make: string value
+  model: string value
+  modelNumber: string value
+  name: string value
+  protocol: string value
+  sources: string value
+  state: string value
+  status: string value
+  thumb: string value
+  thumbVersion: 1
+  tuners: string value
+  uri: string value
+  uuid: string value
+properties:
+  title:
+    description: Display title for the device.
+    type: string
+    example: Living Room Tuner
+  ChannelMapping:
+    type: array
+    items:
+      $ref: ../media/ChannelMapping.yaml
+  deviceIdentifier:
+    description: Distinct hardware identifier for the device.
+    type: string
+    example: HDHomeRun-1234ABCD
+  enabled:
+    description: Whether the device is enabled.
+    type: boolean
+    example: true
+  id:
+    description: Unique device ID.
+    type: integer
+    example: 42
+  key:
+    type: string
+  lastSeenAt:
+    type: integer
+  lineup:
+    description: EPG lineup association.
+    type: string
+    example: OTA
+  lineupType:
+    description: Type of EPG lineup.
+    type: string
+    example: Antenna
+  make:
+    type: string
+  model:
+    type: string
+  modelNumber:
+    type: string
+  name:
+    description: Human-readable device name.
+    type: string
+    example: HDHomeRun CONNECT
+  protocol:
+    type: string
+  sources:
+    type: string
+  state:
+    type: string
+  status:
+    type: string
+  thumb:
+    description: URL to the device thumbnail image.
+    type: string
+    example: https://plex.tv/devices/42/thumb
+  thumbVersion:
+    description: Version of the device thumbnail.
+    type: integer
+    example: 1
+  tuners:
+    type: string
+  uri:
+    type: string
+  uuid:
+    type: string

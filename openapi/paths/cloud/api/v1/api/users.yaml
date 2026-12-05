@@ -1,0 +1,27 @@
+get:
+  operationId: getLegacyUsers
+  summary: Get Legacy Users
+  tags:
+    - Users
+  description: Get legacy friends list (XML).
+  servers:
+    - url: https://plex.tv/api
+  responses:
+    '200':
+      description: OK
+      content:
+        application/xml:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithDirectory.yaml
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

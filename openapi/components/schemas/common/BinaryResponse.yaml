@@ -1,0 +1,4 @@
+description: A binary data response (image, audio, video, or other media)
+type: string
+format: binary
+example: <binary data>

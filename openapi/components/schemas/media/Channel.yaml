@@ -1,0 +1,47 @@
+type: object
+example:
+  title: string value
+  callSign: string value
+  channelVcn: string value
+  drm: true
+  favorite: true
+  hd: true
+  identifier: string value
+  key: string value
+  language: string value
+  signalQuality: 1
+  signalStrength: 1
+  thumb: string value
+properties:
+  title:
+    type: string
+  callSign:
+    type: string
+  channelVcn:
+    type: string
+  drm:
+    description: Whether the channel requires DRM.
+    type: boolean
+    example: false
+  favorite:
+    description: Whether the channel is marked as a favorite.
+    type: boolean
+    example: true
+  hd:
+    type: boolean
+  identifier:
+    type: string
+  key:
+    type: string
+  language:
+    type: string
+  signalQuality:
+    description: Signal quality percentage (0-100).
+    type: integer
+    example: 85
+  signalStrength:
+    description: Signal strength percentage (0-100).
+    type: integer
+    example: 90
+  thumb:
+    type: string

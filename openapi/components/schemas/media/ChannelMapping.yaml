@@ -1,0 +1,15 @@
+type: object
+example:
+  channelKey: string value
+  deviceIdentifier: string value
+  enabled: string value
+  lineupIdentifier: string value
+properties:
+  channelKey:
+    type: string
+  deviceIdentifier:
+    type: string
+  enabled:
+    type: string
+  lineupIdentifier:
+    type: string

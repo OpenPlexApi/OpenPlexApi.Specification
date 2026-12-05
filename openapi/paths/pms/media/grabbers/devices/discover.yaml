@@ -1,0 +1,76 @@
+get:
+  operationId: discoverDevices
+  summary: Tell grabbers to discover devices
+  tags:
+    - Devices
+  description: Tell grabbers to discover devices
+  security:
+    - token:
+        - admin
+  parameters:
+    - name: protocol
+      description: Protocol to filter discovery.
+      in: query
+      schema:
+        type: string
+        enum:
+          - stream
+          - download
+          - livetv
+    - name: grabberIdentifier
+      description: Targeted grabber identifier.
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithDevice.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Device:
+                - title: string value
+                  ChannelMapping:
+                    - channelKey: string value
+                      deviceIdentifier: string value
+                      enabled: string value
+                      lineupIdentifier: string value
+                  deviceIdentifier: string value
+                  enabled: true
+                  id: 1
+                  key: string value
+                  lastSeenAt: 1
+                  lineup: string value
+                  lineupType: string value
+                  make: string value
+                  model: string value
+                  modelNumber: string value
+                  name: string value
+                  protocol: string value
+                  sources: string value
+                  state: string value
+                  status: string value
+                  thumb: string value
+                  thumbVersion: 1
+                  tuners: string value
+                  uri: string value
+                  uuid: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

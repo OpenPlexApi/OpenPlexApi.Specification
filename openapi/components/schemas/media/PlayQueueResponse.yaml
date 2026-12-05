@@ -1,0 +1,39 @@
+type: object
+example:
+  playQueueID: 1
+  playQueueLastAddedItemID: string value
+  playQueueSelectedItemID: 1
+  playQueueSelectedItemOffset: 1
+  playQueueSelectedMetadataItemID: 1
+  playQueueShuffled: true
+  playQueueSourceURI: string value
+  playQueueTotalCount: 1
+  playQueueVersion: 1
+properties:
+  playQueueID:
+    description: The ID of the play queue, which is used in subsequent requests.
+    type: integer
+  playQueueLastAddedItemID:
+    description: Defines where the "Up Next" region starts
+    type: string
+  playQueueSelectedItemID:
+    description: The queue item ID of the currently selected  item.
+    type: integer
+  playQueueSelectedItemOffset:
+    description: The offset of the selected item in the play queue, from the beginning of the queue.
+    type: integer
+  playQueueSelectedMetadataItemID:
+    description: The metadata item ID of the currently selected item (matches `ratingKey` attribute in metadata item if the media provider is a library).
+    type: integer
+  playQueueShuffled:
+    description: Whether or not the queue is shuffled.
+    type: boolean
+  playQueueSourceURI:
+    description: The original URI used to create the play queue.
+    type: string
+  playQueueTotalCount:
+    description: The total number of items in the play queue.
+    type: integer
+  playQueueVersion:
+    description: The version of the play queue. It increments every time a change is made to the play queue to assist clients in knowing when to refresh.
+    type: integer

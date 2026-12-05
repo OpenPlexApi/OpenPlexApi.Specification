@@ -1,0 +1,43 @@
+get:
+  operationId: getSessionPlaylistIndex
+  summary: Get a session playlist index
+  tags:
+    - Live TV
+  description: Get a playlist index for playing this session
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sessionId
+      description: The session id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: consumerId
+      description: The consumer id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Index playlist for playing HLS content
+      content:
+        application/vnd.apple.mpegurl:
+          schema:
+            $ref: ../../../../../../components/schemas/common/BinaryResponse.yaml
+    '404':
+      description: Session or consumer not found
+      content:
+        text/html:
+          schema:
+            type: string

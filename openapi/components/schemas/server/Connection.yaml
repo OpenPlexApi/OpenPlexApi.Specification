@@ -1,0 +1,23 @@
+type: object
+example:
+  address: string value
+  local: true
+  port: 1
+  protocol: string value
+  relay: true
+  uri: string value
+properties:
+  address:
+    type: string
+  local:
+    description: Indicates if the connection is the server's LAN address
+    type: boolean
+  port:
+    type: integer
+  protocol:
+    type: string
+  relay:
+    description: Indicates the connection is over a relayed connection
+    type: boolean
+  uri:
+    type: string

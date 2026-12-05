@@ -1,0 +1,52 @@
+get:
+  operationId: getThumb
+  summary: Get device thumb
+  tags:
+    - Devices
+  description: Get a device's thumb for display to the user
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: version
+      description: A version number of the thumb used for busting cache
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: The thumbnail for the device
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../../../../components/schemas/common/BinaryResponse.yaml
+    '301':
+      description: The thumb URL on the device
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: No thumb found for this device
+      content:
+        text/html:
+          schema:
+            type: string

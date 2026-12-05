@@ -1,0 +1,28 @@
+type: object
+example:
+  title: string value
+  type: intro
+  color: string value
+  endTimeOffset: 1
+  id: 1
+  startTimeOffset: 1
+additionalProperties: true
+properties:
+  title:
+    type: string
+  type:
+    type: string
+    enum:
+      - intro
+      - commercial
+      - bookmark
+      - resume
+      - credit
+  color:
+    type: string
+  endTimeOffset:
+    type: integer
+  id:
+    type: integer
+  startTimeOffset:
+    type: integer

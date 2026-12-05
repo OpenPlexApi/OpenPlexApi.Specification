@@ -1,0 +1,14 @@
+type: object
+example:
+  size: 10
+  items: []
+allOf:
+  - $ref: ../metadata/Metadata.yaml
+  - type: object
+    properties:
+      MetadataItem:
+        type: array
+        items:
+          $ref: ./Items.yaml
+          description: Nested metadata items
+          type: object

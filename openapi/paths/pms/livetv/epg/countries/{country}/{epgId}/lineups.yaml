@@ -1,0 +1,63 @@
+get:
+  operationId: getCountriesLineups
+  summary: Get lineups for a country via postal code
+  tags:
+    - EPG
+  description: Returns a list of lineups for a given country, EPG provider and postal code
+  parameters:
+    - $ref: ../../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: country
+      description: 3 letter country code
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: epgId
+      description: The `providerIdentifier` of the provider
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: postalCode
+      description: The postal code for the lineups to fetch
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../../components/schemas/containers/MediaContainerWithLineup.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Lineup:
+                - title: string value
+                  type: string value
+                  identifier: string value
+                  key: string value
+                  lineupType: 1
+                  location: string value
+                  uuid: string value
+              uuid: example
+    '404':
+      description: No provider with the identifier was found
+      content:
+        text/html:
+          schema:
+            type: string

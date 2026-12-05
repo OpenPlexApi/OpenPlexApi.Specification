@@ -1,0 +1,67 @@
+put:
+  operationId: refreshPlaylist
+  summary: Reprocess a generator
+  tags:
+    - Library Playlists
+  description: Make a generator reprocess (refresh)
+  parameters:
+    - $ref: ../../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: playlistId
+      description: The ID of the playlist
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: generatorId
+      description: The generator item ID to act on
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: metadataId
+      description: The metadata item ID to act on
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: action
+      description: The action to perform for this item on this optimizer queue
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - reprocess
+          - disable
+          - enable
+  responses:
+    '200':
+      description: Successfully updated reprocess a generator
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Playlist not found (or user may not have permission to access playlist) or generator or metadata item not found
+      content:
+        text/html:
+          schema:
+            type: string

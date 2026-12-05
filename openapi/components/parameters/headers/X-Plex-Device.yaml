@@ -1,0 +1,8 @@
+name: X-Plex-Device
+description: A relatively friendly name for the client device
+in: header
+schema:
+  type: string
+  example: Roku 3
+example: Roku 3
+x-speakeasy-name-override: Device

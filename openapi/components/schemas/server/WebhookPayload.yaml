@@ -1,0 +1,78 @@
+description: Payload delivered by Plex to configured webhook URLs.
+type: object
+example:
+  Account:
+    title: string value
+    id: 1
+    thumb: string value
+  event: media.play
+  Metadata: {}
+  owner: true
+  Player:
+    title: string value
+    local: true
+    publicAddress: string value
+    uuid: string value
+  Server:
+    title: string value
+    uuid: string value
+  user: true
+properties:
+  Account:
+    type: object
+    properties:
+      title:
+        type: string
+        example: Plex User
+      id:
+        type: integer
+        example: 1
+      thumb:
+        type: string
+        example: https://plex.tv/users/1/thumb
+  event:
+    description: Event type that triggered the webhook.
+    type: string
+    enum:
+      - media.play
+      - media.pause
+      - media.resume
+      - media.stop
+      - media.scrobble
+      - media.rate
+      - library.new
+      - library.on.deck
+    example: media.play
+  Metadata:
+    description: The media item associated with the event. Shape varies by event type.
+    type: object
+  owner:
+    type: boolean
+    example: true
+  Player:
+    type: object
+    properties:
+      title:
+        type: string
+        example: Chrome
+      local:
+        type: boolean
+        example: true
+      publicAddress:
+        type: string
+        example: 192.168.1.100
+      uuid:
+        type: string
+        example: player-uuid-123
+  Server:
+    type: object
+    properties:
+      title:
+        type: string
+        example: My Server
+      uuid:
+        type: string
+        example: 5d776d057ae4e7001f65e7d0
+  user:
+    type: boolean
+    example: true

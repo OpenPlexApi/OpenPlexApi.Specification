@@ -1,0 +1,10 @@
+type: object
+example:
+  title: string value
+  code: string value
+properties:
+  title:
+    type: string
+  code:
+    description: 3 letter language code
+    type: string

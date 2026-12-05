@@ -1,0 +1,37 @@
+post:
+  operationId: createLegacyPin
+  summary: Create Legacy PIN
+  tags:
+    - Authentication
+  description: Legacy PIN creation (XML).
+  servers:
+    - url: https://plex.tv
+  responses:
+    '200':
+      description: OK
+      content:
+        application/xml:
+          schema:
+            $ref: ../../components/schemas/authentication/LegacyPinResponse.yaml
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+  x-speakeasy-retries:
+    backoff:
+      exponent: 2
+      initialInterval: 1000
+      maxElapsedTime: 300000
+      maxInterval: 30000
+    retryConnectionErrors: true
+    statusCodes:
+      - '429'
+    strategy: backoff
