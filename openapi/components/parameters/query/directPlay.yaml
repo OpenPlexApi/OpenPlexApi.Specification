@@ -1,0 +1,6 @@
+name: directPlay
+description: Indicates the client supports direct playing the indicated content.
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

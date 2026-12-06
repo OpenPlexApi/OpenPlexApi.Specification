@@ -1,0 +1,46 @@
+put:
+  operationId: movePlaylistItem
+  summary: Moving items in a playlist
+  tags:
+    - Library Playlists
+  description: Moves an item in a playlist. Only works with dumb playlists.
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../../components/parameters/path/playlistId.yaml
+    - $ref: ../../../../../../components/parameters/path/playlistItemId.yaml
+    - name: after
+      description: The playlist item ID to insert the new item after.  If not provided, item is moved to beginning of playlist
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully updated moving items in a playlist
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Playlist not found (or user may not have permission to access playlist)
+      content:
+        text/html:
+          schema:
+            type: string

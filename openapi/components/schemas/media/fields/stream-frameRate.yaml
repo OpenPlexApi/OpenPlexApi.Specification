@@ -1,0 +1,4 @@
+description: Frame rate of the stream.
+type: number
+format: float
+example: 23.976

@@ -1,0 +1,3 @@
+description: Request parameters are bad, such as an `endTimeOffset` prior to the `startTimeOffset`
+content:
+  text/html: {}

@@ -1,0 +1,5 @@
+name: limit
+description: The number of items to return per hub.  3 if not specified
+in: query
+schema:
+  type: integer

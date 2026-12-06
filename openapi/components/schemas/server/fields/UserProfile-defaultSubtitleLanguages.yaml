@@ -1,0 +1,5 @@
+description: The preferred subtitle languages for the account
+type: [array, 'null']
+example: null
+items:
+  type: string

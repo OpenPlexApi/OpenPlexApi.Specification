@@ -1,0 +1,3 @@
+allOf:
+  - $ref: ../../common/PlexDateTimeISO.yaml
+  - description: The last time the device was seen

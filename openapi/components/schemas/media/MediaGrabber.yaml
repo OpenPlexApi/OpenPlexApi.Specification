@@ -1,0 +1,12 @@
+type: object
+example:
+  title: string value
+  identifier: string value
+  protocol: string value
+properties:
+  title:
+    $ref: ./fields/media-grabber-title.yaml
+  identifier:
+    $ref: ./fields/media-grabber-identifier.yaml
+  protocol:
+    $ref: ./fields/media-grabber-protocol.yaml

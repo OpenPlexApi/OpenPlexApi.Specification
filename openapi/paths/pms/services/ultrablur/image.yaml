@@ -1,0 +1,78 @@
+get:
+  operationId: getImage
+  summary: Get UltraBlur Image
+  tags:
+    - UltraBlur
+  description: Retrieves a server-side generated UltraBlur image based on the provided color inputs. Clients should always call this via the photo transcoder endpoint.
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: topLeft
+      description: The base color (hex) for the top left quadrant.
+      in: query
+      schema:
+        type: string
+      example: 3f280a
+    - name: topRight
+      description: The base color (hex) for the top right quadrant.
+      in: query
+      schema:
+        type: string
+      example: 6b4713
+    - name: bottomRight
+      description: The base color (hex) for the bottom right quadrant.
+      in: query
+      schema:
+        type: string
+      example: 0f2a43
+    - name: bottomLeft
+      description: The base color (hex) for the bottom left quadrant.
+      in: query
+      schema:
+        type: string
+      example: 1c425d
+    - name: width
+      description: Width in pixels for the image.
+      in: query
+      schema:
+        type: integer
+        minimum: 320
+        maximum: 3840
+      example: 1920
+    - name: height
+      description: Height in pixels for the image.
+      in: query
+      schema:
+        type: integer
+        minimum: 240
+        maximum: 2160
+      example: 1080
+    - name: noise
+      description: Whether to add noise to the ouput image. Noise can reduce color banding with the gradients. Image sizes with noise will be larger.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+  responses:
+    '200':
+      description: OK
+      content:
+        image/png:
+          schema:
+            type: string
+            format: binary
+    '400':
+      description: Requested width and height parameters are out of bounds (maximum 3840 x 2160)
+      content:
+        text/html:
+          schema:
+            type: string

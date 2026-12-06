@@ -1,0 +1,41 @@
+type: object
+example:
+  title: string value
+  type: string value
+  cancellable: true
+  Context: {}
+  progress: 1
+  Response: {}
+  subtitle: string value
+  userID: 1
+  uuid: string value
+additionalProperties: true
+properties:
+  title:
+    description: A user-friendly title for this activity
+    $ref: ./fields/activity-title.yaml
+  type:
+    description: The type of activity
+    $ref: ./fields/activity-type.yaml
+  cancellable:
+    description: Indicates whether this activity can be cancelled
+    $ref: ./fields/activity-cancellable.yaml
+  Context:
+    description: An object with additional values
+    $ref: ./fields/activity-context.yaml
+  progress:
+    description: A progress percentage.  A value of -1 means the progress is indeterminate
+    $ref: ./fields/activity-progress.yaml
+  Response:
+    description: An object with the response to the async opperation
+    $ref: ./fields/activity-response.yaml
+  subtitle:
+    description: A user-friendly sub-title for this activity
+    $ref: ./fields/activity-subtitle.yaml
+  userID:
+    description: The user this activity belongs to
+    $ref: ./fields/activity-user-id.yaml
+  uuid:
+    description: The ID of the activity
+    $ref: ./fields/activity-uuid.yaml
+x-speakeasy-unknown-fields: true

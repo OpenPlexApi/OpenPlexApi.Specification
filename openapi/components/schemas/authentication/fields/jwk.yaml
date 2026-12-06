@@ -1,0 +1,12 @@
+description: JSON Web Key for device authentication
+type: object
+properties:
+  crv:
+    $ref: ./key-curve.yaml
+  kid:
+    $ref: ./key-identifier.yaml
+  kty:
+    $ref: ./key-type.yaml
+    example: OKP
+  x:
+    $ref: ./key-x.yaml

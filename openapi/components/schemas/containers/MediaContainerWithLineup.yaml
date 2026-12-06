@@ -1,0 +1,18 @@
+type: object
+example:
+  MediaContainer:
+    identifier: tv.plex.provider.epg
+    size: 1
+    Lineup: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Lineup:
+            type: array
+            items:
+              $ref: ../server/Lineup.yaml
+          uuid:
+            $ref: ../tv/fields/lineup-uuid.yaml

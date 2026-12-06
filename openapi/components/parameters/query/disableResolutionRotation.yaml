@@ -1,0 +1,6 @@
+name: disableResolutionRotation
+description: Indicates if resolution should be adjusted for orientation.
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

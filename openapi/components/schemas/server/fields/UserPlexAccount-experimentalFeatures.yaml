@@ -1,0 +1,3 @@
+description: If experimental features are enabled
+type: boolean
+default: false

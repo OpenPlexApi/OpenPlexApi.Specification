@@ -1,0 +1,4 @@
+description: Typically only seen in metadata at a library's top level
+type: array
+items:
+  $ref: ../../library/Filter.yaml

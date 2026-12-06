@@ -1,0 +1,3 @@
+description: Indicates if Dolby Vision is present.
+type: boolean
+example: true

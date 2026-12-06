@@ -1,0 +1,16 @@
+example:
+  filter: genre=action
+  filterType: string
+allOf:
+  - $ref: ./Directory.yaml
+  - description: Each `Filter` object contains a description of the filter. Note that it is not an exhaustive list of the full media query language, but an important subset useful for top-level API.
+    type: object
+    properties:
+      title:
+        $ref: ./fields/filter-title.yaml
+      filter:
+        $ref: ./fields/filter-value.yaml
+      filterType:
+        $ref: ./fields/filter-type.yaml
+      key:
+        $ref: ./fields/filter-key.yaml

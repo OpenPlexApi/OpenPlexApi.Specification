@@ -1,0 +1,24 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Directory:
+            type: array
+            items:
+              type: object
+              properties:
+                filter:
+                  $ref: ../../metadata/fields/tag-filter.yaml
+                id:
+                  $ref: ../fields/tag-summary-id.yaml
+                tag:
+                  $ref: ../../metadata/fields/tag-name.yaml
+                tagKey:
+                  $ref: ../../metadata/fields/tag-key.yaml
+                tagType:
+                  $ref: ../fields/tag-summary-type.yaml
+                thumb:
+                  $ref: ../../metadata/fields/tag-thumb.yaml

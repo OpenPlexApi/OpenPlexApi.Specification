@@ -1,0 +1,4 @@
+description: Video level.
+type: integer
+format: int32
+example: 150

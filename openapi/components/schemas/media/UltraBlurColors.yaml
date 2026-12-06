@@ -1,0 +1,19 @@
+type: object
+example:
+  bottomLeft: string value
+  bottomRight: string value
+  topLeft: string value
+  topRight: string value
+properties:
+  bottomLeft:
+    description: The color (hex) for the bottom left quadrant.
+    $ref: ./fields/ultrablur-bottom-left-color.yaml
+  bottomRight:
+    description: The color (hex) for the bottom right quadrant.
+    $ref: ./fields/ultrablur-bottom-right-color.yaml
+  topLeft:
+    description: The color (hex) for the top left quadrant.
+    $ref: ./fields/ultrablur-top-left-color.yaml
+  topRight:
+    description: The color (hex) for the top right quadrant.
+    $ref: ./fields/ultrablur-top-right-color.yaml

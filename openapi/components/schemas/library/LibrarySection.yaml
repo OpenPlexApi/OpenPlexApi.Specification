@@ -1,0 +1,73 @@
+type: object
+example:
+  title: string value
+  type: movie
+  agent: string value
+  allowSync: true
+  art: string value
+  composite: string value
+  content: true
+  contentChangedAt: 1
+  createdAt: 1
+  directory: true
+  filters: true
+  hidden: '1'
+  key: string value
+  language: string value
+  Location:
+    - id: 1
+  refreshing: true
+  scannedAt: 1
+  scanner: string value
+  thumb: string value
+  updatedAt: 1
+  uuid: string value
+properties:
+  title:
+    $ref: ../containers/fields/library-section-title.yaml
+    example: Movies
+  type:
+    $ref: ../media/MediaTypeString.yaml
+  agent:
+    $ref: ./fields/library-section-agent.yaml
+  allowSync:
+    $ref: ../server/AllowSync.yaml
+  art:
+    $ref: ./fields/library-section-art.yaml
+  composite:
+    $ref: ./fields/library-section-composite.yaml
+  content:
+    $ref: ./fields/library-section-content.yaml
+  contentChangedAt:
+    $ref: ../common/PlexDateTime.yaml
+  createdAt:
+    $ref: ../common/PlexDateTime.yaml
+  directory:
+    $ref: ./fields/library-section-directory.yaml
+  filters:
+    $ref: ./fields/library-section-filters.yaml
+  hidden:
+    $ref: ./fields/library-section-hidden.yaml
+  key:
+    $ref: ../server/Key.yaml
+  language:
+    $ref: ./fields/library-section-language.yaml
+  Location:
+    $ref: ./fields/library-section-location.yaml
+  refreshing:
+    $ref: ./fields/library-section-refreshing.yaml
+  scannedAt:
+    $ref: ../common/PlexDateTime.yaml
+  scanner:
+    $ref: ./fields/library-section-scanner.yaml
+  thumb:
+    $ref: ../metadata/Thumb.yaml
+  updatedAt:
+    $ref: ../common/PlexDateTime.yaml
+  uuid:
+    $ref: ../containers/fields/library-section-uuid.yaml
+    example: e69655a2-ef48-4aba-bb19-d3cc3401e7d6
+required:
+  - uuid
+  - language
+  - type

@@ -1,0 +1,11 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainerWithStatus.yaml
+      - type: object
+        properties:
+          DVR:
+            type: array
+            items:
+              $ref: ../server/DVR.yaml

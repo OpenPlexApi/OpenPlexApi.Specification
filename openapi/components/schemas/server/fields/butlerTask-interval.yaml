@@ -1,0 +1,2 @@
+description: The interval (in days) of when this task is run.  A value of 1 is run every day, 7 is every week, etc.
+type: integer

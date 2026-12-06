@@ -1,0 +1,62 @@
+get:
+  operationId: getAvailableGrabbers
+  summary: Get available grabbers
+  tags:
+    - Devices
+  description: Get available grabbers visible to the server
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: protocol
+      description: Only return grabbers providing this protocol.
+      in: query
+      schema:
+        type: string
+      example: livetv
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/tv/MediaGrabbersResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              MediaGrabber:
+                - title: string value
+                  identifier: string value
+                  protocol: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

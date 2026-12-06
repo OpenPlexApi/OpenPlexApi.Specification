@@ -1,0 +1,13 @@
+description: Images such as movie posters and background artwork are represented by Image elements.
+type: object
+example:
+  type: background
+  alt: string value
+  url: string value
+properties:
+  type:
+    $ref: ./fields/image-type.yaml
+  alt:
+    $ref: ./fields/image-alt.yaml
+  url:
+    $ref: ./fields/image-url.yaml

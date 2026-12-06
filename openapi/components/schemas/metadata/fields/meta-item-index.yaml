@@ -1,0 +1,3 @@
+description: When present, this represents the episode number for episodes, season number for seasons, or track number for audio tracks.
+type: integer
+format: int32

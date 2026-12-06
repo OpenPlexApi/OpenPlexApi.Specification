@@ -1,0 +1,5 @@
+description: The location of the client
+type: string
+enum:
+  - lan
+  - wan

@@ -1,0 +1,6 @@
+type: object
+example:
+  token: string value
+properties:
+  token:
+    $ref: ./fields/claim-token.yaml

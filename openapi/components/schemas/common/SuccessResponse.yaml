@@ -1,0 +1,7 @@
+description: A simple success indicator for operations that return no meaningful data
+type: object
+example:
+  success: true
+properties:
+  success:
+    $ref: ./fields/operation-success.yaml

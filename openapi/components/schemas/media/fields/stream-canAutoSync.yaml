@@ -1,0 +1,8 @@
+description: Indicates if the stream can auto-sync.
+example: false
+oneOf:
+  - type: boolean
+  - type: string
+    enum:
+      - '0'
+      - '1'

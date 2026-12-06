@@ -1,0 +1,7 @@
+description: Display mode for the collection.
+type: string
+enum:
+  - default
+  - hideItems
+  - showItems
+example: default

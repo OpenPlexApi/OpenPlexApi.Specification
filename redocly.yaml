@@ -1,0 +1,15 @@
+apis:
+  plex:
+    root: openapi/openapi.yaml
+    output: dist/plex-open-api.yaml
+
+extends:
+  - recommended
+
+rules:
+  struct: error
+  no-unresolved-refs: error
+  spec-ref-siblings: error
+  # Only the four documented Plex path exceptions are exempt (.redocly.lint-ignore.yaml).
+  no-path-trailing-slash: error
+  no-ambiguous-paths: error

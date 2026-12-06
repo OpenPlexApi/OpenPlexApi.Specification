@@ -1,0 +1,33 @@
+get:
+  operationId: getIdentity
+  summary: Get PMS identity
+  tags:
+    - General
+  description: Get details about this PMS's identity
+  security:
+    - {}
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/pms/IdentityResponse.yaml
+          example:
+            MediaContainer:
+              claimed: true
+              machineIdentifier: example
+              size: 1
+              version: example
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

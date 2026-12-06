@@ -1,0 +1,3 @@
+description: Whether the collection is published to Plex Discover.
+type: boolean
+example: true

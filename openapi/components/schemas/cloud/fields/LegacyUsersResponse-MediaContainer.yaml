@@ -1,0 +1,16 @@
+description: Container holding user and server details.
+type: object
+properties:
+  friendlyName:
+    $ref: ./LegacyUsersResponse-MediaContainer-friendlyName.yaml
+  identifier:
+    $ref: ./LegacyUsersResponse-MediaContainer-identifier.yaml
+  machineIdentifier:
+    $ref: ./LegacyUsersResponse-MediaContainer-machineIdentifier.yaml
+  size:
+    $ref: ./LegacyUsersResponse-MediaContainer-size.yaml
+  totalSize:
+    $ref: ./LegacyUsersResponse-MediaContainer-totalSize.yaml
+  User:
+    $ref: ./LegacyUsersResponse-MediaContainer-User.yaml
+required: [friendlyName, identifier, machineIdentifier, totalSize, size, User]

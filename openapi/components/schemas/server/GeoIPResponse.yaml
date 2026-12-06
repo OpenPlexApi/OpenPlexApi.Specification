@@ -1,0 +1,21 @@
+type: object
+example:
+  city: string value
+  coordinates: string value
+  country: string value
+  country_code: string value
+  subdivisions: string value
+  timezone: string value
+properties:
+  city:
+    $ref: ./fields/GeoIPResponse-city.yaml
+  coordinates:
+    $ref: ./fields/GeoIPResponse-coordinates.yaml
+  country:
+    $ref: ./fields/GeoIPResponse-country.yaml
+  country_code:
+    $ref: ./fields/GeoIPResponse-country_code.yaml
+  subdivisions:
+    $ref: ./fields/GeoIPResponse-subdivisions.yaml
+  timezone:
+    $ref: ./fields/GeoIPResponse-timezone.yaml

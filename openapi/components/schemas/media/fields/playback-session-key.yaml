@@ -1,0 +1,3 @@
+description: Unique session key for this playback session.
+type: string
+example: abc123

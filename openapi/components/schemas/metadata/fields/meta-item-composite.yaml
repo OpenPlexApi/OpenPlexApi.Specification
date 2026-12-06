@@ -1,0 +1,2 @@
+description: When present, the URL for a composite image for descendent items (e.g. photo albums or playlists).
+type: string

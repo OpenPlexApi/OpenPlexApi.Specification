@@ -1,0 +1,30 @@
+get:
+  operationId: getFeatures
+  summary: Get Features
+  tags:
+    - Plex.tv v2 - Authentication
+  description: Get Plex Pass feature flags for the logged-in user.
+  servers:
+    - url: https://plex.tv/api/v2
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/cloud/CloudFeaturesResponse.yaml
+          example:
+            - id: example-feature
+              uuid: 00000000-0000-4000-8000-000000000001
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

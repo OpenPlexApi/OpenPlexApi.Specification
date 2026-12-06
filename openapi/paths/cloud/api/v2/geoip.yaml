@@ -1,0 +1,46 @@
+get:
+  operationId: getGeoIP
+  summary: Get GeoIP
+  tags:
+    - Plex.tv v2 - General
+  description: Get GeoIP lookup information for the current request.
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/server/GeoIPResponse.yaml
+          example:
+            city: string value
+            coordinates: string value
+            country: string value
+            country_code: string value
+            subdivisions: string value
+            timezone: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

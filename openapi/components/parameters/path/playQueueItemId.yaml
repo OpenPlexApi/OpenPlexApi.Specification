@@ -1,0 +1,7 @@
+name: playQueueItemId
+description: The unique ID assigned to an item within this play queue. Unlike a media item's ratingKey, it distinguishes repeated occurrences of the same item.
+in: path
+required: true
+schema:
+  type: integer
+example: 123

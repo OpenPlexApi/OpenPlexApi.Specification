@@ -1,0 +1,3 @@
+description: URL to the device thumbnail image.
+type: string
+example: https://plex.tv/devices/42/thumb

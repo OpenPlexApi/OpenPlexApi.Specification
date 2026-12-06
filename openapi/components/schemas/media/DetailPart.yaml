@@ -1,0 +1,9 @@
+allOf:
+  - $ref: ./MetadataPart.yaml
+  - type: object
+    required:
+      - id
+      - key
+    properties:
+      Stream:
+        $ref: ./fields/metadata-streams.yaml

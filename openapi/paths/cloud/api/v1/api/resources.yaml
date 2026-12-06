@@ -1,0 +1,27 @@
+get:
+  operationId: getLegacyResources
+  summary: Get Legacy Resources
+  tags:
+    - Plex.tv v1 - Users
+  description: Get legacy published server connections (XML).
+  servers:
+    - url: https://plex.tv
+  responses:
+    '200':
+      description: OK
+      content:
+        application/xml:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithDevice.yaml
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

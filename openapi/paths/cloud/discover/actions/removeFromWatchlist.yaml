@@ -1,0 +1,48 @@
+put:
+  operationId: removeFromWatchlist
+  summary: Remove from Watchlist
+  tags:
+    - Discover - Provider
+  description: Remove an item from the user's Plex Discover watchlist.
+  servers:
+    - url: https://discover.provider.plex.tv
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ratingKey
+      description: Discover catalog item ID (the last segment of its Plex GUID).
+      in: query
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Item removed from the watchlist.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/cloud/WatchlistMutationResponse.yaml
+          example:
+            MediaContainer:
+              size: 0
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

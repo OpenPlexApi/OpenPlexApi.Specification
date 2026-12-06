@@ -1,0 +1,10 @@
+description: |-
+  Voice activity detection availability flag returned by PMS.
+  PMS may return this as a boolean or as string values (`"0"` or `"1"`).
+example: '0'
+oneOf:
+  - type: boolean
+  - type: string
+    enum:
+      - '0'
+      - '1'

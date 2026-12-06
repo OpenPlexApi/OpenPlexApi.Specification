@@ -1,0 +1,22 @@
+type: object
+example:
+  authToken: string value
+  clientIdentifier: string value
+  code: string value
+  expiresIn: 1
+  id: 1
+  trusted: true
+properties:
+  authToken:
+    $ref: ./fields/auth-token.yaml
+  clientIdentifier:
+    $ref: ./fields/client-identifier.yaml
+  code:
+    $ref: ./fields/pin-code.yaml
+  expiresIn:
+    $ref: ./fields/pin-expires-in.yaml
+  id:
+    $ref: ./fields/pin-id.yaml
+  trusted:
+    $ref: ./fields/pin-trusted.yaml
+

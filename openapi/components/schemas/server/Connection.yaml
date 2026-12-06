@@ -1,0 +1,23 @@
+type: object
+example:
+  address: string value
+  local: true
+  port: 1
+  protocol: string value
+  relay: true
+  uri: string value
+properties:
+  address:
+    $ref: ./fields/connection-address.yaml
+  local:
+    description: Indicates if the connection is the server's LAN address
+    $ref: ./fields/connection-local.yaml
+  port:
+    $ref: ./fields/connection-port.yaml
+  protocol:
+    $ref: ./fields/connection-protocol.yaml
+  relay:
+    description: Indicates the connection is over a relayed connection
+    $ref: ./fields/connection-relay.yaml
+  uri:
+    $ref: ./fields/connection-uri.yaml

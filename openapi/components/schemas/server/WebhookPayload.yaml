@@ -1,0 +1,37 @@
+description: Payload delivered by Plex to configured webhook URLs.
+type: object
+example:
+  Account:
+    title: string value
+    id: 1
+    thumb: string value
+  event: media.play
+  Metadata: {}
+  owner: true
+  Player:
+    title: string value
+    local: true
+    publicAddress: string value
+    uuid: string value
+  Server:
+    title: string value
+    uuid: string value
+  user: true
+properties:
+  Account:
+    $ref: ./fields/webhook-account.yaml
+  event:
+    description: Event type that triggered the webhook.
+    example: media.play
+    $ref: ./fields/webhook-event.yaml
+  Metadata:
+    description: The media item associated with the event. Shape varies by event type.
+    $ref: ./fields/webhook-metadata.yaml
+  owner:
+    $ref: ./fields/webhook-owner.yaml
+  Player:
+    $ref: ./fields/webhook-player.yaml
+  Server:
+    $ref: ./fields/webhook-server.yaml
+  user:
+    $ref: ./fields/webhook-user.yaml

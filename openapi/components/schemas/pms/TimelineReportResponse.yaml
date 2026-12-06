@@ -1,0 +1,19 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../server/ServerConfiguration.yaml
+      - type: object
+        properties:
+          Bandwidths:
+            description: A list of media times and bandwidths when trascoding is using with auto adjustment of bandwidth
+            $ref: ./fields/timeline-bandwidths.yaml
+          playQueueID:
+            description: The play queue ID when playback originates from a queue.
+            $ref: ./fields/timeline-play-queue-id.yaml
+          terminationCode:
+            description: A code describing why the session was terminated by the server.
+            $ref: ./fields/timeline-termination-code.yaml
+          terminationText:
+            description: A user friendly and localized text describing why the session was terminated by the server.
+            $ref: ./fields/timeline-termination-text.yaml

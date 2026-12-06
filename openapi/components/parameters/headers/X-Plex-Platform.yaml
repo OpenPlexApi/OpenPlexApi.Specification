@@ -1,0 +1,8 @@
+name: X-Plex-Platform
+description: The platform of the client
+in: header
+schema:
+  type: string
+  example: Roku
+example: Roku
+x-speakeasy-name-override: Platform

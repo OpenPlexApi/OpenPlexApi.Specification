@@ -1,0 +1,5 @@
+description: Some rating systems separate reviewer ratings from audience ratings
+type: number
+format: float
+minimum: 0
+maximum: 10

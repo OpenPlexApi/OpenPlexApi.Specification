@@ -1,0 +1,44 @@
+type: object
+example:
+  Device:
+    - title: string value
+      ChannelMapping:
+        - channelKey: string value
+          deviceIdentifier: string value
+          enabled: string value
+          lineupIdentifier: string value
+      deviceIdentifier: string value
+      enabled: true
+      id: 1
+      key: string value
+      lastSeenAt: 1
+      lineup: string value
+      lineupType: string value
+      make: string value
+      model: string value
+      modelNumber: string value
+      name: string value
+      protocol: string value
+      sources: string value
+      state: string value
+      status: string value
+      thumb: string value
+      thumbVersion: 1
+      tuners: string value
+      uri: string value
+      uuid: string value
+  key: string value
+  language: string value
+  lineup: string value
+  uuid: string value
+properties:
+  Device:
+    $ref: fields/server-dvr-Device.yaml
+  key:
+    $ref: fields/server-dvr-key.yaml
+  language:
+    $ref: fields/server-dvr-language.yaml
+  lineup:
+    $ref: fields/server-dvr-lineup.yaml
+  uuid:
+    $ref: fields/server-dvr-uuid.yaml

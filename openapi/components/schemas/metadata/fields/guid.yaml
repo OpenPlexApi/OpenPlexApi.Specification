@@ -1,0 +1,3 @@
+description: The globally unique identifier for the media item.
+type: string
+example: plex://movie/5d7768ba96b655001fdc0408

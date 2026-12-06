@@ -1,0 +1,6 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/externalGuid-id.yaml
+required:
+  - id

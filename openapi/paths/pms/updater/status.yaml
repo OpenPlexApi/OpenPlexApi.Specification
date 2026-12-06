@@ -1,0 +1,52 @@
+get:
+  operationId: getUpdatesStatus
+  summary: Querying status of updates
+  tags:
+    - Updater
+  description: Get the status of updating the server
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/pms/UpdaterStatusResponse.yaml
+          example:
+            MediaContainer:
+              autoUpdateVersion: 1
+              canInstall: true
+              checkedAt: 1
+              downloadURL: example
+              Release:
+                - added: string value
+                  downloadURL: string value
+                  fixed: string value
+                  key: string value
+                  state: available
+                  version: string value
+              status: 1
+            checkedAt: 1
+            downloadURL: string value
+            Release:
+              - added: string value
+                downloadURL: string value
+                fixed: string value
+                key: string value
+                state: available
+                version: string value
+            status: 1
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

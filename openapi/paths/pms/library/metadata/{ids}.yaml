@@ -1,0 +1,289 @@
+delete:
+  operationId: deleteMetadataItem
+  summary: Delete a metadata item
+  tags:
+    - Library
+  description: Delete a single metadata item from the library, deleting media as well
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: proxy
+      description: Whether proxy items, such as media optimized versions, should also be deleted.  Defaults to false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully deleted delete a metadata item
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Media items could not be deleted
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: getMetadataItem
+  summary: Get a metadata item
+  tags:
+    - Content
+  description: Get one or more library items by ID, with the metadata and available expansions for each item.
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: array
+        items:
+          type: string
+    - name: asyncCheckFiles
+      description: Determines if file check should be performed asynchronously.  An activity is created to indicate progress.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: asyncRefreshLocalMediaAgent
+      description: Determines if local media agent refresh should be performed asynchronously.  An activity is created to indicate progress.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: asyncRefreshAnalysis
+      description: Determines if analysis refresh should be performed asynchronously.  An activity is created to indicate progress.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: checkFiles
+      description: Determines if file check should be performed synchronously.  Specifying `asyncCheckFiles` will cause this option to be ignored.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: skipRefresh
+      description: Determines if synchronous local media agent and analysis refresh should be skipped.  Specifying async versions will cause synchronous versions to be skipped.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: checkFileAvailability
+      description: Determines if file existence check should be performed synchronously.  Specifying `checkFiles` will imply this option.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: asyncAugmentMetadata
+      description: Add metadata augmentations.  An activity is created to indicate progress.  Option will be ignored if specified by non-admin or if multiple metadata items are requested.  Default is false.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: augmentCount
+      description: Number of augmentations to add.  Requires `asyncAugmentMetadata` to be specified.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: includeMarkers
+      description: Include intro/credits marker fields when available; the field is omitted when unavailable or not included.
+      in: query
+      schema:
+        type: boolean
+    - name: includeGuids
+      description: Request external IDs in `Guid`, a separate field from the item's `guid` string. On PMS 1.43.5.11079 a matched movie returned `Guid` even when the parameter was omitted or false. An unmatched movie had no `Guid` array when requested.
+      in: query
+      schema:
+        type: boolean
+    - name: includeChapters
+      description: Include chapter data when available; chapter fields may otherwise be omitted.
+      in: query
+      schema:
+        type: boolean
+    - name: includeExternalMedia
+      description: Include external/online media when available; the corresponding data may otherwise be omitted.
+      in: query
+      schema:
+        type: boolean
+    - name: includeExtras
+      description: Include trailers, behind-the-scenes, and other extras when available.
+      in: query
+      schema:
+        type: boolean
+    - name: includeRelated
+      description: Include related items when available.
+      in: query
+      schema:
+        type: boolean
+    - name: includeOnDeck
+      description: Include On Deck data when available.
+      in: query
+      schema:
+        type: boolean
+    - name: includePopularLeaves
+      description: Include popular episodes when available.
+      in: query
+      schema:
+        type: boolean
+    - name: includeReviews
+      description: Include user reviews when available.
+      in: query
+      schema:
+        type: boolean
+    - name: includeStations
+      description: Include radio station data when available.
+      in: query
+      schema:
+        type: boolean
+    - name: excludeElements
+      description: Comma-separated list of response elements to omit.
+      in: query
+      schema:
+        type: string
+    - name: excludeFields
+      description: Comma-separated list of metadata fields to omit.
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Metadata for the requested items, with library section context when available.
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/containers/LibraryMetadataDetailResponse.yaml
+          examples:
+            matchedMovie:
+              summary: Detail with external IDs even without an explicit expansion
+              value:
+                MediaContainer:
+                  size: 1
+                  librarySectionID: 1
+                  Metadata:
+                    - key: /library/metadata/42
+                      title: Example movie
+                      type: movie
+                      guid: plex://movie/example
+                      Guid:
+                        - id: tmdb://123
+                      Rating:
+                        - image: 'imdb://image.rating'
+                          type: audience
+                          value: 7.5
+                      Media:
+                        - id: 1
+                          Part:
+                            - id: 2
+                              key: /library/parts/2/file.mkv
+                              Stream:
+                                - id: 3
+                                  streamType: 1
+                                  codec: h264
+                                  displayTitle: 1080p
+            noExternalIds:
+              summary: Detail for an item without external IDs
+              value:
+                MediaContainer:
+                  size: 1
+                  librarySectionID: 1
+                  Metadata:
+                    - key: /library/metadata/43
+                      title: Unmatched movie
+                      type: movie
+                      guid: local://example
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: editMetadataItem
+  summary: Edit a metadata item
+  tags:
+    - Library
+  description: Edit metadata items setting fields
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: array
+        items:
+          type: string
+    - name: args
+      description: The new values for the metadata item
+      in: query
+      schema:
+        type: object
+  responses:
+    '200':
+      description: Successfully updated edit a metadata item
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Media items could not be deleted
+      content:
+        text/html:
+          schema:
+            type: string

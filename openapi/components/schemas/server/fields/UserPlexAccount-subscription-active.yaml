@@ -1,0 +1,3 @@
+description: If the account's Plex Pass subscription is active
+type: boolean
+example: true

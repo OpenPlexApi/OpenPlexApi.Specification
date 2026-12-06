@@ -1,0 +1,14 @@
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.plugins.library
+    size: 1
+    Directory: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Directory:
+            $ref: ./fields/container-tag-directories.yaml

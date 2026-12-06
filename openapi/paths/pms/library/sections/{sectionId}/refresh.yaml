@@ -1,0 +1,154 @@
+delete:
+  operationId: cancelRefresh
+  summary: Cancel section refresh
+  tags:
+    - Library
+  description: Cancel the refresh of a section
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Successfully deleted cancel section refresh
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: refreshSection
+  summary: Get Refresh Section
+  tags:
+    - Library
+  description: Trigger a metadata refresh for a library section.
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: refreshSectionPost
+  summary: Refresh Section
+  tags:
+    - Library
+  description: Trigger a metadata refresh for a library section.
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: force
+      description: Whether the update of metadata and items should be performed even if modification dates indicate the items have not change
+      in: query
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: path
+      description: Restrict refresh to the specified path
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully created/executed refresh section
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

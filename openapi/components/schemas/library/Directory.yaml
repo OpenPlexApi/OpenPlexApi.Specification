@@ -1,0 +1,55 @@
+type: object
+example:
+  title: string value
+  type: string value
+  art: string value
+  content: true
+  filter: string value
+  hasPrefs: true
+  hasStoreServices: true
+  hubKey: string value
+  identifier: string value
+  key: string value
+  lastAccessedAt: 1
+  Pivot:
+    - title: string value
+      type: string value
+      context: string value
+      id: string value
+      key: string value
+      symbol: string value
+  share: 1
+  thumb: string value
+  titleBar: string value
+additionalProperties: true
+properties:
+  title:
+    $ref: ./fields/directory-title.yaml
+  type:
+    $ref: ./fields/directory-type.yaml
+  art:
+    $ref: ./fields/directory-art.yaml
+  content:
+    $ref: ./fields/directory-content.yaml
+  filter:
+    $ref: ./fields/directory-filter.yaml
+  hasPrefs:
+    $ref: ./fields/directory-has-prefs.yaml
+  hasStoreServices:
+    $ref: ./fields/directory-has-store-services.yaml
+  hubKey:
+    $ref: ./fields/directory-hub-key.yaml
+  identifier:
+    $ref: ./fields/directory-identifier.yaml
+  key:
+    $ref: ./fields/directory-key.yaml
+  lastAccessedAt:
+    $ref: ./fields/directory-last-accessed-at.yaml
+  Pivot:
+    $ref: ./fields/directory-pivot.yaml
+  share:
+    $ref: ./fields/directory-share.yaml
+  thumb:
+    $ref: ./fields/directory-thumb.yaml
+  titleBar:
+    $ref: ./fields/directory-title-bar.yaml

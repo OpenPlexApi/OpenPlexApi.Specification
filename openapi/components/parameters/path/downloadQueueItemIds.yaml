@@ -1,0 +1,13 @@
+name: itemId
+description: The item ids
+in: path
+required: true
+explode: false
+schema:
+  type: array
+  items:
+    type: integer
+example:
+  - 32
+  - 345
+  - 23

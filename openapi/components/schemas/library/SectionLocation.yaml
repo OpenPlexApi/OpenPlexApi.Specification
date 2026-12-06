@@ -1,0 +1,7 @@
+description: Represents a top-level location on disk where media in this library section is stored.
+type: object
+properties:
+  id:
+    $ref: ./fields/library-section-location-id.yaml
+  path:
+    $ref: ./fields/library-section-location-path.yaml

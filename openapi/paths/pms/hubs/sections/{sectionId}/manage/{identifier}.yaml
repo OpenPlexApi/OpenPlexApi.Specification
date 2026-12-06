@@ -1,0 +1,129 @@
+delete:
+  operationId: deleteCustomHub
+  summary: Delete a custom hub
+  tags:
+    - Hubs
+  description: Delete a custom hub from the server
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section ID for the hubs to change
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: identifier
+      description: The identifier of the hub to change
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully deleted delete a custom hub
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: The hub is not a custom hub
+      content:
+        text/html:
+          schema:
+            type: string
+    '403':
+      description: Forbidden - User does not have permission to access this resource
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: The section or hub was not found
+      content:
+        text/html:
+          schema:
+            type: string
+put:
+  operationId: updateHubVisibility
+  summary: Change hub visibility
+  tags:
+    - Hubs
+  description: Changed the visibility of a hub for both the admin and shared users
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: The section ID for the hubs to change
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: identifier
+      description: The identifier of the hub to change
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: promotedToRecommended
+      description: Whether this hub should be displayed in recommended
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+    - name: promotedToOwnHome
+      description: Whether this hub should be displayed in admin's home
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+    - name: promotedToSharedHome
+      description: Whether this hub should be displayed in shared user's home
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully updated change hub visibility
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '403':
+      description: Forbidden - User does not have permission to access this resource
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Section id was not found
+      content:
+        text/html:
+          schema:
+            type: string

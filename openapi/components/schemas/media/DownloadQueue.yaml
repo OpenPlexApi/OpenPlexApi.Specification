@@ -1,0 +1,12 @@
+type: object
+example:
+  id: 1
+  itemCount: 1
+  status: deciding
+properties:
+  id:
+    $ref: ../downloadqueue/fields/queue-id.yaml
+  itemCount:
+    $ref: ../downloadqueue/fields/item-count.yaml
+  status:
+    $ref: ../downloadqueue/fields/queue-status.yaml

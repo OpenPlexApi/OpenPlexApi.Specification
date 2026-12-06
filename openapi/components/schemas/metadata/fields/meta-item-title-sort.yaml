@@ -1,0 +1,2 @@
+description: Whene present, this is the string used for sorting the item. It's usually the title with any leading articles removed (e.g. “Simpsons”).
+type: string

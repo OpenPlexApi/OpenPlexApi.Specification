@@ -1,0 +1,4 @@
+description: Coded video height.
+type: integer
+format: int32
+example: 1608

@@ -1,0 +1,3 @@
+description: Unique device ID.
+type: integer
+example: 42

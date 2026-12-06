@@ -1,0 +1,48 @@
+get:
+  operationId: connectWebSocket
+  summary: Connect to WebSocket
+  tags:
+    - Events
+  description: Open a WebSocket connection for real-time notifications. After the HTTP upgrade, notifications arrive as WebSocket messages, not as an HTTP response body.
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: filter
+      description: |-
+        By default, all events except logs are sent. A rich filtering mechanism is provided to allow clients to opt into or out of each event type using the `filters` parameter. For example:
+
+        - `filters=-log`: All event types except logs (the default).
+        - `filters=foo,bar`: Only the foo and bar event types.
+        - `filters=`: All events types.
+        - `filters=-foo,bar`: All event types except foo and bar.
+      in: query
+      schema:
+        type: array
+        items:
+          type: string
+  responses:
+    '101':
+      description: Switching Protocols - WebSocket connection established.
+    '404':
+      description: This path may be unavailable on some PMS versions or deployments. The plural path `/:/websockets/notifications` is documented separately.
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

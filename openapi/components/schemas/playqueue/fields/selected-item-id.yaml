@@ -1,0 +1,3 @@
+description: The queue item ID of the currently selected  item.
+type: integer
+example: 1

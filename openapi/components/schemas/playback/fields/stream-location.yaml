@@ -1,0 +1,10 @@
+type: string
+enum:
+  - direct
+  - sidecar-subs
+  - segments-video
+  - segments-audio
+  - segments-av
+  - segments-subs
+  - embedded
+  - sidecar

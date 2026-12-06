@@ -1,0 +1,3 @@
+description: '[Might be removed] The hashed Plex Home PIN'
+deprecated: true
+type: string

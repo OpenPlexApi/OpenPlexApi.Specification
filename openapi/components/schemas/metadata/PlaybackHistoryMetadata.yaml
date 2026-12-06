@@ -1,0 +1,51 @@
+type: object
+example:
+  title: string value
+  type: string value
+  accountID: 1
+  deviceID: 1
+  grandparentRatingKey: string value
+  grandparentTitle: string value
+  historyKey: string value
+  index: 1
+  key: string value
+  librarySectionID: string value
+  originallyAvailableAt: string value
+  parentIndex: 1
+  parentTitle: string value
+  ratingKey: string value
+  thumb: string value
+  viewedAt: 1
+properties:
+  title:
+    $ref: ./fields/playbackHistory-title.yaml
+  type:
+    $ref: ./fields/playbackHistory-type.yaml
+  accountID:
+    $ref: ./fields/playbackHistory-accountID.yaml
+  deviceID:
+    $ref: ./fields/playbackHistory-deviceID.yaml
+  grandparentRatingKey:
+    $ref: ./fields/playbackHistory-grandparentRatingKey.yaml
+  grandparentTitle:
+    $ref: ./fields/playbackHistory-grandparentTitle.yaml
+  historyKey:
+    $ref: ./fields/playbackHistory-historyKey.yaml
+  index:
+    $ref: ./fields/playbackHistory-index.yaml
+  key:
+    $ref: ./fields/playbackHistory-key.yaml
+  librarySectionID:
+    $ref: ./fields/playbackHistory-librarySectionID.yaml
+  originallyAvailableAt:
+    $ref: ./fields/playbackHistory-originallyAvailableAt.yaml
+  parentIndex:
+    $ref: ./fields/playbackHistory-parentIndex.yaml
+  parentTitle:
+    $ref: ./fields/playbackHistory-parentTitle.yaml
+  ratingKey:
+    $ref: ./fields/playbackHistory-ratingKey.yaml
+  thumb:
+    $ref: ./fields/playbackHistory-thumb.yaml
+  viewedAt:
+    $ref: ./fields/playbackHistory-viewedAt.yaml

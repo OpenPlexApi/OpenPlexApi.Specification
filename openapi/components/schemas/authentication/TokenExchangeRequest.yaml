@@ -1,0 +1,13 @@
+type: object
+example:
+  clientIdentifier: string value
+  jwt: string value
+  scope: string value
+properties:
+  clientIdentifier:
+    $ref: ./fields/client-identifier.yaml
+  jwt:
+    $ref: ./fields/jwt.yaml
+  scope:
+    $ref: ./fields/scope.yaml
+

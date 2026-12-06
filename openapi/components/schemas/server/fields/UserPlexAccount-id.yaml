@@ -1,0 +1,4 @@
+description: The Plex account ID
+type: integer
+format: int32
+example: 13692262

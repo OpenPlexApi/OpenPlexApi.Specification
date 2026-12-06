@@ -1,0 +1,115 @@
+title: UserPlexAccount
+type: object
+example:
+  id: 42
+  uuid: example-account-42
+  username: alex
+  title: Alex
+  friendlyName: Alex
+  email: alex@example.test
+  authToken: example-account-token
+  hasPassword: true
+  joinedAt: 1704067200
+  twoFactorEnabled: false
+  services:
+    - identifier: metadata
+      endpoint: https://metadata.example.test
+      status: online
+      token: null
+      secret: null
+additionalProperties: true
+properties:
+  title:
+    $ref: ./fields/UserPlexAccount-title.yaml
+  adsConsent:
+    $ref: ./fields/UserPlexAccount-adsConsent.yaml
+  adsConsentReminderAt:
+    $ref: ./fields/UserPlexAccount-adsConsentReminderAt.yaml
+  adsConsentSetAt:
+    $ref: ./fields/UserPlexAccount-adsConsentSetAt.yaml
+  anonymous:
+    $ref: ./fields/UserPlexAccount-anonymous.yaml
+  attributionPartner:
+    $ref: ./fields/UserPlexAccount-attributionPartner.yaml
+  authToken:
+    $ref: ./fields/UserPlexAccount-authToken.yaml
+  backupCodesCreated:
+    $ref: ./fields/UserPlexAccount-backupCodesCreated.yaml
+  confirmed:
+    $ref: ./fields/UserPlexAccount-confirmed.yaml
+  country:
+    $ref: ./fields/UserPlexAccount-country.yaml
+  email:
+    $ref: ./fields/UserPlexAccount-email.yaml
+  emailOnlyAuth:
+    $ref: ./fields/UserPlexAccount-emailOnlyAuth.yaml
+  entitlements:
+    $ref: ./fields/UserPlexAccount-entitlements.yaml
+  experimentalFeatures:
+    $ref: ./fields/UserPlexAccount-experimentalFeatures.yaml
+  friendlyName:
+    $ref: ./fields/UserPlexAccount-friendlyName.yaml
+  guest:
+    $ref: ./fields/UserPlexAccount-guest.yaml
+  hasPassword:
+    $ref: ./fields/UserPlexAccount-hasPassword.yaml
+  home:
+    $ref: ./fields/UserPlexAccount-home.yaml
+  homeAdmin:
+    $ref: ./fields/UserPlexAccount-homeAdmin.yaml
+  homeSize:
+    $ref: ./fields/UserPlexAccount-homeSize.yaml
+  id:
+    $ref: ./fields/UserPlexAccount-id.yaml
+  joinedAt:
+    $ref: ../common/PlexDateTime.yaml
+  locale:
+    $ref: ./fields/UserPlexAccount-locale.yaml
+  mailingListActive:
+    $ref: ./fields/UserPlexAccount-mailingListActive.yaml
+  mailingListStatus:
+    $ref: ./fields/UserPlexAccount-mailingListStatus.yaml
+  maxHomeSize:
+    $ref: ./fields/UserPlexAccount-maxHomeSize.yaml
+  pin:
+    $ref: ./fields/UserPlexAccount-pin.yaml
+  profile:
+    $ref: ./UserProfile.yaml
+  protected:
+    $ref: ./fields/UserPlexAccount-protected.yaml
+  rememberExpiresAt:
+    $ref: ../common/PlexDateTime.yaml
+  restricted:
+    $ref: ./fields/UserPlexAccount-restricted.yaml
+  roles:
+    $ref: ./fields/UserPlexAccount-roles.yaml
+  scrobbleTypes:
+    $ref: ./fields/UserPlexAccount-scrobbleTypes.yaml
+  services:
+    $ref: ./fields/UserPlexAccount-services.yaml
+  subscription:
+    $ref: ./fields/UserPlexAccount-subscription.yaml
+  subscriptionDescription:
+    $ref: ./fields/UserPlexAccount-subscriptionDescription.yaml
+  subscriptions:
+    $ref: ./fields/UserPlexAccount-subscriptions.yaml
+  thumb:
+    $ref: ./fields/UserPlexAccount-thumb.yaml
+  twoFactorEnabled:
+    $ref: ./fields/UserPlexAccount-twoFactorEnabled.yaml
+  username:
+    $ref: ./fields/UserPlexAccount-username.yaml
+  uuid:
+    $ref: ./fields/UserPlexAccount-uuid.yaml
+required:
+  - authToken
+  - email
+  - friendlyName
+  - hasPassword
+  - id
+  - joinedAt
+  - title
+  - twoFactorEnabled
+  - username
+  - uuid
+x-speakeasy-unknown-fields: true

@@ -1,0 +1,22 @@
+description: A timeline update entry delivered via WebSocket or EventSource
+type: object
+example:
+  title: string value
+  type: 1
+  itemID: 1
+  metadataState: string value
+  playQueueItemID: 1
+  state: 1
+properties:
+  title:
+    $ref: ./fields/timeline-entry-title.yaml
+  type:
+    $ref: ./fields/timeline-entry-type.yaml
+  itemID:
+    $ref: ./fields/timeline-entry-item-id.yaml
+  metadataState:
+    $ref: ./fields/timeline-entry-metadata-state.yaml
+  playQueueItemID:
+    $ref: ./fields/timeline-entry-play-queue-item-id.yaml
+  state:
+    $ref: ./fields/timeline-entry-state.yaml

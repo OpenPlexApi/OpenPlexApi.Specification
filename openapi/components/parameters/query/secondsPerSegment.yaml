@@ -1,0 +1,6 @@
+name: secondsPerSegment
+description: Number of seconds to include in each transcoded segment
+in: query
+schema:
+  type: integer
+example: 5

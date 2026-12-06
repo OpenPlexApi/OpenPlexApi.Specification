@@ -1,0 +1,436 @@
+get:
+  operationId: getLibraryMatches
+  summary: Get library matches
+  tags:
+    - Library
+  description: |-
+    The matches endpoint is used to match content external to the library with content inside the library. This is done by passing a series of semantic "hints" about the content (its type, name, or release year). Each type (e.g. movie) has a canonical set of minimal required hints.
+    This ability to match content is useful in a variety of scenarios. For example, in the DVR, the EPG uses the endpoint to match recording rules against airing content. And in the cloud, the UMP uses the endpoint to match up a piece of media with rich metadata.
+    The endpoint response can including multiple matches, if there is ambiguity, each one containing a `score` from 0 to 100. For somewhat historical reasons, anything over 85 is considered a positive match (we prefer false negatives over false positives in general for matching).
+    The `guid` hint is somewhat special, in that it generally represents a unique identity for a piece of media (e.g. the IMDB `ttXXX`) identifier, in contrast with other hints which can be much more ambiguous (e.g. a title of `Jane Eyre`, which could refer to the 1943 or the 2011 version).
+    Episodes require either a season/episode pair, or an air date (or both). Either the path must be sent, or the show title
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../components/parameters/query/type.yaml
+    - $ref: ../../../components/parameters/query/title.yaml
+    - name: includeFullMetadata
+      description: Request the richest available metadata if the best match scores above 85. Less information in a match does not imply the underlying item lacks those fields.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - name: includeAncestorMetadata
+      description: Request metadata for the item's ancestors, such as the show and season of an episode.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - name: includeAlternateMetadataSources
+      description: Request all sources for each metadata field. This selects a different result structure from the ordinary match projection.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - name: guid
+      description: Used for movies, shows, artists, albums, and tracks.  Allowed for various URI schemes, to be defined.
+      in: query
+      schema:
+        type: string
+    - name: year
+      description: Used for movies shows, and albums.  Optional.
+      in: query
+      schema:
+        type: integer
+    - name: path
+      description: Used for movies, episodes, and tracks.  The full path to the media file, used for "cloud-scanning" an item.
+      in: query
+      schema:
+        type: string
+    - name: grandparentTitle
+      description: Used for episodes and tracks.  The title of the show/artist. Required if `path` isn't passed.
+      in: query
+      schema:
+        type: string
+    - name: grandparentYear
+      description: Used for episodes.  The year of the show.
+      in: query
+      schema:
+        type: integer
+    - name: parentIndex
+      description: Used for episodes and tracks.  The season/album number.
+      in: query
+      schema:
+        type: integer
+    - name: index
+      description: Used for episodes and tracks.  The episode/tracks number in the season/album.
+      in: query
+      schema:
+        type: integer
+    - name: originallyAvailableAt
+      description: Used for episodes.  In the format `YYYY-MM-DD`.
+      in: query
+      schema:
+        type: string
+    - name: parentTitle
+      description: Used for albums and tracks. The artist name for albums or the album name for tracks.
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Metadata:
+                - title: string value
+                  type: string value
+                  absoluteIndex: 1
+                  addedAt: 1
+                  art: string value
+                  artBlurHash: string value
+                  audienceRating: 1
+                  audienceRatingImage: string value
+                  Autotag:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  banner: string value
+                  chapterSource: string value
+                  childCount: 1
+                  composite: string value
+                  contentRating: string value
+                  Country:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  Director:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  distance: 1
+                  duration: 1
+                  editionTitle: string value
+                  enableCreditsMarkerGeneration: true
+                  Filter:
+                    - title: string value
+                      type: string value
+                      art: string value
+                      content: true
+                      filter: string value
+                      hasPrefs: true
+                      hasStoreServices: true
+                      hubKey: string value
+                      identifier: string value
+                      key: string value
+                      lastAccessedAt: 1
+                      Pivot:
+                        - title: string value
+                          type: string value
+                          context: string value
+                          id: string value
+                          key: string value
+                          symbol: string value
+                      share: 1
+                      thumb: string value
+                      titleBar: string value
+                      filterType: string value
+                  Genre:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  grandparentArt: string value
+                  grandparentGuid: string value
+                  grandparentHero: string value
+                  grandparentKey: string value
+                  grandparentRatingKey: string value
+                  grandparentTheme: string value
+                  grandparentThumb: string value
+                  grandparentTitle: string value
+                  guid: string value
+                  Guid:
+                    - id: imdb://tt13015952
+                  hero: string value
+                  Image:
+                    - type: background
+                      alt: string value
+                      url: string value
+                  index: 1
+                  key: string value
+                  languageOverride: string value
+                  lastRatedAt: 1
+                  leafCount: 1
+                  Media:
+                    - aspectRatio: 1
+                      audioChannels: 1
+                      audioCodec: string value
+                      audioProfile: string value
+                      bitrate: 1
+                      container: string value
+                      duration: 1
+                      has64bitOffsets: true
+                      hasVoiceActivity: true
+                      height: 1
+                      id: 1
+                      optimizedForStreaming: 1
+                      Part:
+                        - accessible: true
+                          audioProfile: string value
+                          container: string value
+                          deepAnalysisVersion: 1
+                          duration: 1
+                          exists: true
+                          file: string value
+                          has64bitOffsets: true
+                          id: 1
+                          indexes: string value
+                          key: string value
+                          optimizedForStreaming: true
+                          packetLength: 1
+                          protocol: string value
+                          requiredBandwidths: string value
+                          size: 1
+                          Stream:
+                            - title: string value
+                              streamType: 1
+                              format: string value
+                              default: true
+                              albumGain: 1
+                              albumPeak: 1
+                              albumRange: 1
+                              audioChannelLayout: string value
+                              bitDepth: 1
+                              bitrate: 1
+                              bitrateMode: cbr
+                              canAutoSync: true
+                              channels: 1
+                              chromaLocation: string value
+                              chromaSubsampling: string value
+                              closedCaptions: true
+                              codec: string value
+                              codedHeight: 1
+                              codedWidth: 1
+                              colorPrimaries: string value
+                              colorRange: string value
+                              colorSpace: string value
+                              colorTrc: string value
+                              displayTitle: string value
+                              DOVIBLCompatID: 1
+                              DOVIBLPresent: true
+                              DOVIELPresent: true
+                              DOVILevel: 1
+                              DOVIPresent: true
+                              DOVIProfile: 1
+                              DOVIRPUPresent: true
+                              DOVIVersion: string value
+                              dub: true
+                              embeddedInVideo: string value
+                              endRamp: string value
+                              extendedDisplayTitle: string value
+                              forced: true
+                              frameRate: 1
+                              gain: 1
+                              hasScalingMatrix: true
+                              headerCompression: true
+                              hearingImpaired: true
+                              height: 1
+                              id: 1
+                              index: 1
+                              key: string value
+                              language: string value
+                              languageCode: string value
+                              languageTag: string value
+                              level: 1
+                              loudness: 1
+                              lra: 1
+                              minLines: 1
+                              original: true
+                              peak: 1
+                              perfectMatch: true
+                              profile: string value
+                              provider: string value
+                              providerTitle: string value
+                              refFrames: 1
+                              samplingRate: 1
+                              scanType: string value
+                              score: 1
+                              selected: true
+                              sourceKey: string value
+                              startRamp: string value
+                              streamIdentifier: 1
+                              timed: true
+                              transient: true
+                              userID: 1
+                              visualImpaired: true
+                              width: 1
+                          syncItemId: 1
+                          syncState: string value
+                          videoProfile: string value
+                      selected: true
+                      uuid: string value
+                      videoCodec: string value
+                      videoFrameRate: string value
+                      videoProfile: string value
+                      videoResolution: string value
+                      width: 1
+                  musicAnalysisVersion: 1
+                  originallyAvailableAt: string value
+                  originalTitle: string value
+                  parentGuid: string value
+                  parentHero: string value
+                  parentIndex: 1
+                  parentKey: string value
+                  parentRatingKey: string value
+                  parentThumb: string value
+                  parentTitle: string value
+                  playlistItemID: 1
+                  primaryExtraKey: string value
+                  prompt: string value
+                  rating: 1
+                  Rating:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  ratingCount: 1
+                  ratingImage: string value
+                  ratingKey: string value
+                  Role:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  search: true
+                  secondary: true
+                  skipChildren: true
+                  skipCount: 1
+                  skipParent: true
+                  slug: string value
+                  Sort:
+                    - title: string value
+                      type: string value
+                      art: string value
+                      content: true
+                      filter: string value
+                      hasPrefs: true
+                      hasStoreServices: true
+                      hubKey: string value
+                      identifier: string value
+                      key: string value
+                      lastAccessedAt: 1
+                      Pivot:
+                        - title: string value
+                          type: string value
+                          context: string value
+                          id: string value
+                          key: string value
+                          symbol: string value
+                      share: 1
+                      thumb: string value
+                      titleBar: string value
+                      default: asc
+                      defaultDirection: asc
+                      descKey: string value
+                      firstCharacterKey: string value
+                  sourceURI: string value
+                  studio: string value
+                  subtype: string value
+                  summary: string value
+                  tagline: string value
+                  theme: string value
+                  thumb: string value
+                  thumbBlurHash: string value
+                  titleSort: string value
+                  updatedAt: 1
+                  useOriginalTitle: true
+                  userRating: 1
+                  viewCount: 1
+                  viewedLeafCount: 1
+                  viewOffset: 1
+                  Writer:
+                    - confidence: 1
+                      context: string value
+                      filter: string value
+                      id: 1
+                      ratingKey: string value
+                      role: string value
+                      tag: string value
+                      tagKey: string value
+                      tagType: 1
+                      thumb: string value
+                  year: 1
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

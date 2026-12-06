@@ -1,0 +1,8 @@
+allOf:
+  - description: Indicates if the user is part of a home group.
+  - type: integer
+    format: int32
+    enum: [0, 1]
+    default: 0
+    example: 1
+    x-speakeasy-enums: [DISABLE, ENABLE]

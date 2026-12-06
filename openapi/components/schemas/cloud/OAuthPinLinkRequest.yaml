@@ -1,0 +1,6 @@
+type: object
+properties:
+  authToken:
+    $ref: ./fields/OAuthPinLinkRequest-authToken.yaml
+  pin:
+    $ref: ./fields/OAuthPinLinkRequest-pin.yaml

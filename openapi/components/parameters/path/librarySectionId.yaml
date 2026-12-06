@@ -1,0 +1,7 @@
+name: sectionId
+description: Section identifier.
+in: path
+required: true
+schema:
+  type: integer
+example: 1

@@ -1,0 +1,2 @@
+type: string
+description: This is either `string`, `integer`, or `boolean`, and describes the type of values used for the filter.

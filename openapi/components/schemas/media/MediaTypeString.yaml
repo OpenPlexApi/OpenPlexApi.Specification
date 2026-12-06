@@ -1,0 +1,35 @@
+description: The Plex media type name, corresponding to the numeric MediaType schema.
+type: string
+enum:
+  - movie
+  - show
+  - season
+  - episode
+  - trailer
+  - person
+  - artist
+  - album
+  - track
+  - clip
+  - photo
+  - photoalbum
+  - playlist
+  - playlistfolder
+  - collection
+example: movie
+x-speakeasy-enums:
+  - MOVIE
+  - TV_SHOW
+  - SEASON
+  - EPISODE
+  - TRAILER
+  - PERSON
+  - ARTIST
+  - ALBUM
+  - TRACK
+  - CLIP
+  - PHOTO
+  - PHOTO_ALBUM
+  - PLAYLIST
+  - PLAYLIST_FOLDER
+  - COLLECTION

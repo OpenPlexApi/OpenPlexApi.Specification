@@ -1,0 +1,6 @@
+name: mediaBufferSize
+description: Buffer size used in playback (in KB). Clients should specify a lower bound if not known exactly. This value could make the difference between transcoding and direct play on bandwidth constrained networks.
+in: query
+schema:
+  type: integer
+example: 102400

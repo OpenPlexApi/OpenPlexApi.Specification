@@ -1,0 +1,53 @@
+put:
+  operationId: linkOAuthPin
+  summary: Link OAuth PIN
+  tags:
+    - Plex.tv v2 - Authentication
+  description: Link a PIN to an account (OAuth completion).
+  servers:
+    - url: https://plex.tv/api/v2
+  requestBody:
+    content:
+      application/json:
+        example:
+          authToken: example
+          pin: example
+        schema:
+          $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
+      application/x-www-form-urlencoded:
+        example:
+          authToken: example
+          pin: example
+        schema:
+          $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+  x-speakeasy-retries:
+    backoff:
+      exponent: 2
+      initialInterval: 1000
+      maxElapsedTime: 300000
+      maxInterval: 30000
+    retryConnectionErrors: true
+    statusCodes:
+      - '429'
+    strategy: backoff

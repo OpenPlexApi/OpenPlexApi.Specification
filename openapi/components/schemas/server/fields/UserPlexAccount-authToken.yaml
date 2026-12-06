@@ -1,0 +1,3 @@
+description: The account token
+type: string
+example: synthetic-account-token

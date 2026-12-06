@@ -1,0 +1,163 @@
+delete:
+  operationId: stopScan
+  summary: Tell a device to stop scanning for channels
+  tags:
+    - Devices
+  description: Tell a device to stop scanning for channels
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/containers/MediaContainerWithDevice.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Device:
+                - title: string value
+                  ChannelMapping:
+                    - channelKey: string value
+                      deviceIdentifier: string value
+                      enabled: string value
+                      lineupIdentifier: string value
+                  deviceIdentifier: string value
+                  enabled: true
+                  id: 1
+                  key: string value
+                  lastSeenAt: 1
+                  lineup: string value
+                  lineupType: string value
+                  make: string value
+                  model: string value
+                  modelNumber: string value
+                  name: string value
+                  protocol: string value
+                  sources: string value
+                  state: string value
+                  status: string value
+                  thumb: string value
+                  thumbVersion: 1
+                  tuners: string value
+                  uri: string value
+                  uuid: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: scan
+  summary: Tell a device to scan for channels
+  tags:
+    - Devices
+  description: Tell a device to scan for channels
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: deviceId
+      description: The ID of the device.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: source
+      description: A valid source for the scan
+      in: query
+      schema:
+        type: string
+      example: Cable
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Activity:
+          description: The activity of the reload process
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/containers/MediaContainerWithDevice.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Device:
+                - title: string value
+                  ChannelMapping:
+                    - channelKey: string value
+                      deviceIdentifier: string value
+                      enabled: string value
+                      lineupIdentifier: string value
+                  deviceIdentifier: string value
+                  enabled: true
+                  id: 1
+                  key: string value
+                  lastSeenAt: 1
+                  lineup: string value
+                  lineupType: string value
+                  make: string value
+                  model: string value
+                  modelNumber: string value
+                  name: string value
+                  protocol: string value
+                  sources: string value
+                  state: string value
+                  status: string value
+                  thumb: string value
+                  thumbVersion: 1
+                  tuners: string value
+                  uri: string value
+                  uuid: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

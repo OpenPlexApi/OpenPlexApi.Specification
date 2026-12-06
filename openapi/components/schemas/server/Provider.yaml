@@ -1,0 +1,16 @@
+description: A media provider registered with the PMS.
+type: object
+example:
+  title: string value
+  identifier: string value
+  Protocol: string value
+  types: string value
+properties:
+  title:
+    $ref: fields/server-provider-title.yaml
+  identifier:
+    $ref: fields/server-provider-identifier.yaml
+  Protocol:
+    $ref: fields/server-provider-Protocol.yaml
+  types:
+    $ref: fields/server-provider-types.yaml

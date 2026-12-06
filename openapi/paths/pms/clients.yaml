@@ -1,0 +1,71 @@
+get:
+  operationId: getClients
+  summary: Get Clients
+  tags:
+    - General
+  description: Get a list of connected Plex clients.
+  parameters:
+    - $ref: ../../components/parameters/headers/accepts.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: List of clients
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/pms/ClientListResponse.yaml
+          example:
+            identifier: example
+            offset: 1
+            size: 1
+            totalSize: 1
+            Server:
+              - accessToken: synthetic-token
+                clientIdentifier: synthetic-client
+                connections:
+                  - address: 192.0.2.10
+                    IPv6: false
+                    local: true
+                    port: 32400
+                    protocol: http
+                    relay: false
+                    uri: http://192.0.2.10:32400
+                createdAt: '2024-01-01T00:00:00Z'
+                dnsRebindingProtection: true
+                home: true
+                httpsRequired: false
+                lastSeenAt: '2024-01-02T00:00:00Z'
+                name: Living Room
+                natLoopbackSupported: true
+                owned: true
+                ownerId: null
+                presence: true
+                product: Plex Media Server
+                productVersion: '1.40.0'
+                provides: server
+                publicAddress: 192.0.2.10
+                publicAddressMatches: true
+                relay: false
+                sourceTitle: null
+                synced: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

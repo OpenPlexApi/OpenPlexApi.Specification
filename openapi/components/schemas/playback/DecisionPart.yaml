@@ -1,0 +1,12 @@
+allOf:
+  - $ref: ../media/Part.yaml
+  - type: object
+    properties:
+      decision:
+        $ref: ./fields/part-decision.yaml
+      selected:
+        $ref: ./fields/part-selected.yaml
+      Stream:
+        type: array
+        items:
+          $ref: ./DecisionStream.yaml

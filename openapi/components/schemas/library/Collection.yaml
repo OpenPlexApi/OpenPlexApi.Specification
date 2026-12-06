@@ -1,0 +1,28 @@
+description: A collection of related media items.
+type: object
+example:
+  artBlurHash: string value
+  collectionFilterBasedOnUser: true
+  collectionMode: default
+  collectionPublished: true
+  collectionSort: string value
+  lastRatedAt: 1
+  thumbBlurHash: string value
+  userRating: 1
+properties:
+  artBlurHash:
+    $ref: ./fields/collection-art-blur-hash.yaml
+  collectionFilterBasedOnUser:
+    $ref: ./fields/collection-filter-based-on-user.yaml
+  collectionMode:
+    $ref: ./fields/collection-mode.yaml
+  collectionPublished:
+    $ref: ./fields/collection-published.yaml
+  collectionSort:
+    $ref: ./fields/collection-sort.yaml
+  lastRatedAt:
+    $ref: ./fields/last-rated-at.yaml
+  thumbBlurHash:
+    $ref: ./fields/collection-thumb-blur-hash.yaml
+  userRating:
+    $ref: ./fields/collection-user-rating.yaml

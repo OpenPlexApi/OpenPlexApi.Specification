@@ -1,0 +1,50 @@
+type: object
+example:
+  DecisionResult:
+    availableBandwidth: 1
+    directPlayDecisionCode: 1
+    directPlayDecisionText: string value
+    generalDecisionCode: 1
+    generalDecisionText: string value
+    mdeDecisionCode: 1
+    mdeDecisionText: string value
+    transcodeDecisionCode: 1
+    transcodeDecisionText: string value
+  error: string value
+  id: 1
+  key: string value
+  queueId: 1
+  status: deciding
+  transcode: {}
+  TranscodeSession:
+    complete: true
+    context: string value
+    duration: 1
+    error: true
+    key: string value
+    progress: 1
+    protocol: string value
+    size: 1
+    sourceAudioCodec: string value
+    sourceVideoCodec: string value
+    speed: 1
+    throttled: true
+    transcodeHwFullPipeline: true
+    transcodeHwRequested: true
+properties:
+  DecisionResult:
+    $ref: ./DecisionResult.yaml
+  error:
+    $ref: ../downloadqueue/fields/error.yaml
+  id:
+    $ref: ../downloadqueue/fields/item-id.yaml
+  key:
+    $ref: ../downloadqueue/fields/key.yaml
+  queueId:
+    $ref: ../downloadqueue/fields/queue-id.yaml
+  status:
+    $ref: ../downloadqueue/fields/item-status.yaml
+  transcode:
+    $ref: ../downloadqueue/fields/transcode.yaml
+  TranscodeSession:
+    $ref: ./TranscodeSession.yaml

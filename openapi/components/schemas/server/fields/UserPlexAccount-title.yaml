@@ -1,0 +1,3 @@
+description: The title of the account (username or friendly name)
+type: string
+example: UsernameTitle

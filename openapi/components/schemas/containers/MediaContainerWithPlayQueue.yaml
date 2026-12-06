@@ -1,0 +1,36 @@
+description: A media container representing a play queue.
+example:
+  playQueueID: 1
+  playQueueSelectedItemID: 1
+  playQueueSelectedItemOffset: 0
+  playQueueTotalCount: 10
+allOf:
+  - $ref: ./MediaContainer.yaml
+  - type: object
+    properties:
+      playQueueID:
+        $ref: ../playqueue/fields/play-queue-id.yaml
+        example: 42
+      playQueueLastAddedItemID:
+        $ref: ../playqueue/fields/last-added-item-id-integer.yaml
+      playQueueSelectedItemID:
+        $ref: ../playqueue/fields/selected-item-id.yaml
+        example: 1
+      playQueueSelectedItemOffset:
+        $ref: ../playqueue/fields/selected-item-offset.yaml
+        example: 0
+      playQueueSelectedMetadataItemID:
+        $ref: ../playqueue/fields/selected-metadata-item-id.yaml
+        example: 456
+      playQueueShuffled:
+        $ref: ../playqueue/fields/shuffled.yaml
+        example: false
+      playQueueSourceURI:
+        $ref: ../playqueue/fields/source-uri.yaml
+        example: library://abc123/item/%2Flibrary%2Fmetadata%2F1
+      playQueueTotalCount:
+        $ref: ../playqueue/fields/total-count.yaml
+        example: 50
+      playQueueVersion:
+        $ref: ../playqueue/fields/version.yaml
+        example: 3

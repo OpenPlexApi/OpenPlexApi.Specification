@@ -1,0 +1,52 @@
+get:
+  operationId: getTokenDetails
+  summary: Get Token Details
+  tags:
+    - Plex.tv v2 - Authentication
+  description: Get the User data from the provided X-Plex-Token
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: Logged in user details
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/server/UserPlexAccount.yaml
+          examples:
+            account:
+              $ref: ../../../../components/examples/Account.yaml
+    '400':
+      description: Bad Request - A parameter was not specified, or was specified incorrectly.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/BadRequestErrorResponse.yaml
+          example:
+            errors:
+              - code: 1000
+                message: X-Plex-Client-Identifier is missing
+                status: 400
+    '401':
+      description: Unauthorized - Returned if the X-Plex-Token is missing from the header or query.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/UnauthorizedErrorResponse.yaml
+          example:
+            errors:
+              - code: 1001
+                message: User could not be authenticated
+                status: 401

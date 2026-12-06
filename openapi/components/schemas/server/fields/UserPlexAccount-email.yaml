@@ -1,0 +1,4 @@
+description: The account email address
+type: string
+format: email
+example: username@email.com

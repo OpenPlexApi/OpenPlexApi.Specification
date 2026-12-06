@@ -1,0 +1,8 @@
+name: X-Plex-Device-Name
+description: A friendly name for the client
+in: header
+schema:
+  type: string
+  example: Living Room TV
+example: Living Room TV
+x-speakeasy-name-override: Device-Name

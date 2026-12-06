@@ -1,0 +1,6 @@
+name: ratingKey
+description: The rating key of the playlist to delete.
+in: query
+required: true
+schema:
+  type: integer

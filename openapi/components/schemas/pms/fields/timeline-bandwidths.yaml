@@ -1,0 +1,6 @@
+type: object
+properties:
+  Bandwidth:
+    type: array
+    items:
+      $ref: ../../media/Bandwidth.yaml

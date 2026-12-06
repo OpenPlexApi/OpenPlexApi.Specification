@@ -1,0 +1,10 @@
+type: object
+example:
+  errors:
+    - code: 401
+      message: Unauthorized
+      status: 401
+properties:
+  errors:
+    $ref: ./fields/api-errors.yaml
+x-speakeasy-name-override: Unauthorized

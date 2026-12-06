@@ -1,0 +1,3 @@
+description: Remote or shared server item URI.
+type: string
+example: provider://tv.plex.provider.vod/library/metadata/5d776d057ae4e7001f65e7d0

@@ -1,0 +1,23 @@
+type: object
+example:
+  accessToken: string value
+  clientIdentifier: string value
+  Connection:
+    - address: string value
+      local: true
+      port: 1
+      protocol: string value
+      relay: true
+      uri: string value
+  name: string value
+properties:
+  accessToken:
+    $ref: ./fields/connection-info-access-token.yaml
+  clientIdentifier:
+    $ref: ./fields/connection-info-client-identifier.yaml
+  Connection:
+    type: array
+    items:
+      $ref: ./Connection.yaml
+  name:
+    $ref: ./fields/connection-info-name.yaml

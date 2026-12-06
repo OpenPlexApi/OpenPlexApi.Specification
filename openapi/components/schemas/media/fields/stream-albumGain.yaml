@@ -1,0 +1,3 @@
+description: ReplayGain album gain in dB.
+type: number
+example: -8.5

@@ -1,0 +1,17 @@
+type: object
+example:
+  availableBandwidth: 1
+  directPlayDecisionCode: 1
+  directPlayDecisionText: string value
+  generalDecisionCode: 1
+  generalDecisionText: string value
+  mdeDecisionCode: 1
+  mdeDecisionText: string value
+  transcodeDecisionCode: 1
+  transcodeDecisionText: string value
+allOf:
+  - $ref: ../playback/PlaybackDecisionCodes.yaml
+  - type: object
+    properties:
+      availableBandwidth:
+        $ref: ../playback/fields/queued-bandwidth.yaml

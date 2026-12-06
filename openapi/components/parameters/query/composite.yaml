@@ -1,0 +1,48 @@
+name: composite
+in: query
+schema:
+  type: object
+  properties:
+    type:
+      description: Limit composite to specified metadata types
+      type: integer
+    format:
+      description: The image type
+      type: string
+      enum:
+        - jpg
+        - png
+    backgroundColor:
+      description: 6 character hex RGB value for background color for image
+      type: string
+    border:
+      description: The width of the intra-image border
+      type: integer
+    cols:
+      description: Number of columns to construct in the composite image
+      type: integer
+    crop:
+      description: Where to crop source images to fit into composite image proportions
+      type: string
+      enum:
+        - center
+        - top
+    height:
+      description: The height of the image
+      type: integer
+    media:
+      description: The default image type to use as the sources
+      type: string
+      enum:
+        - thumb
+        - art
+        - banner
+    repeat:
+      description: Allow repetion of images if there are not enough source images to fill grid
+      type: boolean
+    rows:
+      description: Number of rows to construct in the composite image
+      type: integer
+    width:
+      description: The width of the image
+      type: integer

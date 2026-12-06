@@ -1,0 +1,2 @@
+description: If we return this as true then this playlist cannot be altered or deleted directly by the client.
+type: boolean

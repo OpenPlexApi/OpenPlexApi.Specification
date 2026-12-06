@@ -1,0 +1,146 @@
+get:
+  operationId: listPlaybackHistory
+  summary: List Playback History
+  tags:
+    - Status
+  description: |-
+    List all playback history (Admin can see all users, others can only see their own).
+    Pagination should be used on this endpoint.  Additionally this endpoint supports `includeFields`, `excludeFields`, `includeElements`, and `excludeElements` parameters.
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: X-Plex-Container-Start
+      description: Pagination start offset
+      in: query
+      schema:
+        type: integer
+    - name: X-Plex-Container-Size
+      description: Pagination page size
+      in: query
+      schema:
+        type: integer
+    - name: accountID
+      description: The account id to restrict view history
+      in: query
+      schema:
+        type: integer
+    - name: viewedAt
+      description: The time period to restrict history (typically of the form `viewedAt>=12456789`)
+      in: query
+      schema:
+        type: integer
+    - name: librarySectionID
+      description: The library section id to restrict view history
+      in: query
+      schema:
+        type: integer
+    - name: metadataItemID
+      description: The metadata item to restrict view history (can provide the id for a show to see all of that show's view history).  Note this is translated to `metadata_items.id`, `parents.id`, or `grandparents.id` internally depending on the metadata type.
+      in: query
+      schema:
+        type: integer
+    - name: sort
+      description: The field on which to sort.  Multiple orderings can be specified separated by `,` and the direction specified following a `:` (`desc` or `asc`; `asc` is assumed if not provided).  Note `metadataItemID` may not be used here.
+      in: query
+      schema:
+        type: array
+        items:
+          type: string
+      example:
+        - viewedAt:desc
+        - accountID
+    - name: excludeElements
+      description: Comma-separated list of elements to exclude from the response
+      in: query
+      schema:
+        type: string
+    - name: excludeFields
+      description: Comma-separated list of fields to exclude from the response
+      in: query
+      schema:
+        type: string
+    - name: includeFields
+      description: Whitelist of fields to return
+      in: query
+      schema:
+        type: string
+    - name: includeElements
+      description: Whitelist of elements to include
+      in: query
+      schema:
+        type: string
+    - name: viewedAt>
+      description: Greater-than filter for viewedAt timestamp
+      in: query
+      schema:
+        type: integer
+    - name: viewedAt<
+      description: Less-than filter for viewedAt timestamp
+      in: query
+      schema:
+        type: integer
+    - name: deviceID
+      description: Filter by device ID
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/media/PlaybackHistoryResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              Metadata:
+                - title: string value
+                  type: string value
+                  accountID: 1
+                  deviceID: 1
+                  grandparentRatingKey: string value
+                  grandparentTitle: string value
+                  historyKey: string value
+                  index: 1
+                  key: string value
+                  librarySectionID: string value
+                  originallyAvailableAt: string value
+                  parentIndex: 1
+                  parentTitle: string value
+                  ratingKey: string value
+                  thumb: string value
+                  viewedAt: 1
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

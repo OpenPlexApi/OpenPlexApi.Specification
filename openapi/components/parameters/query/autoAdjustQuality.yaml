@@ -1,0 +1,6 @@
+name: autoAdjustQuality
+description: Indicates the client supports ABR.
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

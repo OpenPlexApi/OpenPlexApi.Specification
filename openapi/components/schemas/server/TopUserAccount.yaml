@@ -1,0 +1,9 @@
+type: object
+example:
+  globalViewCount: 1
+  id: 1
+properties:
+  globalViewCount:
+    $ref: ./fields/top-user-global-view-count.yaml
+  id:
+    $ref: ./fields/top-user-id.yaml

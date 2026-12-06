@@ -1,0 +1,3 @@
+description: When a user is in the process of viewing or listening to this item, this attribute contains the current offset, in units of milliseconds.
+type: integer
+format: int32

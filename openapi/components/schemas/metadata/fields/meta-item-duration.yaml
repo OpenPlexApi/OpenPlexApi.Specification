@@ -1,0 +1,3 @@
+description: When present, the duration for the item, in units of milliseconds.
+type: integer
+format: int32

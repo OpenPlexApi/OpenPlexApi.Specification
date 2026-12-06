@@ -1,0 +1,9 @@
+allOf:
+  - $ref: ./MetadataStream.yaml
+  - type: object
+    required:
+      - id
+      - key
+      - codec
+      - displayTitle
+      - streamType

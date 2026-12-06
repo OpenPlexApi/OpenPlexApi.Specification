@@ -1,0 +1,10 @@
+allOf:
+  - $ref: ./MediaContainer.yaml
+  - type: object
+    properties:
+      librarySectionID:
+        $ref: ./fields/library-section-id.yaml
+      librarySectionTitle:
+        $ref: ./fields/library-section-title.yaml
+      librarySectionUUID:
+        $ref: ./fields/library-section-uuid.yaml

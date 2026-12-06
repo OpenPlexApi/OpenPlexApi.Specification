@@ -1,0 +1,8 @@
+allOf:
+  - $ref: ../server/ServerConfiguration.yaml
+  - type: object
+    properties:
+      Directory:
+        type: array
+        items:
+          $ref: ../library/Directory.yaml

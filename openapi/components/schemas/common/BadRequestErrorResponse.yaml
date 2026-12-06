@@ -1,0 +1,10 @@
+type: object
+example:
+  errors:
+    - code: 400
+      message: Bad Request
+      status: 400
+properties:
+  errors:
+    $ref: ./fields/api-errors.yaml
+x-speakeasy-name-override: BadRequest

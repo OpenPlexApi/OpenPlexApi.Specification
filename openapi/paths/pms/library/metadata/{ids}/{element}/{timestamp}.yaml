@@ -1,0 +1,67 @@
+get:
+  operationId: getItemArtwork
+  summary: Get an item's artwork, theme, etc
+  tags:
+    - Library
+  description: Get the artwork, thumb, element for a metadata item
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: element
+      description: The type of artwork element (e.g., art, poster, thumb)
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - thumb
+          - art
+          - clearLogo
+          - banner
+          - poster
+          - theme
+    - name: timestamp
+      description: A timestamp on the element used for cache management in the client
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        audio/mpeg3:
+          schema:
+            type: string
+            format: binary
+        image/jpeg:
+          schema:
+            type: string
+            format: binary
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

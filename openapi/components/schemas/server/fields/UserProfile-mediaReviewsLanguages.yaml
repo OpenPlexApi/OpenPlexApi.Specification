@@ -1,0 +1,5 @@
+description: The languages for media reviews visibility
+type: [array, 'null']
+example: null
+items:
+  type: string

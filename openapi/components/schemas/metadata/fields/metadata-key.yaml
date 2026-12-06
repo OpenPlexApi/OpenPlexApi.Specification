@@ -1,0 +1,2 @@
+type: string
+description: The key at which the item's details can be fetched, for example when the item is returned in a hub.

@@ -1,0 +1,75 @@
+get:
+  operationId: getUsers
+  summary: Get list of all connected users
+  tags:
+    - Plex.tv v1 - Users
+  description: Get list of all users that are friends and have library access with the provided Plex authentication token
+  servers:
+    - url: https://plex.tv/api
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  responses:
+    '200':
+      description: Successful response with the user list.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/cloud/LegacyUsersResponse.yaml
+          example:
+            MediaContainer:
+              friendlyName: myPlex
+              identifier: com.plexapp.plugins.myplex
+              machineIdentifier: '0000000000000000000000000000000000000001'
+              size: 1
+              totalSize: 1
+              User:
+                - id: 1
+                  title: Plex User
+                  username: plexuser
+                  email: user@example.test
+                  thumb: https://example.test/avatar.png
+                  protected: 0
+                  home: 0
+                  allowTuners: 0
+                  allowSync: 1
+                  allowCameraUpload: 0
+                  allowChannels: 0
+                  allowSubtitleAdmin: 0
+                  restricted: 1
+                  Server: []
+        application/xml:
+          schema:
+            type: string
+          example: '<MediaContainer size="1"><User id="1" title="Example" /></MediaContainer>'
+    '400':
+      description: Bad Request - A parameter was not specified, or was specified incorrectly.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/BadRequestErrorResponse.yaml
+          example:
+            errors:
+              - code: 1000
+                message: X-Plex-Client-Identifier is missing
+                status: 400
+    '401':
+      description: Unauthorized - Returned if the X-Plex-Token is missing from the header or query.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/UnauthorizedErrorResponse.yaml
+          example:
+            errors:
+              - code: 1001
+                message: User could not be authenticated
+                status: 401

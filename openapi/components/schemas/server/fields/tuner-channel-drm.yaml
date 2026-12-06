@@ -1,0 +1,2 @@
+description: Indicates the channel is DRMed and thus may not be playable
+type: boolean

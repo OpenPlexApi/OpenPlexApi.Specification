@@ -1,0 +1,60 @@
+put:
+  operationId: acceptInvite
+  summary: Accept an Invite
+  tags:
+    - Plex.tv - Users
+  description: Accept a pending Plex friend, home, or server invitation.
+  servers:
+    - url: https://plex.tv
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: inviteId
+      description: The pending invitation ID.
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: friend
+      description: Whether the invitation includes a friend relationship.
+      in: query
+      required: true
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: home
+      description: Whether the invitation includes Plex Home membership.
+      in: query
+      required: true
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: server
+      description: Whether the invitation includes access to a shared server.
+      in: query
+      required: true
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Invitation accepted.
+      content:
+        application/xml:
+          schema:
+            $ref: ../../../../../components/schemas/cloud/LegacyInvitationResponse.yaml
+    '400':
+      $ref: ../../../../../components/responses/400.yaml
+      description: Bad Request - Invalid invitation or parameters
+    '401':
+      $ref: ../../../../../components/responses/401.yaml
+      description: Unauthorized - Authentication token is missing or invalid
+    '404':
+      $ref: ../../../../../components/responses/404.yaml
+      description: Invitation not found

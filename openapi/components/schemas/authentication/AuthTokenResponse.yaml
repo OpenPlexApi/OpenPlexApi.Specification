@@ -1,0 +1,12 @@
+type: object
+example:
+  authToken: string value
+  clientIdentifier: string value
+  jwt: string value
+properties:
+  authToken:
+    $ref: ./fields/auth-token.yaml
+  clientIdentifier:
+    $ref: ./fields/client-identifier.yaml
+  jwt:
+    $ref: ./fields/jwt.yaml

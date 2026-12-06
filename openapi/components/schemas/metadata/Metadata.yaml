@@ -1,0 +1,24 @@
+description: Metadata projection for operations using full media and tag objects.
+allOf:
+  - $ref: ./MetadataFields.yaml
+  - type: object
+    properties:
+      Autotag:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Country:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Director:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Genre:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Media:
+        $ref: ./fields/meta-item-media-array.yaml
+      rating:
+        $ref: ./fields/meta-item-rating.yaml
+      Rating:
+        $ref: ./fields/meta-item-tag-array.yaml
+        x-speakeasy-name-override: RatingArray
+      Role:
+        $ref: ./fields/meta-item-tag-array.yaml
+      Writer:
+        $ref: ./fields/meta-item-tag-array.yaml

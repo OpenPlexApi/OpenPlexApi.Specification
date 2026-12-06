@@ -1,0 +1,11 @@
+name: transcodeType
+description: Type of transcode media
+in: path
+required: true
+schema:
+  type: string
+  enum:
+    - video
+    - music
+    - audio
+    - subtitles

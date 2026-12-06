@@ -1,0 +1,12 @@
+name: keys
+description: Keys to add
+in: query
+required: true
+explode: false
+schema:
+  type: array
+  items:
+    type: string
+example:
+  - /library/metadata/3
+  - /library/metadata/6

@@ -1,0 +1,60 @@
+put:
+  operationId: detectVoiceActivity
+  summary: Detect voice activity
+  tags:
+    - Library
+  description: Start the detection of voice in a metadata item
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: force
+      description: Indicate whether detection should be re-run
+      in: query
+      required: false
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: manual
+      description: Indicate whether detection is manually run
+      in: query
+      required: false
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully updated detect voice activity
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

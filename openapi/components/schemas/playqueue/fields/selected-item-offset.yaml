@@ -1,0 +1,3 @@
+description: The offset of the selected item in the play queue, from the beginning of the queue.
+type: integer
+example: 1

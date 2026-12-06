@@ -1,0 +1,103 @@
+example:
+  friendlyName: My Plex Server
+  machineIdentifier: abc123
+allOf:
+  - $ref: ../containers/MediaContainer.yaml
+  - type: object
+    properties:
+      allowCameraUpload:
+        $ref: ./fields/serverConfiguration-allowCameraUpload.yaml
+      allowChannelAccess:
+        $ref: ./fields/serverConfiguration-allowChannelAccess.yaml
+      allowMediaDeletion:
+        $ref: ./fields/serverConfiguration-allowMediaDeletion.yaml
+      allowSharing:
+        $ref: ./fields/serverConfiguration-allowSharing.yaml
+      allowSync:
+        $ref: ./fields/serverConfiguration-allowSync.yaml
+      allowTuners:
+        $ref: ./fields/serverConfiguration-allowTuners.yaml
+      backgroundProcessing:
+        $ref: ./fields/serverConfiguration-backgroundProcessing.yaml
+      certificate:
+        $ref: ./fields/serverConfiguration-certificate.yaml
+      companionProxy:
+        $ref: ./fields/serverConfiguration-companionProxy.yaml
+      countryCode:
+        $ref: ./fields/serverConfiguration-countryCode.yaml
+      diagnostics:
+        $ref: ./fields/serverConfiguration-diagnostics.yaml
+      eventStream:
+        $ref: ./fields/serverConfiguration-eventStream.yaml
+      friendlyName:
+        $ref: ./fields/serverConfiguration-friendlyName.yaml
+      hubSearch:
+        $ref: ./fields/serverConfiguration-hubSearch.yaml
+      itemClusters:
+        $ref: ./fields/serverConfiguration-itemClusters.yaml
+      livetv:
+        $ref: ./fields/serverConfiguration-livetv.yaml
+      machineIdentifier:
+        $ref: ./fields/serverConfiguration-machineIdentifier.yaml
+      mediaProviders:
+        $ref: ./fields/serverConfiguration-mediaProviders.yaml
+      multiuser:
+        $ref: ./fields/serverConfiguration-multiuser.yaml
+      musicAnalysis:
+        $ref: ./fields/serverConfiguration-musicAnalysis.yaml
+      myPlex:
+        $ref: ./fields/serverConfiguration-myPlex.yaml
+      myPlexMappingState:
+        $ref: ./fields/serverConfiguration-myPlexMappingState.yaml
+      myPlexSigninState:
+        $ref: ./fields/serverConfiguration-myPlexSigninState.yaml
+      myPlexSubscription:
+        $ref: ./fields/serverConfiguration-myPlexSubscription.yaml
+      myPlexUsername:
+        $ref: ./fields/serverConfiguration-myPlexUsername.yaml
+      offlineTranscode:
+        $ref: ./fields/serverConfiguration-offlineTranscode.yaml
+      ownerFeatures:
+        $ref: ./fields/serverConfiguration-ownerFeatures.yaml
+      platform:
+        $ref: ./fields/serverConfiguration-platform.yaml
+      platformVersion:
+        $ref: ./fields/serverConfiguration-platformVersion.yaml
+      pluginHost:
+        $ref: ./fields/serverConfiguration-pluginHost.yaml
+      pushNotifications:
+        $ref: ./fields/serverConfiguration-pushNotifications.yaml
+      readOnlyLibraries:
+        $ref: ./fields/serverConfiguration-readOnlyLibraries.yaml
+      streamingBrainABRVersion:
+        $ref: ./fields/serverConfiguration-streamingBrainABRVersion.yaml
+      streamingBrainVersion:
+        $ref: ./fields/serverConfiguration-streamingBrainVersion.yaml
+      sync:
+        $ref: ./fields/serverConfiguration-sync.yaml
+      transcoderActiveVideoSessions:
+        $ref: ./fields/serverConfiguration-transcoderActiveVideoSessions.yaml
+      transcoderAudio:
+        $ref: ./fields/serverConfiguration-transcoderAudio.yaml
+      transcoderLyrics:
+        $ref: ./fields/serverConfiguration-transcoderLyrics.yaml
+      transcoderPhoto:
+        $ref: ./fields/serverConfiguration-transcoderPhoto.yaml
+      transcoderSubtitles:
+        $ref: ./fields/serverConfiguration-transcoderSubtitles.yaml
+      transcoderVideo:
+        $ref: ./fields/serverConfiguration-transcoderVideo.yaml
+      transcoderVideoBitrates:
+        $ref: ./fields/serverConfiguration-transcoderVideoBitrates.yaml
+      transcoderVideoQualities:
+        $ref: ./fields/serverConfiguration-transcoderVideoQualities.yaml
+      transcoderVideoResolutions:
+        $ref: ./fields/serverConfiguration-transcoderVideoResolutions.yaml
+      updatedAt:
+        $ref: ./fields/serverConfiguration-updatedAt.yaml
+      updater:
+        $ref: ./fields/serverConfiguration-updater.yaml
+      version:
+        $ref: ./fields/serverConfiguration-version.yaml
+      voiceSearch:
+        $ref: ./fields/serverConfiguration-voiceSearch.yaml

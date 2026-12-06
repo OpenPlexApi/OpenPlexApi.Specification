@@ -1,0 +1,2 @@
+type: integer
+description: Numeric identifier of the library section containing these items.

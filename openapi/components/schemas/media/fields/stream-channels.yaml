@@ -1,0 +1,4 @@
+description: Number of audio channels (for audio streams).
+type: integer
+format: int32
+example: 6

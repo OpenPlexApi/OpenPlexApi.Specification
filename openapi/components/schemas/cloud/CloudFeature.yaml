@@ -1,0 +1,6 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/feature-id.yaml
+  uuid:
+    $ref: ./fields/feature-uuid.yaml

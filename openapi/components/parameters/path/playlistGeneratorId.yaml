@@ -1,0 +1,7 @@
+name: generatorId
+description: The ID of the generator within the playlist.
+in: path
+required: true
+schema:
+  type: integer
+example: 7

@@ -1,0 +1,31 @@
+get:
+  operationId: getMyPlexAccount
+  summary: Get MyPlex Account
+  tags:
+    - Users
+  description: Get linked MyPlex account info on PMS.
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/server/UserPlexAccount.yaml
+          examples:
+            account:
+              $ref: ../../../components/examples/Account.yaml
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

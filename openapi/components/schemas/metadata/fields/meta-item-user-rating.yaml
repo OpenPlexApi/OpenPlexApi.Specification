@@ -1,0 +1,5 @@
+description: When the user has rated an item, this contains the user rating
+type: number
+format: float
+minimum: 0
+maximum: 10

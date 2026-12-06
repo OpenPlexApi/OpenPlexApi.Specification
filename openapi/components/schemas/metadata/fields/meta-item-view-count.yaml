@@ -1,0 +1,3 @@
+description: When a users has completed watched or listened to an item, this attribute contains the number of consumptions.
+type: integer
+format: int32

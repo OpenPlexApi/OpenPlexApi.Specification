@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(GeneratedSdkProject)" Condition="'$(GeneratedSdkProject)' != ''" />
+  </ItemGroup>
+  <Target Name="RequireGeneratedSdk" BeforeTargets="PrepareForBuild" Condition="!Exists('$(GeneratedSdkProject)')">
+    <Error Text="Set GeneratedSdkProject to the absolute path of the freshly generated OpenPlexApi.CSharp.csproj." />
+  </Target>
+</Project>

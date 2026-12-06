@@ -1,0 +1,3 @@
+description: Loudness range in LU.
+type: number
+example: 8.5

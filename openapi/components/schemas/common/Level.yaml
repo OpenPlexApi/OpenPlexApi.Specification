@@ -1,0 +1,6 @@
+type: object
+example:
+  v: 1
+properties:
+  v:
+    $ref: ./fields/audio-level-value.yaml

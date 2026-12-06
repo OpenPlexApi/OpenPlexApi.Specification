@@ -1,0 +1,65 @@
+get:
+  operationId: getTemplate
+  summary: Get the subscription template
+  tags:
+    - Subscriptions
+  description: Get the templates for a piece of media which could include fetching one airing, season, the whole show, etc.
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: guid
+      description: The guid of the item for which to get the template
+      in: query
+      schema:
+        type: string
+      example: plex://episode/5fc70265c40548002d539d23
+    - name: type
+      description: Subscription type.
+      in: query
+      schema:
+        type: string
+      x-speakeasy-name-override: mediaType
+    - name: targetLibrarySectionID
+      description: Target library section ID.
+      in: query
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/tv/SubscriptionTemplateResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              SubscriptionTemplate:
+                - MediaSubscription: []
+    '403':
+      description: User cannot access DVR on this server
+      content:
+        text/html:
+          schema:
+            type: string

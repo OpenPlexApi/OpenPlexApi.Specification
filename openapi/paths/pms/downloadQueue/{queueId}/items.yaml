@@ -1,0 +1,79 @@
+get:
+  operationId: listDownloadQueueItems
+  summary: Get download queue items
+  tags:
+    - Download Queue
+  description: |-
+    Available: 0.2.0
+
+    Get items from a download queue
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../components/parameters/path/downloadQueueQueueId.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/downloadqueue/DownloadItemsResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              DownloadQueueItem:
+                - DecisionResult:
+                    availableBandwidth: 1
+                    directPlayDecisionCode: 1
+                    directPlayDecisionText: string value
+                    generalDecisionCode: 1
+                    generalDecisionText: string value
+                    mdeDecisionCode: 1
+                    mdeDecisionText: string value
+                    transcodeDecisionCode: 1
+                    transcodeDecisionText: string value
+                  error: string value
+                  id: 1
+                  key: string value
+                  queueId: 1
+                  status: deciding
+                  transcode: {}
+                  TranscodeSession:
+                    complete: true
+                    context: string value
+                    duration: 1
+                    error: true
+                    key: string value
+                    progress: 1
+                    protocol: string value
+                    size: 1
+                    sourceAudioCodec: string value
+                    sourceVideoCodec: string value
+                    speed: 1
+                    throttled: true
+                    transcodeHwFullPipeline: true
+                    transcodeHwRequested: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

@@ -1,0 +1,6 @@
+name: X-Plex-Client-Identifier
+description: |-
+  An opaque identifier unique to the client. Required for OAuth PIN flows
+  and JWT device registration endpoints.
+type: apiKey
+in: header

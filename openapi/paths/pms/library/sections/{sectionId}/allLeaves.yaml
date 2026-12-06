@@ -1,0 +1,122 @@
+get:
+  operationId: getAllLeaves
+  summary: Set section leaves
+  tags:
+    - Content
+  description: Get all leaves in a section (such as episodes in a show section)
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+          example:
+            MediaContainer:
+              content: secondary
+              allowSync: false
+              art: /:/resources/show-fanart.jpg
+              identifier: com.plexapp.plugins.library
+              mediaTagPrefix: /system/bundle/media/flags/
+              mediaTagVersion: 1680272530
+              Metadata:
+                - addedAt: 1348327790
+                  art: /library/metadata/148/art/1715112830
+                  audienceRating: 7.7
+                  audienceRatingImage: themoviedb://image.rating
+                  chapterSource: media
+                  contentRating: TV-PG
+                  Director:
+                    - tag: Stephen Furst
+                  duration: 2625089
+                  grandparentArt: /library/metadata/148/art/1715112830
+                  grandparentGuid: plex://show/5d9c087202391c001f58a287
+                  grandparentKey: /library/metadata/148
+                  grandparentRatingKey: '148'
+                  grandparentSlug: babylon-5
+                  grandparentTheme: /library/metadata/148/theme/1715112830
+                  grandparentThumb: /library/metadata/148/thumb/1715112830
+                  grandparentTitle: Babylon 5
+                  guid: plex://episode/5d9c1359e264b7001fcb529c
+                  index: 8
+                  key: /library/metadata/150
+                  lastViewedAt: 1612468663
+                  Media:
+                    - aspectRatio: 1.78
+                      audioChannels: 6
+                      audioCodec: ac3
+                      bitrate: 5741
+                      container: mkv
+                      duration: 2625089
+                      height: 480
+                      id: 376
+                      Part:
+                        - container: mkv
+                          duration: 2625089
+                          file: /Volumes/Media/TV Shows/Babylon 5/Season 4/Babylon 5 S04E08 The Illusion of Truth.mkv
+                          id: 872
+                          key: /library/parts/872/1348327790/file.mkv
+                          size: 1883816967
+                          videoProfile: main
+                      videoCodec: mpeg2video
+                      videoFrameRate: NTSC
+                      videoProfile: main
+                      videoResolution: '480'
+                      width: 720
+                  originallyAvailableAt: '1997-02-17T00:00:00.000Z'
+                  parentGuid: plex://season/602e691b66dfdb002c0a5034
+                  parentIndex: 4
+                  parentKey: /library/metadata/149
+                  parentRatingKey: '149'
+                  parentThumb: /library/metadata/149/thumb/1681152133
+                  parentTitle: Season 4
+                  ratingKey: '150'
+                  Role:
+                    - tag: Hank Delgado
+                    - tag: Diana Morgan
+                    - tag: Jeff Griggs
+                  summary: A team of ISN reporters arrives at the station wanting to do a story about Babylon 5. Sheridan refuses at first, but finally agrees on the theory that at least a small part of their side of the conflict will be shown.
+                  thumb: /library/metadata/150/thumb/1681283788
+                  title: The Illusion of Truth
+                  titleSort: Illusion of Truth
+                  type: episode
+                  updatedAt: 1681283788
+                  viewCount: 1
+                  Writer:
+                    - tag: J. Michael Straczynski
+                  year: 1997
+              nocache: true
+              size: 41
+              thumb: /:/resources/show.png
+              title1: TV Shows
+              viewGroup: show
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

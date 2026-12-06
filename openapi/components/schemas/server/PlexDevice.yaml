@@ -1,0 +1,102 @@
+title: PlexDevice
+type: object
+example:
+  accessToken: synthetic-token
+  clientIdentifier: synthetic-client
+  connections:
+    - address: 192.0.2.10
+      IPv6: false
+      local: true
+      port: 32400
+      protocol: http
+      relay: false
+      uri: http://192.0.2.10:32400
+  createdAt: '2024-01-01T00:00:00Z'
+  dnsRebindingProtection: true
+  home: true
+  httpsRequired: false
+  lastSeenAt: '2024-01-02T00:00:00Z'
+  name: Living Room
+  natLoopbackSupported: true
+  owned: true
+  ownerId: null
+  presence: true
+  product: Plex Media Server
+  productVersion: '1.40.0'
+  provides: server
+  publicAddress: 192.0.2.10
+  publicAddressMatches: true
+  relay: false
+  sourceTitle: null
+  synced: true
+properties:
+  accessToken:
+    $ref: ./fields/plexDevice-accessToken.yaml
+  clientIdentifier:
+    $ref: ./fields/plexDevice-clientIdentifier.yaml
+  connections:
+    $ref: ./fields/plexDevice-connections.yaml
+  createdAt:
+    $ref: ./fields/plexDevice-createdAt.yaml
+  device:
+    $ref: ./fields/plexDevice-device.yaml
+  dnsRebindingProtection:
+    $ref: ./fields/plexDevice-dnsRebindingProtection.yaml
+  home:
+    $ref: ./fields/plexDevice-home.yaml
+  httpsRequired:
+    $ref: ./fields/plexDevice-httpsRequired.yaml
+  lastSeenAt:
+    $ref: ./fields/plexDevice-lastSeenAt.yaml
+  name:
+    $ref: ./fields/plexDevice-name.yaml
+  natLoopbackSupported:
+    $ref: ./fields/plexDevice-natLoopbackSupported.yaml
+  owned:
+    $ref: ./fields/plexDevice-owned.yaml
+  ownerId:
+    $ref: ./fields/plexDevice-ownerId.yaml
+  platform:
+    $ref: ./fields/plexDevice-platform.yaml
+  platformVersion:
+    $ref: ./fields/plexDevice-platformVersion.yaml
+  presence:
+    $ref: ./fields/plexDevice-presence.yaml
+  product:
+    $ref: ./fields/plexDevice-product.yaml
+  productVersion:
+    $ref: ./fields/plexDevice-productVersion.yaml
+  provides:
+    $ref: ./fields/plexDevice-provides.yaml
+  publicAddress:
+    $ref: ./fields/plexDevice-publicAddress.yaml
+  publicAddressMatches:
+    $ref: ./fields/plexDevice-publicAddressMatches.yaml
+  relay:
+    $ref: ./fields/plexDevice-relay.yaml
+  sourceTitle:
+    $ref: ./fields/plexDevice-sourceTitle.yaml
+  synced:
+    $ref: ./fields/plexDevice-synced.yaml
+required:
+  - name
+  - product
+  - productVersion
+  - clientIdentifier
+  - createdAt
+  - lastSeenAt
+  - provides
+  - ownerId
+  - sourceTitle
+  - publicAddress
+  - accessToken
+  - owned
+  - home
+  - synced
+  - relay
+  - presence
+  - httpsRequired
+  - publicAddressMatches
+  - dnsRebindingProtection
+  - natLoopbackSupported
+  - connections

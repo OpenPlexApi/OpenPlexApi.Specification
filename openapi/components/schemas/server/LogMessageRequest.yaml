@@ -1,0 +1,18 @@
+type: object
+example:
+  level: DEBUG
+  message: string value
+  source: string value
+properties:
+  level:
+    description: Log level (DEBUG, INFO, WARN, ERROR)
+    example: INFO
+    $ref: ./fields/log-message-level.yaml
+  message:
+    description: The log message content
+    example: Server started successfully
+    $ref: ./fields/log-message-message.yaml
+  source:
+    description: Source of the log message
+    example: PlexMediaServer
+    $ref: ./fields/log-message-source.yaml

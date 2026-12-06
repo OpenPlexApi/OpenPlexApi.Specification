@@ -1,0 +1,34 @@
+description: A configuration setting or preference
+type: object
+example:
+  type: bool
+  default: string value
+  advanced: true
+  enumValues: string value
+  group: string value
+  hidden: true
+  id: string value
+  label: string value
+  summary: string value
+  value: string value
+properties:
+  type:
+    $ref: ./fields/setting-type.yaml
+  default:
+    $ref: ./fields/setting-default.yaml
+  advanced:
+    $ref: ./fields/setting-advanced.yaml
+  enumValues:
+    $ref: ./fields/setting-enumValues.yaml
+  group:
+    $ref: ./fields/setting-group.yaml
+  hidden:
+    $ref: ./fields/setting-hidden.yaml
+  id:
+    $ref: ./fields/setting-id.yaml
+  label:
+    $ref: ./fields/setting-label.yaml
+  summary:
+    $ref: ./fields/setting-summary.yaml
+  value:
+    $ref: ./fields/setting-value.yaml

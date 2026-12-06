@@ -1,0 +1,134 @@
+delete:
+  operationId: stopTask
+  summary: Stop a single Butler task
+  tags:
+    - Butler
+  description: This endpoint will stop a currently running task by name, or remove it from the list of scheduled tasks if it exists
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: butlerTask
+      description: The task name
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - AutomaticUpdates
+          - BackupDatabase
+          - ButlerTaskGenerateAdMarkers
+          - ButlerTaskGenerateCreditsMarkers
+          - ButlerTaskGenerateIntroMarkers
+          - ButlerTaskGenerateVoiceActivity
+          - CleanOldBundles
+          - CleanOldCacheFiles
+          - DeepMediaAnalysis
+          - GarbageCollectBlobs
+          - GarbageCollectLibraryMedia
+          - GenerateBlurHashes
+          - GenerateChapterThumbs
+          - GenerateMediaIndexFiles
+          - LoudnessAnalysis
+          - MusicAnalysis
+          - OptimizeDatabase
+          - RefreshEpgGuides
+          - RefreshLibraries
+          - RefreshLocalMedia
+          - RefreshPeriodicMetadata
+          - UpgradeMediaAnalysis
+  responses:
+    '200':
+      description: Successfully deleted stop a single butler task
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '404':
+      description: No task with this name was found or no task with this name was running
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: startTask
+  summary: Start a single Butler task
+  tags:
+    - Butler
+  description: This endpoint will attempt to start a specific Butler task by name.
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: butlerTask
+      description: The task name
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - AutomaticUpdates
+          - BackupDatabase
+          - ButlerTaskGenerateAdMarkers
+          - ButlerTaskGenerateCreditsMarkers
+          - ButlerTaskGenerateIntroMarkers
+          - ButlerTaskGenerateVoiceActivity
+          - CleanOldBundles
+          - CleanOldCacheFiles
+          - DeepMediaAnalysis
+          - GarbageCollectBlobs
+          - GarbageCollectLibraryMedia
+          - GenerateBlurHashes
+          - GenerateChapterThumbs
+          - GenerateMediaIndexFiles
+          - LoudnessAnalysis
+          - MusicAnalysis
+          - OptimizeDatabase
+          - RefreshEpgGuides
+          - RefreshLibraries
+          - RefreshLocalMedia
+          - RefreshPeriodicMetadata
+          - UpgradeMediaAnalysis
+  responses:
+    '200':
+      description: Task started
+      content:
+        text/html:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+    '202':
+      description: Task is already running
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: No task with this name was found
+      content:
+        text/html:
+          schema:
+            type: string

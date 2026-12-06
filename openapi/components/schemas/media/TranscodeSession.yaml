@@ -1,0 +1,46 @@
+description: The transcode session if item is currently being transcoded
+type: object
+example:
+  complete: true
+  context: string value
+  duration: 1
+  error: true
+  key: string value
+  progress: 1
+  protocol: string value
+  size: 1
+  sourceAudioCodec: string value
+  sourceVideoCodec: string value
+  speed: 1
+  throttled: true
+  transcodeHwFullPipeline: true
+  transcodeHwRequested: true
+properties:
+  complete:
+    $ref: ./fields/transcode-session-complete.yaml
+  context:
+    $ref: ./fields/transcode-session-context.yaml
+  duration:
+    $ref: ./fields/transcode-session-duration.yaml
+  error:
+    $ref: ./fields/transcode-session-error.yaml
+  key:
+    $ref: ./fields/transcode-session-key.yaml
+  progress:
+    $ref: ./fields/transcode-session-progress.yaml
+  protocol:
+    $ref: ./fields/transcode-session-protocol.yaml
+  size:
+    $ref: ./fields/transcode-session-size.yaml
+  sourceAudioCodec:
+    $ref: ./fields/transcode-session-source-audio-codec.yaml
+  sourceVideoCodec:
+    $ref: ./fields/transcode-session-source-video-codec.yaml
+  speed:
+    $ref: ./fields/transcode-session-speed.yaml
+  throttled:
+    $ref: ./fields/transcode-session-throttled.yaml
+  transcodeHwFullPipeline:
+    $ref: ./fields/transcode-session-hw-full-pipeline.yaml
+  transcodeHwRequested:
+    $ref: ./fields/transcode-session-hw-requested.yaml

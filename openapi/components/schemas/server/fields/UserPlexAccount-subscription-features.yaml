@@ -1,0 +1,4 @@
+description: List of features allowed on your Plex Pass subscription
+type: array
+items:
+  $ref: ./UserPlexAccount-subscription-feature.yaml

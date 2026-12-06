@@ -1,0 +1,15 @@
+type: object
+example:
+  address: string value
+  name: string value
+  port: 1
+  scheme: string value
+properties:
+  address:
+    $ref: ./fields/CloudServerResponse-address.yaml
+  name:
+    $ref: ./fields/CloudServerResponse-name.yaml
+  port:
+    $ref: ./fields/CloudServerResponse-port.yaml
+  scheme:
+    $ref: ./fields/CloudServerResponse-scheme.yaml

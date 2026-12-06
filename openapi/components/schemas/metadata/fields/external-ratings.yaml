@@ -1,0 +1,4 @@
+description: Ratings supplied by external sources.
+type: array
+items:
+  $ref: ../ExternalRating.yaml

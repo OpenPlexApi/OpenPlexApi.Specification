@@ -1,0 +1,34 @@
+title: PastSubscription
+type: object
+properties:
+  type:
+    $ref: ./SigninAccountResponse-pastSubscription-type.yaml
+  billing:
+    $ref: ./SigninAccountResponse-pastSubscription-billing.yaml
+  canceled:
+    $ref: ./SigninAccountResponse-pastSubscription-canceled.yaml
+  canConvert:
+    $ref: ./SigninAccountResponse-pastSubscription-canConvert.yaml
+  canDowngrade:
+    $ref: ./SigninAccountResponse-pastSubscription-canDowngrade.yaml
+  canReactivate:
+    $ref: ./SigninAccountResponse-pastSubscription-canReactivate.yaml
+  canUpgrade:
+    $ref: ./SigninAccountResponse-pastSubscription-canUpgrade.yaml
+  endsAt:
+    $ref: ./SigninAccountResponse-pastSubscription-endsAt.yaml
+  gracePeriod:
+    $ref: ./SigninAccountResponse-pastSubscription-gracePeriod.yaml
+  id:
+    $ref: ./SigninAccountResponse-pastSubscription-id.yaml
+  mode:
+    $ref: ./SigninAccountResponse-pastSubscription-mode.yaml
+  onHold:
+    $ref: ./SigninAccountResponse-pastSubscription-onHold.yaml
+  renewsAt:
+    $ref: ./SigninAccountResponse-pastSubscription-renewsAt.yaml
+  state:
+    $ref: ./SigninAccountResponse-pastSubscription-state.yaml
+  transfer:
+    $ref: ./SigninAccountResponse-pastSubscription-transfer.yaml
+required: [id, mode, renewsAt, endsAt, canceled, gracePeriod, onHold, canReactivate, canUpgrade, canDowngrade, canConvert, type, transfer, state, billing]

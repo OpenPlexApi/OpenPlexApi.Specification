@@ -1,0 +1,7 @@
+name: subtitleSize
+description: Percentage of original subtitle size to use when burning subtitles (100 is equivalent to original size, 50 is half, ect)
+in: query
+schema:
+  type: integer
+  minimum: 1
+example: 50

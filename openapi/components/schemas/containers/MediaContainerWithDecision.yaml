@@ -1,0 +1,20 @@
+description: Playback evaluation for the requested item. Result codes are container attributes; part and stream decisions are attached to the corresponding media part and stream.
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.plugins.library
+    size: 1
+    generalDecisionCode: 1000
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - $ref: ../playback/PlaybackDecisionCodes.yaml
+      - type: object
+        properties:
+          availableBandwidth:
+            $ref: ../playback/fields/evaluated-bandwidth.yaml
+          Metadata:
+            type: array
+            items:
+              $ref: ../playback/DecisionMetadata.yaml

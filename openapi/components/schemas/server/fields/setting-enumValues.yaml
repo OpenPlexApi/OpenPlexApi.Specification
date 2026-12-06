@@ -1,0 +1,2 @@
+description: The possible values for this setting if restricted. The list is `|` separated with `value:name` entries.
+type: string

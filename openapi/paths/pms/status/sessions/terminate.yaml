@@ -1,0 +1,61 @@
+post:
+  operationId: terminateSession
+  summary: Terminate a session
+  tags:
+    - Status
+  description: Terminate a playback session kicking off the user
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sessionId
+      description: The session id (found in the `Session` element in [/status/sessions](#tag/Status/operation/statusGetSlash))
+      in: query
+      required: true
+      schema:
+        type: string
+      example: cdefghijklmnopqrstuvwxyz
+    - name: reason
+      description: The reason to give to the user (typically displayed in the client)
+      in: query
+      schema:
+        type: string
+      example: Stop Playing
+  responses:
+    '200':
+      description: Successfully created/executed terminate a session
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '401':
+      description: Server does not have the feature enabled
+      content:
+        text/html:
+          schema:
+            type: string
+    '403':
+      description: sessionId is empty
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: Session not found
+      content:
+        text/html:
+          schema:
+            type: string

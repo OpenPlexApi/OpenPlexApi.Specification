@@ -1,0 +1,11 @@
+type: string
+enum:
+  - available
+  - downloading
+  - downloaded
+  - installing
+  - tonight
+  - skipped
+  - error
+  - notify
+  - done

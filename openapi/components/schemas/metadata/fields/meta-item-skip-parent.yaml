@@ -1,0 +1,5 @@
+description: When present on an episode or track item, indicates parent should be skipped in favor of grandparent (show).
+oneOf:
+  - type: boolean
+  - type: string
+    enum: ['0', '1']

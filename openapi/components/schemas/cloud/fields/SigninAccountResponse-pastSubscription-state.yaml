@@ -1,0 +1,4 @@
+type: string
+enum: [ended]
+example: ended
+x-speakeasy-unknown-values: allow

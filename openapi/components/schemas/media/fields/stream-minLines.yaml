@@ -1,0 +1,3 @@
+description: Minimum lines in the lyric file.
+type: integer
+example: 10

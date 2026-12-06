@@ -1,0 +1,30 @@
+delete:
+  operationId: stopAllRefreshes
+  summary: Stop refresh
+  tags:
+    - Library
+  description: Stop all refreshes across all sections
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: Successfully deleted stop refresh
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

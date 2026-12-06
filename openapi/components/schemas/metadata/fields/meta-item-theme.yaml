@@ -1,0 +1,3 @@
+description: When present, the URL for theme music for the item (usually only for TV shows).
+type: string
+example: /library/metadata/1/theme/1705636920

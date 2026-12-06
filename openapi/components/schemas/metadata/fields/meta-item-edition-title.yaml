@@ -1,0 +1,3 @@
+description: Edition string (e.g. "Director's Cut").
+type: string
+example: Director's Cut

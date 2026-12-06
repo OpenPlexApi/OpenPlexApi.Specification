@@ -1,0 +1,16 @@
+description: The user playing the content
+type: object
+example:
+  title: string value
+  id: string value
+  thumb: string value
+properties:
+  title:
+    description: The username
+    $ref: ./fields/user-title.yaml
+  id:
+    description: The id of the user
+    $ref: ./fields/user-id.yaml
+  thumb:
+    description: Thumb image to display for the user
+    $ref: ./fields/user-thumb.yaml

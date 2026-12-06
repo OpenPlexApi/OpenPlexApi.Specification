@@ -1,0 +1,43 @@
+type: object
+properties:
+  title:
+    $ref: ./LegacyUsersResponse-user-title.yaml
+  allowCameraUpload:
+    $ref: ./LegacyUsersResponse-user-allowCameraUpload.yaml
+  allowChannels:
+    $ref: ./LegacyUsersResponse-user-allowChannels.yaml
+  allowSubtitleAdmin:
+    $ref: ./LegacyUsersResponse-user-allowSubtitleAdmin.yaml
+  allowSync:
+    $ref: ./LegacyUsersResponse-user-allowSync.yaml
+  allowTuners:
+    $ref: ./LegacyUsersResponse-user-allowTuners.yaml
+  email:
+    $ref: ./LegacyUsersResponse-user-email.yaml
+  filterAll:
+    $ref: ./LegacyUsersResponse-user-filterAll.yaml
+  filterMovies:
+    $ref: ./LegacyUsersResponse-user-filterMovies.yaml
+  filterMusic:
+    $ref: ./LegacyUsersResponse-user-filterMusic.yaml
+  filterPhotos:
+    $ref: ./LegacyUsersResponse-user-filterPhotos.yaml
+  filterTelevision:
+    $ref: ./LegacyUsersResponse-user-filterTelevision.yaml
+  home:
+    $ref: ./LegacyUsersResponse-user-home.yaml
+  id:
+    $ref: ./LegacyUsersResponse-user-id.yaml
+  protected:
+    $ref: ./LegacyUsersResponse-user-protected.yaml
+  recommendationsPlaylistId:
+    $ref: ./LegacyUsersResponse-user-recommendationsPlaylistId.yaml
+  restricted:
+    $ref: ./LegacyUsersResponse-user-restricted.yaml
+  Server:
+    $ref: ./LegacyUsersResponse-user-Server.yaml
+  thumb:
+    $ref: ./LegacyUsersResponse-user-thumb.yaml
+  username:
+    $ref: ./LegacyUsersResponse-user-username.yaml
+required: [id, title, username, email, thumb, protected, home, allowTuners, allowSync, allowCameraUpload, allowChannels, allowSubtitleAdmin, restricted, Server]

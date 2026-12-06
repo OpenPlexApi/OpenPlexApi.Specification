@@ -1,0 +1,8 @@
+name: identifier
+description: If provided, limit to only specified hubs
+in: query
+required: true
+schema:
+  type: array
+  items:
+    type: string

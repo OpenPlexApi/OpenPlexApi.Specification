@@ -1,0 +1,46 @@
+get:
+  operationId: getPlaylistGenerators
+  summary: Get a playlist's generators
+  tags:
+    - Library Playlists
+  description: Get all the generators in a playlist
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../components/parameters/path/playlistId.yaml
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/playlist/PlaylistGeneratorsResponse.yaml
+          example:
+            MediaContainer:
+              identifier: com.plexapp.plugins.library
+              offset: 0
+              size: 1
+              totalSize: 1
+              PlayQueueGenerator:
+                - type: 42
+                  changedAt: 1700000100
+                  createdAt: 1700000000
+                  id: 12345
+                  playlistID: 67890
+                  updatedAt: 1700000100
+                  uri: library://a1b2c3d4-1111-2222-3333-abcdefabcdef/item/%2Flibrary%2Fmetadata%2F146
+    '404':
+      description: Playlist not found (or user may not have permission to access playlist) or generator not found
+      content:
+        text/html:
+          schema:
+            type: string

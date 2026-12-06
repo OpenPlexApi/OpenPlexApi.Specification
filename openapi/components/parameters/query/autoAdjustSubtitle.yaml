@@ -1,0 +1,6 @@
+name: autoAdjustSubtitle
+description: Indicates if the server should adjust subtitles based on Voice Activity Data.
+in: query
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml
+example: 1

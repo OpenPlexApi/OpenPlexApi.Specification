@@ -1,0 +1,8 @@
+name: X-Plex-Marketplace
+description: The marketplace on which the client application is distributed
+in: header
+schema:
+  type: string
+  example: googlePlay
+example: googlePlay
+x-speakeasy-name-override: Marketplace

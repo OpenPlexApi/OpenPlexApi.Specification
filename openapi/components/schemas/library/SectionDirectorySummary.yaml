@@ -1,0 +1,8 @@
+type: object
+properties:
+  count:
+    $ref: ./fields/section-summary-count.yaml
+  key:
+    $ref: ./fields/directory-key.yaml
+  title:
+    $ref: ./fields/directory-title.yaml

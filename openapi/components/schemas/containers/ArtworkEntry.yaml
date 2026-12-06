@@ -1,0 +1,9 @@
+type: object
+additionalProperties: true
+properties:
+  title:
+    $ref: ../metadata/fields/metadata-title.yaml
+  type:
+    $ref: ./fields/artwork-type.yaml
+  key:
+    $ref: ./fields/artwork-key.yaml

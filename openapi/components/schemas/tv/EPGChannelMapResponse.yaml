@@ -1,0 +1,20 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          ChannelMapping:
+            type: array
+            items:
+              type: object
+              properties:
+                channelKey:
+                  $ref: ./fields/channel-key.yaml
+                deviceIdentifier:
+                  $ref: ./fields/device-channel-description.yaml
+                favorite:
+                  $ref: ./fields/channel-favorite.yaml
+                lineupIdentifier:
+                  $ref: ./fields/lineup-channel-identifier.yaml

@@ -1,0 +1,21 @@
+description: Feature key identifier.
+type: string
+enum:
+  - search
+  - metadata
+  - content
+  - match
+  - manage
+  - timeline
+  - rate
+  - playqueue
+  - playlist
+  - subscribe
+  - promoted
+  - continuewatching
+  - collection
+  - actions
+  - imagetranscoder
+  - queryParser
+  - grid
+example: search

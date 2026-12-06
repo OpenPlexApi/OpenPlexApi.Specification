@@ -1,0 +1,2 @@
+description: The account locale
+type: [string, 'null']

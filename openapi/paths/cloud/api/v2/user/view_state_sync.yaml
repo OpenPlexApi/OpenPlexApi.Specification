@@ -1,0 +1,59 @@
+get:
+  operationId: getViewStateSync
+  summary: Get View State Sync
+  tags:
+    - Plex.tv v2 - Users
+  description: Read watch-state sync consent for the logged-in user.
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+  responses:
+    '200':
+      description: Current consent setting.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/cloud/ViewStateSyncResponse.yaml
+    '401':
+      description: Authentication token is missing or invalid.
+put:
+  operationId: updateViewStateSync
+  summary: Update View State Sync
+  tags:
+    - Plex.tv v2 - Users
+  description: Enable or disable watch-state sync consent for the logged-in user.
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: consent
+      in: query
+      required: true
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/view-state-sync-consent.yaml
+  responses:
+    '204':
+      description: Consent setting accepted. No response body.
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

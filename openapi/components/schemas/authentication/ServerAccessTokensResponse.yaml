@@ -1,0 +1,9 @@
+type: object
+example:
+  accessTokens:
+    - expiresAt: string value
+      scope: string value
+      token: string value
+properties:
+  accessTokens:
+    $ref: ./fields/server-access-tokens.yaml

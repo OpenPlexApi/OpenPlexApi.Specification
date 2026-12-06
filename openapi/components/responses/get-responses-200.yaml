@@ -1,0 +1,10 @@
+description: OK
+headers:
+  X-Plex-Container-Start:
+    $ref: ../headers/X-Plex-Container-Start.yaml
+  X-Plex-Container-Total-Size:
+    $ref: ../headers/X-Plex-Container-Total-Size.yaml
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/library/ManagedHubsResponse.yaml

@@ -1,0 +1,22 @@
+description: |-
+  A querystring-based filtering language used to select subsets of media. When provided as an object, properties are serialized as a querystring using form style with explode.
+
+  Only the defined properties below are allowed. The object serializes to a querystring format like: `type=4&sourceType=2&sort=duration:desc,index`
+type: object
+example:
+  type: 4
+  sourceType: 2
+  sort: duration:desc,index
+additionalProperties: false
+properties:
+  type:
+    $ref: ../media/MediaType.yaml
+    description: The type of media to retrieve or filter by.
+  group:
+    $ref: ./fields/media-query-group.yaml
+  limit:
+    $ref: ./fields/media-query-limit.yaml
+  sort:
+    $ref: ./fields/media-query-sort.yaml
+  sourceType:
+    $ref: ./fields/media-query-source-type.yaml

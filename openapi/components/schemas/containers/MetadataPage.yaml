@@ -1,0 +1,16 @@
+description: Paging attributes and item arrays inside a metadata response's MediaContainer.
+allOf:
+  - $ref: ./MediaContainer.yaml
+  - type: object
+    properties:
+      Directory:
+        description: Navigation folders or metadata items returned under the Directory element.
+        $ref: ../metadata/fields/metadata-items.yaml
+      Metadata:
+        $ref: ../metadata/fields/metadata-items.yaml
+      Photo:
+        description: Photo items returned under the Photo element.
+        $ref: ../metadata/fields/metadata-items.yaml
+      Video:
+        description: Video items, including photo-library clips, returned under the Video element.
+        $ref: ../metadata/fields/metadata-items.yaml

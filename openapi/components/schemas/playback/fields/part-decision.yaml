@@ -1,0 +1,6 @@
+description: Playback decision for a media part as a whole.
+type: string
+enum:
+  - directplay
+  - transcode
+  - none

@@ -1,0 +1,10 @@
+name: location
+description: Network type of the client, can be used to help determine target bitrate.
+in: query
+schema:
+  type: string
+  enum:
+    - lan
+    - wan
+    - cellular
+example: wan

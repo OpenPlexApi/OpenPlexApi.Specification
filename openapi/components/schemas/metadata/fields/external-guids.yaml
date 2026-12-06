@@ -1,0 +1,4 @@
+type: array
+items:
+  $ref: ../ExternalGuid.yaml
+x-speakeasy-name-override: guids

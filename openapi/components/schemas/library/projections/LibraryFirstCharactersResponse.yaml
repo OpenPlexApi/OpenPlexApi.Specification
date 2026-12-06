@@ -1,0 +1,18 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Directory:
+            type: array
+            items:
+              type: object
+              properties:
+                title:
+                  $ref: ../fields/directory-title.yaml
+                key:
+                  $ref: ../fields/directory-key.yaml
+                size:
+                  $ref: ../fields/directory-size.yaml

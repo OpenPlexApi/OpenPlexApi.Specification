@@ -1,0 +1,7 @@
+type: object
+properties:
+  internalPaymentMethod:
+    $ref: ./billing-internal-payment-method.yaml
+  paymentMethodId:
+    $ref: ./billing-payment-method-id.yaml
+required: [internalPaymentMethod, paymentMethodId]

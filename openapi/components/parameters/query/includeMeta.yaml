@@ -1,0 +1,5 @@
+name: includeMeta
+in: query
+description: Request the optional MediaContainer.Meta object describing the result. Its absence does not mean the listing contains no items.
+schema:
+  $ref: ../../schemas/common/BoolInt.yaml

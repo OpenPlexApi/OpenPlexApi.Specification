@@ -1,0 +1,2 @@
+type: string
+description: Preference state. Observed values are `opt_in` and `opt_out`.

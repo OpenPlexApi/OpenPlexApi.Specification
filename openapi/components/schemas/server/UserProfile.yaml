@@ -1,0 +1,45 @@
+title: UserProfile
+type: object
+example:
+  autoSelectAudio: true
+  defaultAudioLanguage: en
+  defaultSubtitleLanguage: en
+  autoSelectSubtitle: 1
+  defaultSubtitleAccessibility: 0
+  defaultSubtitleForced: 0
+  watchedIndicator: 1
+  mediaReviewsVisibility: 1
+properties:
+  autoSelectAudio:
+    $ref: ./fields/UserProfile-autoSelectAudio.yaml
+  autoSelectSubtitle:
+    $ref: ./fields/UserProfile-autoSelectSubtitle.yaml
+  defaultAudioAccessibility:
+    $ref: ./fields/UserProfile-defaultAudioAccessibility.yaml
+  defaultAudioLanguage:
+    $ref: ./fields/UserProfile-defaultAudioLanguage.yaml
+  defaultAudioLanguages:
+    $ref: ./fields/UserProfile-defaultAudioLanguages.yaml
+  defaultSubtitleAccessibility:
+    $ref: ./fields/UserProfile-defaultSubtitleAccessibility.yaml
+  defaultSubtitleForced:
+    $ref: ./fields/UserProfile-defaultSubtitleForced.yaml
+  defaultSubtitleLanguage:
+    $ref: ./fields/UserProfile-defaultSubtitleLanguage.yaml
+  defaultSubtitleLanguages:
+    $ref: ./fields/UserProfile-defaultSubtitleLanguages.yaml
+  mediaReviewsLanguages:
+    $ref: ./fields/UserProfile-mediaReviewsLanguages.yaml
+  mediaReviewsVisibility:
+    $ref: ./fields/UserProfile-mediaReviewsVisibility.yaml
+  watchedIndicator:
+    $ref: ./fields/UserProfile-watchedIndicator.yaml
+required:
+  - autoSelectAudio
+  - defaultAudioLanguage
+  - defaultSubtitleLanguage
+  - autoSelectSubtitle
+  - defaultSubtitleAccessibility
+  - defaultSubtitleForced
+  - watchedIndicator
+  - mediaReviewsVisibility

@@ -1,0 +1,9 @@
+allOf:
+  - $ref: ../server/UserPlexAccount.yaml
+  - type: object
+    properties:
+      pastSubscriptions:
+        $ref: ./fields/SigninAccountResponse-pastSubscriptions.yaml
+      trials:
+        $ref: ./fields/SigninAccountResponse-trials.yaml
+    required: [pastSubscriptions, trials]

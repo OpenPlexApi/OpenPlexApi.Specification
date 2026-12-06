@@ -1,0 +1,12 @@
+type: object
+example:
+  keys:
+    - alg: string value
+      e: string value
+      kid: string value
+      kty: string value
+      'n': string value
+      use: string value
+properties:
+  keys:
+    $ref: ./fields/keys.yaml

@@ -1,0 +1,2 @@
+description: The bandwidth used by this client's playback in kbps
+type: integer

@@ -1,0 +1,73 @@
+type: object
+example:
+  title: string value
+  ChannelMapping:
+    - channelKey: string value
+      deviceIdentifier: string value
+      enabled: string value
+      lineupIdentifier: string value
+  deviceIdentifier: string value
+  enabled: true
+  id: 1
+  key: string value
+  lastSeenAt: 1
+  lineup: string value
+  lineupType: string value
+  make: string value
+  model: string value
+  modelNumber: string value
+  name: string value
+  protocol: string value
+  sources: string value
+  state: string value
+  status: string value
+  thumb: string value
+  thumbVersion: 1
+  tuners: string value
+  uri: string value
+  uuid: string value
+properties:
+  title:
+    $ref: ./fields/tuner-device-title.yaml
+  ChannelMapping:
+    $ref: ./fields/tuner-device-ChannelMapping.yaml
+  deviceIdentifier:
+    $ref: ./fields/tuner-device-deviceIdentifier.yaml
+  enabled:
+    $ref: ./fields/tuner-device-enabled.yaml
+  id:
+    $ref: ./fields/tuner-device-id.yaml
+  key:
+    $ref: ./fields/tuner-device-key.yaml
+  lastSeenAt:
+    $ref: ./fields/tuner-device-lastSeenAt.yaml
+  lineup:
+    $ref: ./fields/tuner-device-lineup.yaml
+  lineupType:
+    $ref: ./fields/tuner-device-lineupType.yaml
+  make:
+    $ref: ./fields/tuner-device-make.yaml
+  model:
+    $ref: ./fields/tuner-device-model.yaml
+  modelNumber:
+    $ref: ./fields/tuner-device-modelNumber.yaml
+  name:
+    $ref: ./fields/tuner-device-name.yaml
+  protocol:
+    $ref: ./fields/tuner-device-protocol.yaml
+  sources:
+    $ref: ./fields/tuner-device-sources.yaml
+  state:
+    $ref: ./fields/tuner-device-state.yaml
+  status:
+    $ref: ./fields/tuner-device-status.yaml
+  thumb:
+    $ref: ./fields/tuner-device-thumb.yaml
+  thumbVersion:
+    $ref: ./fields/tuner-device-thumbVersion.yaml
+  tuners:
+    $ref: ./fields/tuner-device-tuners.yaml
+  uri:
+    $ref: ./fields/tuner-device-uri.yaml
+  uuid:
+    $ref: ./fields/tuner-device-uuid.yaml

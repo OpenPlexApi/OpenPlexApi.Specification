@@ -1,0 +1,5 @@
+description: Provided on all MediaContainer objects indicating the total size of the collection
+schema:
+  type: integer
+  example: 100
+  minimum: 0

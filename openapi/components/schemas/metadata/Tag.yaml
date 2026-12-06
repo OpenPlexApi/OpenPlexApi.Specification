@@ -1,0 +1,6 @@
+allOf:
+  - $ref: ./MetadataTag.yaml
+  - type: object
+    required:
+      - tag
+additionalProperties: true

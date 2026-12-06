@@ -1,0 +1,7 @@
+name: itemId
+description: The item ids
+in: path
+required: true
+schema:
+  type: integer
+example: 32

@@ -1,0 +1,9 @@
+type: object
+example:
+  errors:
+    - code: 1
+      message: string value
+      status: 1
+properties:
+  errors:
+    $ref: ./fields/api-errors.yaml

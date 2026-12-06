@@ -1,0 +1,11 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Metadata:
+            type: array
+            items:
+              $ref: ../metadata/PlaybackHistoryMetadata.yaml

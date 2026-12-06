@@ -1,0 +1,18 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Lineup:
+            type: array
+            items:
+              allOf:
+                - $ref: ../server/Lineup.yaml
+                - type: object
+                  properties:
+                    Channel:
+                      type: array
+                      items:
+                        $ref: ../media/Channel.yaml

@@ -1,0 +1,15 @@
+title: Subscription
+type: object
+properties:
+  active:
+    $ref: ./UserPlexAccount-subscription-active.yaml
+  features:
+    $ref: ./UserPlexAccount-subscription-features.yaml
+  paymentService:
+    $ref: ./UserPlexAccount-subscription-paymentService.yaml
+  plan:
+    $ref: ./UserPlexAccount-subscription-plan.yaml
+  status:
+    $ref: ./account-list-subscription-status.yaml
+  subscribedAt:
+    $ref: ./UserPlexAccount-subscription-subscribedAt.yaml

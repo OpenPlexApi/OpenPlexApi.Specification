@@ -1,0 +1,28 @@
+type: object
+properties:
+  authToken:
+    $ref: ../common/fields/oauth-pin-auth-token.yaml
+  clientIdentifier:
+    $ref: ../common/fields/oauth-pin-client-identifier.yaml
+  code:
+    $ref: ../common/fields/oauth-pin-code.yaml
+  createdAt:
+    $ref: ../common/fields/oauth-pin-created-at.yaml
+  expiresAt:
+    $ref: ../common/fields/oauth-pin-expires-at.yaml
+  expiresIn:
+    $ref: ../common/fields/oauth-pin-expires-in.yaml
+  id:
+    $ref: ../common/fields/oauth-pin-id.yaml
+  newRegistration:
+    $ref: ../common/fields/oauth-pin-new-registration.yaml
+  pmsIdentifier:
+    $ref: ../common/fields/oauth-pin-pms-identifier.yaml
+  pmsVersion:
+    $ref: ../common/fields/oauth-pin-pms-version.yaml
+  product:
+    $ref: ../common/fields/oauth-pin-product.yaml
+  qr:
+    $ref: ../common/fields/oauth-pin-qr.yaml
+  trusted:
+    $ref: ../common/fields/oauth-pin-trusted.yaml

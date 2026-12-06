@@ -1,0 +1,118 @@
+# OpenPlex API Specification
+
+This repository maintains one OpenAPI contract for Plex Media Server (PMS) and Plex-hosted services. [`openapi/openapi.yaml`](openapi/openapi.yaml) is the entry point; edit the owning modules under `openapi/`, not generated bundles or upstream snapshots. This is a community-maintained specification, not an official Plex SDK or a guarantee that every operation works on every server version or account.
+
+## Use the specification
+
+Download `plex-open-api.yaml` and `plex-open-api.yaml.sha256` from a [published spec release](https://github.com/OpenPlexApi/OpenPlexApi.Specification/releases). With both files in the same directory, run `sha256sum --check plex-open-api.yaml.sha256`. Use the referenced bundle to generate clients, import the contract into API tools, or compare wire behavior. Use the dereferenced bundle for inspection.
+
+To determine a request URL, combine the operation's effective server/base path with its literal path template. For example, PMS `GET /identity` uses your server origin, Plex.tv v2 `GET /resources` uses `https://plex.tv/api/v2`, and Discover `GET /library/sections/watchlist/all` uses `https://discover.provider.plex.tv`. The legacy path `/api/resources` already includes `/api` and uses `https://plex.tv` as its base. Tags group operations for navigation; they do not choose the destination. Use the token appropriate to the target, and check the operation's response media types instead of assuming JSON.
+
+For .NET, see the [C# SDK repository](https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK) for installation, adapter setup, and examples, or go directly to the [OpenPlexApi NuGet package](https://www.nuget.org/packages/OpenPlexApi). The native Kiota source on SDK `master` and the earlier published preview have different API surfaces; browse the tagged source when using a published package.
+
+## Contributor quickstart
+
+Use the CI toolchain (Node.js 24 and Bun 1.4.5). From the repository root:
+
+```sh
+bun install --frozen-lockfile
+bun --no-env-file run test:spec
+```
+
+`test:spec` lints and bundles the combined contract and checks both PMS and Plex-hosted synthetic HAR fixtures; it requires `jq`. See [`package.json`](package.json) for the individual checks. CI does not make live Plex requests. The [live validation sections](#optional-live-check-schemathesis) explain how to opt in locally with an authorized PMS.
+
+## Edit the specification
+
+- `openapi/paths/pms/` contains PMS paths. `openapi/paths/cloud/` groups cloud paths by their declared server, including `api/v1/`, `api/v2/`, `clients/api/v2/`, and `discover/`. Keep all HTTP methods for a path in the same file. File placement does not change the path or server URL in the contract.
+- Path filenames mirror the route where possible, retaining `{parameters}` and extensions. `root.yaml` represents `/`; `_colon/` represents the literal `:/` segment so paths can be checked out on Windows.
+- `openapi/components/` holds reusable objects. Schemas are grouped by domain under `schemas/`; reusable request parameters are grouped by location under `parameters/`. Register new reusable components and paths in the root document, and reference their files relative to the file that uses them.
+- Follow the [architecture guide](ARCHITECTURE.md#field--selection--operation-projection) when adding data: define values by domain, then select them in a named response or request model. Do not import presence guarantees from another operation.
+- Reference navigation follows the service a client calls, then its capability. Cloud tags are service-qualified in the canonical bundle (for example `Plex.tv v2 - Users` versus PMS `Users`). Clients generated using tags may need to update group/class names; the service prefix does not change request URLs or operation IDs.
+
+The layout follows the [Redocly OpenAPI Starter](https://redocly.com/docs/cli/openapi-starter). For changes to what Plex sends or accepts, follow the [upstream review procedure](#review-upstream-changes); do not infer a wire guarantee from an example.
+
+## Validate and bundle
+
+`bun run bundle` creates two standalone YAML files from the same source. Both are uploaded in the `plex-openapi` validation artifact:
+
+| File in `dist/` | Use |
+| --- | --- |
+| `plex-open-api.yaml` | **Canonical SDK and contract-diff input.** References target named components inside the file, not the modular source tree. |
+| `plex-open-api.dereferenced.yaml` | Inspection and consumers that require expanded schemas. YAML aliases represent shared or recursive objects; do not assume this representation can be converted to JSON. |
+
+Both declare [OpenAPI 3.1.2](https://spec.openapis.org/oas/v3.1.2.html). The [C# SDK workflow](https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK/blob/master/.github/workflows/regenerate.yml) passes the referenced bundle directly to pinned Kiota. Recheck generator compatibility before switching dialect versions or adopting new dialect features. `info.version` is the project's release version, independent of `openapi`.
+
+Pull requests compare the merged result with the exact base commit and block breaking changes and new lint warnings. [Route-specific exceptions](.redocly.lint-ignore.yaml) preserve two literal trailing slashes, two pairs of templates distinguished by service or HTTP method, and the two WebSocket handshakes that succeed with HTTP 101 rather than 2xx. Offline drift compares synthetic HAR exchanges against the bundled contract without contacting PMS; it does not establish that a live server or generated SDK behaves the same.
+
+To reproduce the comparison after bundling, use `bash scripts/check-contract.sh /path/to/base-checkout`. It uses `jq` and `oasdiff` (on Linux x86-64 it downloads a checksum-pinned CLI if none is installed).
+
+PR validation also runs the installed [Redocly `drift` CLI](https://redocly.com/docs/cli/commands/drift) against the [synthetic PMS exchanges](tests/fixtures/pms/library.har). It reads HAR locally, without contacting a server or needing credentials. CI checks the JSON report as well as the command's exit status: an empty capture, an unmatched exchange, or a finding must not pass. From the repository root, run the full offline check (lint, bundle, and fixture drift; requires `jq`):
+
+```sh
+bun --no-env-file run test:spec
+```
+
+**Live evidence is separate.** On PMS `1.43.5.11079-b3b13e506`, section discovery returned numeric `0` for `Directory[].hidden` on all 21 sections. Sparse movie and show listings retained tag objects with no attributes; a movie part retained just `size`. Default movie detail included streams without `key` and external `Rating` objects with `image`, `type`, and numeric `value`. The listing and detail projections describe these separately from full media and tag objects. The HAR exercises these shapes with synthetic data, not private server captures.
+
+### Optional live check: Schemathesis
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for `uvx`, and create a root `.env` readable only by you (`chmod 600 .env`). Set both values for an authorized HTTPS PMS; `.env` is ignored by Git.
+
+```dotenv
+PMS_URL=https://pms.example.test
+PLEX_TOKEN=replace-with-your-server-access-token
+```
+
+```sh
+bun --no-env-file run test:pms
+```
+
+This command rebuilds the spec and tests the explicit read-only PMS allowlist in [`schemathesis.toml`](schemathesis.toml). It expects HTTP 200 and validates the JSON responses. It does not run coverage, fuzzing, stateful tests, authentication probes, or follow redirects. For a shared PMS, use a TLS-valid connection URL and the server-specific access token returned by Plex resource discovery. Admin-only operations may still reject a non-owner token. Keep failure output private: it can contain server data even when the token is redacted. Cloud routes and operations that modify state or trigger work are not run. Public CI still runs only offline validation.
+
+### Cloud contract evidence
+
+The [synthetic cloud HAR](tests/fixtures/cloud/plex.har) replays JSON cases observed on Plex.tv v2 and Discover on 2026-12-05 with a throwaway account. The flags endpoint returned an array of feature records; `/webhooks` returned 404 and `/user/webhooks` returned 403 for this account, so webhook success is not verified. Discover required both search selectors for the tested catalog search. Watchlist add and remove both accepted `PUT` with a catalog `ratingKey`, returned a `MediaContainer` acknowledgement, and changed then restored the throwaway watchlist. Run `bun --no-env-file run test:drift:cloud` after bundling to check these cases offline.
+
+A subsequent cloud batch observed XML on the legacy Home and users lists, and a string-valued preference map on the account opt-out route. It also observed JSON `404` on `/ip`, Plex Cloud server lookup, and the public download catalog; JSON `403` on server user features and access tokens; and JSON `405` on `GET /api/v2/server`. These errors are documented without treating them as proof that the success cases work.
+
+Both legacy XML and v2 JSON PIN creation returned `201 Created`. Polling an unlinked v2 PIN returned `200` with null `authToken` and `newRegistration`; no PIN was linked. Legacy resource and friend lists returned XML at `/api/resources` and `/api/users/`, without a duplicated `/api` prefix.
+
+For the throwaway account, reading view-state sync consent returned JSON. Writing the same consent value with `PUT ?consent=<boolean>` returned an empty `204`, and a subsequent read confirmed the value was unchanged. Claim token issuance returned JSON `200`; no server was claimed.
+
+### Optional live check: Prism and curl
+
+After bundling, set `PMS_URL` to the origin of an authorized PMS (scheme, host and port only; no token). Start the installed proxy in one terminal:
+
+```sh
+bunx --no-install prism proxy dist/plex-open-api.yaml "${PMS_URL:?Set PMS_URL to the authorized PMS origin}" --host 127.0.0.1 --port 4010 --errors --no-cors --verboseLevel silent
+```
+
+In a second terminal, start with a bounded, public read to check routing. For an authenticated listing, set `PLEX_HEADER_FILE` to an owner-readable-only file outside the repository containing the `X-Plex-Token` header. Pass the file to curl with `-H @file`, not the token in the URL or command line. `SECTION_ID` must be a known section on this server.
+
+```sh
+curl --silent --show-error --max-time 10 -H 'Accept: application/json' http://127.0.0.1:4010/identity
+curl --silent --show-error --max-time 10 -H "@${PLEX_HEADER_FILE:?Set PLEX_HEADER_FILE}" \
+  -H 'Accept: application/json' -H 'X-Plex-Client-Identifier: openplex-local-verification' \
+  -H 'X-Plex-Pms-Api-Version: 1.0.0' \
+  "http://127.0.0.1:4010/library/sections/${SECTION_ID:?Set SECTION_ID}/all?X-Plex-Container-Start=0&X-Plex-Container-Size=1"
+```
+
+Keep the item and paging fixed. For the sparse case, append `&includeFields=ratingKey,updatedAt,size,totalSize,offset`; for detail, request `/library/metadata/{ratingKey}` for that same item. A `500 application/problem+json` **with Prism validation violations** is the proxy’s error response, not evidence that PMS returned 500. Check whether each violation says `request` or `response`. Report only version, role, scenario, status/media type and affected property paths. Raw output and HAR can contain personal data even when the token is masked. Stop the proxy with Ctrl-C; do not run it against a private PMS from public CI.
+
+### Generated C# client check
+
+The [C# SDK repository](https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK) feeds the full referenced bundle directly to pinned Kiota and builds one `OpenPlexApi` package. `OpenPlexClient` uses native Kiota namespaces and request builders. Configure a separate client and adapter for each effective base path, with credentials scoped to the intended destination. The SDK does not select that destination automatically. XML decoding and WebSocket upgrades are not supported by the stock SDK; the spec still documents them. SSE is a separate HTTP streaming operation.
+
+For a candidate, follow the SDK's native generation or Actions dry-run instructions. Check methods and literal paths, then separately verify request destinations, credential isolation, JSON decoding, and HTTP streaming. A successful build or operation count is not live conformance. The existing library pilot targets the earlier rewritten snapshot, not native Kiota output.
+
+## Review upstream changes
+
+Keep upstream snapshots in the ignored `import/` directory. For PMS, save the OpenAPI document from the [official PMS reference](https://developer.plex.tv/pms/) and record its `info.version`, URL, and SHA-256. Compare two pinned PMS snapshots with `oasdiff changelog OLD NEW` to identify upstream changes; check the affected PMS modules before porting anything.
+
+For community evidence, pin the [original LukasParke specification](https://github.com/LukasParke/plex-api-spec) to a commit SHA and compare it with the previous snapshot. For cloud claims, identify the actual service and corroborate the behavior; the official PMS reference does not establish a plex.tv contract. Cite the revision or sanitized observation in the PR. Never overwrite the maintained contract with an upstream snapshot.
+
+## Release the specification
+
+Publish a GitHub Release from a `vMAJOR.MINOR.PATCH` tag. The spec workflow validates the tagged revision, attaches both bundles and their individual checksums, and sends a `spec-released` notification with the referenced bundle's checksum. Its preflight requires an organization-owned GitHub App installed on the SDK repository with **Contents: Read and write** permission: set `SDK_DISPATCH_APP_CLIENT_ID` as an Actions variable and `SDK_DISPATCH_APP_PRIVATE_KEY` as an Actions secret in this repository. A push or PR does not publish. Rerun the spec release workflow with the same tag to retry publishing its assets or sending the notification.
+
+**The notification does not currently start an SDK release.** The downstream workflow uses manual dispatch. For a dry run, pass a successful spec `master` validation run ID and leave **publish** off. For an explicitly approved SDK publication, also provide the published spec tag pointing at that run's commit and enable **publish** on the SDK default branch. The downstream workflow generates and packs the client, commits the generated source, tags that commit, attaches the package to the GitHub prerelease, and verifies the asset before pushing it to NuGet. Run a dry run and verify the candidate's behavior before enabling publication.

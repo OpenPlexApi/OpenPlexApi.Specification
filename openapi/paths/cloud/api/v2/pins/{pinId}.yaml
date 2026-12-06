@@ -1,0 +1,58 @@
+get:
+  operationId: getOAuthPin
+  summary: Get OAuth PIN Status
+  tags:
+    - Plex.tv v2 - Authentication
+  description: Poll the PIN status. Returns authToken when the user has linked the device.
+  security:
+    - clientIdentifier: []
+  servers:
+    - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: pinId
+      description: The unique identifier of the pin
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: PIN status
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/cloud/OAuthPinStatusResponse.yaml
+          example:
+            clientIdentifier: example
+            code: example
+            createdAt: example
+            expiresAt: example
+            expiresIn: 1
+            id: 1
+            newRegistration: true
+            product: example
+            qr: example
+            trusted: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

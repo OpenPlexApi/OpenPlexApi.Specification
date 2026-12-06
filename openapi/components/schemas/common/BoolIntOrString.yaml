@@ -1,0 +1,6 @@
+description: A boolean encoded as 0 or 1, either as a JSON integer or as its string equivalent. Zero means false; one means true.
+oneOf:
+  - type: integer
+    enum: [0, 1]
+  - type: string
+    enum: ['0', '1']

@@ -1,0 +1,5 @@
+description: The type of playlist generator.
+type: integer
+enum:
+  - -1
+  - 42

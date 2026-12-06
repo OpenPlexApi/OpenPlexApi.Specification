@@ -1,0 +1,27 @@
+type: object
+example:
+  title: string value
+  type: string value
+  example: string value
+  code: string value
+  flavor: 1
+  key: string value
+  language: string value
+  languageTitle: string value
+properties:
+  title:
+    $ref: fields/server-epgCountry-title.yaml
+  type:
+    $ref: fields/server-epgCountry-type.yaml
+  example:
+    $ref: fields/server-epgCountry-example.yaml
+  code:
+    $ref: fields/server-epgCountry-code.yaml
+  flavor:
+    $ref: fields/server-epgCountry-flavor.yaml
+  key:
+    $ref: fields/server-epgCountry-key.yaml
+  language:
+    $ref: fields/server-epgCountry-language.yaml
+  languageTitle:
+    $ref: fields/server-epgCountry-languageTitle.yaml

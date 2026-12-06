@@ -1,0 +1,3 @@
+description: Indicates if the part is accessible.
+type: boolean
+example: true

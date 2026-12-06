@@ -1,0 +1,39 @@
+type: object
+example:
+  title: string value
+  callSign: string value
+  channelVcn: string value
+  drm: true
+  favorite: true
+  hd: true
+  identifier: string value
+  key: string value
+  language: string value
+  signalQuality: 1
+  signalStrength: 1
+  thumb: string value
+properties:
+  title:
+    $ref: ../tv/fields/channel-title.yaml
+  callSign:
+    $ref: ../tv/fields/channel-call-sign.yaml
+  channelVcn:
+    $ref: ../tv/fields/channel-channel-vcn.yaml
+  drm:
+    $ref: ../tv/fields/channel-drm.yaml
+  favorite:
+    $ref: ../tv/fields/channel-favorite.yaml
+  hd:
+    $ref: ../tv/fields/channel-hd.yaml
+  identifier:
+    $ref: ../tv/fields/channel-identifier.yaml
+  key:
+    $ref: ../tv/fields/channel-key.yaml
+  language:
+    $ref: ../tv/fields/channel-language.yaml
+  signalQuality:
+    $ref: ../tv/fields/channel-signal-quality.yaml
+  signalStrength:
+    $ref: ../tv/fields/channel-signal-strength.yaml
+  thumb:
+    $ref: ../tv/fields/channel-thumb.yaml

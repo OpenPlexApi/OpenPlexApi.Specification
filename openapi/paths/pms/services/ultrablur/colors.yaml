@@ -1,0 +1,54 @@
+get:
+  operationId: getColors
+  summary: Get UltraBlur Colors
+  tags:
+    - UltraBlur
+  description: Retrieves the four colors extracted from an image for clients to use to generate an ultrablur image.
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: url
+      description: Url for image which requires color extraction. Can be relative PMS library path or absolute url.
+      in: query
+      schema:
+        type: string
+      example: /library/metadata/217745/art/1718931408
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/pms/UltraBlurColorsResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              UltraBlurColors:
+                - bottomLeft: string value
+                  bottomRight: string value
+                  topLeft: string value
+                  topRight: string value
+    '404':
+      description: The image url could not be found.
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: The server was unable to successfully extract the UltraBlur colors.
+      content:
+        text/html:
+          schema:
+            type: string

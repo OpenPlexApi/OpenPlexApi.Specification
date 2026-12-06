@@ -1,0 +1,166 @@
+description: |-
+  Items in a library are referred to as "metadata items." These metadata items are distinct from "media items" which represent actual instances of media that can be consumed. Consider a TV library that has a single video file in it for a particular episode of a show. The library has a single media item, but it has three metadata items: one for the show, one for the season, and one for the episode. Consider a movie library that has two video files in it: the same movie, but two different resolutions. The library has a single metadata item for the movie, but that metadata item has two media items, one for each resolution. Additionally a "media item" will have one or more "media parts" where the the parts are intended to be watched together, such as a CD1 and CD2 parts of the same movie.
+
+  Note that when a metadata item has multiple media items, those media items should be isomorphic. That is, a 4K version and 1080p version of a movie are different versions of the same movie. They have the same duration, same summary, same rating, etc. and they can generally be considered interchangeable. A theatrical release vs. director's cut vs. unrated version on the other hand would be separate metadata items.
+
+  Metadata items can often live in a hierarchy with relationships between them.  For example, the metadata item for an episodes is associated with a season metadata item which is associated with a show metadata item.  A similar hierarchy exists with track, album, and artist and photos and photo album.  The relationships may be expressed via relative terms and absolute terms.  For example, "leaves" refer to metadata items which has associated media (there is no media for a season nor show).  A show will have "children" in the form of seasons and a season will have "children" in the form of episodes and episodes have "parent" in the form of a season which has a "parent" in the form of a show.  Similarly, a show has "grandchildren" in the form of episodse and an episode has a "grandparent" in the form of a show.
+type: object
+example:
+  ratingKey: '42'
+  title: Example movie
+  type: movie
+additionalProperties: true
+properties:
+  title:
+    $ref: ./fields/metadata-title.yaml
+  type:
+    $ref: ./fields/meta-item-type.yaml
+  absoluteIndex:
+    $ref: ./fields/meta-item-absolute-index.yaml
+  addedAt:
+    $ref: ./fields/meta-item-added-at.yaml
+  art:
+    $ref: ./fields/meta-item-art.yaml
+  artBlurHash:
+    $ref: ./fields/meta-item-art-blur-hash.yaml
+  audienceRating:
+    $ref: ./fields/meta-item-audience-rating.yaml
+  audienceRatingImage:
+    $ref: ./fields/meta-item-audience-rating-image.yaml
+  banner:
+    $ref: ./fields/meta-item-banner.yaml
+  chapterSource:
+    $ref: ./fields/meta-item-chapter-source.yaml
+  childCount:
+    $ref: ./fields/meta-item-child-count.yaml
+  composite:
+    $ref: ./fields/meta-item-composite.yaml
+  contentRating:
+    $ref: ./fields/meta-item-content-rating.yaml
+  distance:
+    $ref: ./fields/meta-item-distance.yaml
+  duration:
+    $ref: ./fields/meta-item-duration.yaml
+  editionTitle:
+    $ref: ./fields/meta-item-edition-title.yaml
+  enableCreditsMarkerGeneration:
+    $ref: ./fields/meta-item-enable-credits-marker-generation.yaml
+  Filter:
+    $ref: ./fields/meta-item-filter-array.yaml
+  grandparentArt:
+    $ref: ./fields/meta-item-grandparent-art.yaml
+  grandparentGuid:
+    $ref: ./fields/meta-item-grandparent-guid.yaml
+  grandparentHero:
+    $ref: ./fields/meta-item-grandparent-hero.yaml
+  grandparentKey:
+    $ref: ./fields/meta-item-grandparent-key.yaml
+  grandparentRatingKey:
+    $ref: ./fields/meta-item-grandparent-rating-key.yaml
+  grandparentTheme:
+    $ref: ./fields/meta-item-grandparent-theme.yaml
+  grandparentThumb:
+    $ref: ./fields/meta-item-grandparent-thumb.yaml
+  grandparentTitle:
+    $ref: ./fields/meta-item-grandparent-title.yaml
+  guid:
+    $ref: ./fields/guid.yaml
+  Guid:
+    $ref: ./fields/external-guids.yaml
+  hero:
+    $ref: ./fields/meta-item-hero.yaml
+  Image:
+    $ref: ./fields/meta-item-image-array.yaml
+  index:
+    $ref: ./fields/meta-item-index.yaml
+  key:
+    $ref: ./fields/metadata-key.yaml
+  languageOverride:
+    $ref: ./fields/meta-item-language-override.yaml
+  lastRatedAt:
+    $ref: ./fields/meta-item-last-rated-at.yaml
+  lastViewedAt:
+    $ref: ./fields/meta-item-last-viewed-at.yaml
+  leafCount:
+    $ref: ./fields/meta-item-leaf-count.yaml
+  librarySectionID:
+    $ref: ./fields/meta-item-library-section-id.yaml
+  musicAnalysisVersion:
+    $ref: ./fields/meta-item-music-analysis-version.yaml
+  originallyAvailableAt:
+    $ref: ./fields/meta-item-originally-available-at.yaml
+  originalTitle:
+    $ref: ./fields/meta-item-original-title.yaml
+  parentGuid:
+    $ref: ./fields/meta-item-parent-guid.yaml
+  parentHero:
+    $ref: ./fields/meta-item-parent-hero.yaml
+  parentIndex:
+    $ref: ./fields/meta-item-parent-index.yaml
+  parentKey:
+    $ref: ./fields/meta-item-parent-key.yaml
+  parentRatingKey:
+    $ref: ./fields/meta-item-parent-rating-key.yaml
+  parentThumb:
+    $ref: ./fields/meta-item-parent-thumb.yaml
+  parentTitle:
+    $ref: ./fields/meta-item-parent-title.yaml
+  playlistItemID:
+    $ref: ./fields/meta-item-playlist-item-id.yaml
+  primaryExtraKey:
+    $ref: ./fields/meta-item-primary-extra-key.yaml
+  prompt:
+    $ref: ./fields/meta-item-prompt.yaml
+  ratingCount:
+    $ref: ./fields/meta-item-rating-count.yaml
+  ratingImage:
+    $ref: ./fields/meta-item-rating-image.yaml
+  ratingKey:
+    $ref: ./fields/meta-item-rating-key.yaml
+  Sort:
+    $ref: ./fields/meta-item-sort-array.yaml
+  search:
+    $ref: ./fields/meta-item-search.yaml
+  secondary:
+    $ref: ./fields/meta-item-secondary.yaml
+  skipChildren:
+    $ref: ./fields/meta-item-skip-children.yaml
+  skipCount:
+    $ref: ./fields/meta-item-skip-count.yaml
+  skipParent:
+    $ref: ./fields/meta-item-skip-parent.yaml
+  slug:
+    $ref: ./fields/meta-item-slug.yaml
+  sourceURI:
+    $ref: ./fields/meta-item-source-uri.yaml
+  studio:
+    $ref: ./fields/meta-item-studio.yaml
+  subtype:
+    $ref: ./fields/meta-item-subtype.yaml
+  summary:
+    $ref: ./fields/meta-item-summary.yaml
+  tagline:
+    $ref: ./fields/meta-item-tagline.yaml
+  theme:
+    $ref: ./fields/meta-item-theme.yaml
+  thumb:
+    $ref: ./fields/meta-item-thumb.yaml
+  thumbBlurHash:
+    $ref: ./fields/meta-item-thumb-blur-hash.yaml
+  titleSort:
+    $ref: ./fields/meta-item-title-sort.yaml
+  updatedAt:
+    $ref: ./fields/meta-item-updated-at.yaml
+  useOriginalTitle:
+    $ref: ./fields/meta-item-use-original-title.yaml
+  userRating:
+    $ref: ./fields/meta-item-user-rating.yaml
+  viewCount:
+    $ref: ./fields/meta-item-view-count.yaml
+  viewedLeafCount:
+    $ref: ./fields/meta-item-viewed-leaf-count.yaml
+  viewOffset:
+    $ref: ./fields/meta-item-view-offset.yaml
+  year:
+    $ref: ./fields/meta-item-year.yaml
+x-speakeasy-unknown-fields: true

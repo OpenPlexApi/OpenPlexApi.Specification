@@ -1,0 +1,5 @@
+name: smart
+description: Whether this is a smart collection/playlist
+in: query
+schema:
+  type: boolean

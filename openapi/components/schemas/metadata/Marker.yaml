@@ -1,0 +1,22 @@
+type: object
+example:
+  title: string value
+  type: intro
+  color: string value
+  endTimeOffset: 1
+  id: 1
+  startTimeOffset: 1
+additionalProperties: true
+properties:
+  title:
+    $ref: ./fields/marker-title.yaml
+  type:
+    $ref: ./fields/marker-type.yaml
+  color:
+    $ref: ./fields/marker-color.yaml
+  endTimeOffset:
+    $ref: ./fields/marker-endTimeOffset.yaml
+  id:
+    $ref: ./fields/marker-id.yaml
+  startTimeOffset:
+    $ref: ./fields/marker-startTimeOffset.yaml

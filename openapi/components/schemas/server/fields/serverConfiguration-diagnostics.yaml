@@ -1,0 +1,4 @@
+description: Comma-separated list of enabled diagnostics modules.
+type: array
+items:
+  type: string

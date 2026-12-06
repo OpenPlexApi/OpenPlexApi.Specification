@@ -1,0 +1,14 @@
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.system.settings
+    size: 1
+    Setting: []
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Setting:
+            $ref: ./fields/container-settings.yaml

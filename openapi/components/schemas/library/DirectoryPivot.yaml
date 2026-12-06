@@ -1,0 +1,14 @@
+type: object
+properties:
+  title:
+    $ref: ./fields/directory-pivot-title.yaml
+  type:
+    $ref: ./fields/directory-pivot-type.yaml
+  context:
+    $ref: ./fields/directory-pivot-context.yaml
+  id:
+    $ref: ./fields/directory-pivot-id.yaml
+  key:
+    $ref: ./fields/directory-pivot-key.yaml
+  symbol:
+    $ref: ./fields/directory-pivot-symbol.yaml

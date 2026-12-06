@@ -1,0 +1,8 @@
+description: Whether the subtitle is an exact match.
+example: true
+oneOf:
+  - type: boolean
+  - type: string
+    enum:
+      - '0'
+      - '1'

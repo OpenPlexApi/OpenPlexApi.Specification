@@ -1,0 +1,54 @@
+put:
+  operationId: setStreamSelection
+  summary: Set stream selection
+  tags:
+    - Library
+  description: Set which streams (audio/subtitle) are selected by this user
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: partId
+      description: The id of the part to select streams on
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: audioStreamID
+      description: The id of the audio stream to select in this part
+      in: query
+      schema:
+        type: integer
+    - name: subtitleStreamID
+      description: The id of the subtitle stream to select in this part.  Specify 0 to select no subtitle
+      in: query
+      schema:
+        type: integer
+    - name: allParts
+      description: Perform the same for all parts of this media selecting similar streams in each
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully updated set stream selection
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: One of the audio or subtitle streams does not belong to this part
+      content:
+        text/html:
+          schema:
+            type: string

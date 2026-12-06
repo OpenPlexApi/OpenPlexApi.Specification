@@ -1,0 +1,8 @@
+allOf:
+  - type: integer
+    format: int32
+    enum: [0, 1, 2, 3]
+    default: 0
+    example: 1
+    x-speakeasy-enums: [PREFER_NON_FORCED, PREFER_FORCED, ONLY_FORCED, ONLY_NON_FORCED]
+  - description: The forced subtitles searches mode (0 = Prefer non-forced subtitles, 1 = Prefer forced subtitles, 2 = Only show forced subtitles, 3 = Only show non-forced subtitles)

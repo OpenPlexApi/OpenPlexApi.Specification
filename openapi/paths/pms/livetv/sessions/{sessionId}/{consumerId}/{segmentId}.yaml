@@ -1,0 +1,49 @@
+get:
+  operationId: getSessionSegment
+  summary: Get a single session segment
+  tags:
+    - Live TV
+  description: Get a single LiveTV session segment
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: sessionId
+      description: The session id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: consumerId
+      description: The consumer id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: segmentId
+      description: The segment id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: MPEG-TS segment for playing HLS content
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../../../components/schemas/common/BinaryResponse.yaml
+    '404':
+      description: Session, consumer, or segment not found
+      content:
+        text/html:
+          schema:
+            type: string

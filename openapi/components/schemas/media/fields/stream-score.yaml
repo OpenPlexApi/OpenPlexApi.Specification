@@ -1,0 +1,3 @@
+description: Subtitle match confidence score (0-100).
+type: number
+example: 95.5

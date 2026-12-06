@@ -1,0 +1,50 @@
+get:
+  operationId: getDownloadQueueMedia
+  summary: Grab download queue media
+  tags:
+    - Download Queue
+  description: |-
+    Available: 0.2.0
+
+    Grab the media for a download queue item
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../../components/parameters/path/downloadQueueQueueId.yaml
+    - $ref: ../../../../../../components/parameters/path/downloadQueueItemId.yaml
+  responses:
+    '200':
+      description: The raw media file
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../../../components/schemas/common/BinaryResponse.yaml
+    '404':
+      description: No media was found for the requested queue and item IDs (observed on PMS 1.43.5.11079).
+      content:
+        text/html:
+          schema:
+            type: string
+    '503':
+      description: |-
+        ![503](https://http.cat/503.jpg)
+
+        The queue item is not yet complete and is currently transcoding or waiting to transcode
+      headers:
+        Retry-After:
+          description: The estimated time before completion or -1 if unknown
+          schema:
+            type: integer
+      content:
+        text/html:
+          schema:
+            type: string

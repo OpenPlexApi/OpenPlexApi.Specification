@@ -1,0 +1,8 @@
+allOf:
+  - description: Indicates if the user has restricted access.
+  - type: integer
+    format: int32
+    enum: [0, 1]
+    default: 0
+    example: 1
+    x-speakeasy-enums: [DISABLE, ENABLE]

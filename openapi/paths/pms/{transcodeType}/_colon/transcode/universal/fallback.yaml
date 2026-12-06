@@ -1,0 +1,47 @@
+post:
+  operationId: triggerFallback
+  summary: Manually trigger a transcoder fallback
+  tags:
+    - Transcoder
+  description: 'Manually trigger a transcoder fallback ex: HEVC to h.264 or hw to sw'
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../../components/parameters/path/transcodeType.yaml
+    - $ref: ../../../../../../components/parameters/query/transcodeSessionId.yaml
+  responses:
+    '200':
+      description: Successfully created/executed manually trigger a transcoder fallback
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '404':
+      description: Session ID does not exist
+      content:
+        text/html:
+          schema:
+            type: string
+    '412':
+      description: Transcode could not fallback
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: Transcode failed to fallback
+      content:
+        text/html:
+          schema:
+            type: string

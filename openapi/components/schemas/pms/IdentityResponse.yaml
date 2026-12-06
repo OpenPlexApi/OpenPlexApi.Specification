@@ -1,0 +1,16 @@
+type: object
+properties:
+  MediaContainer:
+    type: object
+    properties:
+      claimed:
+        description: Indicates whether this server has been claimed by a user
+        $ref: ./fields/identity-claimed.yaml
+      machineIdentifier:
+        description: A unique identifier of the computer
+        $ref: ./fields/identity-machine-identifier.yaml
+      size:
+        $ref: ./fields/identity-size.yaml
+      version:
+        description: The full version string of the PMS
+        $ref: ./fields/identity-version.yaml

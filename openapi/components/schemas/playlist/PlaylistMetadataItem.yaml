@@ -1,0 +1,24 @@
+allOf:
+  - type: object
+    properties:
+      readOnly:
+        $ref: ./fields/playlist-read-only.yaml
+      composite:
+        $ref: ./fields/playlist-composite.yaml
+      duration:
+        $ref: ./fields/playlist-duration.yaml
+      durationInSeconds:
+        $ref: ./fields/playlist-duration-in-seconds.yaml
+      key:
+        $ref: ./fields/playlist-key.yaml
+      leafCount:
+        $ref: ./fields/playlist-leaf-count.yaml
+      playlistType:
+        $ref: ./fields/playlist-type.yaml
+      radio:
+        $ref: ./fields/playlist-radio.yaml
+      smart:
+        $ref: ./fields/playlist-smart.yaml
+      specialPlaylistType:
+        $ref: ./fields/playlist-special-type.yaml
+  - $ref: ../metadata/Metadata.yaml

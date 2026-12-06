@@ -1,0 +1,80 @@
+get:
+  operationId: getMediaPart
+  summary: Get a media part
+  tags:
+    - Library
+  description: |-
+    Get a media part for streaming or download.
+      - streaming: This is the default scenario.  Bandwidth usage on this endpoint will be guaranteed (on the server's end) to be at least the bandwidth reservation given in the decision.  If no decision exists, an ad-hoc decision will be created if sufficient bandwidth exists.  Clients should not rely on ad-hoc decisions being made as this may be removed in the future.
+      - download: Indicated if the query parameter indicates this is a download.  Bandwidth will be prioritized behind playbacks and will get a fair share of what remains.
+  parameters:
+    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: partId
+      description: The part id who's index is to be fetched
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: changestamp
+      description: The changestamp of the part; used for busting potential caches.  Provided in the `key` for the part
+      in: path
+      required: true
+      schema:
+        type: integer
+    - name: filename
+      description: A generic filename used for a client media stack which relies on the extension in the request.  Provided in the `key` for the part
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: download
+      description: Whether this is a file download
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: OK
+      headers:
+        Content-Disposition:
+          description: 'Note: This header is only included in download requests'
+          schema:
+            type: string
+      content:
+        application/octet-stream:
+          schema:
+            $ref: ../../../../../../components/schemas/common/BinaryResponse.yaml
+    '403':
+      description: Client requested download and server owner has forbidden download of media
+      content:
+        text/html:
+          schema:
+            type: string
+    '404':
+      description: The part doesn't exist
+      content:
+        text/html:
+          schema:
+            type: string
+    '503':
+      description: Client requested the part without a decision and no decision could be made or decision is for a transcode
+      content:
+        text/html:
+          schema:
+            type: string
+    '509':
+      description: Client requested the part without a decision and no decision could be made because there is insufficient bandwidth for client to direct play this part
+      content:
+        text/html:
+          schema:
+            type: string

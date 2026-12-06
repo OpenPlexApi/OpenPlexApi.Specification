@@ -1,0 +1,147 @@
+get:
+  operationId: listDVRs
+  summary: Get DVRs
+  tags:
+    - DVRs
+  description: Get the list of all available DVRs
+  parameters:
+    - name: uuid
+      description: Filter by DVR UUID.
+      in: query
+      schema:
+        type: string
+    - name: lineup
+      description: Filter by lineup.
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          schema:
+            type: integer
+        X-Plex-Container-Total-Size:
+          description: Provided on all MediaContainer objects indicating the total size of objects available
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/server/DVRResponse.yaml
+          example:
+            MediaContainer:
+              DVR:
+                - Device:
+                    - title: string value
+                      ChannelMapping:
+                        - channelKey: string value
+                          deviceIdentifier: string value
+                          enabled: string value
+                          lineupIdentifier: string value
+                      deviceIdentifier: string value
+                      enabled: true
+                      id: 1
+                      key: string value
+                      lastSeenAt: 1
+                      lineup: string value
+                      lineupType: string value
+                      make: string value
+                      model: string value
+                      modelNumber: string value
+                      name: string value
+                      protocol: string value
+                      sources: string value
+                      state: string value
+                      status: string value
+                      thumb: string value
+                      thumbVersion: 1
+                      tuners: string value
+                      uri: string value
+                      uuid: string value
+                  key: string value
+                  language: string value
+                  lineup: string value
+                  uuid: string value
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: createDVR
+  summary: Create a DVR
+  tags:
+    - DVRs
+  description: Creation of a DVR, after creation of a device and a lineup is selected
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: lineup
+      description: The EPG lineup.
+      in: query
+      schema:
+        type: string
+      example: lineup://tv.plex.providers.epg.onconnect/USA-HI51418-DEFAULT
+    - name: device
+      description: The device.
+      in: query
+      schema:
+        type: array
+        items:
+          type: string
+      example:
+        - device://tv.plex.grabbers.hdhomerun/1053C0CA
+    - name: language
+      description: The language.
+      in: query
+      schema:
+        type: string
+      example: eng
+  responses:
+    '200':
+      description: Successfully created/executed create a dvr
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../components/headers/X-Plex-Container-Total-Size.yaml
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

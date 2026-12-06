@@ -1,0 +1,24 @@
+type: object
+example:
+  title: string value
+  type: string value
+  identifier: string value
+  key: string value
+  lineupType: 1
+  location: string value
+  uuid: string value
+properties:
+  title:
+    $ref: fields/server-lineup-title.yaml
+  type:
+    $ref: fields/server-lineup-type.yaml
+  identifier:
+    $ref: fields/server-lineup-identifier.yaml
+  key:
+    $ref: fields/server-lineup-key.yaml
+  lineupType:
+    $ref: fields/server-lineup-lineupType.yaml
+  location:
+    $ref: fields/server-lineup-location.yaml
+  uuid:
+    $ref: fields/server-lineup-uuid.yaml

@@ -1,0 +1,5 @@
+name: title
+description: The title to filter by or assign
+in: query
+schema:
+  type: string

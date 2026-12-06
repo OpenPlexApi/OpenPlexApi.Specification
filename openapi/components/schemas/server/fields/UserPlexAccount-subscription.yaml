@@ -1,0 +1,16 @@
+title: Subscription
+description: If the account's Plex Pass subscription is active
+type: object
+properties:
+  active:
+    $ref: ./UserPlexAccount-subscription-active.yaml
+  features:
+    $ref: ./UserPlexAccount-subscription-features.yaml
+  paymentService:
+    $ref: ./UserPlexAccount-subscription-paymentService.yaml
+  plan:
+    $ref: ./UserPlexAccount-subscription-plan.yaml
+  status:
+    $ref: ./UserPlexAccount-subscription-status.yaml
+  subscribedAt:
+    $ref: ./UserPlexAccount-subscription-subscribedAt.yaml

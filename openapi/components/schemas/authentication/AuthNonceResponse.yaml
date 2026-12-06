@@ -1,0 +1,6 @@
+type: object
+example:
+  nonce: string value
+properties:
+  nonce:
+    $ref: ./fields/nonce.yaml

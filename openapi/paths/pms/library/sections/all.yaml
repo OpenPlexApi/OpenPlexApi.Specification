@@ -1,0 +1,163 @@
+get:
+  operationId: getSections
+  summary: Get library sections (main Media Provider Only)
+  tags:
+    - Library
+  description: |-
+    A library section (commonly referred to as just a library) is a collection of media. Libraries are typed, and depending on their type provide either a flat or a hierarchical view of the media. For example, a music library has an artist > albums > tracks structure, whereas a movie library is flat.
+    Libraries have features beyond just being a collection of media; for starters, they include information about supported types, filters and sorts. This allows a client to provide a rich interface around the media (e.g. allow sorting movies by release year).
+  responses:
+    '200':
+      description: OK
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../../components/headers/X-Plex-Container-Total-Size.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/library/projections/LibrarySectionsResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              allowSync: true
+              Directory:
+                - title: string value
+                  type: movie
+                  agent: string value
+                  allowSync: true
+                  art: string value
+                  composite: string value
+                  content: true
+                  contentChangedAt: 1
+                  createdAt: 1
+                  directory: true
+                  filters: true
+                  hidden: 0
+                  key: string value
+                  language: string value
+                  Location:
+                    - id: 1
+                  refreshing: true
+                  scannedAt: 1
+                  scanner: string value
+                  thumb: string value
+                  updatedAt: 1
+                  uuid: string value
+              title1: example
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: addSection
+  summary: Add a library section
+  tags:
+    - Library
+  description: Add a new library section to the server
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: name
+      description: The name of the new section
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: type
+      description: The type of library section
+      in: query
+      required: true
+      schema:
+        type: integer
+      x-speakeasy-name-override: mediaType
+    - name: scanner
+      description: The scanner this section should use
+      in: query
+      schema:
+        type: string
+    - name: agent
+      description: The agent this section should use for metadata
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: metadataAgentProviderGroupId
+      description: The agent group id for this section
+      in: query
+      schema:
+        type: string
+    - name: language
+      description: The language of this section
+      in: query
+      required: true
+      schema:
+        type: string
+    - name: locations
+      description: The locations on disk to add to this section
+      in: query
+      schema:
+        type: array
+        items:
+          type: string
+      example:
+        - O:\fatboy\Media\Ripped\Music
+        - O:\fatboy\Media\My Music
+    - name: prefs
+      description: The preferences for this section
+      in: query
+      style: deepObject
+      schema:
+        type: object
+      example:
+        collectionMode: 2
+        hidden: 0
+    - name: relative
+      description: If set, paths are relative to `Media Upload` path
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+    - name: importFromiTunes
+      description: If set, import media from iTunes.
+      in: query
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: Successfully created/executed add a library section
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Section cannot be created due to bad parameters in request
+      content:
+        text/html:
+          schema:
+            type: string

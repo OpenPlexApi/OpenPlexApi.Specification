@@ -1,0 +1,5 @@
+description: >-
+  Purpose and intended presentation of the image. Known roles include background,
+  backgroundSquare, banner, clearLogo, clearLogoWide, coverArt, coverPoster,
+  coverSquare, and snapshot. Other roles may be returned.
+type: string

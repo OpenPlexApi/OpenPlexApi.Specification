@@ -1,0 +1,6 @@
+description: The type of the playlist.
+type: string
+enum:
+  - audio
+  - video
+  - photo

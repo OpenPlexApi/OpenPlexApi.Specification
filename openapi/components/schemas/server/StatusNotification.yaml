@@ -1,0 +1,13 @@
+description: Server status notification (e.g. library scan complete)
+type: object
+example:
+  title: string value
+  description: string value
+  type: string value
+properties:
+  title:
+    $ref: ./fields/status-notification-title.yaml
+  description:
+    $ref: ./fields/status-notification-description.yaml
+  type:
+    $ref: ./fields/status-notification-type.yaml

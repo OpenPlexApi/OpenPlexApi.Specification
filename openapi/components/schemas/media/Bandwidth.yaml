@@ -1,0 +1,15 @@
+type: object
+example:
+  bandwidth: 1
+  resolution: string value
+  time: 1
+properties:
+  bandwidth:
+    description: The bandwidth at this time in kbps
+    $ref: ./fields/bandwidth-value.yaml
+  resolution:
+    description: The user-friendly resolution at this time
+    $ref: ./fields/bandwidth-resolution.yaml
+  time:
+    description: Media playback time where this bandwidth started
+    $ref: ./fields/bandwidth-start-time.yaml

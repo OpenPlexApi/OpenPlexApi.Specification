@@ -1,0 +1,8 @@
+type: object
+properties:
+  title:
+    example: My Server
+    $ref: ./webhook-server-title.yaml
+  uuid:
+    example: 5d776d057ae4e7001f65e7d0
+    $ref: ./webhook-server-uuid.yaml

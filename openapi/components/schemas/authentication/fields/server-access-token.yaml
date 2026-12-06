@@ -1,0 +1,8 @@
+type: object
+properties:
+  expiresAt:
+    $ref: ./access-token-expires-at.yaml
+  scope:
+    $ref: ./access-token-scope.yaml
+  token:
+    $ref: ./access-token-value.yaml

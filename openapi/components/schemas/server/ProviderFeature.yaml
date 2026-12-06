@@ -1,0 +1,13 @@
+description: A feature supported by a media provider.
+type: object
+example:
+  title: string value
+  type: string value
+  key: search
+properties:
+  title:
+    $ref: fields/server-providerFeature-title.yaml
+  type:
+    $ref: fields/server-providerFeature-type.yaml
+  key:
+    $ref: fields/server-providerFeature-key.yaml

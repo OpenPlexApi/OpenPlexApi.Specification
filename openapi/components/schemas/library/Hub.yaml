@@ -1,0 +1,385 @@
+type: object
+example:
+  title: string value
+  type: string value
+  context: string value
+  hubIdentifier: string value
+  hubKey: string value
+  key: string value
+  Metadata:
+    - title: string value
+      type: string value
+      absoluteIndex: 1
+      addedAt: 1
+      art: string value
+      artBlurHash: string value
+      audienceRating: 1
+      audienceRatingImage: string value
+      Autotag:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      banner: string value
+      chapterSource: string value
+      childCount: 1
+      composite: string value
+      contentRating: string value
+      Country:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      Director:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      distance: 1
+      duration: 1
+      editionTitle: string value
+      enableCreditsMarkerGeneration: true
+      Filter:
+        - title: string value
+          type: string value
+          art: string value
+          content: true
+          filter: string value
+          hasPrefs: true
+          hasStoreServices: true
+          hubKey: string value
+          identifier: string value
+          key: string value
+          lastAccessedAt: 1
+          Pivot:
+            - title: string value
+              type: string value
+              context: string value
+              id: string value
+              key: string value
+              symbol: string value
+          share: 1
+          thumb: string value
+          titleBar: string value
+          filterType: string value
+      Genre:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      grandparentArt: string value
+      grandparentGuid: string value
+      grandparentHero: string value
+      grandparentKey: string value
+      grandparentRatingKey: string value
+      grandparentTheme: string value
+      grandparentThumb: string value
+      grandparentTitle: string value
+      guid: string value
+      Guid:
+        - id: imdb://tt13015952
+      hero: string value
+      Image:
+        - type: background
+          alt: string value
+          url: string value
+      index: 1
+      key: string value
+      languageOverride: string value
+      lastRatedAt: 1
+      leafCount: 1
+      Media:
+        - aspectRatio: 1
+          audioChannels: 1
+          audioCodec: string value
+          audioProfile: string value
+          bitrate: 1
+          container: string value
+          duration: 1
+          has64bitOffsets: true
+          hasVoiceActivity: true
+          height: 1
+          id: 1
+          optimizedForStreaming: 1
+          Part:
+            - accessible: true
+              audioProfile: string value
+              container: string value
+              deepAnalysisVersion: 1
+              duration: 1
+              exists: true
+              file: string value
+              has64bitOffsets: true
+              id: 1
+              indexes: string value
+              key: string value
+              optimizedForStreaming: true
+              packetLength: 1
+              protocol: string value
+              requiredBandwidths: string value
+              size: 1
+              Stream:
+                - title: string value
+                  streamType: 1
+                  format: string value
+                  default: true
+                  albumGain: 1
+                  albumPeak: 1
+                  albumRange: 1
+                  audioChannelLayout: string value
+                  bitDepth: 1
+                  bitrate: 1
+                  bitrateMode: cbr
+                  canAutoSync: true
+                  channels: 1
+                  chromaLocation: string value
+                  chromaSubsampling: string value
+                  closedCaptions: true
+                  codec: string value
+                  codedHeight: 1
+                  codedWidth: 1
+                  colorPrimaries: string value
+                  colorRange: string value
+                  colorSpace: string value
+                  colorTrc: string value
+                  displayTitle: string value
+                  DOVIBLCompatID: 1
+                  DOVIBLPresent: true
+                  DOVIELPresent: true
+                  DOVILevel: 1
+                  DOVIPresent: true
+                  DOVIProfile: 1
+                  DOVIRPUPresent: true
+                  DOVIVersion: string value
+                  dub: true
+                  embeddedInVideo: string value
+                  endRamp: string value
+                  extendedDisplayTitle: string value
+                  forced: true
+                  frameRate: 1
+                  gain: 1
+                  hasScalingMatrix: true
+                  headerCompression: true
+                  hearingImpaired: true
+                  height: 1
+                  id: 1
+                  index: 1
+                  key: string value
+                  language: string value
+                  languageCode: string value
+                  languageTag: string value
+                  level: 1
+                  loudness: 1
+                  lra: 1
+                  minLines: 1
+                  original: true
+                  peak: 1
+                  perfectMatch: true
+                  profile: string value
+                  provider: string value
+                  providerTitle: string value
+                  refFrames: 1
+                  samplingRate: 1
+                  scanType: string value
+                  score: 1
+                  selected: true
+                  sourceKey: string value
+                  startRamp: string value
+                  streamIdentifier: 1
+                  timed: true
+                  transient: true
+                  userID: 1
+                  visualImpaired: true
+                  width: 1
+              syncItemId: 1
+              syncState: string value
+              videoProfile: string value
+          selected: true
+          uuid: string value
+          videoCodec: string value
+          videoFrameRate: string value
+          videoProfile: string value
+          videoResolution: string value
+          width: 1
+      musicAnalysisVersion: 1
+      originallyAvailableAt: string value
+      originalTitle: string value
+      parentGuid: string value
+      parentHero: string value
+      parentIndex: 1
+      parentKey: string value
+      parentRatingKey: string value
+      parentThumb: string value
+      parentTitle: string value
+      playlistItemID: 1
+      primaryExtraKey: string value
+      prompt: string value
+      rating: 1
+      Rating:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      ratingCount: 1
+      ratingImage: string value
+      ratingKey: string value
+      Role:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      search: true
+      secondary: true
+      skipChildren: true
+      skipCount: 1
+      skipParent: true
+      slug: string value
+      Sort:
+        - title: string value
+          type: string value
+          art: string value
+          content: true
+          filter: string value
+          hasPrefs: true
+          hasStoreServices: true
+          hubKey: string value
+          identifier: string value
+          key: string value
+          lastAccessedAt: 1
+          Pivot:
+            - title: string value
+              type: string value
+              context: string value
+              id: string value
+              key: string value
+              symbol: string value
+          share: 1
+          thumb: string value
+          titleBar: string value
+          default: asc
+          defaultDirection: asc
+          descKey: string value
+          firstCharacterKey: string value
+      sourceURI: string value
+      studio: string value
+      subtype: string value
+      summary: string value
+      tagline: string value
+      theme: string value
+      thumb: string value
+      thumbBlurHash: string value
+      titleSort: string value
+      updatedAt: 1
+      useOriginalTitle: true
+      userRating: 1
+      viewCount: 1
+      viewedLeafCount: 1
+      viewOffset: 1
+      Writer:
+        - confidence: 1
+          context: string value
+          filter: string value
+          id: 1
+          ratingKey: string value
+          role: string value
+          tag: string value
+          tagKey: string value
+          tagType: 1
+          thumb: string value
+      year: 1
+  more: true
+  promoted: true
+  random: true
+  reason: string value
+  reasonID: 1
+  reasonTitle: string value
+  size: 1
+  style: string value
+  subtype: string value
+  totalSize: 1
+additionalProperties: true
+properties:
+  title:
+    description: A title for this grouping of content
+    $ref: ./fields/hub-title.yaml
+  type:
+    description: The type of the items contained in this hub, or possibly `mixed` if there are multiple types
+    $ref: ./fields/hub-type.yaml
+  context:
+    $ref: ./fields/hub-context.yaml
+  hubIdentifier:
+    description: A unique identifier for the hub
+    $ref: ./fields/hub-identifier.yaml
+  hubKey:
+    description: A key at which the exact content currently displayed can be fetched again. This is particularly important when a hub is marked as random and requesting the `key` may get different results. It's otherwise optional.
+    $ref: ./fields/hub-key.yaml
+  key:
+    description: The key at which all of the content for this hub can be retrieved
+    $ref: ./fields/hub-content-key.yaml
+  Metadata:
+    $ref: ../metadata/fields/metadata-items.yaml
+  more:
+    description: '"A boolean indicating that the hub contains more than what''s included in the current response."'
+    $ref: ./fields/hub-more.yaml
+  promoted:
+    description: Indicating if the hub should be promoted to the user's homescreen
+    $ref: ./fields/hub-promoted.yaml
+  random:
+    description: Indicating that the contents of the hub may change on each request
+    $ref: ./fields/hub-random.yaml
+  reason:
+    description: Reason for hub inclusion (e.g. "because you watched").
+    $ref: ./fields/hub-reason.yaml
+  reasonID:
+    description: ID of the item that triggered the reason.
+    $ref: ./fields/hub-reason-id.yaml
+  reasonTitle:
+    description: Human-readable reason title.
+    $ref: ./fields/hub-reason-title.yaml
+  size:
+    $ref: ./fields/hub-size.yaml
+  style:
+    description: A suggestion on how this hub's contents might be displayed by a client. Some examples include `hero`, `list`, `spotlight`, and `upsell`
+    $ref: ./fields/hub-style.yaml
+  subtype:
+    description: The subtype of the items contained in this hub, or possibly `mixed` if there are multiple types
+    $ref: ./fields/hub-subtype.yaml
+  totalSize:
+    $ref: ./fields/hub-total-size.yaml
+x-speakeasy-unknown-fields: true

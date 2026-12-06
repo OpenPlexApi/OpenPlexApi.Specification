@@ -1,0 +1,4 @@
+description: '[Might be removed] List of account roles. Plexpass membership listed here'
+type: array
+items:
+  type: string

@@ -1,0 +1,11 @@
+description: |-
+  Library results can carry metadata items under different element names. Photo library results can include Directory, Photo, or Video as well as Metadata. Each array uses the same item fields; its absence does not imply an empty library or a different item type.
+type: object
+example:
+  MediaContainer:
+    identifier: com.plexapp.plugins.library
+    size: 1
+    Metadata: []
+properties:
+  MediaContainer:
+    $ref: ./MetadataPage.yaml

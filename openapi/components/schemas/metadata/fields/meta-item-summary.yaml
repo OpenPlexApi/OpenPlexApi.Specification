@@ -1,0 +1,2 @@
+description: When present, the extended textual information about the item (e.g. movie plot, artist biography, album review).
+type: string

@@ -1,0 +1,3 @@
+description: Total duration in seconds (redundant but present in XML).
+type: integer
+example: 7200

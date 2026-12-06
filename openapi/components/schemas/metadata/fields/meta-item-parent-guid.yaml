@@ -1,0 +1,3 @@
+description: The GUID of the parent media item.
+type: string
+example: plex://show/5d9c081b170e24001f2a7be4

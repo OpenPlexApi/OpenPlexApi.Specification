@@ -1,0 +1,50 @@
+put:
+  operationId: applyUpdates
+  summary: Applying updates
+  tags:
+    - Updater
+  description: Apply any downloaded updates.  Note that the two parameters `tonight` and `skip` are effectively mutually exclusive. The `tonight` parameter takes precedence and `skip` will be ignored if `tonight` is also passed.
+  security:
+    - token:
+        - admin
+  parameters:
+    - $ref: ../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: tonight
+      description: Indicate that you want the update to run during the next Butler execution. Omitting this or setting it to false indicates that the update should install immediately.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+    - name: skip
+      description: Indicate that the latest version should be marked as skipped. The <Release> entry for this version will have the `state` set to `skipped`.
+      in: query
+      schema:
+        $ref: ../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '200':
+      description: The update process started correctly
+      content:
+        text/html:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+    '400':
+      description: This system cannot install updates
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: The update process failed to start
+      content:
+        text/html:
+          schema:
+            type: string

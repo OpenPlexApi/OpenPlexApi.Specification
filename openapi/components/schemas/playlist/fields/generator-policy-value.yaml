@@ -1,0 +1,2 @@
+description: If the scope is count, the number of items to optimize
+type: integer

@@ -1,0 +1,21 @@
+type: object
+example:
+  title: string value
+  description: string value
+  enabled: true
+  interval: 1
+  name: string value
+  scheduleRandomized: true
+properties:
+  title:
+    $ref: ./fields/butlerTask-title.yaml
+  description:
+    $ref: ./fields/butlerTask-description.yaml
+  enabled:
+    $ref: ./fields/butlerTask-enabled.yaml
+  interval:
+    $ref: ./fields/butlerTask-interval.yaml
+  name:
+    $ref: ./fields/butlerTask-name.yaml
+  scheduleRandomized:
+    $ref: ./fields/butlerTask-scheduleRandomized.yaml

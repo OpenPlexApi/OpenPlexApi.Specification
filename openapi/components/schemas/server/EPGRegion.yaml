@@ -1,0 +1,15 @@
+type: object
+example:
+  title: string value
+  type: string value
+  key: string value
+  national: true
+properties:
+  title:
+    $ref: fields/server-epgRegion-title.yaml
+  type:
+    $ref: fields/server-epgRegion-type.yaml
+  key:
+    $ref: fields/server-epgRegion-key.yaml
+  national:
+    $ref: fields/server-epgRegion-national.yaml

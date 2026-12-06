@@ -1,0 +1,2 @@
+type: boolean
+description: Whether this hub is visible to admin user home

@@ -1,0 +1,11 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          DeviceChannel:
+            type: array
+            items:
+              $ref: ../server/DeviceChannel.yaml

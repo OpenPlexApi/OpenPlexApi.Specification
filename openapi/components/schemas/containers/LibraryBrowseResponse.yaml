@@ -1,0 +1,10 @@
+description: Library items from a browse operation that accepts includeMeta.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MetadataPage.yaml
+      - type: object
+        properties:
+          Meta:
+            $ref: ./fields/result-meta.yaml

@@ -1,0 +1,75 @@
+post:
+  operationId: createMarker
+  summary: Create a marker
+  tags:
+    - Library
+  description: Create a marker for this user on the metadata item
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/accepts.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Platform-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Model.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ids
+      description: Comma-separated list of IDs
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: type
+      description: The type of marker to edit/create
+      in: query
+      required: true
+      schema:
+        type: integer
+      x-speakeasy-name-override: mediaType
+    - name: startTimeOffset
+      description: The start time of the marker
+      in: query
+      required: true
+      schema:
+        type: integer
+    - name: endTimeOffset
+      description: The end time of the marker
+      in: query
+      schema:
+        type: integer
+    - name: attributes
+      description: The attributes to assign to this marker
+      in: query
+      style: deepObject
+      schema:
+        type: object
+      example:
+        title: My favorite spot
+  responses:
+    '200':
+      description: Marker data in a MediaContainer response.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/metadata/MarkerResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 1
+              totalSize: 1
+              title: string value
+              type: intro
+              color: string value
+              endTimeOffset: 1
+              id: 1
+              startTimeOffset: 1
+    '400':
+      description: Request parameters are bad, such as an `endTimeOffset` prior to the `startTimeOffset`
+      content:
+        text/html:
+          schema:
+            type: string

@@ -1,0 +1,10 @@
+allOf:
+  - $ref: ./MetadataMedia.yaml
+  - type: object
+    required:
+      - id
+    properties:
+      Part:
+        type: array
+        items:
+          $ref: ./DetailPart.yaml

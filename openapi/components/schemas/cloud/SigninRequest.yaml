@@ -1,0 +1,13 @@
+type: object
+properties:
+  login:
+    $ref: ./fields/SigninRequest-login.yaml
+  password:
+    $ref: ./fields/SigninRequest-password.yaml
+  rememberMe:
+    $ref: ./fields/SigninRequest-rememberMe.yaml
+  verificationCode:
+    $ref: ./fields/SigninRequest-verificationCode.yaml
+required:
+  - login
+  - password

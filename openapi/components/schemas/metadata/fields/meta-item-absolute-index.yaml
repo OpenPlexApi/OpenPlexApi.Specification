@@ -1,0 +1,3 @@
+description: When present, contains the disc number for a track on multi-disc albums.
+type: integer
+format: int32

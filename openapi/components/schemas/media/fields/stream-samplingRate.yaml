@@ -1,0 +1,4 @@
+description: Sampling rate for the audio stream.
+type: integer
+format: int32
+example: 48000

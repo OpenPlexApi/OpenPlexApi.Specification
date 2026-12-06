@@ -1,0 +1,13 @@
+type: object
+example:
+  jwk:
+    crv: string value
+    kid: string value
+    kty: string value
+    x: string value
+  strong: false
+properties:
+  jwk:
+    $ref: ./fields/jwk.yaml
+  strong:
+    $ref: ./fields/strong.yaml

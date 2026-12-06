@@ -1,0 +1,5 @@
+description: The account country
+type: string
+example: US
+minLength: 2
+maxLength: 2

@@ -1,0 +1,103 @@
+delete:
+  operationId: stopTasks
+  summary: Stop all Butler tasks
+  tags:
+    - Butler
+  description: This endpoint will stop all currently running tasks and remove any scheduled tasks from the queue.
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: Successfully deleted stop all butler tasks
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+get:
+  operationId: getTasks
+  summary: Get all Butler tasks
+  tags:
+    - Butler
+  description: Get the list of butler tasks and their scheduling
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: Butler tasks
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/pms/ButlerTasksResponse.yaml
+          example:
+            ButlerTasks:
+              ButlerTask:
+                - title: string value
+                  description: string value
+                  enabled: true
+                  interval: 1
+                  name: string value
+                  scheduleRandomized: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+post:
+  operationId: startTasks
+  summary: Start all Butler tasks
+  tags:
+    - Butler
+  description: |-
+    This endpoint will attempt to start all Butler tasks that are enabled in the settings. Butler tasks normally run automatically during a time window configured on the server's Settings page but can be manually started using this endpoint. Tasks will run with the following criteria:
+
+      1. Any tasks not scheduled to run on the current day will be skipped.
+      2. If a task is configured to run at a random time during the configured window and we are outside that window, the task will start immediately.
+      3. If a task is configured to run at a random time during the configured window and we are within that window, the task will be scheduled at a random time within the window.
+      4. If we are outside the configured window, the task will start immediately.
+  security:
+    - token:
+        - admin
+  responses:
+    '200':
+      description: Successfully created/executed start all butler tasks
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/common/SuccessResponse.yaml
+          example:
+            success: true
+    '400':
+      description: Bad Request - Invalid parameters or malformed request
+      content:
+        text/html:
+          schema:
+            type: string
+    '401':
+      description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string

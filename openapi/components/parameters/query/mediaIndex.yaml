@@ -1,0 +1,6 @@
+name: mediaIndex
+description: Index of the media to transcode. -1 or not specified indicates let the server choose.
+in: query
+schema:
+  type: integer
+example: 0

@@ -1,0 +1,4 @@
+description: Bitrate of the stream.
+type: integer
+format: int32
+example: 24743

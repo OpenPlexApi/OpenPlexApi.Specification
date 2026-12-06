@@ -1,0 +1,7 @@
+name: videoBitrate
+description: Target video bitrate (in kbps).
+in: query
+schema:
+  type: integer
+  minimum: 0
+example: 12000

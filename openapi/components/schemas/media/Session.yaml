@@ -1,0 +1,27 @@
+description: Information about the playback session
+type: object
+example:
+  title: string value
+  bandwidth: 1
+  id: string value
+  location: lan
+  sessionKey: string value
+  userID: 1
+  uuid: string value
+additionalProperties: true
+properties:
+  title:
+    $ref: ./fields/playback-session-title.yaml
+  bandwidth:
+    $ref: ./fields/playback-session-bandwidth.yaml
+  id:
+    $ref: ./fields/playback-session-id.yaml
+  location:
+    $ref: ./fields/playback-session-location.yaml
+  sessionKey:
+    $ref: ./fields/playback-session-key.yaml
+  userID:
+    $ref: ./fields/playback-session-user-id.yaml
+  uuid:
+    $ref: ./fields/playback-session-uuid.yaml
+x-speakeasy-unknown-fields: true
