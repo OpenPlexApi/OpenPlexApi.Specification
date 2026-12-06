@@ -37,14 +37,14 @@ jobs:
         run: |
           : "${SDK_APP_CLIENT_ID:?Set the SDK_DISPATCH_APP_CLIENT_ID Actions variable}"
           : "${SDK_APP_PRIVATE_KEY:?Set the SDK_DISPATCH_APP_PRIVATE_KEY Actions secret}"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ inputs.spec_tag || github.event.release.tag_name }}
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.5'
       - run: bun install --frozen-lockfile
@@ -73,7 +73,7 @@ jobs:
           printf 'sha256=%s\n' "$sha256" >> "$GITHUB_OUTPUT"
       - name: Create SDK dispatch token
         id: sdk-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ vars.SDK_DISPATCH_APP_CLIENT_ID }}
           private-key: ${{ secrets.SDK_DISPATCH_APP_PRIVATE_KEY }}
