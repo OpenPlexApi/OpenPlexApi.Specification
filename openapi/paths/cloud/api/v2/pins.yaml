@@ -28,16 +28,10 @@ post:
           schema:
             $ref: ../../../../components/schemas/cloud/OAuthPinResponse.yaml
           example:
-            clientIdentifier: example
-            code: example
-            createdAt: example
-            expiresAt: example
-            expiresIn: 1
-            id: 1
-            newRegistration: true
-            product: example
-            qr: example
-            trusted: true
+            id: 42
+            code: TEST
+            authToken: null
+            newRegistration: null
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

@@ -1,4 +1,4 @@
-description: Provided on all MediaContainer objects indicating the total size of the collection
+description: Total size of the result set when reported.
 schema:
   type: integer
   example: 100

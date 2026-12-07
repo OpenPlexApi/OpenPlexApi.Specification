@@ -1,9 +1,4 @@
 type: object
-example:
-  channelKey: string value
-  deviceIdentifier: string value
-  enabled: string value
-  lineupIdentifier: string value
 properties:
   channelKey:
     $ref: ../tv/fields/channel-mapping-channel-key.yaml

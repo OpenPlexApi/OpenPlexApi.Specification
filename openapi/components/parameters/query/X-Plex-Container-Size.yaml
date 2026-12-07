@@ -1,12 +1,10 @@
 name: X-Plex-Container-Size
 description: |-
-  The number of items to return. If not specified, all items will be returned.
-  If the number of items exceeds the limit, the response will be paginated.
-  By default this is 50
+  Requested item count. The endpoint may impose a page size or return a different count.
+  Where supported, use 0 to request the total without fetching items.
 in: query
 required: false
 schema:
   type: integer
   format: int32
-  default: 50
 example: 50

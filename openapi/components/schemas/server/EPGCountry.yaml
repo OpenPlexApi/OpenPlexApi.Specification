@@ -1,13 +1,13 @@
 type: object
 example:
-  title: string value
-  type: string value
-  example: string value
-  code: string value
-  flavor: 1
-  key: string value
-  language: string value
-  languageTitle: string value
+  title: Anguilla
+  type: country
+  example: AI-2640
+  code: aia
+  flavor: 2
+  key: aia/tv.plex.providers.epg.onconnect/lineups
+  language: eng
+  languageTitle: English
 properties:
   title:
     $ref: fields/server-epgCountry-title.yaml

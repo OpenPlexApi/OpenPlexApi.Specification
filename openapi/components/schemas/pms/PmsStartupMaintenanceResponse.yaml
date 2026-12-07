@@ -1,0 +1,34 @@
+type: object
+required: [Response]
+properties:
+  Response:
+    type: object
+    required: [code, title, status, state]
+    properties:
+      code:
+        type: integer
+        const: 503
+      title:
+        type: string
+        const: Maintenance
+      status:
+        type: string
+        description: Localized message for display, not a stable identifier.
+      state:
+        type: string
+        description: Stable startup state, such as genericStartup or databaseMigration.
+      phase:
+        type: string
+        description: Work phase when reported, such as migrating or optimizing.
+      step:
+        type: integer
+        description: Current step, counting from one, when reported.
+      totalSteps:
+        type: integer
+      progress:
+        type: integer
+        minimum: 0
+        maximum: 100
+      elapsed:
+        type: integer
+        description: Seconds elapsed while the task is reporting progress.

@@ -9,11 +9,11 @@ get:
       description: OK
       headers:
         X-Plex-Container-Start:
-          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          description: Offset of the first returned item when paginated.
           schema:
             type: integer
         X-Plex-Container-Total-Size:
-          description: Provided on all MediaContainer objects indicating the total size of objects available
+          description: Total size of the result set when reported.
           schema:
             type: integer
       content:
@@ -22,19 +22,16 @@ get:
             $ref: ../../../../components/schemas/tv/EPGCountriesResponse.yaml
           example:
             MediaContainer:
-              identifier: example
-              offset: 1
               size: 1
-              totalSize: 1
               Country:
-                - title: string value
-                  type: string value
-                  example: string value
-                  code: string value
-                  flavor: 1
-                  key: string value
-                  language: string value
-                  languageTitle: string value
+                - title: Anguilla
+                  type: country
+                  example: AI-2640
+                  code: aia
+                  flavor: 2
+                  key: aia/tv.plex.providers.epg.onconnect/lineups
+                  language: eng
+                  languageTitle: English
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

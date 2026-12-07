@@ -115,3 +115,5 @@ get:
         text/html:
           schema:
             type: string
+    '503':
+      $ref: ../../components/responses/PmsStartupMaintenance.yaml

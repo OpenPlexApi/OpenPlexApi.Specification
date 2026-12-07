@@ -9,6 +9,8 @@ get:
     Media filters are top-level query parameters, not a `mediaQuery` parameter.
     For example, use `type=4&sort=titleSort:asc` to retrieve episodes in title order.
     Plex also accepts advanced field/operator expressions as additional query keys.
+
+    For pagination, send `X-Plex-Container-Start` and `X-Plex-Container-Size` together. Check the returned offset and item count rather than assuming the requested size was honored. `totalSize`, when present, describes the result set, not the current page. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
   security:
     - token:
         - admin
@@ -46,7 +48,7 @@ get:
         type: string
     - name: limit
       in: query
-      description: Maximum number of results to return.
+      description: Cap the result set before pagination. You can page within that set; the reported total, when present, is bounded by the cap.
       schema:
         type: integer
     - name: sectionId

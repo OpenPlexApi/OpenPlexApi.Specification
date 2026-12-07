@@ -50,7 +50,9 @@ get:
   summary: Get a metadata item
   tags:
     - Content
-  description: Get one or more library items by ID, with the metadata and available expansions for each item.
+  description: |-
+    Get one or more library items by ID, with the metadata and available expansions for each item.
+    On PMS 1.43.5.11079 (JSON, API 1.0.0), `excludeFields=title,summary` omitted those two fields on the tested movie without removing its external IDs or nested media. Field selection is a request, not a guarantee; see [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
   parameters:
     - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
@@ -63,6 +65,7 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
     - name: ids
       description: Comma-separated list of IDs
       in: path
@@ -176,11 +179,11 @@ get:
       description: Metadata for the requested items, with library section context when available.
       headers:
         X-Plex-Container-Start:
-          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          description: Offset of the first returned item when pagination information is provided.
           schema:
             type: integer
         X-Plex-Container-Total-Size:
-          description: Provided on all MediaContainer objects indicating the total size of objects available
+          description: Total size of the result set when reported.
           schema:
             type: integer
       content:

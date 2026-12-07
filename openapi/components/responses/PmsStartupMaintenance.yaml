@@ -1,0 +1,25 @@
+description: PMS is starting up and cannot serve this request yet. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+headers:
+  Retry-After:
+    description: When to retry the request.
+    schema:
+      type: string
+    example: '30'
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/pms/PmsStartupMaintenanceResponse.yaml
+    example:
+      Response:
+        code: 503
+        title: Maintenance
+        status: Plex Media Server is currently running database migrations.
+        state: databaseMigration
+        phase: migrating
+        step: 1
+        totalSteps: 3
+        elapsed: 12
+  application/xml:
+    schema:
+      type: string
+    example: '<Response code="503" title="Maintenance" status="Plex Media Server is currently running database migrations." state="databaseMigration"/>'

@@ -38,11 +38,11 @@ get:
       description: OK
       headers:
         X-Plex-Container-Start:
-          description: Provided on all MediaContainer objects indicating the offset of where this container page starts
+          description: Offset of the first returned item when paginated.
           schema:
             type: integer
         X-Plex-Container-Total-Size:
-          description: Provided on all MediaContainer objects indicating the total size of objects available
+          description: Total size of the result set when reported.
           schema:
             type: integer
       content:

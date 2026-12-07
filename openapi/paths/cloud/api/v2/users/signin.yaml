@@ -21,6 +21,7 @@ post:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
   requestBody:
     description: Login credentials
+    required: true
     content:
       application/x-www-form-urlencoded:
         example:
@@ -79,7 +80,7 @@ post:
                 message: X-Plex-Client-Identifier is missing
                 status: 400
     '401':
-      description: Unauthorized - Returned if the X-Plex-Token is missing from the header or query.
+      description: Sign-in authentication failed.
       content:
         application/json:
           schema:
