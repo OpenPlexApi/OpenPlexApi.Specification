@@ -8,11 +8,11 @@ get:
     - url: https://plex.tv
   responses:
     '200':
-      description: OK
+      description: Legacy Plex.tv resources as XML. The attributes are not modeled; this is not the PMS tuner-device response.
       content:
         application/xml:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithDevice.yaml
+            type: string
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

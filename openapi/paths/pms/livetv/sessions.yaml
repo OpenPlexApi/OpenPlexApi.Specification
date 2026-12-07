@@ -366,3 +366,9 @@ get:
         text/html:
           schema:
             type: string
+    '403':
+      description: Access denied. Observed on PMS 1.43.6.11212 with a token that could read the library.
+      content:
+        text/html:
+          schema:
+            type: string

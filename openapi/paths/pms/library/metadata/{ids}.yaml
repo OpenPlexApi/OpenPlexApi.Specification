@@ -68,12 +68,9 @@ get:
       description: Comma-separated list of IDs
       in: path
       required: true
-      style: simple
-      explode: false
       schema:
-        type: array
-        items:
-          type: string
+        type: string
+      example: '42,43'
     - name: asyncCheckFiles
       description: Determines if file check should be performed asynchronously.  An activity is created to indicate progress.  Default is false.
       in: query
@@ -265,15 +262,13 @@ put:
       description: Comma-separated list of IDs
       in: path
       required: true
-      style: simple
-      explode: false
       schema:
-        type: array
-        items:
-          type: string
+        type: string
+      example: '42,43'
     - name: args
       description: |-
         New values for the metadata item. Artwork and theme values (`thumb`, `art`, `banner`, `clearLogo`, `squareArt`, `theme`) must be empty, `default://`, an HTTP(S) URL, or a `metadata://`, `media://`, or `upload://` reference. This also applies to tagged artwork keys such as `genre[0].tag.thumb` and to `tagging.text` when it records the source of an artwork or theme asset. See the [Plex PMS reference](https://developer.plex.tv/pms/).
+        Send edits as top-level query keys, not as a literal `args` key. Clients that cannot expand the object, including the native Kiota C# client, must construct the query URI explicitly.
       in: query
       style: form
       explode: true
