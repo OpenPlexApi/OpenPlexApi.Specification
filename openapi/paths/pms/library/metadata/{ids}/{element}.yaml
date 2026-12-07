@@ -7,7 +7,6 @@ post:
     Set the artwork, thumb, element for a metadata item
     Generally only the admin can perform this action.  The exception is if the metadata is a playlist created by the user
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -34,6 +33,7 @@ post:
           - thumb
           - art
           - clearLogo
+          - squareArt
           - banner
           - poster
           - theme
@@ -42,6 +42,13 @@ post:
       in: query
       schema:
         type: string
+  requestBody:
+    description: Raw asset bytes, required when `url` is omitted. Plex documents the body but does not specify a Content-Type allowlist.
+    content:
+      '*/*':
+        schema:
+          type: string
+          format: binary
   responses:
     '200':
       description: Successfully created/executed set an item's artwork, theme, etc
@@ -72,7 +79,6 @@ put:
     Set the artwork, thumb, element for a metadata item
     Generally only the admin can perform this action.  The exception is if the metadata is a playlist created by the user
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -99,11 +105,13 @@ put:
           - thumb
           - art
           - clearLogo
+          - squareArt
           - banner
           - poster
           - theme
     - name: url
-      description: The url of the new asset.
+      description: |-
+        An HTTP(S) URL, a `metadata://`, `media://`, or `upload://` reference, `default://` to select the default asset, or a choice listed by the server for this element. The server may store the first usable choice instead. For `theme`, use an HTTP(S) URL; bundle references, `default://`, and choices from `/themes` are not supported. See the [Plex PMS reference](https://developer.plex.tv/pms/).
       in: query
       schema:
         type: string

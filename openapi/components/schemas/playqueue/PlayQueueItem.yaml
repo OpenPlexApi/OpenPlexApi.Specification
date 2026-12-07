@@ -1,0 +1,7 @@
+description: A metadata item in a play queue. Repeated occurrences of the same media item have different queue item IDs.
+allOf:
+  - $ref: ../metadata/Metadata.yaml
+  - type: object
+    properties:
+      playQueueItemID:
+        $ref: ./fields/play-queue-item-id.yaml

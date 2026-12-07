@@ -5,7 +5,6 @@ get:
     - Events
   description: Open a WebSocket connection for real-time notifications. After the HTTP upgrade, notifications arrive as WebSocket messages, not as an HTTP response body.
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml

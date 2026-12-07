@@ -11,18 +11,6 @@ get:
         application/json:
           schema:
             $ref: ../../components/schemas/pms/ActivityListResponse.yaml
-          example:
-            MediaContainer:
-              Activity:
-                - title: string value
-                  type: string value
-                  cancellable: true
-                  Context: {}
-                  progress: 1
-                  Response: {}
-                  subtitle: string value
-                  userID: 1
-                  uuid: string value
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

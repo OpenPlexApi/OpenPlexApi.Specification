@@ -4,8 +4,9 @@ get:
   tags:
     - General
   description: If a caller requires connection details and a transient token for a source that is known to the server, for example a cloud media provider or shared PMS, then this endpoint can be called. This endpoint is only accessible with either an admin token or a valid transient token generated from an admin token.
+  security:
+    - token: [admin, admin-issued transient token]
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
@@ -57,8 +58,10 @@ get:
         text/html:
           schema:
             type: string
+    '401':
+      description: No valid token was supplied (Plex PMS changelog SUBS-6404).
     '403':
-      description: Invalid or no token provided or a transient token could not be created
+      description: The token is valid but does not permit this operation (Plex PMS changelog SUBS-6404).
       content:
         text/html:
           schema:

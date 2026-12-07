@@ -40,7 +40,6 @@ post:
     - Provider
   description: This endpoint registers a media provider with the server. Once registered, the media server acts as a reverse proxy to the provider, allowing both local and remote providers to work.
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml

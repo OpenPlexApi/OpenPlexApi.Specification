@@ -1,4 +1,4 @@
-name: Publish spec bundle and notify SDK
+name: Publish spec bundles
 
 on:
   release:
@@ -30,13 +30,6 @@ jobs:
         run: |
           [[ "$SPEC_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           [[ "$(gh release view "$SPEC_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == false ]]
-      - name: Require SDK dispatch configuration
-        env:
-          SDK_APP_CLIENT_ID: ${{ vars.SDK_DISPATCH_APP_CLIENT_ID }}
-          SDK_APP_PRIVATE_KEY: ${{ secrets.SDK_DISPATCH_APP_PRIVATE_KEY }}
-        run: |
-          : "${SDK_APP_CLIENT_ID:?Set the SDK_DISPATCH_APP_CLIENT_ID Actions variable}"
-          : "${SDK_APP_PRIVATE_KEY:?Set the SDK_DISPATCH_APP_PRIVATE_KEY Actions secret}"
       - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ inputs.spec_tag || github.event.release.tag_name }}
@@ -49,8 +42,7 @@ jobs:
           bun-version: '1.4.5'
       - run: bun install --frozen-lockfile
       - run: bun run lint && bun run bundle
-      - name: Publish bundle and checksum
-        id: bundle
+      - name: Publish bundles and checksums
         env:
           GH_TOKEN: ${{ github.token }}
           SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
@@ -69,23 +61,3 @@ jobs:
               gh release upload "$SPEC_TAG" "$name"
             fi
           done
-          read -r sha256 _ < plex-open-api.yaml.sha256
-          printf 'sha256=%s\n' "$sha256" >> "$GITHUB_OUTPUT"
-      - name: Create SDK dispatch token
-        id: sdk-token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ vars.SDK_DISPATCH_APP_CLIENT_ID }}
-          private-key: ${{ secrets.SDK_DISPATCH_APP_PRIVATE_KEY }}
-          owner: OpenPlexApi
-          repositories: OpenPlexApi.CSharp.SDK
-          permission-contents: write
-      - name: Notify C# SDK repository
-        env:
-          GH_TOKEN: ${{ steps.sdk-token.outputs.token }}
-          SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
-          SHA256: ${{ steps.bundle.outputs.sha256 }}
-        run: |
-          jq -n --arg tag "$SPEC_TAG" --arg sha "$SHA256" \
-            '{event_type: "spec-released", client_payload: {spec_tag: $tag, sha256: $sha}}' |
-            gh api --method POST repos/OpenPlexApi/OpenPlexApi.CSharp.SDK/dispatches --input -

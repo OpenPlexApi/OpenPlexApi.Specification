@@ -1,6 +1,6 @@
-get:
+post:
   operationId: getSubtitles
-  summary: Get subtitles
+  summary: Add subtitles
   tags:
     - Library
   description: Add a subtitle to a metadata item
@@ -8,7 +8,6 @@ get:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -67,9 +66,16 @@ get:
       required: false
       schema:
         $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  requestBody:
+    description: Raw subtitle file contents, required when `url` is omitted. Plex documents the body but does not specify a Content-Type allowlist.
+    content:
+      '*/*':
+        schema:
+          type: string
+          format: binary
   responses:
     '200':
-      description: Successfully retrieved get subtitles
+      description: Subtitle added.
       content:
         application/json:
           schema:

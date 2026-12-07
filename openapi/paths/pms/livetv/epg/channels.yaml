@@ -5,7 +5,6 @@ get:
     - EPG
   description: Get channels for a lineup within an EPG provider
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -40,23 +39,10 @@ get:
             $ref: ../../../../components/schemas/media/ChannelResponse.yaml
           example:
             MediaContainer:
-              identifier: example
-              offset: 1
               size: 1
-              totalSize: 1
               Channel:
-                - title: string value
-                  callSign: string value
-                  channelVcn: string value
-                  drm: true
-                  favorite: true
-                  hd: true
-                  identifier: string value
-                  key: string value
-                  language: string value
-                  signalQuality: 1
-                  signalStrength: 1
-                  thumb: string value
+                - callSign: BBC1SCO
+                  identifier: '001'
     '404':
       description: No provider with the identifier was found
       content:

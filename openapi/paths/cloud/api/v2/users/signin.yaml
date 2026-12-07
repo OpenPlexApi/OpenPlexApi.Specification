@@ -8,7 +8,6 @@ post:
   servers:
     - url: https://plex.tv/api/v2
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -73,7 +72,7 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/common/BadRequestErrorResponse.yaml
+            $ref: ../../../../../components/schemas/common/PlexErrorResponse.yaml
           example:
             errors:
               - code: 1000
@@ -84,7 +83,7 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/common/UnauthorizedErrorResponse.yaml
+            $ref: ../../../../../components/schemas/common/PlexErrorResponse.yaml
           example:
             errors:
               - code: 1001

@@ -5,7 +5,6 @@ delete:
     - Library Playlists
   description: Clears a playlist, only works with dumb playlists. Returns the playlist.
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -19,13 +18,11 @@ delete:
     - $ref: ../../../../components/parameters/path/playlistId.yaml
   responses:
     '200':
-      description: Successfully deleted clearing a playlist
+      description: The playlist after its items were cleared, as documented in the Plex PMS reference.
       content:
         application/json:
           schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+            $ref: ../../../../components/schemas/containers/MediaContainerWithPlaylistMetadata.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -45,7 +42,6 @@ get:
     - Playlist
   description: Gets the contents of a playlist. Should be paged by clients via standard mechanisms. By default leaves are returned (e.g. episodes, movies). In order to return other types you can use the `type` parameter. For example, you could use this to display a list of recently added albums vis a smart playlist. Note that for dumb playlists, items have a `playlistItemID` attribute which is used for deleting or moving items.
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -416,9 +412,9 @@ put:
   summary: Adding to  a Playlist
   tags:
     - Library Playlists
-  description: Adds a generator to a playlist, same parameters as the POST above. With a dumb playlist, this adds the specified items to the playlist. With a smart playlist, passing a new `uri` parameter replaces the rules for the playlist. Returns the playlist.
+  description: |-
+    Add items to a manually managed playlist from a content `uri` or a `playQueueID`. For a smart playlist, a new `uri` replaces its rules. Only the account that owns the play queue or the server owner can use it, and items the caller cannot access are skipped. See the [Plex PMS reference](https://developer.plex.tv/pms/).
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml

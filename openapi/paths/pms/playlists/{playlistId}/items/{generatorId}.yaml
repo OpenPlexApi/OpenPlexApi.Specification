@@ -5,7 +5,6 @@ delete:
     - Library Playlists
   description: Deletes an item from a playlist. Only works with dumb playlists.
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -46,7 +45,6 @@ get:
     - Library Playlists
   description: Get a playlist's generator.  Only used for optimized versions
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -114,7 +112,6 @@ put:
     - Library Playlists
   description: Modify a playlist generator.  Only used for optimizer
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml

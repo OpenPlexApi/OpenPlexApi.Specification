@@ -7,7 +7,6 @@ post:
     This endpoint provides the caller with a temporary token with the same access level as the caller's token. These tokens are valid for up to 48 hours and are destroyed if the server instance is restarted.
     Note: This endpoint responds to all HTTP verbs but POST in preferred
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml

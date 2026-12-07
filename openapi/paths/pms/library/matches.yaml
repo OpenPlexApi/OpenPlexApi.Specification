@@ -10,7 +10,6 @@ get:
     The `guid` hint is somewhat special, in that it generally represents a unique identity for a piece of media (e.g. the IMDB `ttXXX`) identifier, in contrast with other hints which can be much more ambiguous (e.g. a title of `Jane Eyre`, which could refer to the 1943 or the 2011 version).
     Episodes require either a season/episode pair, or an air date (or both). Either the path must be sent, or the show title
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml

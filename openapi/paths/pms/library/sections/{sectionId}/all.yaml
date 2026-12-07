@@ -15,7 +15,6 @@ get:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -431,7 +430,6 @@ put:
         - RFC3513: A host identified by an Internet Protocol literal address, version 6 [RFC3513] or later, is distinguished by enclosing the IP literal within square brackets ("[" and "]"). This is the only place where square bracket characters are allowed in the URI syntax.
         - Escaped square brackets are allowed, but don't render well
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml

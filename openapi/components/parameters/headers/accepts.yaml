@@ -1,9 +1,0 @@
-name: accepts
-description: Indicates the client accepts the indicated media types
-in: header
-schema:
-  type: string
-  default: application/xml
-  enum:
-    - application/json
-    - application/xml

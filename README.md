@@ -10,6 +10,8 @@ To determine a request URL, combine the operation's effective server/base path w
 
 For .NET, see the [C# SDK repository](https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK) for installation, adapter setup, and examples, or go directly to the [OpenPlexApi NuGet package](https://www.nuget.org/packages/OpenPlexApi). The native Kiota source on SDK `master` and the earlier published preview have different API surfaces; browse the tagged source when using a published package.
 
+For `GET /user` and `POST /users/signin` on Plex.tv v2, the `400` and `401` responses share the `PlexErrorResponse` schema. When regenerating a client, update catches for these two operations to the shared error type; use the HTTP status and `errors[].code` to distinguish failures such as a verification challenge. The wire responses and their status codes have not changed.
+
 ## Contributor quickstart
 
 Use the CI toolchain (Node.js 24 and Bun 1.4.5). From the repository root:
@@ -54,6 +56,8 @@ bun --no-env-file run test:spec
 
 **Live evidence is separate.** On PMS `1.43.5.11079-b3b13e506`, section discovery returned numeric `0` for `Directory[].hidden` on all 21 sections. Sparse movie and show listings retained tag objects with no attributes; a movie part retained just `size`. Default movie detail included streams without `key` and external `Rating` objects with `image`, `type`, and numeric `value`. The listing and detail projections describe these separately from full media and tag objects. The HAR exercises these shapes with synthetic data, not private server captures.
 
+On that PMS build, a JSON check with API version `1.0.0` compared the same matched movie across listing and detail variants. The listing omitted `Guid` by default, included it with `includeGuids=1`, and retained `Genre: [{}]` and a size-only part under the sparse field selection. A second one-item page returned a different item, with `offset: 1` and the same `totalSize`; its pagination headers agreed with the body. Detail returned `Guid` both by default and with `includeGuids=true`; `excludeFields=title,summary` removed those fields while leaving nested media and external IDs intact. An earlier check on the same build observed an unmatched movie omit `Guid` in listing and detail even when requested; that case was not reproduced in the later bounded run. These observations cover the tested movie scenarios, not every library, account role, or server version.
+
 ### Optional live check: Schemathesis
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for `uvx`, and create a root `.env` readable only by you (`chmod 600 .env`). Set both values for an authorized HTTPS PMS; `.env` is ignored by Git.
@@ -78,6 +82,12 @@ A subsequent cloud batch observed XML on the legacy Home and users lists, and a 
 Both legacy XML and v2 JSON PIN creation returned `201 Created`. Polling an unlinked v2 PIN returned `200` with null `authToken` and `newRegistration`; no PIN was linked. Legacy resource and friend lists returned XML at `/api/resources` and `/api/users/`, without a duplicated `/api` prefix.
 
 For the throwaway account, reading view-state sync consent returned JSON. Writing the same consent value with `PUT ?consent=<boolean>` returned an empty `204`, and a subsequent read confirmed the value was unchanged. Claim token issuance returned JSON `200`; no server was claimed.
+
+Webhook configuration and webhook delivery are separate contracts. [Pinned Python PlexAPI source](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py#L765-L787) is the evidence for the account route's XML URL list and form-encoded replacement request; successful configuration was not observed in the live checks above.
+
+The play queue mutation response uses the [Plex PMS reference](https://developer.plex.tv/pms/) and its queue examples. The replay uses synthetic IDs and does not establish live behavior. Before tightening any other contracts, verify metadata query/path serialization, DASH response media types, Live TV session filtering and payloads, the Plex.tv password request, and the legacy resource XML attributes against operation-specific evidence.
+
+Prioritize Plex.tv v2 `GET /resources` next: [Reaparr's server discovery](https://github.com/Reaparr/Reaparr/blob/3727dc99bcd3096f456831e1e858886a8018d419/src/PlexApi/PlexAccount/GetAccessiblePlexServers/GetAccessiblePlexServersCommandHandler.cs) uses a default view and a second view requesting HTTPS, relay, and IPv6, then combines their connection data. Verify both views with a disposable account that has owned and shared servers, especially optional server access tokens and connection fields. Follow with [Reaparr's account sign-in flow](https://github.com/Reaparr/Reaparr/blob/3727dc99bcd3096f456831e1e858886a8018d419/src/PlexApi/PlexAccount/PlexSignIn/PlexSignInCommandHandler.cs), including the verification-code case, using a separate authorized account. This is prioritization from consumer source, not a usage-frequency ranking or a new cloud conformance result.
 
 ### Optional live check: Prism and curl
 
@@ -113,6 +123,6 @@ For community evidence, pin the [original LukasParke specification](https://gith
 
 ## Release the specification
 
-Publish a GitHub Release from a `vMAJOR.MINOR.PATCH` tag. The spec workflow validates the tagged revision, attaches both bundles and their individual checksums, and sends a `spec-released` notification with the referenced bundle's checksum. Its preflight requires an organization-owned GitHub App installed on the SDK repository with **Contents: Read and write** permission: set `SDK_DISPATCH_APP_CLIENT_ID` as an Actions variable and `SDK_DISPATCH_APP_PRIVATE_KEY` as an Actions secret in this repository. A push or PR does not publish. Rerun the spec release workflow with the same tag to retry publishing its assets or sending the notification.
+Publish a GitHub Release from a `vMAJOR.MINOR.PATCH` tag. The spec workflow validates the tagged revision, attaches both bundles and their individual checksums, and verifies that any existing assets match. A push or PR does not publish. To retry asset publication for an existing release, start the workflow manually with the same tag.
 
-**The notification does not currently start an SDK release.** The downstream workflow uses manual dispatch. For a dry run, pass a successful spec `master` validation run ID and leave **publish** off. For an explicitly approved SDK publication, also provide the published spec tag pointing at that run's commit and enable **publish** on the SDK default branch. The downstream workflow generates and packs the client, commits the generated source, tags that commit, attaches the package to the GitHub prerelease, and verifies the asset before pushing it to NuGet. Run a dry run and verify the candidate's behavior before enabling publication.
+**SDK publication is separate.** In the SDK repository, run the downstream workflow manually with a successful spec `master` validation run ID and leave **publish** off for a dry run. Verify the candidate's behavior before publishing. To publish, also provide the published spec tag pointing at that run's commit and enable **publish** on the SDK default branch. The downstream workflow generates and packs the client, commits the generated source, tags that commit, attaches the package to the GitHub prerelease, and verifies the asset before pushing it to NuGet.

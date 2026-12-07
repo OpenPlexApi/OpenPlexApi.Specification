@@ -12,7 +12,6 @@ get:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/query/X-Plex-Container-Start.yaml
     - $ref: ../../../../../components/parameters/query/X-Plex-Container-Size.yaml
     - name: sectionId

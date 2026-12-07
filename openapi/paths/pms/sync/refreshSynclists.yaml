@@ -5,7 +5,6 @@ put:
     - General
   description: Force PMS to download new SyncList from plex.tv.
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml

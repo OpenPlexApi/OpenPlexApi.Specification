@@ -8,7 +8,6 @@ delete:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -53,7 +52,6 @@ get:
     - DVRs
   description: Get a single DVR by its id (key)
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -142,7 +140,6 @@ patch:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -190,7 +187,6 @@ put:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml

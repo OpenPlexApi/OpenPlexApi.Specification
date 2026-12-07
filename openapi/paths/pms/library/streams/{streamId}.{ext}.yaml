@@ -5,7 +5,6 @@ delete:
     - Library
   description: Delete a stream.  Only applies to downloaded subtitle streams or a sidecar subtitle when media deletion is enabled.
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -54,7 +53,6 @@ get:
     - Library
   description: Get a stream (such as a sidecar subtitle stream)
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -127,7 +125,6 @@ put:
     - Library
   description: Set a stream offset in ms.  This may not be respected by all clients
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml

@@ -7,7 +7,6 @@ put:
     Mark an item as unplayed. The client must provide either the `key` or `uri` query parameter
     This API does respond to the GET verb but applications should use PUT
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml

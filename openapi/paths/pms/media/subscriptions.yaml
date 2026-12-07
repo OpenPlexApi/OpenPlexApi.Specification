@@ -5,7 +5,6 @@ get:
     - Subscriptions
   description: Get all subscriptions and potentially the grabs too
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
@@ -425,7 +424,6 @@ post:
     - Subscriptions
   description: Create a subscription. The query parameters should be mostly derived from the [template](#tag/Subscriptions/operation/mediaSubscriptionsGetTemplate)
   parameters:
-    - $ref: ../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Version.yaml
@@ -871,7 +869,7 @@ post:
           schema:
             type: string
     '409':
-      description: An subscription with the same parameters already exists
+      description: A subscription with the same parameters already exists.
       content:
         text/html:
           schema:

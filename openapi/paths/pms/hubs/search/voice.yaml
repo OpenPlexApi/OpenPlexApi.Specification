@@ -10,7 +10,6 @@ get:
 
     Results, as well as their containing per-type hubs, contain a `distance` attribute which can be used to judge result quality.
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml

@@ -22,7 +22,7 @@ info:
 
     ## Response Formats
 
-    - **PMS endpoints**: Return XML by default. Send `Accept: application/json` to receive JSON.
+    - **PMS endpoints**: For operations that negotiate XML and JSON, send the standard HTTP header `Accept: application/json` to request JSON. Check the operation's declared response media types for streams, binary files, and other exceptions.
     - **plex.tv v2**: Returns JSON by default.
     - **Legacy v1 endpoints** (`/pins.xml`, `/api/resources`, `/api/users/`): Return XML only.
 
@@ -76,7 +76,6 @@ security:
       - admin
 x-speakeasy-globals:
   parameters:
-    - $ref: '#/components/parameters/accepts'
     - $ref: '#/components/parameters/X-Plex-Client-Identifier'
     - $ref: '#/components/parameters/X-Plex-Product'
     - $ref: '#/components/parameters/X-Plex-Version'
@@ -1291,6 +1290,10 @@ components:
       $ref: ./components/schemas/media/Part.yaml
     'PlayQueueResponse':
       $ref: ./components/schemas/media/PlayQueueResponse.yaml
+    PlayQueueItem:
+      $ref: ./components/schemas/playqueue/PlayQueueItem.yaml
+    UpdatedPlayQueueResponse:
+      $ref: ./components/schemas/playqueue/UpdatedPlayQueueResponse.yaml
     'PlaySessionStateNotification':
       $ref: ./components/schemas/server/PlaySessionStateNotification.yaml
     'PlaybackDecisionCodes':
@@ -1307,6 +1310,8 @@ components:
       $ref: ./components/schemas/server/PlexDevice.yaml
     'PlexDownloadsResponse':
       $ref: ./components/schemas/server/PlexDownloadsResponse.yaml
+    'PlexErrorResponse':
+      $ref: ./components/schemas/common/PlexErrorResponse.yaml
     'ProgressResponse':
       $ref: ./components/schemas/media/ProgressResponse.yaml
     'Provider':
@@ -1464,8 +1469,6 @@ components:
       $ref: ./components/parameters/headers/X-Plex-Product.yaml
     'X-Plex-Version':
       $ref: ./components/parameters/headers/X-Plex-Version.yaml
-    'accepts':
-      $ref: ./components/parameters/headers/accepts.yaml
     'advancedSubtitles':
       $ref: ./components/parameters/query/advancedSubtitles.yaml
     'audioBoost':

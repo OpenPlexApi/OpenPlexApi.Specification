@@ -1,3 +1,3 @@
 description: Defines where the "Up Next" region starts
 type: string
-example: string value
+example: '124'

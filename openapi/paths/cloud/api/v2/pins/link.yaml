@@ -11,13 +11,13 @@ put:
       application/json:
         example:
           authToken: example
-          pin: example
+          pin: TEST
         schema:
           $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
       application/x-www-form-urlencoded:
         example:
           authToken: example
-          pin: example
+          pin: TEST
         schema:
           $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
   responses:

@@ -8,7 +8,6 @@ delete:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -32,7 +31,7 @@ delete:
         $ref: ../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully deleted delete a metadata item
+      description: Metadata item deleted.
       content:
         application/json:
           schema:
@@ -54,7 +53,6 @@ get:
     Get one or more library items by ID, with the metadata and available expansions for each item.
     On PMS 1.43.5.11079 (JSON, API 1.0.0), `excludeFields=title,summary` omitted those two fields on the tested movie without removing its external IDs or nested media. Field selection is a request, not a guarantee; see [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -70,6 +68,8 @@ get:
       description: Comma-separated list of IDs
       in: path
       required: true
+      style: simple
+      explode: false
       schema:
         type: array
         items:
@@ -251,7 +251,6 @@ put:
     - token:
         - admin
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -266,13 +265,18 @@ put:
       description: Comma-separated list of IDs
       in: path
       required: true
+      style: simple
+      explode: false
       schema:
         type: array
         items:
           type: string
     - name: args
-      description: The new values for the metadata item
+      description: |-
+        New values for the metadata item. Artwork and theme values (`thumb`, `art`, `banner`, `clearLogo`, `squareArt`, `theme`) must be empty, `default://`, an HTTP(S) URL, or a `metadata://`, `media://`, or `upload://` reference. This also applies to tagged artwork keys such as `genre[0].tag.thumb` and to `tagging.text` when it records the source of an artwork or theme asset. See the [Plex PMS reference](https://developer.plex.tv/pms/).
       in: query
+      style: form
+      explode: true
       schema:
         type: object
   responses:
@@ -285,7 +289,7 @@ put:
           example:
             success: true
     '400':
-      description: Media items could not be deleted
+      description: One or more metadata edit parameters are invalid.
       content:
         text/html:
           schema:

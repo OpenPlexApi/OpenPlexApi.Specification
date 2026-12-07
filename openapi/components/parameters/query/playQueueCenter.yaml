@@ -1,5 +1,5 @@
 name: center
-description: The play queue item ID for the center of the window; this does not change the currently selected item.
+description: The item ID at the center of the window, without changing the selection. An item belonging to a different queue is treated as unknown.
 in: query
 schema:
   type: string

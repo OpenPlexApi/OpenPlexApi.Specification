@@ -8,28 +8,11 @@ get:
     - url: https://plex.tv
   responses:
     '200':
-      description: OK
+      description: Configured webhook URLs. The XML response contains `webhook` elements with a `url` attribute, as consumed by [Python PlexAPI](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py#L783).
       content:
-        application/json:
+        application/xml:
           schema:
-            $ref: ../../../../../components/schemas/server/WebhookPayload.yaml
-          example:
-            Account:
-              title: string value
-              id: 1
-              thumb: string value
-            event: media.play
-            Metadata: {}
-            owner: true
-            Player:
-              title: string value
-              local: true
-              publicAddress: string value
-              uuid: string value
-            Server:
-              title: string value
-              uuid: string value
-            user: true
+            type: string
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -55,14 +38,13 @@ get:
                 status: 403
 post:
   operationId: addUserWebhook
-  summary: Add User Webhook
+  summary: Replace User Webhooks
   tags:
     - Plex.tv v2 - General
-  description: Add a webhook URL for the logged-in user.
+  description: Replace the logged-in user's complete webhook list, not append one URL. Send repeated `urls[]` form keys, or `urls=` to clear the list. See [Python PlexAPI](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py#L777).
   servers:
     - url: https://plex.tv
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -73,15 +55,37 @@ post:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+  requestBody:
+    required: true
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          type: object
+          properties:
+            'urls[]':
+              type: array
+              minItems: 1
+              items:
+                type: string
+            urls:
+              type: string
+              const: ''
+          oneOf:
+            - required: ['urls[]']
+            - required: [urls]
+        encoding:
+          'urls[]':
+            style: form
+            explode: true
+        example:
+          'urls[]': [https://example.test/plex-webhook]
   responses:
     '200':
-      description: OK
+      description: Updated webhook URLs, not a webhook delivery. The XML response contains `webhook` elements with a `url` attribute.
       content:
-        application/json:
+        application/xml:
           schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+            type: string
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

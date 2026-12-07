@@ -9,7 +9,7 @@ delete:
         - admin
   responses:
     '200':
-      description: Successfully deleted stop refresh
+      description: Library refresh stopped.
       content:
         application/json:
           schema:

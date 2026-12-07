@@ -3,7 +3,7 @@ get:
   summary: Get all countries
   tags:
     - EPG
-  description: This endpoint returns a list of countries which EPG data is available for. There are three flavors, as specfied by the `flavor` attribute
+  description: List countries with EPG data. Each entry's `flavor` identifies its classification.
   responses:
     '200':
       description: OK

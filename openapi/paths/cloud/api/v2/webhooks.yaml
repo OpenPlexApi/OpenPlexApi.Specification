@@ -3,11 +3,10 @@ get:
   summary: Get Webhooks
   tags:
     - General
-  description: List configured webhook URLs for the logged-in user.
+  description: This route returned 404 in the documented Plex.tv v2 observation. Use the account-scoped `/api/v2/user/webhooks` route for webhook configuration.
   servers:
     - url: https://plex.tv/api/v2
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -20,28 +19,7 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
   responses:
     '200':
-      description: OK
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/server/WebhookPayload.yaml
-          example:
-            Account:
-              title: string value
-              id: 1
-              thumb: string value
-            event: media.play
-            Metadata: {}
-            owner: true
-            Player:
-              title: string value
-              local: true
-              publicAddress: string value
-              uuid: string value
-            Server:
-              title: string value
-              uuid: string value
-            user: true
+      description: Success response not verified. Do not rely on this route for webhook configuration.
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -55,7 +33,7 @@ get:
           schema:
             type: string
     '404':
-      description: This route was not found. The account-scoped route is `/user/webhooks`.
+      description: Route not found for the tested account. This does not establish availability for every account.
       content:
         application/json:
           schema:
@@ -72,7 +50,6 @@ post:
   servers:
     - url: https://plex.tv/api/v2
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml

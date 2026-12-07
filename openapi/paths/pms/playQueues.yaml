@@ -7,7 +7,6 @@ post:
     Makes a new play queue for a device. The source of the playqueue can either be a URI, or a playlist. The response is a media container with the initial items in the queue. Each item in the queue will be a regular item but with `playQueueItemID` - a unique ID since the queue could have repeated items with the same `ratingKey`.
     Note: Either `uri` or `playlistID` must be specified
   parameters:
-    - $ref: ../../components/parameters/headers/accepts.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Version.yaml
@@ -109,3 +108,5 @@ post:
         text/html:
           schema:
             type: string
+    '404':
+      description: The requested playlist was not found or is not accessible to the requesting account (Plex PMS changelog PM-6424).

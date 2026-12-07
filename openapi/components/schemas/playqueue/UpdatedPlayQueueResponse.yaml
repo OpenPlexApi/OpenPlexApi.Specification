@@ -1,0 +1,12 @@
+description: Updated queue and its current item window, as documented in the [Plex PMS reference](https://developer.plex.tv/pms/).
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainerWithPlayQueue.yaml
+      - type: object
+        properties:
+          Metadata:
+            type: array
+            items:
+              $ref: ./PlayQueueItem.yaml

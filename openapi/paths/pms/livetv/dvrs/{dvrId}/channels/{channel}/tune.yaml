@@ -5,7 +5,6 @@ post:
     - DVRs
   description: Tune a channel on a DVR to the provided channel
   parameters:
-    - $ref: ../../../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../../../components/parameters/headers/X-Plex-Version.yaml

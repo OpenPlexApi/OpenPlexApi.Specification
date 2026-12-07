@@ -8,7 +8,6 @@ get:
 
     Grab the media for a download queue item
   parameters:
-    - $ref: ../../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -35,10 +34,7 @@ get:
           schema:
             type: string
     '503':
-      description: |-
-        ![503](https://http.cat/503.jpg)
-
-        The queue item is not yet complete and is currently transcoding or waiting to transcode
+      description: The item is waiting for transcoding or is still transcoding. Check `Retry-After` for an estimate.
       headers:
         Retry-After:
           description: The estimated time before completion or -1 if unknown

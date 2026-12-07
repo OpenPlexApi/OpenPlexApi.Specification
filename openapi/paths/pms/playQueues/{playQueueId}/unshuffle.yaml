@@ -5,7 +5,6 @@ put:
     - Play Queue
   description: Unshuffles a play queue and restores "natural order". Note that this is currently only supported for play queues *without* an Up Next area. Returns the modified play queue.
   parameters:
-    - $ref: ../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -19,13 +18,11 @@ put:
     - $ref: ../../../../components/parameters/path/playQueueId.yaml
   responses:
     '200':
-      description: Successfully updated unshuffle a play queue
+      description: The play queue in natural order.
       content:
         application/json:
           schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+            $ref: ../../../../components/schemas/playqueue/UpdatedPlayQueueResponse.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

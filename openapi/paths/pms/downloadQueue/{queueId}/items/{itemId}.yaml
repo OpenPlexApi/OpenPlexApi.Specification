@@ -5,7 +5,6 @@ delete:
     - Download Queue
   description: delete items from a download queue
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -21,7 +20,7 @@ delete:
       description: The item id
   responses:
     '200':
-      description: Successfully deleted delete download queue items
+      description: The requested items were removed from the download queue.
       content:
         application/octet-stream:
           schema:
@@ -48,7 +47,6 @@ get:
 
     Get items from a download queue
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml

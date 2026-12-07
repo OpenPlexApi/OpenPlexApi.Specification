@@ -5,7 +5,6 @@ delete:
     - Play Queue
   description: Deletes an item in a play queue. Increments the version of the play queue. Returns the modified play queue.
   parameters:
-    - $ref: ../../../../../components/parameters/headers/accepts.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Version.yaml
@@ -20,13 +19,11 @@ delete:
     - $ref: ../../../../../components/parameters/path/playQueueItemId.yaml
   responses:
     '200':
-      description: Successfully deleted delete an item from a play queue
+      description: The play queue after the item was removed.
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+            $ref: ../../../../../components/schemas/playqueue/UpdatedPlayQueueResponse.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -34,7 +31,7 @@ delete:
           schema:
             type: string
     '404':
-      description: Play queue not found
+      description: The queue or item was not found, or the item belongs to a different queue (Plex PMS changelog PM-6295).
       content:
         text/html:
           schema:
