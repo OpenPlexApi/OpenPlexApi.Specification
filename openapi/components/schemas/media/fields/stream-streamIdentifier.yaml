@@ -1,3 +1,7 @@
-type: integer
-format: int32
+description: Stream identifier, encoded as an integer or a decimal string.
+oneOf:
+  - type: integer
+    format: int32
+  - type: string
+    pattern: '^[0-9]+$'
 example: 1
