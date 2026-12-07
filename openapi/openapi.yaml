@@ -26,6 +26,10 @@ info:
     - **plex.tv v2**: Returns JSON by default.
     - **Legacy v1 endpoints** (`/pins.xml`, `/api/resources`, `/api/users/`): Return XML only.
 
+    ## PMS startup maintenance
+
+    During startup maintenance, PMS may return `503 Service Unavailable` with `Retry-After` for any request except CORS preflight. The body uses the [startup maintenance response](#/components/schemas/PmsStartupMaintenanceResponse), not the operation's usual payload. This is separate from the download queue's transcoding response. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+
     ## Rate Limiting
 
     plex.tv auth endpoints (PIN creation, sign-in) enforce rate limits. Clients should implement exponential backoff and reuse tokens rather than re-authenticating on every request.

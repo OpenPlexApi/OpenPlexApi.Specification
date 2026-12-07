@@ -87,6 +87,8 @@ Webhook configuration and webhook delivery are separate contracts. [Pinned Pytho
 
 The play queue creation and mutation responses use the [Plex PMS reference](https://developer.plex.tv/pms/) and its queue examples. The replay uses synthetic IDs and shows creation and shuffle returning queue attributes and item IDs inside `MediaContainer`; it does not establish live behavior.
 
+The play queue GET replay includes two occurrences of the same metadata item with distinct queue item IDs. The GET model retains the existing string schema for `playQueueLastAddedItemID`; the fixture does not establish that field's wire encoding. On PMS `1.43.6.11212-fa660d0cd`, `GET /playQueues/1` returned HTML `404`, so the successful conversion queue response remains unverified.
+
 For `GET` and `PUT /library/metadata/{ids}`, supply the comma-separated IDs as one path value. PMS metadata edits use top-level query keys (for example `title` or `genre[0].tag.thumb`), not a literal `args` key. Native Kiota generates `Args` as a string rather than expanding that query object. For arbitrary edits, use a URI with individually encoded keys and values and the request builder's `WithUrl`, restricted to the same trusted PMS origin.
 
 On PMS `1.43.6.11212-fa660d0cd`, `GET /library/metadata/{ids}` with an encoded comma returned two items. The second item's audio stream encoded `lra` as a numeric JSON string and `streamIdentifier` as a decimal JSON string. The spec accepts those forms alongside the existing numeric forms, and the synthetic replay covers both string fields. A literal comma was rejected by Prism before forwarding; this does not establish how PMS handles a literal comma directly.

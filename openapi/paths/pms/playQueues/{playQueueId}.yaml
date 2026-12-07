@@ -3,7 +3,8 @@ get:
   summary: Retrieve a play queue
   tags:
     - Play Queue
-  description: Retrieves the play queue, centered at current item. This can be treated as a regular container by play queue-oblivious clients, but they may wish to request a large window onto the queue since they won't know to refresh.
+  description: |-
+    Retrieve the current item window, centered on the selected item by default. Only the owning account and the server owner can read a queue. PMS omits inaccessible items, so a window can contain fewer items than requested. See the [Plex PMS reference](https://developer.plex.tv/pms/).
   parameters:
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
@@ -17,7 +18,8 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
     - $ref: ../../../components/parameters/path/playQueueId.yaml
     - name: own
-      description: Hand the queue to the requesting client or the client specified by `owner`, without changing the account that owns it. If no client identifier is supplied, the queue is not handed off.
+      description: |-
+        Hand the queue to the requesting client or the client specified by `owner`, replacing that client's existing queue of the same account and type without changing the owning account. Without a client identifier, no handoff occurs. The background processing queue cannot be handed off.
       in: query
       schema:
         $ref: ../../../components/schemas/common/BoolInt.yaml
@@ -38,23 +40,25 @@ get:
           schema:
             $ref: ../../../components/schemas/media/PlayQueueResponse.yaml
           example:
-            playQueueID: 42
-            playQueueLastAddedItemID: '124'
-            playQueueSelectedItemID: 123
-            playQueueSelectedItemOffset: 0
-            playQueueSelectedMetadataItemID: 987
-            playQueueShuffled: false
-            playQueueSourceURI: library://server/item/%2Flibrary%2Fmetadata%2F987
-            playQueueTotalCount: 2
-            playQueueVersion: 1
+            MediaContainer:
+              size: 2
+              playQueueID: 42
+              playQueueSelectedItemID: 123
+              playQueueTotalCount: 2
+              playQueueVersion: 1
+              Metadata:
+                - playQueueItemID: 123
+                  ratingKey: '987'
+                - playQueueItemID: 124
+                  ratingKey: '987'
     '400':
-      description: Bad Request - Invalid parameters or malformed request
+      description: Invalid request or attempted handoff of the background processing queue.
       content:
         text/html:
           schema:
             type: string
     '404':
-      description: Play queue not found
+      description: The queue does not exist or is owned by another account and the caller is not the server owner.
       content:
         text/html:
           schema:

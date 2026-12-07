@@ -1,2 +1,2 @@
-description: The total size of objects available. Also provided in the `X-Plex-Container-Total-Size` header.
+description: Total size of the result set. The `X-Plex-Container-Total-Size` header may also report this value.
 type: integer

@@ -1,30 +1,29 @@
 type: object
-example:
-  playQueueID: 1
-  playQueueLastAddedItemID: string value
-  playQueueSelectedItemID: 1
-  playQueueSelectedItemOffset: 1
-  playQueueSelectedMetadataItemID: 1
-  playQueueShuffled: true
-  playQueueSourceURI: string value
-  playQueueTotalCount: 1
-  playQueueVersion: 1
 properties:
-  playQueueID:
-    $ref: ../playqueue/fields/play-queue-id.yaml
-  playQueueLastAddedItemID:
-    $ref: ../playqueue/fields/last-added-item-id-string.yaml
-  playQueueSelectedItemID:
-    $ref: ../playqueue/fields/selected-item-id.yaml
-  playQueueSelectedItemOffset:
-    $ref: ../playqueue/fields/selected-item-offset.yaml
-  playQueueSelectedMetadataItemID:
-    $ref: ../playqueue/fields/selected-metadata-item-id.yaml
-  playQueueShuffled:
-    $ref: ../playqueue/fields/shuffled.yaml
-  playQueueSourceURI:
-    $ref: ../playqueue/fields/source-uri.yaml
-  playQueueTotalCount:
-    $ref: ../playqueue/fields/total-count.yaml
-  playQueueVersion:
-    $ref: ../playqueue/fields/version.yaml
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          playQueueID:
+            $ref: ../playqueue/fields/play-queue-id.yaml
+          playQueueLastAddedItemID:
+            $ref: ../playqueue/fields/last-added-item-id-string.yaml
+          playQueueSelectedItemID:
+            $ref: ../playqueue/fields/selected-item-id.yaml
+          playQueueSelectedItemOffset:
+            $ref: ../playqueue/fields/selected-item-offset.yaml
+          playQueueSelectedMetadataItemID:
+            $ref: ../playqueue/fields/selected-metadata-item-id.yaml
+          playQueueShuffled:
+            $ref: ../playqueue/fields/shuffled.yaml
+          playQueueSourceURI:
+            $ref: ../playqueue/fields/source-uri.yaml
+          playQueueTotalCount:
+            $ref: ../playqueue/fields/total-count.yaml
+          playQueueVersion:
+            $ref: ../playqueue/fields/version.yaml
+          Metadata:
+            type: array
+            items:
+              $ref: ../playqueue/PlayQueueItem.yaml
