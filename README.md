@@ -89,6 +89,8 @@ The play queue creation and mutation responses use the [Plex PMS reference](http
 
 The play queue GET replay includes two occurrences of the same metadata item with distinct queue item IDs. The GET model retains the existing string schema for `playQueueLastAddedItemID`; the fixture does not establish that field's wire encoding. On PMS `1.43.6.11212-fa660d0cd`, `GET /playQueues/1` returned HTML `404`, so the successful conversion queue response remains unverified.
 
+On the same PMS build, `GET /library/metadata/{ids}/theme/{timestamp}` returned `200 audio/mpeg3` for one server-hosted show theme. Keep that media type for the artwork route; the separate `/library/metadata/{ids}/file` route was not tested. The Plex reference describes what queue reset does, but not its response body.
+
 For `GET` and `PUT /library/metadata/{ids}`, supply the comma-separated IDs as one path value. PMS metadata edits use top-level query keys (for example `title` or `genre[0].tag.thumb`), not a literal `args` key. Native Kiota generates `Args` as a string rather than expanding that query object. For arbitrary edits, use a URI with individually encoded keys and values and the request builder's `WithUrl`, restricted to the same trusted PMS origin.
 
 On PMS `1.43.6.11212-fa660d0cd`, `GET /library/metadata/{ids}` with an encoded comma returned two items. The second item's audio stream encoded `lra` as a numeric JSON string and `streamIdentifier` as a decimal JSON string. The spec accepts those forms alongside the existing numeric forms, and the synthetic replay covers both string fields. A literal comma was rejected by Prism before forwarding; this does not establish how PMS handles a literal comma directly.
