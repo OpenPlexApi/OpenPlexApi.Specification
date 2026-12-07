@@ -201,7 +201,7 @@ get:
         minimum: 0
       example: 12000
     - name: videoQuality
-      description: Target photo quality.
+      description: Target video quality.
       in: query
       schema:
         type: integer

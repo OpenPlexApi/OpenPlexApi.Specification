@@ -88,20 +88,22 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/containers/MediaContainerWithPlayQueue.yaml
+            $ref: ../../components/schemas/playqueue/UpdatedPlayQueueResponse.yaml
           example:
-            identifier: com.plexapp.plugins.library
-            size: 2
-            totalSize: 2
-            playQueueID: 42
-            playQueueLastAddedItemID: 124
-            playQueueSelectedItemID: 123
-            playQueueSelectedItemOffset: 0
-            playQueueSelectedMetadataItemID: 987
-            playQueueShuffled: false
-            playQueueSourceURI: library://server/item/%2Flibrary%2Fmetadata%2F987
-            playQueueTotalCount: 2
-            playQueueVersion: 1
+            MediaContainer:
+              size: 1
+              playQueueID: 42
+              playQueueSelectedItemID: 123
+              playQueueSelectedItemOffset: 0
+              playQueueSelectedMetadataItemID: 987
+              playQueueShuffled: false
+              playQueueTotalCount: 1
+              playQueueVersion: 1
+              Metadata:
+                - playQueueItemID: 123
+                  ratingKey: '987'
+                  type: movie
+                  title: Example Film
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

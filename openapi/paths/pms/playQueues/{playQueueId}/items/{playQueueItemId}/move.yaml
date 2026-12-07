@@ -18,7 +18,7 @@ put:
     - $ref: ../../../../../../components/parameters/path/playQueueId.yaml
     - $ref: ../../../../../../components/parameters/path/playQueueItemId.yaml
     - name: after
-      description: The play queue item ID to insert the moved item after. If not present, moves to the beginning.
+      description: The queue item after which to place the moved item. If omitted, move to the beginning. An item belonging to a different queue is treated as unknown.
       in: query
       schema:
         type: integer

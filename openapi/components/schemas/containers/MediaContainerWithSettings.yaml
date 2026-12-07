@@ -2,7 +2,7 @@ type: object
 example:
   MediaContainer:
     identifier: com.plexapp.system.settings
-    size: 1
+    size: 0
     Setting: []
 properties:
   MediaContainer:

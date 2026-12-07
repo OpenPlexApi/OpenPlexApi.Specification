@@ -1,5 +1,5 @@
 name: videoQuality
-description: Target photo quality.
+description: Target video quality.
 in: query
 schema:
   type: integer

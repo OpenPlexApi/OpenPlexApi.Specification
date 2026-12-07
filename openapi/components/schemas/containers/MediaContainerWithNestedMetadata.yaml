@@ -2,7 +2,7 @@ type: object
 example:
   MediaContainer:
     identifier: com.plexapp.plugins.library
-    size: 1
+    size: 0
     MetadataItem: []
 properties:
   MediaContainer:

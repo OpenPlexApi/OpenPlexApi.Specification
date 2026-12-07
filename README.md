@@ -85,7 +85,7 @@ For the throwaway account, reading view-state sync consent returned JSON. Writin
 
 Webhook configuration and webhook delivery are separate contracts. [Pinned Python PlexAPI source](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py#L765-L787) is the evidence for the account route's XML URL list and form-encoded replacement request; successful configuration was not observed in the live checks above.
 
-The play queue mutation response uses the [Plex PMS reference](https://developer.plex.tv/pms/) and its queue examples. The replay uses synthetic IDs and does not establish live behavior.
+The play queue creation and mutation responses use the [Plex PMS reference](https://developer.plex.tv/pms/) and its queue examples. The replay uses synthetic IDs and shows creation and shuffle returning queue attributes and item IDs inside `MediaContainer`; it does not establish live behavior.
 
 For `GET` and `PUT /library/metadata/{ids}`, supply the comma-separated IDs as one path value. PMS metadata edits use top-level query keys (for example `title` or `genre[0].tag.thumb`), not a literal `args` key. Native Kiota generates `Args` as a string rather than expanding that query object. For arbitrary edits, use a URI with individually encoded keys and values and the request builder's `WithUrl`, restricted to the same trusted PMS origin.
 
