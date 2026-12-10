@@ -19,13 +19,18 @@ delete:
     - $ref: ../../../../../components/parameters/path/playlistGeneratorId.yaml
   responses:
     '200':
-      description: Successfully deleted delete a generator
+      description: Updated playlist metadata in a MediaContainer, as documented by PMS API 1.2.5.
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithPlaylistMetadata.yaml
           example:
-            success: true
+            MediaContainer:
+              size: 1
+              Metadata:
+                - ratingKey: '1'
+                  type: playlist
+                  leafCount: 0
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -163,9 +168,9 @@ put:
           targetTagID:
             type: integer
       example:
-        Location:
-          uri: library://82503060-0d68-4603-b594-8b071d54819e/item/%2Flibrary%2Fmetadata%2F146
         locationID: -1
+        Location:
+          uri: library://82503060-0d68-4603-b594-8b5d5e954d61/item/%2Flibrary%2Fmetadata%2F146
         Policy:
           scope: all
           unwatched: 0
@@ -175,13 +180,18 @@ put:
         type: 42
   responses:
     '200':
-      description: Successfully updated modify a generator
+      description: Updated playlist metadata in a MediaContainer, as documented by PMS API 1.2.5.
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../../../components/schemas/containers/MediaContainerWithPlaylistMetadata.yaml
           example:
-            success: true
+            MediaContainer:
+              size: 1
+              Metadata:
+                - ratingKey: '1'
+                  type: playlist
+                  title: Example optimizer playlist
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

@@ -198,3 +198,11 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The deeper omitted-property comparison found normalizeLoudness and boostDialog missing from PlaylistGeneratorSettings. Unlike similarly named query flags, the official GET /playlists/{playlistId}/items/{generatorId} MediaSettings schema defines JSON booleans. Added separate owning field values without reusing integer query schemas.
 - Populated generator replay preserves true/false and the already documented videoQuality upper boundary 100. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 151 PMS and 27 cloud exchanges matched with zero skips/findings. Both additions are informational optional response fields in oasdiff. Inspection of referenced playlist mutation response components also found further concrete response-selection work; continue there next.
 
+
+## Referenced concrete mutation responses
+
+- Previous media-type comparisons did not dereference non-generic reusable responses. That uncovered four playlist mutation operations still returning the invented SuccessResponse instead of the official playlist metadata envelope: append items, delete generator/item, modify optimizer generator, and move playlist item. Reused the established MediaContainerWithPlaylistMetadata selection.
+- Marker update similarly references the marker response in the official document; reused MarkerResponse instead of success:true. Five synthetic replays added; no mutation executed.
+- Queue reset's reused playlist response is suspicious for queue-specific IDs; kept it unchanged pending operation-specific corroboration rather than applying a playlist shape by analogy. Section create/refresh and DVR create have additional concrete referenced-response discrepancies queued next.
+- `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 156 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports intentional removal of five optional success properties and addition of the actual envelopes; no HTTP destination or method changes. During editing, a generator request example fragment was accidentally replaced; it was restored from exact HEAD source and its parameter/example structure verified with js-yaml before continuing.
+

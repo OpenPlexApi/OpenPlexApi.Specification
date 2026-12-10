@@ -24,13 +24,18 @@ put:
         type: integer
   responses:
     '200':
-      description: Successfully updated moving items in a playlist
+      description: Updated playlist metadata in a MediaContainer, as documented by PMS API 1.2.5.
       content:
         application/json:
           schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../../../../components/schemas/containers/MediaContainerWithPlaylistMetadata.yaml
           example:
-            success: true
+            MediaContainer:
+              size: 1
+              Metadata:
+                - ratingKey: '1'
+                  type: playlist
+                  leafCount: 2
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

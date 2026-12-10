@@ -99,13 +99,17 @@ put:
         title: My favorite spot
   responses:
     '200':
-      description: Successfully updated edit a marker
+      description: Updated marker fields inside MediaContainer, as documented by PMS API 1.2.5.
       content:
         application/json:
           schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../../../../components/schemas/metadata/MarkerResponse.yaml
           example:
-            success: true
+            MediaContainer:
+              id: 3
+              type: bookmark
+              startTimeOffset: 1000
+              title: Example bookmark
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
