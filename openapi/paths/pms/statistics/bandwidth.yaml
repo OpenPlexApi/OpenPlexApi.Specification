@@ -3,7 +3,10 @@ get:
   summary: Get Bandwidth Statistics
   tags:
     - General
-  description: Get dashboard bandwidth data.
+  description: |-
+    Get dashboard bandwidth data. Query filters are supported by
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/server.py)
+    in PlexServer.bandwidth. Omitting lan includes local and remote traffic.
   security:
     - token:
         - admin
@@ -19,7 +22,7 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
     - name: timespan
-      description: Dashboard timespan (1-6)
+      description: Dashboard bin size. The pinned consumer uses 1 for months, 2 for weeks, 3 for days, 4 for hours and 6 for seconds; these do not establish a server default.
       in: query
       schema:
         type: integer
@@ -36,10 +39,42 @@ get:
       schema:
         type: integer
     - name: lan
-      description: Filter to LAN-only traffic
+      description: Filter traffic to local (1) or remote (0). Omit to include both.
       in: query
       schema:
-        $ref: ../../../components/schemas/common/BoolInt.yaml
+        type: integer
+        format: int32
+        enum: [0, 1]
+    - name: at
+      description: Filter to a time bin by Unix timestamp in seconds.
+      in: query
+      schema:
+        type: integer
+    - name: at<
+      description: Include time bins at or before this Unix timestamp in seconds.
+      in: query
+      schema:
+        type: integer
+    - name: at>
+      description: Include time bins at or after this Unix timestamp in seconds.
+      in: query
+      schema:
+        type: integer
+    - name: bytes
+      description: Filter to this number of transferred bytes.
+      in: query
+      schema:
+        type: integer
+    - name: bytes<
+      description: Include records with at most this number of transferred bytes.
+      in: query
+      schema:
+        type: integer
+    - name: bytes>
+      description: Include records with at least this number of transferred bytes.
+      in: query
+      schema:
+        type: integer
   responses:
     '200':
       description: OK

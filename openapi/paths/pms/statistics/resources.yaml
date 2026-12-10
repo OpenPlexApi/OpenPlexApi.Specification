@@ -3,7 +3,10 @@ get:
   summary: Get Resource Statistics
   tags:
     - General
-  description: Get dashboard resource data.
+  description: |-
+    Get dashboard resource data. The optional timespan selector is sent as 6 by
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/server.py)
+    in PlexServer.resources. This does not establish a server default or an exhaustive set of values.
   security:
     - token:
         - admin
@@ -18,6 +21,12 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: timespan
+      description: Resource statistics bin selector; the pinned consumer uses 6 for seconds.
+      in: query
+      schema:
+        type: integer
+      example: 6
   responses:
     '200':
       description: OK

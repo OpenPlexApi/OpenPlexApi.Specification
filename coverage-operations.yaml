@@ -414,6 +414,12 @@ reviewScopes:
   - status: blocked
     operations: ['pms GET /media/providers']
     prerequisite: Official schema and example disagree on provider nesting; need versioned authorized capture or corrected documentation before replacing the maintained projection.
+  - status: verified
+    operations: ['pms GET /statistics/bandwidth', 'pms GET /statistics/resources', 'pms GET /player/timeline/poll']
+    scope: Pinned Python PlexAPI request selectors corrected; four synthetic 401 exchanges pass offline drift. Success representations remain unverified.
+  - status: blocked
+    operations: ['pms GET /statistics/bandwidth JSON success', 'pms GET /statistics/resources JSON success', 'pms GET /clients JSON success', 'pms GET /player/timeline/poll JSON success']
+    prerequisite: Versioned sanitized successful JSON responses with exact PMS role/options; XML consumer parsing does not establish JSON wire representation.
 missingCandidates:
   - server: PMS
     paths:

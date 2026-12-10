@@ -3,7 +3,11 @@ get:
   summary: Player Poll Timeline
   tags:
     - Playback
-  description: Poll the client for current playback timeline.
+  description: |-
+    Poll the client for current playback timeline. The commandID and wait query
+    inputs are sent by PlexClient.sendCommand and PlexClient.timelines in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/client.py),
+    including when proxying through PMS. This request evidence does not verify the JSON success response.
   parameters:
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -20,6 +24,17 @@ get:
       in: header
       schema:
         type: string
+    - name: commandID
+      description: Client-generated command sequence number.
+      in: query
+      schema:
+        type: integer
+    - name: wait
+      description: Poll wait selector supplied by the client; the pinned consumer sends 0 for its default call.
+      in: query
+      schema:
+        type: integer
+      example: 0
   responses:
     '200':
       description: OK
