@@ -575,3 +575,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The pinned Tracearr type-filtered album/season requests send X-Plex-Container-Start and X-Plex-Container-Size as HTTP headers; the maintained listing exposed only query parameters. Added the optional header forms without removing query support or asserting precedence if both forms are sent. The source's broad claim that query paging is ignored on type-filtered requests is not generalized across PMS versions from one consumer.
 - Synthetic existing-401 replay checks both header values on an album-list query. No live pagination comparison. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 223 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly two informational optional header additions on section listing.
 
+
+## Browser OAuth PIN form mode
+
+- Pinned Tracearr initiateOAuth sends POST https://plex.tv/api/v2/pins with URL-encoded strong=true, unlike the already modeled query form used by Python PlexAPI. Added the optional form representation and reused its boolean value for both locations. No precedence/default/length guarantee inferred.
+- Synthetic existing-400 exchange tests form decoding only; no PIN issued or linked. Tracearr explicitly calls its strong-JWT response and refresh fields speculative/unconfirmed; those were rejected as contract evidence and no JWT refresh mode was added. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 223 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports only the optional PIN request-body addition.
+

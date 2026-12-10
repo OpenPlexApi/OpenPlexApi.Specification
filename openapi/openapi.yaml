@@ -1112,6 +1112,8 @@ components:
       $ref: ./components/schemas/metadata/SectionLeafMetadata.yaml
     SectionLeavesResponse:
       $ref: ./components/schemas/containers/SectionLeavesResponse.yaml
+    OAuthPinCreateForm:
+      $ref: ./components/schemas/cloud/OAuthPinCreateForm.yaml
     ProviderDirectory:
       $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:

@@ -9,6 +9,9 @@ post:
     [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py)
     requests strong=true for the browser OAuth flow; do not assume every mode
     returns a four-character code.
+    [Tracearr at 9c2277bbbf062f1bc7947800f666e08aa41dd861](https://github.com/connorgallopo/Tracearr/blob/9c2277bbbf062f1bc7947800f666e08aa41dd861/apps/server/src/services/mediaServer/plex/client.ts)
+    sends strong=true as a URL-encoded form field. Query and form are documented
+    alternatives; precedence when both are supplied is not established.
   security:
     - clientIdentifier: []
   servers:
@@ -28,8 +31,13 @@ post:
       description: Request a strong code for browser OAuth, as sent by the pinned consumer. No server default or exact code length is established here.
       in: query
       schema:
-        type: boolean
+        $ref: ../../../../components/schemas/cloud/fields/oauth-pin-strong.yaml
       example: true
+  requestBody:
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          $ref: ../../../../components/schemas/cloud/OAuthPinCreateForm.yaml
   responses:
     '201':
       description: PIN created successfully

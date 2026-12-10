@@ -1,0 +1,2 @@
+type: boolean
+description: Request a strong code for browser OAuth. No server default or exact code length is inferred.
