@@ -1,0 +1,2 @@
+description: Channel thumbnail reference, or null when the recorded provider supplies no image.
+type: [string, 'null']

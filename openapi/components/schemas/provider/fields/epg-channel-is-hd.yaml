@@ -1,0 +1,2 @@
+description: Provider isHd field. Official API1.2.5 declares a boolean but its JSON example contains a string; both forms are retained without a closed string enum. This is separate from the recorded hd field.
+type: [boolean, string]

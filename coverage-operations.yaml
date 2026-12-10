@@ -331,6 +331,7 @@ services:
       /media/providers/metadata/group/{groupId}: [GET, PUT, DELETE]
       /media/providers/metadata/group/{groupId}/items/{providerId}: [PUT, DELETE]
       /media/providers/metadata/{providerId}: [GET, PUT, DELETE]
+      /tv.plex.providers.epg.{identifier}:{deviceId}/lineups/dvr/channels: [GET]
   plexV2:
     servers: [https://plex.tv/api/v2]
     paths:
@@ -441,10 +442,12 @@ reviewScopes:
   - status: blocked
     operations: ['pms transcode session timing fields']
     prerequisite: Authoritative units/reference points or controlled versioned evidence for minOffsetAvailable, maxOffsetAvailable, timeStamp and remaining; consumer casts and tentative comments are insufficient.
+  - status: verified
+    operations: ['pms GET /tv.plex.providers.epg.{identifier}:{deviceId}/lineups/dvr/channels']
+    scope: Official route/status and pinned recorded JSON establish provider channel projection; synthetic lineup replay passes offline drift. Other provider grid/watchnow conflicts remain separate. No live EPG access or SDK verification.
 missingCandidates:
   - server: PMS
     paths:
-      /tv.plex.providers.epg.{identifier}:{deviceId}/lineups/dvr/channels: [GET]
       /tv.plex.providers.epg.{identifier}:{deviceId}/grid: [GET]
       /tv.plex.providers.epg.{identifier}:{deviceId}/watchnow: [GET]
       /tv.plex.providers.epg.{identifier}:{deviceId}/watchnow/all: [GET]

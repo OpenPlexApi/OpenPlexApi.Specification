@@ -1,0 +1,2 @@
+type: string
+description: Provider channel identifier used by the lineup and tuning flow.

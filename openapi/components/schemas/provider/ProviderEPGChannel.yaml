@@ -1,0 +1,20 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/epg-channel-id.yaml
+  gridKey:
+    $ref: ./fields/epg-channel-grid-key.yaml
+  vcn:
+    $ref: ./fields/epg-channel-vcn.yaml
+  hd:
+    $ref: ../tv/fields/channel-hd.yaml
+  isHd:
+    $ref: ./fields/epg-channel-is-hd.yaml
+  thumb:
+    $ref: ./fields/epg-channel-thumb.yaml
+  title:
+    $ref: ../tv/fields/channel-title.yaml
+  callSign:
+    $ref: ../tv/fields/channel-call-sign.yaml
+  language:
+    $ref: ../tv/fields/channel-language.yaml

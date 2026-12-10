@@ -1,0 +1,2 @@
+description: Virtual channel number. Recorded provider JSON contains both strings and numbers; dotted channel values must not be coerced to integers.
+type: [string, number]

@@ -1,0 +1,64 @@
+get:
+  operationId: mediaProviderEpgChannels
+  summary: Get channels for a provider lineup
+  tags:
+    - EPG
+  description: |-
+    Get channels from a PMS EPG provider. Use the provider advertised by
+    /media/providers rather than assuming a particular provider or identifier.
+    Official PMS API1.2.5 documents this route. The recorded JSON fixture and
+    owner-server observations in
+    [MyPlexPlayer at ed88cbc4993a5537435c14a8989c11cc182c4ac6](https://github.com/biskyt/MyPlexPlayer/blob/ed88cbc4993a5537435c14a8989c11cc182c4ac6/docs/plex-api.md)
+    corroborate the Channel envelope and id/gridKey/vcn fields. Provider-specific
+    hd and isHd fields are distinct; neither is guaranteed present.
+  parameters:
+    - name: identifier
+      in: path
+      required: true
+      description: EPG provider type documented by PMS API1.2.5.
+      schema:
+        type: string
+        enum: [xmltv, cloud, custom]
+    - name: deviceId
+      in: path
+      required: true
+      description: Numeric provider instance identifier from the advertised provider path.
+      schema:
+        type: integer
+    - name: genre
+      in: query
+      description: Genre of channels to retrieve.
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Provider lineup channels.
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../../../../components/headers/X-Plex-Container-Total-Size.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/provider/ProviderEPGChannelsResponse.yaml
+          example:
+            MediaContainer:
+              size: 2
+              Channel:
+                - id: example-channel-1
+                  gridKey: example-channel-1
+                  vcn: '6.1'
+                  title: Example Channel
+                  hd: true
+                - id: example-channel-2
+                  gridKey: example-channel-2
+                  vcn: 101
+                  callSign: EXAMPLE2
+                  thumb: null
+    '404':
+      description: No provider with the identifier was found.
+      content:
+        text/html:
+          schema:
+            type: string
