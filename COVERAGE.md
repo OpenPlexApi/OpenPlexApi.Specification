@@ -599,3 +599,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Official PMS API1.2.5 provider JSON examples supply agent/language/refreshing/scanner/uuid/scannedAt/hubKey/icon and Pivot objects. Added these optional directory fields with matching existing library values and a named existing DirectoryPivot item, without importing full LibrarySection requiredness.
 - The same upstream examples contain malformed updatedAt strings ending with a quote as well as numeric timestamps. Left that field unmodeled rather than treating an apparent example typo as a new accepted timestamp representation; need a corrected reference or versioned JSON observation. Synthetic replay covers the nine supported additions. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 225 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly nine informational optional additions on provider discovery. No provider request executed.
 
+
+## Provider discovery record identity
+
+- Official PMS API1.2.5 MediaProvider JSON examples supply integer id/parentID and string providerIdentifier/epgSource/friendlyName. Added these optional discovery values separately from metadata-agent management identifiers, whose meaning is not interchangeable. No provider kind, presence or identifier range inferred.
+- Synthetic discovery replay uses invented IDs/names and preserves the existing response status. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 226 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly five informational optional additions on provider discovery. No EPG access or provider discovery executed.
+

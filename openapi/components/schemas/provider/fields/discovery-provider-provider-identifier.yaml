@@ -1,0 +1,2 @@
+type: string
+description: Provider identifier reported alongside the discovery record's identifier.

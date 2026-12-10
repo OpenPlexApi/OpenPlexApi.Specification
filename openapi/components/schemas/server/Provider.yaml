@@ -16,3 +16,13 @@ properties:
     $ref: fields/server-provider-types.yaml
   Feature:
     $ref: ../provider/fields/features.yaml
+  id:
+    $ref: ../provider/fields/discovery-provider-id.yaml
+  parentID:
+    $ref: ../provider/fields/discovery-provider-parent-id.yaml
+  providerIdentifier:
+    $ref: ../provider/fields/discovery-provider-provider-identifier.yaml
+  epgSource:
+    $ref: ../provider/fields/discovery-provider-epg-source.yaml
+  friendlyName:
+    $ref: ../provider/fields/discovery-provider-friendly-name.yaml

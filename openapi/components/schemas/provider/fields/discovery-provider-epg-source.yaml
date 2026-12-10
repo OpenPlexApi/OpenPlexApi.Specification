@@ -1,0 +1,2 @@
+type: string
+description: EPG source advertised by the discovered media provider.
