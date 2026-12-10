@@ -7,6 +7,6 @@ properties:
   summary:
     $ref: ./fields/server-setting-summary.yaml
   value:
-    $ref: ./fields/server-setting-value.yaml
+    $ref: ./fields/setting-item-value.yaml
   defaultValue:
     $ref: ./fields/setting-default-value.yaml

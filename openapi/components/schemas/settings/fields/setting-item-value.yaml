@@ -1,0 +1,6 @@
+oneOf:
+  - type: string
+  - type: number
+  - type: boolean
+  - $ref: ../SettingRange.yaml
+description: Value held by this list entry, of the enclosing list's elementType. This is an entry value, not the top-level value of a list setting (PMS API 1.2.5).
