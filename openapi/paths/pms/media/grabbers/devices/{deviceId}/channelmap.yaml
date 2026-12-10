@@ -40,8 +40,10 @@ put:
         '46.3': 5cc83d73af4a72001e9b16d7-5cab3c634df507001fefcad0
         '48.9': 5cc83d73af4a72001e9b16d7-5cab3c63ec158a001d32db8d
     - name: channelsEnabled
-      description: The channels which are enabled.
+      description: Comma-separated channel identifiers to enable, as illustrated by the official PMS API 1.2.5 request example.
       in: query
+      style: form
+      explode: false
       schema:
         type: array
         items:

@@ -1,6 +1,6 @@
 put:
   operationId: updateCollectionItem
-  summary: Update an item in a collection
+  summary: Remove an item from a collection
   tags:
     - Library Collections
   description: Delete an item from a collection
