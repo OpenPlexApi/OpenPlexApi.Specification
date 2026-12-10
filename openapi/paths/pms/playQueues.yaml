@@ -67,7 +67,10 @@ post:
       description: Only applies to queues of type photo, whether to retrieve all descendent photos from an album or section, defaults to 1.
       in: query
       schema:
-        $ref: ../../components/schemas/common/BoolInt.yaml
+        type: integer
+        format: int32
+        enum: [0, 1]
+        default: 1
     - name: onDeck
       description: Only applies to queues of type show or seasons, whether to return a queue that is started on the On Deck episode if one exists. Otherwise begins the play queue on the beginning of the show or season.
       in: query

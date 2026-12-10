@@ -61,7 +61,9 @@ get:
       in: query
       description: Filter smart playlists with 1 or non-smart playlists with 0; omit to return both. PMS API 1.2.5 documents integer encoding for listing, distinct from collection creation.
       schema:
-        $ref: ../../components/schemas/common/BoolInt.yaml
+        type: integer
+        format: int32
+        enum: [0, 1]
     - name: playlistType
       description: Limit to a type of playlist
       in: query
