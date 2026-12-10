@@ -11,6 +11,10 @@ get:
     Plex also accepts advanced field/operator expressions as additional query keys.
 
     For pagination, send `X-Plex-Container-Start` and `X-Plex-Container-Size` together. Check the returned offset and item count rather than assuming the requested size was honored. `totalSize`, when present, describes the result set, not the current page. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+    The same pagination names can also be sent as HTTP headers, as used for
+    type-filtered listings by Tracearr revision 9c2277bbbf062f1bc7947800f666e08aa41dd861.
+    Use one pagination form per request; precedence when both forms are supplied
+    is not established by this evidence.
   parameters:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -25,6 +29,16 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
     - $ref: ../../../../../components/parameters/query/X-Plex-Container-Start.yaml
     - $ref: ../../../../../components/parameters/query/X-Plex-Container-Size.yaml
+    - name: X-Plex-Container-Start
+      description: Requested page offset using the header pagination form.
+      in: header
+      schema:
+        type: integer
+    - name: X-Plex-Container-Size
+      description: Requested page size using the header pagination form.
+      in: header
+      schema:
+        type: integer
     - $ref: ../../../../../components/parameters/query/type.yaml
     - name: sort
       in: query

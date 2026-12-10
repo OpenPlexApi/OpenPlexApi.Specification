@@ -569,3 +569,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Reviewed pinned Tracearr recorded responses for sections, listings, supplementary detail, albums/seasons/leaves and active sessions, with request mapping from client.ts and provenance from mediaServerFakes.ts. Singularr corroborates local accounts/devices/history; Patina and Go consumers corroborate named projections. Timing units, nullable music fields without retained capture provenance, Media.optimizedForStreaming, PMS-proxied player JSON and earlier cloud/provider conflicts retain their stated evidence prerequisites.
 - Continue with the pinned Tracearr header-pagination request mode and remaining request mappings; do not repeat completed response-type comparisons or label unreviewed operation scopes blocked. Paired live resources still require an explicitly authorized disposable account with owned/shared/relay/IPv6 scenarios; existing credentials are not new authorization.
 
+
+## Section-list header pagination
+
+- The pinned Tracearr type-filtered album/season requests send X-Plex-Container-Start and X-Plex-Container-Size as HTTP headers; the maintained listing exposed only query parameters. Added the optional header forms without removing query support or asserting precedence if both forms are sent. The source's broad claim that query paging is ignored on type-filtered requests is not generalized across PMS versions from one consumer.
+- Synthetic existing-401 replay checks both header values on an album-list query. No live pagination comparison. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 223 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly two informational optional header additions on section listing.
+
