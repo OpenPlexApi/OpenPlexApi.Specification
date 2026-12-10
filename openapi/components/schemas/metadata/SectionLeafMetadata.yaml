@@ -22,3 +22,11 @@ allOf:
         $ref: ./fields/meta-item-tag-array.yaml
       Writer:
         $ref: ./fields/meta-item-tag-array.yaml
+      UltraBlurColors:
+        $ref: ../media/UltraBlurColors.yaml
+      grandparentSlug:
+        $ref: ../media/fields/session-grandparent-slug.yaml
+      parentStudio:
+        $ref: ./fields/meta-item-studio.yaml
+      parentYear:
+        $ref: ./fields/meta-item-year.yaml
