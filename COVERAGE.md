@@ -110,3 +110,10 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 ## Resume procedure
 
 Resume from the explicit operation inventory and this record, not from scratch. Finish any pending check/commit recorded below first. Full nested-schema and version/role coverage remains unreviewed outside the named scenarios; use targeted official schema comparisons, pinned consumer evidence, or newly authorized captures. Prioritize unresolved source conflicts only when the missing evidence is available. SDK generation remains explicitly out of scope. Never call the specification error-free or label unreviewed work verified because lint passes.
+
+## PMS root configuration batch
+
+- Continued nested-envelope review found `GET /` incorrectly flattened instead of returning `MediaContainer`. Corrected the root envelope and PMS timeline configuration's documented string encodings for diagnostics, ownerFeatures and video bitrate/quality/resolution lists. Added optional streamDisplayTitleIncludesFormat from PM-5906. Source: official1.2.5 root/timeline response schemas and root JSON example.
+- Kept a separate PMS configuration selection because the existing ServerConfiguration is also used by a legacy Plex.tv operation whose success representation is unverified. PMS evidence is not applied to that cloud consumer. Existing reusable scalar fields are retained; only the five differing wire encodings get PMS-specific values.
+- Two synthetic root/timeline exchanges added. No live playback report. `bun --no-env-file run test:spec` passed: validator regressions, zero active lint findings, both strict bundles, 136 PMS and 27 cloud exchanges matched with zero skips/findings. Compatibility comparison against the preceding candidate reports exactly two allOf-removal findings for root/timeline, explained by the intentional envelope/PMS-specific projection replacement; cloud operations unchanged.
+

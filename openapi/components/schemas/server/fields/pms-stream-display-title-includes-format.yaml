@@ -1,0 +1,2 @@
+type: boolean
+description: Whether stream displayTitle includes its format. Varies with X-Plex-Product and is omitted rather than false when inapplicable (PMS API 1.2.4, PM-5906).

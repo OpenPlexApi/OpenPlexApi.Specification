@@ -397,8 +397,8 @@ reviewScopes:
   - status: verified
     scope: Inventory, effective servers, exact method/path, required non-path parameters, scalar parameter type differences, explicit security scope differences, and success media-type differences compared for common official PMS paths. This does not verify all nested fields or runtime behavior.
     evidence: Official PMS API1.2.5 SHA256 3f67381d8eb6a3ad9abd103e677a2a3133263a56973c71e7d7df4d50d25fc67f; changes and conflicts in COVERAGE.md.
-  - status: in progress
-    scope: Integrated PMS replay verification, validator serialization correction, compatibility accounting and local commit.
+  - status: verified
+    scope: Integrated PMS replay (136 exchanges), cloud replay (27 exchanges), validator serialization positive/negative regressions, strict lint/bundle and compatibility accounting. Offline only; source-backed intentional breaks are not suppressed.
   - status: blocked
     operations: ['plexV2 GET /resources paired default/expanded']
     prerequisite: Authorized disposable account with owned/shared resources and relay/IPv6 connections; service-scoped account credential.

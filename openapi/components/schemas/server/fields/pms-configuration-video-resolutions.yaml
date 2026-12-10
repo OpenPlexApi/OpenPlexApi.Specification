@@ -1,0 +1,3 @@
+type: string
+description: Comma-separated suggested resolutions corresponding to bitrate choices in the official PMS API 1.2.5 JSON example.
+example: 480,768,720

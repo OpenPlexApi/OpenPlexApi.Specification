@@ -148,7 +148,7 @@ post:
               certificate: true
               companionProxy: true
               countryCode: example
-              diagnostics: []
+              diagnostics: logs,databases
               eventStream: true
               friendlyName: example
               hubSearch: true
@@ -164,7 +164,7 @@ post:
               myPlexSubscription: true
               myPlexUsername: example
               offlineTranscode: 1
-              ownerFeatures: []
+              ownerFeatures: collections,webhooks
               platform: example
               platformVersion: example
               pluginHost: true
@@ -179,9 +179,9 @@ post:
               transcoderPhoto: true
               transcoderSubtitles: true
               transcoderVideo: true
-              transcoderVideoBitrates: []
-              transcoderVideoQualities: []
-              transcoderVideoResolutions: []
+              transcoderVideoBitrates: 1500,2000,3000
+              transcoderVideoQualities: 5,6,7
+              transcoderVideoResolutions: 480,768,720
               updatedAt: 1
               updater: true
               version: example

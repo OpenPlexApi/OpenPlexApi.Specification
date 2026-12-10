@@ -1182,6 +1182,8 @@ components:
       $ref: ./components/schemas/settings/SettingsMeta.yaml
     ServerSetting:
       $ref: ./components/schemas/settings/ServerSetting.yaml
+    PmsServerConfiguration:
+      $ref: ./components/schemas/server/PmsServerConfiguration.yaml
     SettingRange:
       $ref: ./components/schemas/settings/SettingRange.yaml
     SettingFlags:

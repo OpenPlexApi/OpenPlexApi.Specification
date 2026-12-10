@@ -2,7 +2,7 @@ type: object
 properties:
   MediaContainer:
     allOf:
-      - $ref: ../server/ServerConfiguration.yaml
+      - $ref: ../server/PmsServerConfiguration.yaml
       - type: object
         properties:
           Bandwidths:
