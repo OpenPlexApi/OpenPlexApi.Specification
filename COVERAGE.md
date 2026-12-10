@@ -438,3 +438,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Corrected ClientListResponse from flat paging/Server to MediaContainer.Server and replaced PlexDevice items with optional LocalClient fields. Cloud resource models remain unchanged. The sole operation consumer is GET /clients; existing 200 status is retained, not newly observed.
 - Added a synthetic populated client replay. Source-backed JSON model scope is now actionable, while live server/client versions and discovery remain unverified. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 200 PMS and 41 cloud exchanges matched with zero skips/findings. oasdiff reports the expected response allOf-removal warning and MediaContainer addition; this intentional envelope/model correction is not a mechanical rename.
 
+
+## Local server discovery selection
+
+- The pinned Patina servers() JSON consumer explicitly selects MediaContainer.Server using the same ServerDevice decoder as clients(). Replaced GET /servers' unrelated Directory projection with a local-server response reusing the directly corroborated local discovery fields. No cloud resource fields or mandatory presence inferred.
+- Added a synthetic server replay, preserving existing status and authentication. No discovery request executed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 201 PMS and 41 cloud exchanges matched with zero skips/findings. oasdiff reports the Directory removal and Server addition as informational; this is an intentional response selection correction.
+

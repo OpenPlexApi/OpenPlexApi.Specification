@@ -1,4 +1,4 @@
-description: Locally discovered player returned by PMS /clients, distinct from a Plex.tv resource with account access tokens and connection arrays.
+description: Local discovery record used by PMS /clients and /servers consumers, distinct from a Plex.tv resource with account access tokens and connection arrays.
 type: object
 properties:
   name:
