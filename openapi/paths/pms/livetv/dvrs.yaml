@@ -120,13 +120,20 @@ post:
       example: eng
   responses:
     '200':
-      description: Successfully created/executed create a dvr
+      description: Created DVRs and status within MediaContainer (PMS API 1.2.5).
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../components/schemas/server/DVRResponse.yaml
           example:
-            success: true
+            MediaContainer:
+              size: 1
+              status: 0
+              DVR:
+                - key: '1'
+                  language: eng
+                  lineup: synthetic-lineup
+                  uuid: 12345678-1234-4234-8234-123456789abc
       headers:
         X-Plex-Container-Start:
           $ref: ../../../components/headers/X-Plex-Container-Start.yaml

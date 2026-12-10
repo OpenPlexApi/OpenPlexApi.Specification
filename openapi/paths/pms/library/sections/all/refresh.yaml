@@ -9,13 +9,17 @@ delete:
         - admin
   responses:
     '200':
-      description: Library refresh stopped.
+      description: Empty MediaContainer after stopping library refreshes (PMS API 1.2.5).
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
+            type: object
+            properties:
+              MediaContainer:
+                $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
           example:
-            success: true
+            MediaContainer:
+              size: 0
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

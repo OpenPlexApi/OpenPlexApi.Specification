@@ -206,3 +206,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Queue reset's reused playlist response is suspicious for queue-specific IDs; kept it unchanged pending operation-specific corroboration rather than applying a playlist shape by analogy. Section create/refresh and DVR create have additional concrete referenced-response discrepancies queued next.
 - `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 156 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports intentional removal of five optional success properties and addition of the actual envelopes; no HTTP destination or method changes. During editing, a generator request example fragment was accidentally replaced; it was restored from exact HEAD source and its parameter/example structure verified with js-yaml before continuing.
 
+
+## Referenced administration response selections
+
+- Resolved official reusable success components establish actual JSON bodies for section creation, stopping all section refreshes, and DVR creation. Replaced invented success:true models with the existing section-detail and corrected DVR selections, or a single empty MediaContainer respectively.
+- Added three synthetic scenarios; no library/DVR creation or refresh cancellation executed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 159 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports three optional success-property removals and three actual envelope additions, all intentional. Queue reset remains separate because the reused playlist component is not sufficient evidence for queue-specific details.
+

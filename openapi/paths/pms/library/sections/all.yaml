@@ -147,13 +147,17 @@ post:
         $ref: ../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully created/executed add a library section
+      description: Created section details in MediaContainer (PMS API 1.2.5).
       content:
         application/json:
           schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../../components/schemas/library/projections/LibrarySectionDetailResponse.yaml
           example:
-            success: true
+            MediaContainer:
+              librarySectionID: 1
+              title1: Example library
+              size: 0
+              Directory: []
     '400':
       description: Section cannot be created due to bad parameters in request
       content:
