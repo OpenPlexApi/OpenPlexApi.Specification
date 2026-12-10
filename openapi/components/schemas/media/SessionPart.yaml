@@ -8,3 +8,14 @@ allOf:
         $ref: ./fields/session-part-id.yaml
       Stream:
         $ref: ./fields/session-streams.yaml
+
+      decision:
+        $ref: ../playback/fields/part-decision.yaml
+      selected:
+        $ref: ../playback/fields/part-selected.yaml
+      bitrate:
+        $ref: ./fields/media-bitrate.yaml
+      height:
+        $ref: ./fields/media-height.yaml
+      width:
+        $ref: ./fields/media-width.yaml

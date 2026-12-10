@@ -491,3 +491,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Moved common metadata attributes intact into CommonMetadataFields, retaining library section/skip-count integer definitions on MetadataFields and introducing session-only quoted/numeric alternatives. Added optional sessionKey and the existing TranscodeSession projection. No generic library field type, presence rule or cloud contract changed. Additional fixture-only fields remain unreviewed rather than receiving guessed semantics.
 - Added a synthetic mixed-case rating/session replay and corrected the old tag-shaped operation example. No live request or playback. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 208 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports seventeen changes solely on /status/sessions: two intentional string type widenings, replacement of the false required Rating.tag and tag fields, and the five optional rating/session additions. No resolved library contract change remains.
 
+
+## Active-session playback decisions
+
+- The pinned Tracearr sessions fixture contains part decision/selected/bitrate/height/width and stream decision/location. Added those optional fields to session-only projections using the existing playback decision, selection, dimension and bitrate values; library projections are unchanged.
+- Synthetic transcode replay covers all seven fields without executing playback. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 209 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly seven informational optional additions solely on /status/sessions. Player device/profile/playback identifiers and additional transcode details remain separate response-field review candidates.
+

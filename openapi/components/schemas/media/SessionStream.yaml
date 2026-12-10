@@ -6,3 +6,8 @@ allOf:
     properties:
       id:
         $ref: ./fields/session-stream-id.yaml
+
+      decision:
+        $ref: ../playback/fields/stream-decision.yaml
+      location:
+        $ref: ../playback/fields/stream-location.yaml
