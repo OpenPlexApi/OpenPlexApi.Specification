@@ -1,24 +1,22 @@
-allOf:
-  - type: object
+type: object
+properties:
+  MediaContainer:
+    type: object
     properties:
-      MediaContainer:
-        type: object
-        properties:
-          autoUpdateVersion:
-            description: The version of the updater (currently `1`)
-            $ref: ./fields/updater-auto-update-version.yaml
-          canInstall:
-            description: Indicates whether this install can be updated through these endpoints (typically only on MacOS and Windows)
-            $ref: ./fields/updater-can-install.yaml
-          checkedAt:
-            description: The last time a check for updates was performed
-            $ref: ./fields/updater-checked-at.yaml
-          downloadURL:
-            description: The URL where the update is available
-            $ref: ./fields/updater-download-url.yaml
-          Release:
-            $ref: ../server/fields/updater-releases.yaml
-          status:
-            description: The current error code (`0` means no error)
-            $ref: ../server/fields/updater-status-code.yaml
-  - $ref: ../server/UpdaterStatus.yaml
+      autoUpdateVersion:
+        description: The version of the updater (currently `1`).
+        $ref: ./fields/updater-auto-update-version.yaml
+      canInstall:
+        description: Whether this installation supports updating through these endpoints.
+        $ref: ./fields/updater-can-install.yaml
+      checkedAt:
+        description: The last time an update check was performed.
+        $ref: ./fields/updater-checked-at.yaml
+      downloadURL:
+        description: Where the update is available.
+        $ref: ./fields/updater-download-url.yaml
+      Release:
+        $ref: ../server/fields/updater-releases.yaml
+      status:
+        description: Current error code; zero means no error.
+        $ref: ../server/fields/updater-status-code.yaml

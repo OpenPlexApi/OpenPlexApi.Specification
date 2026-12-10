@@ -35,16 +35,15 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/library/Collection.yaml
+            $ref: ../../../components/schemas/containers/MediaContainerWithMetadata.yaml
           example:
-            artBlurHash: string value
-            collectionFilterBasedOnUser: true
-            collectionMode: default
-            collectionPublished: true
-            collectionSort: string value
-            lastRatedAt: 1
-            thumbBlurHash: string value
-            userRating: 1
+            MediaContainer:
+              size: 1
+              Metadata:
+                - ratingKey: '42'
+                  key: /library/metadata/42
+                  title: Example collection
+                  type: collection
     '400':
       description: The uri is missing for a smart collection or the section could not be found
       content:

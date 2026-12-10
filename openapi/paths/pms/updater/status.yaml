@@ -28,16 +28,6 @@ get:
                   state: available
                   version: string value
               status: 1
-            checkedAt: 1
-            downloadURL: string value
-            Release:
-              - added: string value
-                downloadURL: string value
-                fixed: string value
-                key: string value
-                state: available
-                version: string value
-            status: 1
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

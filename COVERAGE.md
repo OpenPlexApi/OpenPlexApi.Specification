@@ -117,3 +117,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Kept a separate PMS configuration selection because the existing ServerConfiguration is also used by a legacy Plex.tv operation whose success representation is unverified. PMS evidence is not applied to that cloud consumer. Existing reusable scalar fields are retained; only the five differing wire encodings get PMS-specific values.
 - Two synthetic root/timeline exchanges added. No live playback report. `bun --no-env-file run test:spec` passed: validator regressions, zero active lint findings, both strict bundles, 136 PMS and 27 cloud exchanges matched with zero skips/findings. Compatibility comparison against the preceding candidate reports exactly two allOf-removal findings for root/timeline, explained by the intentional envelope/PMS-specific projection replacement; cloud operations unchanged.
 
+
+## Additional JSON envelope batch
+
+- Official common-path top-level envelope comparison found collection creation incorrectly returning a bare collection, history deletion incorrectly returning bare container contents, and updater status incorrectly duplicating fields outside MediaContainer. Corrected those three without changing cloud schemas; source is official1.2.5 exact operation responses.
+- Provider discovery remains blocked: official schema puts Feature on the container, while its example nests MediaProvider records. The maintained Provider/feature shape is suspect, but the disagreement does not establish a replacement. Need a versioned authorized GET /media/providers capture or a corrected official schema.
+- Added three synthetic response exchanges; `bun --no-env-file run test:spec` passed with five validator tests, zero active lint findings, strict bundles, 139 PMS and 27 cloud exchanges matched with zero skips/findings. Compatibility accounting adds the expected updater allOf removal; collection/history corrections remove optional outer fields and add the documented envelope. No create/delete/update operation executed live.
+

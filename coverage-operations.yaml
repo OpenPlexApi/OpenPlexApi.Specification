@@ -398,7 +398,7 @@ reviewScopes:
     scope: Inventory, effective servers, exact method/path, required non-path parameters, scalar parameter type differences, explicit security scope differences, and success media-type differences compared for common official PMS paths. This does not verify all nested fields or runtime behavior.
     evidence: Official PMS API1.2.5 SHA256 3f67381d8eb6a3ad9abd103e677a2a3133263a56973c71e7d7df4d50d25fc67f; changes and conflicts in COVERAGE.md.
   - status: verified
-    scope: Integrated PMS replay (136 exchanges), cloud replay (27 exchanges), validator serialization positive/negative regressions, strict lint/bundle and compatibility accounting. Offline only; source-backed intentional breaks are not suppressed.
+    scope: Integrated PMS replay (139 exchanges), cloud replay (27 exchanges), validator serialization positive/negative regressions, strict lint/bundle and compatibility accounting. Offline only; source-backed intentional breaks are not suppressed.
   - status: blocked
     operations: ['plexV2 GET /resources paired default/expanded']
     prerequisite: Authorized disposable account with owned/shared resources and relay/IPv6 connections; service-scoped account credential.
@@ -411,6 +411,9 @@ reviewScopes:
   - status: blocked
     operations: ['pms POST /library/metadata/{ids}/subtitles']
     prerequisite: Resolve official GET versus posted-body/POST naming contradiction through corrected docs or authorized isolated observation.
+  - status: blocked
+    operations: ['pms GET /media/providers']
+    prerequisite: Official schema and example disagree on provider nesting; need versioned authorized capture or corrected documentation before replacing the maintained projection.
 missingCandidates:
   - server: PMS
     paths:

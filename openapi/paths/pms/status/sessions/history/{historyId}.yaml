@@ -39,12 +39,13 @@ delete:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
+            type: object
+            properties:
+              MediaContainer:
+                $ref: ../../../../../components/schemas/containers/MediaContainer.yaml
           example:
-            identifier: example
-            offset: 1
-            size: 1
-            totalSize: 1
+            MediaContainer:
+              size: 0
     '404':
       description: History item not found
       content:
