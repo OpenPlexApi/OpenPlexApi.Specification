@@ -17,10 +17,11 @@ jobs:
         with:
           bun-version: '1.4.5'
       - run: bun install --frozen-lockfile
+      - run: bun --no-env-file run test:validator
       - run: bun run lint
       - run: bun run bundle
       - name: Compare synthetic PMS traffic with the referenced bundle
-        run: bunx --no-install redocly drift tests/fixtures/pms/library.har --api dist/plex-open-api.yaml --server https://pms.example.test --rules undocumented-endpoint,schema-consistency --coverage --format json --output dist/pms-drift.json
+        run: bunx --no-install redocly drift tests/fixtures/pms --api dist/plex-open-api.yaml --server https://pms.example.test --rules undocumented-endpoint,schema-consistency --coverage --format json --output dist/pms-drift.json
       - name: Require every fixture exchange to match without findings
         run: jq -e '.run.totalExchanges > 0 and .run.documentedExchanges == .run.totalExchanges and .run.skippedExchanges == 0 and .run.totalProblems == 0' dist/pms-drift.json
       - run: bun --no-env-file run test:drift:cloud
