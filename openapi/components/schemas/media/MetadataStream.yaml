@@ -76,6 +76,8 @@ additionalProperties: true
 properties:
   id:
     $ref: fields/stream-id.yaml
+  canNormalizeLoudness:
+    $ref: fields/stream-canNormalizeLoudness.yaml
 x-speakeasy-unknown-fields: true
 required:
   - id

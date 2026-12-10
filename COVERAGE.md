@@ -522,3 +522,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The pinned Tracearr sessions fixture encodes Director/Writer/Role/Producer IDs as strings. Added SessionTag using the same tag values and required tag name, but a session-specific quoted/numeric ID. Applied it only to these evidenced credit arrays, preserving unrelated Genre/Country/Autotag and library tags.
 - Added the missing Producer selection and UltraBlurColors array, reusing the existing color object. Synthetic replay covers all four quoted credit IDs and four color strings. No live playback. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 212 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports the intentional shared credit-ID widening and two optional collection additions solely on /status/sessions.
 
+
+## Active-session normalization flag encoding
+
+- The pinned Tracearr audio streams contain string canNormalizeLoudness="0" while the official library stream definition is boolean. Moved the existing boolean selection back onto MetadataStream and added a session-only boolean/string alternative. No closed string enum inferred from one value; library and detail/listing boolean contracts remain unchanged.
+- Synthetic session replay covers string zero and boolean true. User.id, Session bandwidth/id/location, remaining stream numeric types and player boolean types agree with the inspected fixture. No live playback. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 213 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly one intentional type-widening finding solely on the session normalization flag; resolved library contracts are unchanged.
+

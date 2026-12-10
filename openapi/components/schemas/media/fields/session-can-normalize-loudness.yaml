@@ -1,0 +1,4 @@
+description: Loudness-normalization capability in an active session. The pinned Tracearr fixture corroborates a string encoding alongside the documented boolean form.
+oneOf:
+  - $ref: ./stream-canNormalizeLoudness.yaml
+  - type: string

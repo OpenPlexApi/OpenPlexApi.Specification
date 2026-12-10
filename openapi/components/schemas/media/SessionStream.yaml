@@ -11,3 +11,5 @@ allOf:
         $ref: ../playback/fields/stream-decision.yaml
       location:
         $ref: ../playback/fields/stream-location.yaml
+      canNormalizeLoudness:
+        $ref: ./fields/session-can-normalize-loudness.yaml

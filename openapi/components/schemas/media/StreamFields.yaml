@@ -23,8 +23,6 @@ properties:
     $ref: fields/stream-bitrateMode.yaml
   canAutoSync:
     $ref: fields/stream-canAutoSync.yaml
-  canNormalizeLoudness:
-    $ref: fields/stream-canNormalizeLoudness.yaml
   channels:
     $ref: fields/stream-channels.yaml
   chromaLocation:
