@@ -1,0 +1,2 @@
+type: string
+description: Watchlist section identifier observed as a JSON string; distinct from numeric PMS library section IDs.

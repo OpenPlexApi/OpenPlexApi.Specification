@@ -51,7 +51,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+            $ref: ../../../../../../components/schemas/cloud/WatchlistResponse.yaml
           example:
             MediaContainer:
               identifier: example

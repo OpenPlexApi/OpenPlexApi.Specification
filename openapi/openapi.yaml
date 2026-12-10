@@ -1062,6 +1062,8 @@ components:
       $ref: ./components/schemas/cloud/OAuthPinLinkFormRequest.yaml
     PingResponse:
       $ref: ./components/schemas/cloud/PingResponse.yaml
+    WatchlistResponse:
+      $ref: ./components/schemas/cloud/WatchlistResponse.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:

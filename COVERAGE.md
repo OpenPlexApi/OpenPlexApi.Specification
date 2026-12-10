@@ -388,3 +388,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Retained final PIN creation and unlinked polling JSON both contain location objects with the same eleven wire names/types as the corrected GeoIP response. Added optional location to both PIN models using that existing selection; reuse is supported by direct same-service JSON evidence, not by field-name analogy.
 - Two synthetic creation/poll replays preserve known 201/200 statuses and null authToken/newRegistration. Locations and PIN identifiers are invented. No new PIN issued, linked or polled; no presence guarantee added. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 39 cloud exchanges matched with zero skips/findings. oasdiff reports both location additions as informational.
 
+
+## Watchlist section context
+
+- Retained empty watchlist JSON includes string librarySectionID/librarySectionTitle alongside integer offset/totalSize/size. The existing generic metadata page omitted the two context fields. Added a watchlist-specific container selection with the exact string identifier encoding; PMS numeric section fields remain unchanged.
+- Existing item arrays and their current types are retained, not reclassified from an empty response. Synthetic empty replay omits Metadata, matching the retained shape without claiming every empty response omits it. No watchlist request or mutation performed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 40 cloud exchanges matched with zero skips/findings. oasdiff reports an allOf replacement and apparent item-array removals because MetadataPage is now nested in the composition; the existing arrays remain inherited unchanged. Only the two optional context fields are new.
+
