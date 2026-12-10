@@ -30,13 +30,19 @@ put:
       schema:
         type: string
     - name: rating
-      description: The rating to give the item.
+      description: |-
+        Rating from 0 to 10, or -1 to clear the user rating. The reset sentinel
+        is emitted by RatingMixin.rate and checked by edit_rating in
+        [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/mixins/rating.py).
       in: query
       required: true
       schema:
-        type: number
-        minimum: 0
-        maximum: 10
+        oneOf:
+          - type: number
+            minimum: 0
+            maximum: 10
+          - type: integer
+            const: -1
     - name: ratedAt
       description: The time when the rating occurred.  If not present, interpreted as now.
       in: query
