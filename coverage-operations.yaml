@@ -435,6 +435,12 @@ reviewScopes:
   - status: verified
     operations: ['pms GET /status/sessions media identifiers']
     scope: Pinned versioned consumer observation and independent JSON fixture support quoted media/part/stream IDs and keyless session parts/streams. Synthetic quoted/numeric replay passes; composition-aware diff confirms changes are session-only. No live playback or SDK verification.
+  - status: verified
+    operations: ['pms GET /status/sessions response selection', 'pms GET /library/sections/{sectionId}/all', 'pms GET /library/metadata/{ids}', 'pms GET /library/sections/{sectionId}/allLeaves']
+    scope: Named recorded-consumer scenarios in COVERAGE.md cover session-specific encodings, optional context fields and listing/leaf music analysis version. Leaf query paging/GUID/sort requests replay existing errors. Last integrated corpus has 222 PMS and 41 cloud exchanges, all matched without skips/findings; no live or SDK verification.
+  - status: blocked
+    operations: ['pms transcode session timing fields']
+    prerequisite: Authoritative units/reference points or controlled versioned evidence for minOffsetAvailable, maxOffsetAvailable, timeStamp and remaining; consumer casts and tentative comments are insufficient.
 missingCandidates:
   - server: PMS
     paths:
