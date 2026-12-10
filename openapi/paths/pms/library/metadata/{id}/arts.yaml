@@ -3,7 +3,10 @@ post:
   summary: Upload media art Art
   tags:
     - Library
-  description: Upload custom background art for a metadata item.
+  description: |-
+    Upload custom background art for a metadata item. ArtMixin.uploadArt in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/mixins/resources.py)
+    sends either a url query or raw file bytes, not a multipart file field.
   security:
     - token:
         - admin
@@ -24,8 +27,17 @@ post:
       required: true
       schema:
         type: integer
+    - name: url
+      description: Source artwork URL. The pinned consumer omits the body when supplying this query parameter.
+      in: query
+      schema:
+        type: string
   requestBody:
     content:
+      '*/*':
+        schema:
+          type: string
+          format: binary
       multipart/form-data:
         example:
           file: example
