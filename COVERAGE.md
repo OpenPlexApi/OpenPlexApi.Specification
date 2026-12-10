@@ -551,3 +551,8 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 
 - The pinned Tracearr section-leaf response contains grandparentSlug, parentStudio, parentYear and object-valued UltraBlurColors. Added those optional fields only to SectionLeafMetadata, reusing existing values. Synthetic episode replay covers all four fields; no live request. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 220 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly four informational additions solely on section /allLeaves.
 
+
+## Section-leaf pagination and GUID selectors
+
+- Tracearr at 9c2277bbbf062f1bc7947800f666e08aa41dd861 getLibraryLeaves sends X-Plex-Container-Start, X-Plex-Container-Size and includeGuids as query parameters on /library/sections/{id}/allLeaves. Added these missing optional inputs without copying client defaults or asserting GUID presence. Synthetic existing-401 replay verifies request serialization only; no live paging or GUID retrieval. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 221 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly three informational optional query additions on section /allLeaves.
+

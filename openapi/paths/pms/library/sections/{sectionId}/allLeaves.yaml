@@ -21,6 +21,22 @@ get:
       required: true
       schema:
         type: integer
+    - name: X-Plex-Container-Start
+      description: Requested page offset, as sent by the pinned Tracearr getLibraryLeaves consumer.
+      in: query
+      schema:
+        type: integer
+    - name: X-Plex-Container-Size
+      description: Requested page size; no server default is inferred from the consumer.
+      in: query
+      schema:
+        type: integer
+    - name: includeGuids
+      description: Request external GUIDs for section leaves; this does not guarantee their presence on each item.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
   responses:
     '200':
       description: OK
