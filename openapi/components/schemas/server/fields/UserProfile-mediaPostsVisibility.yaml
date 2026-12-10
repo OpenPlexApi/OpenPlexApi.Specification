@@ -1,0 +1,2 @@
+type: boolean
+description: Account media-post visibility flag, observed in Plex.tv v2 GET /user JSON on 2026-12-05.
