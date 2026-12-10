@@ -357,3 +357,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Pinned myplex.py LINK resolves to https://plex.tv/api/v2/pins/link. MyPlexAccount.link sends form code, X-Plex-Product=Plex SSO and its account token header. The maintained form model exposed authToken/pin only. Added a form-specific code projection and product header, leaving the JSON representation unchanged because the source does not establish JSON code input.
 - Existing optional authToken/pin form alternatives remain unverified, not disproved by one consumer. No code length, mandatory product value or new success response inferred. Added a synthetic existing 401 form exchange; no device linked. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 32 cloud exchanges matched with zero skips/findings. oasdiff reports the optional product header and form code property additions as informational.
 
+
+## Browser OAuth strong-code selector
+
+- Pinned MyPlexPinLogin._getCode sends strong=true on Plex.tv v2 POST /pins for OAuth mode. Added the missing optional boolean query and removed the unconditional four-character promise from the operation description. Manual PIN and browser OAuth remain modes of the same operation; no response length constraint or server default added.
+- Synthetic 400 request covers the selector without issuing or linking a PIN. Client-identity PIN operations use a different service and remain independent missing-operation candidates. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 33 cloud exchanges matched with zero skips/findings. oasdiff reports the optional strong query addition as informational.
+

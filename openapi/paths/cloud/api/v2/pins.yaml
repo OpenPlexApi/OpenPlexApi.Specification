@@ -3,7 +3,12 @@ post:
   summary: Create OAuth PIN
   tags:
     - Plex.tv v2 - Authentication
-  description: Create a 4-character PIN for device linking via OAuth. The user must visit https://plex.tv/link and enter the PIN to authorize the device.
+  description: |-
+    Create a device-linking code. For manual PIN entry, the user visits
+    https://plex.tv/link. MyPlexPinLogin._getCode in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py)
+    requests strong=true for the browser OAuth flow; do not assume every mode
+    returns a four-character code.
   security:
     - clientIdentifier: []
   servers:
@@ -19,6 +24,12 @@ post:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: strong
+      description: Request a strong code for browser OAuth, as sent by the pinned consumer. No server default or exact code length is established here.
+      in: query
+      schema:
+        type: boolean
+      example: true
   responses:
     '201':
       description: PIN created successfully
