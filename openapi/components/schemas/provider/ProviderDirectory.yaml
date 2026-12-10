@@ -13,3 +13,21 @@ properties:
     $ref: ./fields/directory-duration-total.yaml
   storageTotal:
     $ref: ./fields/directory-storage-total.yaml
+  agent:
+    $ref: ../library/fields/library-section-agent.yaml
+  language:
+    $ref: ../library/fields/library-section-language.yaml
+  refreshing:
+    $ref: ../library/fields/library-section-refreshing.yaml
+  scanner:
+    $ref: ../library/fields/library-section-scanner.yaml
+  uuid:
+    $ref: ../containers/fields/library-section-uuid.yaml
+  scannedAt:
+    $ref: ../common/PlexDateTime.yaml
+  hubKey:
+    $ref: ../library/fields/directory-hub-key.yaml
+  icon:
+    $ref: ./fields/directory-icon.yaml
+  Pivot:
+    $ref: ../library/fields/directory-pivot.yaml
