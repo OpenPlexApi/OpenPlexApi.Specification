@@ -263,16 +263,9 @@ get:
                   prompt: string value
                   rating: 1
                   Rating:
-                    - confidence: 1
-                      context: string value
-                      filter: string value
-                      id: 1
-                      ratingKey: string value
-                      role: string value
-                      tag: string value
-                      tagKey: string value
-                      tagType: 1
-                      thumb: string value
+                    - image: imdb://image.rating
+                      type: audience
+                      value: '8.2'
                   ratingCount: 1
                   ratingImage: string value
                   ratingKey: string value

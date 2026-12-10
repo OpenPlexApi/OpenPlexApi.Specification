@@ -1,0 +1,2 @@
+type: string
+description: Identifier of the active playback session.

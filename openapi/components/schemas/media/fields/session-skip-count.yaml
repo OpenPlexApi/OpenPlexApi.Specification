@@ -1,0 +1,4 @@
+description: Skip count in an active session, accepting quoted and numeric forms.
+oneOf:
+  - $ref: ../../metadata/fields/meta-item-skip-count.yaml
+  - type: string

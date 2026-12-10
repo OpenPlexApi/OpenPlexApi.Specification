@@ -1,6 +1,6 @@
 description: Active playback metadata with session-specific media identifier encodings.
 allOf:
-  - $ref: ../metadata/MetadataFields.yaml
+  - $ref: ../metadata/CommonMetadataFields.yaml
   - type: object
     properties:
       Autotag:
@@ -16,7 +16,7 @@ allOf:
       rating:
         $ref: ../metadata/fields/meta-item-rating.yaml
       Rating:
-        $ref: ../metadata/fields/meta-item-tag-array.yaml
+        $ref: ./fields/session-ratings.yaml
       Role:
         $ref: ../metadata/fields/meta-item-tag-array.yaml
       Writer:
@@ -27,3 +27,11 @@ allOf:
         $ref: ./Session.yaml
       User:
         $ref: ../server/User.yaml
+      librarySectionID:
+        $ref: ./fields/session-library-section-id.yaml
+      skipCount:
+        $ref: ./fields/session-skip-count.yaml
+      sessionKey:
+        $ref: ./fields/session-key.yaml
+      TranscodeSession:
+        $ref: ./TranscodeSession.yaml

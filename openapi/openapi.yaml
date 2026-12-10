@@ -1100,6 +1100,10 @@ components:
       $ref: ./components/schemas/media/PartFields.yaml
     StreamFields:
       $ref: ./components/schemas/media/StreamFields.yaml
+    CommonMetadataFields:
+      $ref: ./components/schemas/metadata/CommonMetadataFields.yaml
+    SessionRating:
+      $ref: ./components/schemas/media/SessionRating.yaml
     ProviderDirectory:
       $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:

@@ -1,0 +1,4 @@
+description: External rating value in an active session; JSON numeric strings are corroborated by the pinned Tracearr fixture.
+oneOf:
+  - $ref: ../../metadata/fields/external-rating-value.yaml
+  - type: string

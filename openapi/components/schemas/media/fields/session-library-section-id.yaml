@@ -1,0 +1,4 @@
+description: Library section identifier in an active session, accepting quoted and numeric forms.
+oneOf:
+  - $ref: ../../metadata/fields/meta-item-library-section-id.yaml
+  - type: string

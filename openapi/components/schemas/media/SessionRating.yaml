@@ -1,0 +1,9 @@
+description: External-source rating in an active session, distinct from a tag.
+type: object
+properties:
+  image:
+    $ref: ../metadata/fields/external-rating-image.yaml
+  type:
+    $ref: ../metadata/fields/external-rating-type.yaml
+  value:
+    $ref: ./fields/session-rating-value.yaml
