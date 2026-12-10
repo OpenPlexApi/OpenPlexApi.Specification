@@ -611,3 +611,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Sloplex at 9c8448412532fe3a248c9afee317772459038f05 records isolated local-admin PMS1.43.4.10903 queue lifecycle observations: clearing retains the selected occurrence, timeline selection/offset changes do not advance queue version, and window=0 returns no metadata. Qualified the maintained unconditional clear/version descriptions and documented the zero-window case; no claim that every version behaves identically.
 - Synthetic clear response preserves existing JSON types rather than converting the source's XML attribute strings into JSON evidence. No queue created, cleared or played here. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 227 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports no shape/parameter change; this is a version-qualified semantic correction, not new runtime verification.
 
+
+## Queue deletion response freshness
+
+- The pinned Sloplex queue-region observation records a deletion response with a reduced item window but pre-mutation version/count/marker attributes. Qualified the deletion operation's unconditional post-mutation response wording for PMS1.43.4.10903; no schema or universal consistency guarantee inferred.
+- Synthetic JSON retains existing field encodings and exercises a smaller returned window with the prior count/version/marker. This illustrates the documented observation, not an actual deletion or proof of JSON wire types. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 228 PMS and 42 cloud exchanges matched with zero skips/findings. Only descriptive semantics and replay changed; response schemas and request parameters are unchanged.
+
