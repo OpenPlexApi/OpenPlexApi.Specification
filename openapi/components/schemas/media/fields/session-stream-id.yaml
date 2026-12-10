@@ -1,0 +1,4 @@
+description: Stream identifier in an active session, accepting quoted and numeric forms.
+oneOf:
+  - $ref: ./stream-id.yaml
+  - type: string

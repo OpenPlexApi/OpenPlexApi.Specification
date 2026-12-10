@@ -1,0 +1,29 @@
+description: Active playback metadata with session-specific media identifier encodings.
+allOf:
+  - $ref: ../metadata/MetadataFields.yaml
+  - type: object
+    properties:
+      Autotag:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Country:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Director:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Genre:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Media:
+        $ref: ./fields/session-media.yaml
+      rating:
+        $ref: ../metadata/fields/meta-item-rating.yaml
+      Rating:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Role:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Writer:
+        $ref: ../metadata/fields/meta-item-tag-array.yaml
+      Player:
+        $ref: ./Player.yaml
+      Session:
+        $ref: ./Session.yaml
+      User:
+        $ref: ../server/User.yaml

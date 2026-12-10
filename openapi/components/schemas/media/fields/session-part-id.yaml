@@ -1,0 +1,4 @@
+description: Part identifier in an active session, accepting quoted and numeric forms.
+oneOf:
+  - $ref: ./part-id.yaml
+  - type: string

@@ -8,13 +8,4 @@ properties:
           Metadata:
             type: array
             items:
-              allOf:
-                - type: object
-                  properties:
-                    Player:
-                      $ref: ./Player.yaml
-                    Session:
-                      $ref: ./Session.yaml
-                    User:
-                      $ref: ../server/User.yaml
-                - $ref: ../metadata/Metadata.yaml
+              $ref: ./ActivePlaybackMetadata.yaml

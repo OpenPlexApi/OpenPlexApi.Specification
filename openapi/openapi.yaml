@@ -1086,6 +1086,20 @@ components:
       $ref: ./components/schemas/pms/SystemDevice.yaml
     SystemDevicesResponse:
       $ref: ./components/schemas/pms/SystemDevicesResponse.yaml
+    ActivePlaybackMetadata:
+      $ref: ./components/schemas/media/ActivePlaybackMetadata.yaml
+    SessionMedia:
+      $ref: ./components/schemas/media/SessionMedia.yaml
+    SessionPart:
+      $ref: ./components/schemas/media/SessionPart.yaml
+    SessionStream:
+      $ref: ./components/schemas/media/SessionStream.yaml
+    MediaFields:
+      $ref: ./components/schemas/media/MediaFields.yaml
+    PartFields:
+      $ref: ./components/schemas/media/PartFields.yaml
+    StreamFields:
+      $ref: ./components/schemas/media/StreamFields.yaml
     ProviderDirectory:
       $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:

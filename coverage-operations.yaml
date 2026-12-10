@@ -432,6 +432,9 @@ reviewScopes:
   - status: verified
     operations: ['pms GET /devices JSON success']
     scope: Pinned Patina decoder and independent Singularr JSON fixture distinguish system client records from tuners; populated synthetic replay passes offline drift. Live version/role coverage remains unverified.
+  - status: verified
+    operations: ['pms GET /status/sessions media identifiers']
+    scope: Pinned versioned consumer observation and independent JSON fixture support quoted media/part/stream IDs and keyless session parts/streams. Synthetic quoted/numeric replay passes; composition-aware diff confirms changes are session-only. No live playback or SDK verification.
 missingCandidates:
   - server: PMS
     paths:

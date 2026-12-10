@@ -1,0 +1,39 @@
+description: Media attributes shared by library and active-session representations, excluding identifiers and parts.
+type: object
+properties:
+  aspectRatio:
+    $ref: ./fields/media-aspectRatio.yaml
+  audioChannels:
+    $ref: ./fields/media-audioChannels.yaml
+  audioCodec:
+    $ref: ./fields/media-audioCodec.yaml
+  audioProfile:
+    $ref: ./fields/media-audioProfile.yaml
+  bitrate:
+    $ref: ./fields/media-bitrate.yaml
+  container:
+    $ref: ./fields/media-container.yaml
+  duration:
+    $ref: ./fields/media-duration.yaml
+  has64bitOffsets:
+    $ref: ./fields/media-has64bitOffsets.yaml
+  hasVoiceActivity:
+    $ref: ./fields/media-hasVoiceActivity.yaml
+  height:
+    $ref: ./fields/media-height.yaml
+  optimizedForStreaming:
+    $ref: ./fields/media-optimizedForStreaming.yaml
+  selected:
+    $ref: ./fields/media-selected.yaml
+  uuid:
+    $ref: ./fields/media-uuid.yaml
+  videoCodec:
+    $ref: ./fields/media-videoCodec.yaml
+  videoFrameRate:
+    $ref: ./fields/media-videoFrameRate.yaml
+  videoProfile:
+    $ref: ./fields/media-videoProfile.yaml
+  videoResolution:
+    $ref: ./fields/media-videoResolution.yaml
+  width:
+    $ref: ./fields/media-width.yaml

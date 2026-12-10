@@ -1,0 +1,10 @@
+description: Active-session part; a transcoded part can omit key.
+allOf:
+  - $ref: ./PartFields.yaml
+  - type: object
+    required: [id]
+    properties:
+      id:
+        $ref: ./fields/session-part-id.yaml
+      Stream:
+        $ref: ./fields/session-streams.yaml

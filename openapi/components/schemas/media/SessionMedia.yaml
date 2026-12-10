@@ -1,0 +1,9 @@
+allOf:
+  - $ref: ./MediaFields.yaml
+  - type: object
+    required: [id]
+    properties:
+      id:
+        $ref: ./fields/session-media-id.yaml
+      Part:
+        $ref: ./fields/session-parts.yaml

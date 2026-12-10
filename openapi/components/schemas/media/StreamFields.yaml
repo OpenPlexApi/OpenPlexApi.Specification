@@ -1,0 +1,147 @@
+description: Stream attributes shared by library and active-session representations, excluding the identifier.
+type: object
+properties:
+  title:
+    $ref: fields/stream-title.yaml
+  format:
+    $ref: fields/stream-format.yaml
+  default:
+    $ref: fields/stream-default.yaml
+  albumGain:
+    $ref: fields/stream-albumGain.yaml
+  albumPeak:
+    $ref: fields/stream-albumPeak.yaml
+  albumRange:
+    $ref: fields/stream-albumRange.yaml
+  audioChannelLayout:
+    $ref: fields/stream-audioChannelLayout.yaml
+  bitDepth:
+    $ref: fields/stream-bitDepth.yaml
+  bitrate:
+    $ref: fields/stream-bitrate.yaml
+  bitrateMode:
+    $ref: fields/stream-bitrateMode.yaml
+  canAutoSync:
+    $ref: fields/stream-canAutoSync.yaml
+  canNormalizeLoudness:
+    $ref: fields/stream-canNormalizeLoudness.yaml
+  channels:
+    $ref: fields/stream-channels.yaml
+  chromaLocation:
+    $ref: fields/stream-chromaLocation.yaml
+  chromaSubsampling:
+    $ref: fields/stream-chromaSubsampling.yaml
+  closedCaptions:
+    $ref: fields/stream-closedCaptions.yaml
+  codec:
+    $ref: fields/stream-codec.yaml
+  codedHeight:
+    $ref: fields/stream-codedHeight.yaml
+  codedWidth:
+    $ref: fields/stream-codedWidth.yaml
+  colorPrimaries:
+    $ref: fields/stream-colorPrimaries.yaml
+  colorRange:
+    $ref: fields/stream-colorRange.yaml
+  colorSpace:
+    $ref: fields/stream-colorSpace.yaml
+  colorTrc:
+    $ref: fields/stream-colorTrc.yaml
+  displayTitle:
+    $ref: fields/stream-displayTitle.yaml
+  DOVIBLCompatID:
+    $ref: fields/stream-DOVIBLCompatID.yaml
+  DOVIBLPresent:
+    $ref: fields/stream-DOVIBLPresent.yaml
+  DOVIELPresent:
+    $ref: fields/stream-DOVIELPresent.yaml
+  DOVILevel:
+    $ref: fields/stream-DOVILevel.yaml
+  DOVIPresent:
+    $ref: fields/stream-DOVIPresent.yaml
+  DOVIProfile:
+    $ref: fields/stream-DOVIProfile.yaml
+  DOVIRPUPresent:
+    $ref: fields/stream-DOVIRPUPresent.yaml
+  DOVIVersion:
+    $ref: fields/stream-DOVIVersion.yaml
+  dub:
+    $ref: fields/stream-dub.yaml
+  embeddedInVideo:
+    $ref: fields/stream-embeddedInVideo.yaml
+  endRamp:
+    $ref: fields/stream-endRamp.yaml
+  extendedDisplayTitle:
+    $ref: fields/stream-extendedDisplayTitle.yaml
+  forced:
+    $ref: fields/stream-forced.yaml
+  frameRate:
+    $ref: fields/stream-frameRate.yaml
+  gain:
+    $ref: fields/stream-gain.yaml
+  hasScalingMatrix:
+    $ref: fields/stream-hasScalingMatrix.yaml
+  headerCompression:
+    $ref: fields/stream-headerCompression.yaml
+  hearingImpaired:
+    $ref: fields/stream-hearingImpaired.yaml
+  height:
+    $ref: fields/stream-height.yaml
+  index:
+    $ref: fields/stream-index.yaml
+  language:
+    $ref: fields/stream-language.yaml
+  languageCode:
+    $ref: fields/stream-languageCode.yaml
+  key:
+    $ref: fields/stream-key.yaml
+  languageTag:
+    $ref: fields/stream-languageTag.yaml
+  level:
+    $ref: fields/stream-level.yaml
+  loudness:
+    $ref: fields/stream-loudness.yaml
+  lra:
+    $ref: fields/stream-lra.yaml
+  minLines:
+    $ref: fields/stream-minLines.yaml
+  original:
+    $ref: fields/stream-original.yaml
+  peak:
+    $ref: fields/stream-peak.yaml
+  perfectMatch:
+    $ref: fields/stream-perfectMatch.yaml
+  profile:
+    $ref: fields/stream-profile.yaml
+  provider:
+    $ref: fields/stream-provider.yaml
+  providerTitle:
+    $ref: fields/stream-providerTitle.yaml
+  refFrames:
+    $ref: fields/stream-refFrames.yaml
+  samplingRate:
+    $ref: fields/stream-samplingRate.yaml
+  scanType:
+    $ref: fields/stream-scanType.yaml
+  score:
+    $ref: fields/stream-score.yaml
+  selected:
+    $ref: fields/stream-selected.yaml
+  sourceKey:
+    $ref: fields/stream-sourceKey.yaml
+  startRamp:
+    $ref: fields/stream-startRamp.yaml
+  streamIdentifier:
+    $ref: fields/stream-streamIdentifier.yaml
+  streamType:
+    $ref: fields/stream-streamType.yaml
+  timed:
+    $ref: fields/stream-timed.yaml
+  transient:
+    $ref: fields/stream-transient.yaml
+  userID:
+    $ref: fields/stream-userID.yaml
+  visualImpaired:
+    $ref: fields/stream-visualImpaired.yaml
+  width:
+    $ref: fields/stream-width.yaml

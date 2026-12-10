@@ -1,0 +1,8 @@
+description: Active-session stream; an embedded stream can omit key.
+allOf:
+  - $ref: ./StreamFields.yaml
+  - type: object
+    required: [id, codec, displayTitle, streamType]
+    properties:
+      id:
+        $ref: ./fields/session-stream-id.yaml

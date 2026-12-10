@@ -1,0 +1,4 @@
+description: Media identifier in an active session. Quoted IDs are corroborated by the pinned session consumer and fixture; numeric IDs remain accepted.
+oneOf:
+  - $ref: ./media-id.yaml
+  - type: string

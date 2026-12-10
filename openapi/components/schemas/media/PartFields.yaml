@@ -1,0 +1,39 @@
+description: Part attributes shared by library and active-session representations, excluding identifiers and streams.
+type: object
+properties:
+  accessible:
+    $ref: ./fields/part-accessible.yaml
+  audioProfile:
+    $ref: ./fields/part-audioProfile.yaml
+  container:
+    $ref: ./fields/part-container.yaml
+  deepAnalysisVersion:
+    $ref: ./fields/part-deepAnalysisVersion.yaml
+  duration:
+    $ref: ./fields/part-duration.yaml
+  exists:
+    $ref: ./fields/part-exists.yaml
+  file:
+    $ref: ./fields/part-file.yaml
+  has64bitOffsets:
+    $ref: ./fields/part-has64bitOffsets.yaml
+  indexes:
+    $ref: ./fields/part-indexes.yaml
+  key:
+    $ref: ./fields/part-key.yaml
+  optimizedForStreaming:
+    $ref: ./fields/part-optimizedForStreaming.yaml
+  packetLength:
+    $ref: ./fields/part-packetLength.yaml
+  protocol:
+    $ref: ./fields/part-protocol.yaml
+  requiredBandwidths:
+    $ref: ./fields/part-requiredBandwidths.yaml
+  size:
+    $ref: ./fields/part-size.yaml
+  syncItemId:
+    $ref: ./fields/part-syncItemId.yaml
+  syncState:
+    $ref: ./fields/part-syncState.yaml
+  videoProfile:
+    $ref: ./fields/part-videoProfile.yaml
