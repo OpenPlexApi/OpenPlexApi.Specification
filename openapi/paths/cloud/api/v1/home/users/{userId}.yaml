@@ -49,7 +49,10 @@ put:
   summary: Update Home User
   tags:
     - Plex.tv v1 - Users
-  description: Update a Plex Home user.
+  description: |-
+    Update a Plex Home user. To set or change the account PIN, send `pin` and
+    the existing `currentPin` when one is set. To remove it, send `pin=` and
+    `currentPin`. Request encoding is evidenced by [Python PlexAPI 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
   servers:
     - url: https://plex.tv/api
   parameters:
@@ -69,6 +72,17 @@ put:
       required: true
       schema:
         type: integer
+    - name: pin
+      in: query
+      description: New PIN; send an empty string with currentPin to remove the account PIN.
+      allowEmptyValue: true
+      schema:
+        $ref: ../../../../../../components/schemas/cloud/fields/home-pin.yaml
+    - name: currentPin
+      in: query
+      description: Existing account PIN when changing or removing it.
+      schema:
+        $ref: ../../../../../../components/schemas/cloud/fields/home-pin.yaml
   responses:
     '200':
       description: OK

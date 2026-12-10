@@ -3,7 +3,9 @@ post:
   summary: Switch Home User
   tags:
     - Plex.tv v1 - Authentication
-  description: Switch to a Plex Home user and return a new auth token.
+  description: |-
+    Switch to a Plex Home user and return a new auth token. Supply `pin` when
+    the selected user has a PIN, as used by [Python PlexAPI 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
   servers:
     - url: https://plex.tv/api
   parameters:
@@ -23,6 +25,11 @@ post:
       required: true
       schema:
         type: integer
+    - name: pin
+      in: query
+      description: PIN of the selected Plex Home user, required when that user has a PIN set.
+      schema:
+        $ref: ../../../../../../../components/schemas/cloud/fields/home-pin.yaml
   responses:
     '200':
       description: OK

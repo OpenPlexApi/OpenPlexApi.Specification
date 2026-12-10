@@ -1,0 +1,3 @@
+type: string
+description: Plex Home PIN. Preserve leading zeroes. Empty-value semantics depend on the operation and parameter.
+example: '0123'

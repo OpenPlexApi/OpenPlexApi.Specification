@@ -54,6 +54,13 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 - Public key `crv`/`x` fields come from the prior 2026-12-05 client identity observation; registration JWK `alg`/`use` come from pinned `_publicJWK`. All added properties remain optional. RSA fields remain supported; one Ed25519 sample does not exclude RSA.
 - Three replay cases added: public keys, nonce, source-derived token exchange. The exchange fixture retains the pre-existing 200 status, not a new success-status observation. No live exchange, signature validation, or registration mutation performed. `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles, PMS 22/22 and cloud 21/21 exchanges matched with zero skips/findings. `oasdiff breaking` passed; cumulative changelog has 13 informational changes, all accounted for by the resource and identity corrections above. Removed exchange fields are an intentional consumer-facing correction even though oasdiff does not classify their removal as breaking.
 
+## Plex Home request batch
+
+- Existing `https://plex.tv/api` operations now describe source-proven query inputs: `POST /home/users` (`title` or `invitedEmail`), `PUT /home/users/{userId}` (`pin`, `currentPin`, including empty `pin=`), and `POST /home/users/{id}/switch` (`pin`). Evidence: pinned Python PlexAPI methods `createHomeUser`, `createExistingUser`, `setPin`, `removePin`, `switchHomeUser`.
+- No six-digit verification-code restriction inferred from Reaparr validation; client validation is not a Plex guarantee. No PIN length or numeric conversion imposed.
+- Existing success responses are not promoted to verified. Source-derived request replay uses the already documented synthetic 401 HTML error; no successful Home mutation or switch was observed. Managed-user POST PIN actions remain separate missing-operation candidates until response evidence is available.
+- `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles and both drift gates (22 PMS and 25 cloud exchanges; all matched, zero skips/findings). `oasdiff breaking` passed; five new optional query parameters explain this batch's additions. No success-response correction was inferred from an error fixture. Next: sharing JSON body/query omissions, then PMS findings.
+
 
 ## Resume procedure
 

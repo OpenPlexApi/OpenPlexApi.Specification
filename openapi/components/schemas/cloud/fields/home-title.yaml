@@ -1,0 +1,3 @@
+type: string
+description: Display title of a new managed Plex Home user.
+example: Example managed user

@@ -42,7 +42,11 @@ post:
   summary: Create Home User
   tags:
     - Plex.tv v1 - Users
-  description: Create a new Plex Home user.
+  description: |-
+    Create a managed Plex Home user with `title`, or invite an existing account
+    with `invitedEmail`. These are alternative request variants used by
+    [Python PlexAPI 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
+    Successful response details for this operation still require live evidence.
   servers:
     - url: https://plex.tv/api
   parameters:
@@ -56,6 +60,16 @@ post:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: title
+      in: query
+      description: Display title when creating a managed user; use invitedEmail instead to invite an existing account.
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/home-title.yaml
+    - name: invitedEmail
+      in: query
+      description: Username or email of an existing account to invite instead of creating a managed user.
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/invited-account.yaml
   responses:
     '200':
       description: OK
