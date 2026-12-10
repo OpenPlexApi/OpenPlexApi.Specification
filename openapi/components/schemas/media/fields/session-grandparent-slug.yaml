@@ -1,0 +1,2 @@
+type: string
+description: Slug of the active item's grandparent metadata.

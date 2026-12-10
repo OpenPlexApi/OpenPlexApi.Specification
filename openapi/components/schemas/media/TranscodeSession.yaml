@@ -58,3 +58,15 @@ properties:
     $ref: ./fields/transcode-session-hw-decoding.yaml
   transcodeHwEncoding:
     $ref: ./fields/transcode-session-hw-encoding.yaml
+  container:
+    $ref: ./fields/media-container.yaml
+  audioChannels:
+    $ref: ./fields/media-audioChannels.yaml
+  width:
+    $ref: ./fields/media-width.yaml
+  height:
+    $ref: ./fields/media-height.yaml
+  transcodeHwDecodingTitle:
+    $ref: ./fields/transcode-session-hw-decoding-title.yaml
+  transcodeHwEncodingTitle:
+    $ref: ./fields/transcode-session-hw-encoding-title.yaml

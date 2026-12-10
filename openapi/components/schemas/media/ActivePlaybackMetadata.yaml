@@ -35,3 +35,9 @@ allOf:
         $ref: ./fields/session-key.yaml
       TranscodeSession:
         $ref: ./TranscodeSession.yaml
+      librarySectionKey:
+        $ref: ./fields/session-library-section-key.yaml
+      librarySectionTitle:
+        $ref: ../containers/fields/library-section-title.yaml
+      grandparentSlug:
+        $ref: ./fields/session-grandparent-slug.yaml

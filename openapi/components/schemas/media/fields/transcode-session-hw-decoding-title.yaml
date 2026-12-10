@@ -1,0 +1,2 @@
+type: string
+description: Display name of the hardware decoding backend reported by the session.

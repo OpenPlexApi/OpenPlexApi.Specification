@@ -1,0 +1,2 @@
+type: string
+description: Request path of the library section containing the active item.
