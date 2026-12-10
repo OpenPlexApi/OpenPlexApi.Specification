@@ -23,6 +23,18 @@ get:
       schema:
         type: integer
     - $ref: ../../../../components/parameters/query/hubOnlyTransient.yaml
+    - name: includeStations
+      description: Station expansion selector sent by LibrarySection.hubs in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd; no server default is established.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeMyMixes
+      description: Personalized mixes selector documented by the same pinned consumer, which serializes boolean inputs as integer 0 or 1.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
   responses:
     '200':
       description: OK

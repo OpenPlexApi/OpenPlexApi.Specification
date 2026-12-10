@@ -4,6 +4,13 @@ get:
   tags:
     - Provider
   description: Get the list of all available media providers for this PMS.  This will generally include the library provider and possibly EPG if DVR is set up.
+  parameters:
+    - name: includeStorage
+      description: Request library duration/storage totals, as sent by LibrarySection._getTotalDurationStorage in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd. Response nesting remains independently unverified.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
   responses:
     '200':
       description: OK

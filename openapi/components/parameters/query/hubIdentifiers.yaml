@@ -1,6 +1,8 @@
 name: identifier
-description: If provided, limit to only specified hubs
+description: Comma-separated hub identifiers, as sent by Library.hubs in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd.
 in: query
+style: form
+explode: false
 schema:
   type: array
   items:

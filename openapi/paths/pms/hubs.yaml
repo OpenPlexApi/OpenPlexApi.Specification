@@ -18,6 +18,11 @@ get:
     - $ref: ../../components/parameters/query/count.yaml
     - $ref: ../../components/parameters/query/hubOnlyTransient.yaml
     - $ref: ../../components/parameters/query/hubIdentifiers.yaml
+    - name: contentDirectoryID
+      description: Comma-separated section identifiers or playlists, as sent by Library.hubs in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd.
+      in: query
+      schema:
+        type: string
   responses:
     '200':
       description: OK
