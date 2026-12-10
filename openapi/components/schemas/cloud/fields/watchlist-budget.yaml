@@ -1,0 +1,2 @@
+type: integer
+description: Budget value reported by Discover. Currency and units are not established by the retained observation.

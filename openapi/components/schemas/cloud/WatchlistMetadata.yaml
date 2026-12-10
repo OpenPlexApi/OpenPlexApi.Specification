@@ -1,0 +1,15 @@
+description: Watchlist item selection preserving existing metadata fields and adding fields observed in Discover watchlist JSON.
+allOf:
+  - $ref: ../metadata/Metadata.yaml
+  - type: object
+    properties:
+      budget:
+        $ref: ./fields/watchlist-budget.yaml
+      revenue:
+        $ref: ./fields/watchlist-revenue.yaml
+      imdbRatingCount:
+        $ref: ./fields/watchlist-imdb-rating-count.yaml
+      publicPagesURL:
+        $ref: ./fields/watchlist-public-pages-url.yaml
+      userState:
+        $ref: ./fields/watchlist-user-state.yaml

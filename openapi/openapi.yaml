@@ -1064,6 +1064,8 @@ components:
       $ref: ./components/schemas/cloud/PingResponse.yaml
     WatchlistResponse:
       $ref: ./components/schemas/cloud/WatchlistResponse.yaml
+    WatchlistMetadata:
+      $ref: ./components/schemas/cloud/WatchlistMetadata.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:

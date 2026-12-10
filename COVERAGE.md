@@ -400,3 +400,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The earlier consumer-backed includeCollections/includeExternalMedia additions unintentionally inherited default=0 from BoolInt despite explicitly documenting that service defaults were unknown. Removed those two inherited defaults while preserving integer format and accepted 0/1 values. This repairs this maintenance run's unsupported assertion, not a newly observed server behavior.
 - Existing explicit-selector and omitted-selector cloud replays exercise both request forms. Claim token and consent retained JSON field/type checks agree with their current models; no changes warranted there. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 40 cloud exchanges matched with zero skips/findings. Accepted values, requiredness and response selections are unchanged by this default removal.
 
+
+## Populated watchlist item fields
+
+- Value-free inspection of retained watchlist-after.private.json found integer budget/revenue/imdbRatingCount, string publicPagesURL and boolean userState missing from the item selection. Added a WatchlistMetadata extension only for Discover watchlist Metadata items, preserving current inherited metadata fields and keeping unrelated PMS consumers unchanged.
+- No currency, unit, requiredness or numeric bound inferred from the sample. The boolean userState is not the separate metadata-provider UserState object. Synthetic populated replay uses invented values; no watchlist change or external call performed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 41 cloud exchanges matched with zero skips/findings. oasdiff reports five optional item additions and composition warnings/apparent removals; the existing Metadata/MetadataPage inheritance retains those fields rather than deleting them.
+

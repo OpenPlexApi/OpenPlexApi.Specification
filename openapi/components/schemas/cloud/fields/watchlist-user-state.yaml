@@ -1,0 +1,2 @@
+type: boolean
+description: User-state flag observed in Discover watchlist JSON. Not the separate metadata-provider UserState object.

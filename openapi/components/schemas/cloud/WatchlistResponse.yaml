@@ -9,3 +9,5 @@ properties:
             $ref: ./fields/watchlist-section-id.yaml
           librarySectionTitle:
             $ref: ./fields/watchlist-section-title.yaml
+          Metadata:
+            $ref: ./fields/watchlist-metadata.yaml

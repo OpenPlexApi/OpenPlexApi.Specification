@@ -1,0 +1,2 @@
+type: integer
+description: IMDb rating count returned by Discover.

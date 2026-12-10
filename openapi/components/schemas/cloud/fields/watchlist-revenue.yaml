@@ -1,0 +1,2 @@
+type: integer
+description: Revenue value reported by Discover. Currency and units are not established by the retained observation.
