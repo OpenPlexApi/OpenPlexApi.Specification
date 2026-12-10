@@ -1,0 +1,12 @@
+description: DVR enumeration response with the Dvr wire casing recorded by MyPlexPlayer. Mutation response casing is verified separately.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/StatusContainer.yaml
+      - type: object
+        properties:
+          Dvr:
+            type: array
+            items:
+              $ref: ../server/DVR.yaml

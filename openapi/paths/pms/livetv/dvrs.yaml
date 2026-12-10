@@ -3,7 +3,10 @@ get:
   summary: Get DVRs
   tags:
     - DVRs
-  description: Get the list of all available DVRs
+  description: |-
+    Get the list of available DVRs. The recorded JSON response uses Dvr, not DVR,
+    as corroborated by [MyPlexPlayer at ed88cbc4993a5537435c14a8989c11cc182c4ac6](https://github.com/biskyt/MyPlexPlayer/blob/ed88cbc4993a5537435c14a8989c11cc182c4ac6/core/src/test/resources/plex/livetv-dvrs.json)
+    and its documented owner-server observations. Mutation responses are separate.
   parameters:
     - name: uuid
       description: Filter by DVR UUID.
@@ -30,10 +33,10 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/server/DVRResponse.yaml
+            $ref: ../../../components/schemas/tv/DVRListResponse.yaml
           example:
             MediaContainer:
-              DVR:
+              Dvr:
                 - Device:
                     - title: string value
                       ChannelMapping:

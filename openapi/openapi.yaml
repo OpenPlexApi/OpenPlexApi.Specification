@@ -1124,6 +1124,8 @@ components:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:
       $ref: ./components/schemas/downloadqueue/DownloadQueuesResponse.yaml
+    DVRListResponse:
+      $ref: ./components/schemas/tv/DVRListResponse.yaml
     DVRDeviceMutationResponse:
       $ref: ./components/schemas/tv/DVRDeviceMutationResponse.yaml
     EPGChannelMapResponse:
