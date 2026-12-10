@@ -25,7 +25,7 @@ post:
       schema:
         type: string
     - name: title
-      description: The title to filter by
+      description: Title for the uploaded subtitle; the pinned Python PlexAPI Video.uploadSubtitles consumer supplies the filename.
       in: query
       required: false
       schema:

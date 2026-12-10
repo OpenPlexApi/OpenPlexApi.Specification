@@ -6,6 +6,9 @@ get:
   description: |-
     Get children of a show, season, artist, or album, including a photo album.
     Photo album children can include both photos and video clips; omit media-type filters to retrieve all members.
+    Show.seasons and Episode._season in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/video.py)
+    use excludeAllLeaves and index to select seasons, with includeGuids added by the shared query builder.
   security:
     - token:
         - admin
@@ -29,6 +32,23 @@ get:
       required: true
       schema:
         type: integer
+    - name: excludeAllLeaves
+      description: Exclude the all-leaves entry when retrieving seasons, as requested by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: index
+      description: Child index selector; the pinned episode consumer supplies the season number.
+      in: query
+      schema:
+        type: integer
+    - name: includeGuids
+      description: Request external identifiers when available; the pinned shared query builder sends 1. No response presence guarantee or server default is established.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
   responses:
     '200':
       description: OK
