@@ -3,7 +3,10 @@ get:
   summary: Get Metadata Agents
   tags:
     - General
-  description: Get a list of available metadata agents.
+  description: |-
+    Get a list of available metadata agents. The optional numeric mediaType
+    filter is sent by PlexServer.agents in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/server.py).
   security:
     - token:
         - admin
@@ -15,6 +18,11 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Platform-Version.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Model.yaml
+    - name: mediaType
+      description: Numeric Plex media type used to filter available agents.
+      in: query
+      schema:
+        type: integer
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml

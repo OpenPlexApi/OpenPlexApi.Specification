@@ -3,7 +3,10 @@ get:
   summary: Browse Filesystem Path
   tags:
     - General
-  description: Browse a specific filesystem path.
+  description: |-
+    Browse a specific filesystem path. The includeFiles selector is sent for
+    path-specific browsing by PlexServer.browse in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/server.py).
   security:
     - token:
         - admin
@@ -19,11 +22,18 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
     - name: base64path
-      description: The base64path
+      description: Base64-encoded filesystem path.
       in: path
       required: true
       schema:
         type: string
+    - name: includeFiles
+      description: Include files (1) or return directories only (0).
+      in: query
+      schema:
+        type: integer
+        format: int32
+        enum: [0, 1]
   responses:
     '200':
       description: OK

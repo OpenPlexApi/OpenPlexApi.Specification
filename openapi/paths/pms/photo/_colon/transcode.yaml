@@ -70,11 +70,14 @@ get:
       schema:
         $ref: ../../../../components/schemas/common/BoolInt.yaml
     - name: rotate
-      description: Obey the rotation values specified in EXIF data.  Defaults to true.
+      description: Obey EXIF rotation when 1; defaults to 1 according to the official PMS API 1.2.5 reference.
       in: query
       required: false
       schema:
-        $ref: ../../../../components/schemas/common/BoolInt.yaml
+        type: integer
+        format: int32
+        enum: [0, 1]
+        default: 1
     - name: blur
       description: Apply a blur to the image, Defaults to 0 (none)
       in: query
