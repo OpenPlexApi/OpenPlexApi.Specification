@@ -26,3 +26,9 @@ allOf:
         $ref: ./fields/meta-item-tag-array.yaml
       UltraBlurColors:
         $ref: ../media/UltraBlurColors.yaml
+      librarySectionKey:
+        $ref: ../media/fields/session-library-section-key.yaml
+      librarySectionTitle:
+        $ref: ../containers/fields/library-section-title.yaml
+      grandparentSlug:
+        $ref: ../media/fields/session-grandparent-slug.yaml
