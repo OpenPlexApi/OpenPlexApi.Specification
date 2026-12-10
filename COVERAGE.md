@@ -351,3 +351,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Model only the parser-established fields, with open objects and optional properties; no PMS requiredness, rating/media encoding, closed provider enum or universal presence guarantee imported. Removed the misleading full PMS example. Two synthetic successful-body shapes exercise nested movie/show records and absent SearchResults; 200 is the pre-existing documented status, not a newly observed status.
 - Intentional public response projection correction; other PMS and Discover watchlist models remain unchanged. No cloud requests or SDK generation performed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 31 cloud exchanges matched with zero skips/findings. oasdiff reports the expected allOf-removal warning for the former PMS container composition plus the nested SearchResults addition. This is a deliberate response contract correction, not a mechanical model move.
 
+
+## PIN linking form code
+
+- Pinned myplex.py LINK resolves to https://plex.tv/api/v2/pins/link. MyPlexAccount.link sends form code, X-Plex-Product=Plex SSO and its account token header. The maintained form model exposed authToken/pin only. Added a form-specific code projection and product header, leaving the JSON representation unchanged because the source does not establish JSON code input.
+- Existing optional authToken/pin form alternatives remain unverified, not disproved by one consumer. No code length, mandatory product value or new success response inferred. Added a synthetic existing 401 form exchange; no device linked. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 32 cloud exchanges matched with zero skips/findings. oasdiff reports the optional product header and form code property additions as informational.
+

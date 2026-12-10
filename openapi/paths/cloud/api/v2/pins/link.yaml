@@ -3,9 +3,15 @@ put:
   summary: Link OAuth PIN
   tags:
     - Plex.tv v2 - Authentication
-  description: Link a PIN to an account (OAuth completion).
+  description: |-
+    Link a PIN to an account (OAuth completion). MyPlexAccount.link in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py)
+    sends form field code, X-Plex-Product: Plex SSO, and the account token header.
+    This request evidence does not establish a successful link response.
   servers:
     - url: https://plex.tv/api/v2
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
   requestBody:
     content:
       application/json:
@@ -16,10 +22,9 @@ put:
           $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
       application/x-www-form-urlencoded:
         example:
-          authToken: example
-          pin: TEST
+          code: TEST
         schema:
-          $ref: ../../../../../components/schemas/cloud/OAuthPinLinkRequest.yaml
+          $ref: ../../../../../components/schemas/cloud/OAuthPinLinkFormRequest.yaml
   responses:
     '200':
       description: OK

@@ -1,0 +1,2 @@
+type: string
+description: Device linking code sent by MyPlexAccount.link in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd. No length or character restriction is inferred from this consumer.

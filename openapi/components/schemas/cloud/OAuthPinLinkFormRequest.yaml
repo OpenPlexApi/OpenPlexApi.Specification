@@ -1,0 +1,9 @@
+type: object
+description: Form-encoded device linking request. The code property is evidenced by the pinned Python PlexAPI consumer; existing authToken and pin alternatives remain unverified.
+properties:
+  code:
+    $ref: ./fields/pin-link-code.yaml
+  authToken:
+    $ref: ./fields/OAuthPinLinkRequest-authToken.yaml
+  pin:
+    $ref: ./fields/OAuthPinLinkRequest-pin.yaml
