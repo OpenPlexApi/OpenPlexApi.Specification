@@ -3,7 +3,12 @@ get:
   summary: Get System Devices
   tags:
     - General
-  description: Get a list of local system devices.
+  description: |-
+    Get client devices recorded by PMS, not the tuners returned by media-grabber routes.
+    The JSON device fields are decoded by
+    [Patina at e1294992d19ee98e181a2bec3a273f697e0fdff8](https://github.com/madrazaldi/patina/blob/e1294992d19ee98e181a2bec3a273f697e0fdff8/ios/PatinaKit/Sources/PlexKit/Models/Server.swift)
+    and corroborated by the
+    [Singularr fixture at 5540efcd4ecf9df64c6b3008dbc012da6a70c6dd](https://github.com/silenthooligan/singularr/blob/5540efcd4ecf9df64c6b3008dbc012da6a70c6dd/app/tests/fixtures/plex_devices.json).
   security:
     - token:
         - admin
@@ -24,15 +29,16 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/containers/MediaContainerWithDevice.yaml
+            $ref: ../../components/schemas/pms/SystemDevicesResponse.yaml
           example:
             MediaContainer:
               size: 1
               Device:
                 - id: 42
-                  title: Living Room Tuner
-                  deviceIdentifier: HDHomeRun-1234ABCD
-                  enabled: true
+                  name: Example Player
+                  platform: Linux
+                  clientIdentifier: example-client
+                  createdAt: 1700000000
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

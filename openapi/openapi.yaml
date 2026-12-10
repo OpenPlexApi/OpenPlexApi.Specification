@@ -1082,6 +1082,10 @@ components:
       $ref: ./components/schemas/pms/SystemAccount.yaml
     SystemAccountsResponse:
       $ref: ./components/schemas/pms/SystemAccountsResponse.yaml
+    SystemDevice:
+      $ref: ./components/schemas/pms/SystemDevice.yaml
+    SystemDevicesResponse:
+      $ref: ./components/schemas/pms/SystemDevicesResponse.yaml
     ProviderDirectory:
       $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:

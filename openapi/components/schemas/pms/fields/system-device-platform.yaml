@@ -1,0 +1,2 @@
+type: string
+description: Platform reported for the client device recorded by PMS.

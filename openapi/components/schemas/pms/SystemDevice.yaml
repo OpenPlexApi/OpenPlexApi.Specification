@@ -1,0 +1,13 @@
+description: A client device recorded by PMS, distinct from a tuner or a Plex.tv resource.
+type: object
+properties:
+  id:
+    $ref: ../server/fields/tuner-device-id.yaml
+  name:
+    $ref: ../server/fields/tuner-device-name.yaml
+  platform:
+    $ref: ./fields/system-device-platform.yaml
+  clientIdentifier:
+    $ref: ../server/fields/plexDevice-clientIdentifier.yaml
+  createdAt:
+    $ref: ../common/PlexDateTime.yaml
