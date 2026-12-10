@@ -23,6 +23,18 @@ get:
       in: query
       schema:
         type: string
+    - name: includeLibraryPlaylists
+      description: Library-playlist expansion selector sent by Patina homeHubs at e1294992d19ee98e181a2bec3a273f697e0fdff8; no server default is inferred.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeStations
+      description: Station expansion selector sent by the same pinned consumer; no server default is inferred.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
   responses:
     '200':
       description: OK

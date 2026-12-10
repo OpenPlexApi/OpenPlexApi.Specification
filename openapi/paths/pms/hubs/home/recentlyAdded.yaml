@@ -23,6 +23,7 @@ get:
       in: query
       schema:
         type: integer
+    - $ref: ../../../../components/parameters/query/count.yaml
   responses:
     '200':
       description: Recently added hub items

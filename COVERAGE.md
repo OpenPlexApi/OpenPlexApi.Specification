@@ -624,3 +624,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The recorded XML response has direct Video children, contradicting the maintained Hub wrapper, but does not establish the JSON child name or scalar types. JSON response replacement remains blocked on a pinned JSON decoder or versioned JSON exchange for this exact route. No XML-to-JSON conversion or role-policy inference performed.
 - Synthetic existing-400 replay covers the selector only. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 229 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly one informational optional type query addition. No live hub request.
 
+
+## Pinned hub consumer selectors
+
+- [Patina Hubs.swift at e1294992d19ee98e181a2bec3a273f697e0fdff8](https://github.com/madrazaldi/patina/blob/e1294992d19ee98e181a2bec3a273f697e0fdff8/ios/PatinaKit/Sources/PlexKit/Server/Hubs.swift) sends includeLibraryPlaylists/includeStations on /hubs, includeLibraryPlaylists on section hubs, comma-separated contentDirectoryID on promoted hubs, and count on home recently-added. Added these five missing optional inputs without importing client defaults.
+- Patina homeRecentlyAdded selects Hub, whereas the pinned PMS XML observation has direct Video children. This is conflicting evidence, not grounds to replace the JSON response; retain the exact-route JSON capture prerequisite. Four synthetic error exchanges cover request encoding only. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 233 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly five informational optional query additions. No live request.
+
