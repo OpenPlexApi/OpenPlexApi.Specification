@@ -1,4 +1,11 @@
 type: array
-description: All rules that must hold for this setting to apply.
+description: |-
+  All rules must hold for this setting to apply. Evaluate the referenced setting's
+  chosen value, or its defaultValue when value is absent. A rule cannot hold when
+  the referenced setting has a Limitation or its own dependencies do not hold.
+  PMS API 1.2.5 documents at most three rules per setting, dependency chains at
+  most three links long, and no cycles. Referenced settings are visible to the
+  caller but may belong to another group and need fetching by id.
+maxItems: 3
 items:
   $ref: ../SettingDependency.yaml

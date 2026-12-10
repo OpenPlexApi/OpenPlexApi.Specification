@@ -1,2 +1,2 @@
 type: string
-description: Identifier of the setting named by this rule.
+description: Identifier of the setting named by this rule. The referenced setting is never a list or range (PMS API 1.2.5).
