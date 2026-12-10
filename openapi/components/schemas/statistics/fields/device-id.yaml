@@ -1,0 +1,2 @@
+type: integer
+description: Device identifier associated with the traffic.

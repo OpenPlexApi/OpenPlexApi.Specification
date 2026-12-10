@@ -1,0 +1,2 @@
+type: number
+description: PMS process CPU utilization; no bound is inferred from sample values.

@@ -418,8 +418,11 @@ reviewScopes:
     operations: ['pms GET /statistics/bandwidth', 'pms GET /statistics/resources', 'pms GET /player/timeline/poll']
     scope: Pinned Python PlexAPI request selectors corrected; four synthetic 401 exchanges pass offline drift. Success representations remain unverified.
   - status: blocked
-    operations: ['pms GET /statistics/bandwidth JSON success', 'pms GET /statistics/resources JSON success', 'pms GET /clients JSON success', 'pms GET /player/timeline/poll JSON success']
+    operations: ['pms GET /clients JSON success', 'pms GET /player/timeline/poll JSON success']
     prerequisite: Versioned sanitized successful JSON responses with exact PMS role/options; XML consumer parsing does not establish JSON wire representation.
+  - status: verified
+    operations: ['pms GET /statistics/bandwidth JSON success', 'pms GET /statistics/resources JSON success']
+    scope: Independent pinned JSON consumers corroborate named statistics arrays; corrected projections and two synthetic sample exchanges pass offline drift. Live version/role coverage remains unverified.
 missingCandidates:
   - server: PMS
     paths:

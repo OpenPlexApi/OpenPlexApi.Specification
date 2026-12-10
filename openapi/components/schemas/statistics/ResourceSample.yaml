@@ -1,0 +1,14 @@
+type: object
+properties:
+  at:
+    $ref: ./fields/at.yaml
+  timespan:
+    $ref: ./fields/timespan.yaml
+  hostCpuUtilization:
+    $ref: ./fields/host-cpu-utilization.yaml
+  hostMemoryUtilization:
+    $ref: ./fields/host-memory-utilization.yaml
+  processCpuUtilization:
+    $ref: ./fields/process-cpu-utilization.yaml
+  processMemoryUtilization:
+    $ref: ./fields/process-memory-utilization.yaml

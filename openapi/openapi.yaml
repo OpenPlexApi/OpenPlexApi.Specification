@@ -1066,6 +1066,14 @@ components:
       $ref: ./components/schemas/cloud/WatchlistResponse.yaml
     WatchlistMetadata:
       $ref: ./components/schemas/cloud/WatchlistMetadata.yaml
+    BandwidthStatisticsResponse:
+      $ref: ./components/schemas/statistics/BandwidthStatisticsResponse.yaml
+    BandwidthSample:
+      $ref: ./components/schemas/statistics/BandwidthSample.yaml
+    ResourceStatisticsResponse:
+      $ref: ./components/schemas/statistics/ResourceStatisticsResponse.yaml
+    ResourceSample:
+      $ref: ./components/schemas/statistics/ResourceSample.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:

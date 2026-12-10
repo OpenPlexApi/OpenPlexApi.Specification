@@ -1,0 +1,11 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          StatisticsBandwidth:
+            type: array
+            items:
+              $ref: ./BandwidthSample.yaml

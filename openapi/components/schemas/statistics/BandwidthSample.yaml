@@ -1,0 +1,14 @@
+type: object
+properties:
+  accountID:
+    $ref: ./fields/account-id.yaml
+  deviceID:
+    $ref: ./fields/device-id.yaml
+  at:
+    $ref: ./fields/at.yaml
+  bytes:
+    $ref: ./fields/bytes.yaml
+  lan:
+    $ref: ./fields/lan.yaml
+  timespan:
+    $ref: ./fields/timespan.yaml

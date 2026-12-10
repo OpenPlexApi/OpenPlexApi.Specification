@@ -1,0 +1,3 @@
+type: integer
+format: int64
+description: Bytes transferred in this statistics record.

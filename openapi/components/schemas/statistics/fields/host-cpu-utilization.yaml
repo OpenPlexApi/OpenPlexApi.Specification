@@ -1,0 +1,2 @@
+type: number
+description: Host CPU utilization reported by PMS; no bound is inferred from sample values.
