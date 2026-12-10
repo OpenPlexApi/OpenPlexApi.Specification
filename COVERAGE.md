@@ -617,3 +617,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The pinned Sloplex queue-region observation records a deletion response with a reduced item window but pre-mutation version/count/marker attributes. Qualified the deletion operation's unconditional post-mutation response wording for PMS1.43.4.10903; no schema or universal consistency guarantee inferred.
 - Synthetic JSON retains existing field encodings and exercises a smaller returned window with the prior count/version/marker. This illustrates the documented observation, not an actual deletion or proof of JSON wire types. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 228 PMS and 42 cloud exchanges matched with zero skips/findings. Only descriptive semantics and replay changed; response schemas and request parameters are unchanged.
 
+
+## Recently-added home request evidence
+
+- [Sloplex hub evidence at 9c8448412532fe3a248c9afee317772459038f05](https://github.com/mtdewwolf/sloplex/blob/9c8448412532fe3a248c9afee317772459038f05/docs/evidence/plex-1.43.4-hubs.json) records GET /hubs/home/recentlyAdded?type=1 returning 200 on isolated PMS1.43.4.10903. Added the missing optional numeric type selector without inferring an exhaustive enum or default.
+- The recorded XML response has direct Video children, contradicting the maintained Hub wrapper, but does not establish the JSON child name or scalar types. JSON response replacement remains blocked on a pinned JSON decoder or versioned JSON exchange for this exact route. No XML-to-JSON conversion or role-policy inference performed.
+- Synthetic existing-400 replay covers the selector only. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 229 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly one informational optional type query addition. No live hub request.
+
