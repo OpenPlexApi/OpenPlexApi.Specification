@@ -134,3 +134,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Remaining nested `Metadata.Rating` uses tag objects on broad full-metadata consumers while library listing/detail have scoped external rating projections. Need operation-specific response evidence before propagating library evidence to unrelated consumers. No broad loosening was performed.
 - Next independent review slice: nested response compositions and requiredness for official common PMS operations, plus pinned consumer evidence for legacy/unofficial routes. These remain unreviewed, not falsely marked blocked. Live-only cases and contradictory source candidates retain the exact prerequisites listed above. This checkpoint is sufficient to resume without repeating the completed comparisons.
 
+
+## Nested optimizer state review
+
+- Official generator-item projection agrees with the maintained object-valued Metadata shape, but its explicit processingStateContext enum also includes diskFull. Added that missing value and a synthetic error-state replay. The declared model's allowed error outcome no longer rejects the documented disk-full state. Other reviewed generator state, media-grab operation, player/session and tag/directory scalar fields did not show an evidence-backed mismatch.
+- Legacy cloud Home observation inspected only for types contains boolean subscription, unlike the maintained hub projection, but retained capture metadata does not establish exact request options/status. Record the mismatch candidate; do not convert an unproven body into a success schema. Password and legacy server-detail success remain evidence-blocked. No account operation was attempted.
+- Verification passed: `bun --no-env-file run test:spec`, five validator regressions, zero active lint findings, strict bundles, 140/140 PMS and 27/27 cloud replays matched with zero skips/findings. oasdiff reports the added diskFull response enum value as a compatibility warning; it is an intentional documented value, not suppressed.
+
