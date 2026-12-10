@@ -5,3 +5,15 @@ properties:
     $ref: ../server/fields/top-user-id.yaml
   name:
     $ref: ./fields/system-account-name.yaml
+  key:
+    $ref: ../server/Key.yaml
+  defaultAudioLanguage:
+    $ref: ./fields/system-account-audio-language.yaml
+  autoSelectAudio:
+    $ref: ./fields/system-account-auto-select-audio.yaml
+  defaultSubtitleLanguage:
+    $ref: ./fields/system-account-subtitle-language.yaml
+  subtitleMode:
+    $ref: ./fields/system-account-subtitle-mode.yaml
+  thumb:
+    $ref: ../metadata/Thumb.yaml

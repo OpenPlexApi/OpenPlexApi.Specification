@@ -1,0 +1,2 @@
+type: boolean
+description: Whether automatic audio selection is enabled for the server-local account.

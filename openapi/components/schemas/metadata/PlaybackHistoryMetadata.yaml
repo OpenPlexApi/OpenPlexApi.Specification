@@ -49,3 +49,13 @@ properties:
     $ref: ./fields/playbackHistory-thumb.yaml
   viewedAt:
     $ref: ./fields/playbackHistory-viewedAt.yaml
+  parentKey:
+    $ref: ./fields/meta-item-parent-key.yaml
+  grandparentKey:
+    $ref: ./fields/meta-item-grandparent-key.yaml
+  parentThumb:
+    $ref: ./fields/meta-item-parent-thumb.yaml
+  grandparentThumb:
+    $ref: ./fields/meta-item-grandparent-thumb.yaml
+  grandparentArt:
+    $ref: ./fields/meta-item-grandparent-art.yaml
