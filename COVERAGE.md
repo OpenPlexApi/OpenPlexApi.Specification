@@ -225,3 +225,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Pinned Python PlexAPI MyPlexAccount.watchlist supplies includeCollections=1 and includeExternalMedia=1, with optional sort and numeric type. The registered Discover GET /library/sections/watchlist/all omitted all four. Added their request contracts without claiming defaults, requiring the flags, or closing sort/type enums.
 - Source-derived query replay uses the pre-existing empty watchlist response projection; it is not a new live observation. Alternate /available and /released paths remain unregistered until response/status evidence is established. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 161 PMS and 28 cloud exchanges matched with zero skips/findings. oasdiff classifies all four query additions as informational. Cloud credentials were not used.
 
+
+## Explicit GeoIP address selector
+
+- Pinned Python PlexAPI MyPlexAccount.geoip sends ip_address on GET https://plex.tv/api/v2/geoip. Added the optional string selector while retaining the previously observed no-selector request. The synthetic replay does not claim successful resolution of the documentation address.
+- Rejected two scout suggestions: Accept is described through response negotiation rather than a forbidden OpenAPI Accept header parameter; a consumer's limit=30 default does not disprove a service-side default=10. No search default changed on that evidence.
+- Timeline units agree with the official descriptions. Unbounded upstream integer declarations alone do not prove an observed value overflows the maintained media/part int32 range; no speculative format migration. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 161 PMS and 29 cloud exchanges matched with zero skips/findings. oasdiff reports the optional GeoIP selector as informational.
+

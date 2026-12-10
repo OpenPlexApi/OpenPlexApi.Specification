@@ -3,7 +3,12 @@ get:
   summary: Get GeoIP
   tags:
     - Plex.tv v2 - General
-  description: Get GeoIP lookup information for the current request.
+  description: |-
+    Get GeoIP lookup information. With no address selector, the previously
+    observed request looks up the caller. An explicit ip_address is sent by
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py)
+    in MyPlexAccount.geoip. This source proves the selector, not a closed set of
+    accepted address formats.
   servers:
     - url: https://plex.tv/api/v2
   parameters:
@@ -17,6 +22,12 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: ip_address
+      in: query
+      description: IP address to look up instead of the requesting address.
+      schema:
+        type: string
+      example: 192.0.2.10
   responses:
     '200':
       description: OK
