@@ -1,6 +1,10 @@
 description: JSON Web Key for device authentication
 type: object
 properties:
+  alg:
+    $ref: ./key-algorithm.yaml
+  use:
+    $ref: ./key-use.yaml
   crv:
     $ref: ./key-curve.yaml
   kid:

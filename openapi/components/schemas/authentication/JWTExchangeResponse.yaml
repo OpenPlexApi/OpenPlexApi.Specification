@@ -1,0 +1,10 @@
+type: object
+description: |-
+  Client identity JWT exchange response. The snake_case token name is consumed by
+  Python PlexAPI at revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd
+  (`MyPlexJWTLogin._exchangePlexJWT`); it is not the account API's `authToken` field.
+properties:
+  auth_token:
+    $ref: ./fields/auth-token.yaml
+example:
+  auth_token: synthetic-plex-jwt

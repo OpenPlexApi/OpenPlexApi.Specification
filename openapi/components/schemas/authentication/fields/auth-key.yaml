@@ -2,6 +2,8 @@ type: object
 properties:
   alg:
     $ref: ./key-algorithm.yaml
+  crv:
+    $ref: ./key-curve.yaml
   e:
     $ref: ./key-exponent.yaml
   kid:
@@ -12,3 +14,5 @@ properties:
     $ref: ./key-modulus.yaml
   use:
     $ref: ./key-use.yaml
+  x:
+    $ref: ./key-x.yaml

@@ -47,6 +47,14 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 - Resource verification: `bun --no-env-file run test:spec` passed (zero active lint findings, strict bundles, nonempty PMS/cloud drift with all exchanges matched and zero skips/findings). `oasdiff breaking` passed; changelog reports exactly two informational optional-property additions (`GET /resources` and `GET /clients`). No breaking changes.
 - Native Kiota could not execute because of filesystem permissions. User then explicitly narrowed this task to YAML specification maintenance and instructed skipping all SDK generation. No generated source was changed; native client verification is not claimed. The unexecuted new C# harness was removed.
 
+## Client identity batch
+
+- `https://clients.plex.tv/api/v2`: `GET /auth/nonce`, `GET /auth/keys`, `POST /auth/token` now override inherited account-token security. `POST /auth/jwk` retains it. Evidence: Python PlexAPI `2423fbfff7cb293b58dc2007806dfdeb3233e2bd`, `MyPlexJWTLogin._headers`, `_getPlexNonce`, `_getPlexPublicJWK`, `_exchangePlexJWT`, `_registerPlexDevice`.
+- Exchange response gets its own projection with `auth_token`; unrelated JWK registration response remains unchanged pending successful response evidence. Intentional compatibility correction: exchange no longer advertises `authToken`, `clientIdentifier`, or `jwt` response fields. No unsupported aliases retained.
+- Public key `crv`/`x` fields come from the prior 2026-12-05 client identity observation; registration JWK `alg`/`use` come from pinned `_publicJWK`. All added properties remain optional. RSA fields remain supported; one Ed25519 sample does not exclude RSA.
+- Three replay cases added: public keys, nonce, source-derived token exchange. The exchange fixture retains the pre-existing 200 status, not a new success-status observation. No live exchange, signature validation, or registration mutation performed. `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles, PMS 22/22 and cloud 21/21 exchanges matched with zero skips/findings. `oasdiff breaking` passed; cumulative changelog has 13 informational changes, all accounted for by the resource and identity corrections above. Removed exchange fields are an intentional consumer-facing correction even though oasdiff does not classify their removal as breaking.
+
+
 ## Resume procedure
 
 Continue with client identity bootstrap security and token response casing, then the remaining capabilities in priority order. For a supported correction update the owning field/projection, operation documentation, sanitized replay and this ledger; run `bun --no-env-file run test:spec` and compare candidate against baseline. SDK generation is explicitly out of scope per the user's 2026-12-10 instruction. Commit only verified YAML batches. Never promote unreviewed work to blocked merely because a live account is unavailable.

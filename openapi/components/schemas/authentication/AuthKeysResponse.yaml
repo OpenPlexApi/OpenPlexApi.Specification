@@ -1,12 +1,12 @@
 type: object
 example:
   keys:
-    - alg: string value
-      e: string value
-      kid: string value
-      kty: string value
-      'n': string value
-      use: string value
+    - alg: EdDSA
+      crv: Ed25519
+      kid: synthetic-key-id
+      kty: OKP
+      x: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+      use: sig
 properties:
   keys:
     $ref: ./fields/keys.yaml

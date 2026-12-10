@@ -3,7 +3,10 @@ get:
   summary: Get Auth Keys
   tags:
     - Client Identity - Authentication
-  description: Get Plex public JWKs for signature verification.
+  description: |-
+    Get Plex public JWKs for signature verification. No account token is sent
+    by the [pinned Python PlexAPI consumer](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
+  security: []
   servers:
     - url: https://clients.plex.tv/api/v2
   parameters:
@@ -26,12 +29,12 @@ get:
             $ref: ../../../../../../components/schemas/authentication/AuthKeysResponse.yaml
           example:
             keys:
-              - alg: string value
-                e: string value
-                kid: string value
-                kty: string value
-                'n': string value
-                use: string value
+              - alg: EdDSA
+                crv: Ed25519
+                kid: synthetic-key-id
+                kty: OKP
+                x: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+                use: sig
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

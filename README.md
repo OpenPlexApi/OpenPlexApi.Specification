@@ -101,6 +101,8 @@ Prioritize Plex.tv v2 `GET /resources` next: [Reaparr's server discovery](https:
 
 Resource discovery also exposes an optional boolean `searchEnabled`, observed on 2026-12-05 for a shared server reporting PMS `1.43.5.11079-b3b13e506`. The synthetic cloud replay covers this field without claiming that the original request's connection flags were retained. Paired default/HTTPS/relay/IPv6 live coverage remains outstanding; see [the maintenance ledger](COVERAGE.md).
 
+Client identity bootstrap and JWT exchange use no account-token header in [Python PlexAPI revision `2423fbfff7cb293b58dc2007806dfdeb3233e2bd`](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py); device JWK registration still requires one. Exchange returns `auth_token`, distinct from account `authToken`. Public key responses observed on 2026-12-05 contain `crv` and `x` for Ed25519 keys. Offline fixtures cover these shapes; the exchange fixture is source-derived, not a successful live exchange.
+
 ### Optional live check: Prism and curl
 
 After bundling, set `PMS_URL` to the origin of an authorized PMS (scheme, host and port only; no token). Start the installed proxy in one terminal:

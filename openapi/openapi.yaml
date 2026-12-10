@@ -1112,6 +1112,8 @@ components:
       $ref: ./components/schemas/authentication/AuthNonceResponse.yaml
     'AuthTokenResponse':
       $ref: ./components/schemas/authentication/AuthTokenResponse.yaml
+    JWTExchangeResponse:
+      $ref: ./components/schemas/authentication/JWTExchangeResponse.yaml
     'BadRequestErrorResponse':
       $ref: ./components/schemas/common/BadRequestErrorResponse.yaml
     'Bandwidth':

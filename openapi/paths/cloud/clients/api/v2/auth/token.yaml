@@ -3,7 +3,11 @@ post:
   summary: Exchange JWT Token
   tags:
     - Client Identity - Authentication
-  description: Exchange a signed client JWT for a Plex JWT token.
+  description: |-
+    Exchange a signed client JWT for a Plex JWT. Authentication is carried by
+    the signed `jwt` in the JSON body, not an account token header. The response
+    uses `auth_token`, as consumed by the [pinned Python PlexAPI implementation](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
+  security: []
   servers:
     - url: https://clients.plex.tv/api/v2
   parameters:
@@ -32,11 +36,9 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../../../../../components/schemas/authentication/AuthTokenResponse.yaml
+            $ref: ../../../../../../components/schemas/authentication/JWTExchangeResponse.yaml
           example:
-            authToken: string value
-            clientIdentifier: string value
-            jwt: string value
+            auth_token: synthetic-plex-jwt
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

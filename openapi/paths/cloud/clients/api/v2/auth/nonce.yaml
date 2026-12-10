@@ -3,7 +3,10 @@ get:
   summary: Get Auth Nonce
   tags:
     - Client Identity - Authentication
-  description: Get a nonce to sign in client JWT authentication flow.
+  description: |-
+    Get a nonce for the client JWT authentication flow. No account token is sent
+    by the [pinned Python PlexAPI consumer](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
+  security: []
   servers:
     - url: https://clients.plex.tv/api/v2
   parameters:
