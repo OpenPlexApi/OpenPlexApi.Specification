@@ -1074,6 +1074,8 @@ components:
       $ref: ./components/schemas/statistics/ResourceStatisticsResponse.yaml
     ResourceSample:
       $ref: ./components/schemas/statistics/ResourceSample.yaml
+    LocalClient:
+      $ref: ./components/schemas/pms/LocalClient.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:

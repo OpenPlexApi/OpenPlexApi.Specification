@@ -3,7 +3,11 @@ get:
   summary: Get Clients
   tags:
     - General
-  description: Get a list of connected Plex clients.
+  description: |-
+    Get locally discovered Plex clients. JSON envelope and Server entries are
+    decoded by [Patina at e1294992d19ee98e181a2bec3a273f697e0fdff8](https://github.com/madrazaldi/patina/blob/e1294992d19ee98e181a2bec3a273f697e0fdff8/ios/PatinaKit/Sources/PlexKit/Server/Admin.swift),
+    with field selection in Models/Server.swift and envelope handling in Server/Mod.swift.
+    These are local player records, not Plex.tv account resources.
   parameters:
     - $ref: ../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Product.yaml
@@ -23,39 +27,20 @@ get:
           schema:
             $ref: ../../components/schemas/pms/ClientListResponse.yaml
           example:
-            identifier: example
-            offset: 1
-            size: 1
-            totalSize: 1
-            Server:
-              - accessToken: synthetic-token
-                clientIdentifier: synthetic-client
-                connections:
-                  - address: 192.0.2.10
-                    IPv6: false
-                    local: true
-                    port: 32400
-                    protocol: http
-                    relay: false
-                    uri: http://192.0.2.10:32400
-                createdAt: '2024-01-01T00:00:00Z'
-                dnsRebindingProtection: true
-                home: true
-                httpsRequired: false
-                lastSeenAt: '2024-01-02T00:00:00Z'
-                name: Living Room
-                natLoopbackSupported: true
-                owned: true
-                ownerId: null
-                presence: true
-                product: Plex Media Server
-                productVersion: '1.40.0'
-                provides: server
-                publicAddress: 192.0.2.10
-                publicAddressMatches: true
-                relay: false
-                sourceTitle: null
-                synced: true
+            MediaContainer:
+              size: 1
+              Server:
+                - name: Example Player
+                  host: 192.0.2.10
+                  address: 192.0.2.10
+                  port: 32500
+                  machineIdentifier: synthetic-player
+                  version: '1.0'
+                  protocol: plex
+                  product: Example Player
+                  deviceClass: pc
+                  protocolVersion: '1'
+                  protocolCapabilities: timeline,playback
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

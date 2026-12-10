@@ -1,6 +1,9 @@
-allOf:
-  - $ref: ../containers/MediaContainer.yaml
-  - type: object
-    properties:
-      Server:
-        $ref: ./fields/client-list-servers.yaml
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Server:
+            $ref: ./fields/client-list-servers.yaml

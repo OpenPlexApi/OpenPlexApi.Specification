@@ -1,0 +1,25 @@
+description: Locally discovered player returned by PMS /clients, distinct from a Plex.tv resource with account access tokens and connection arrays.
+type: object
+properties:
+  name:
+    $ref: ./fields/local-client-name.yaml
+  host:
+    $ref: ./fields/local-client-host.yaml
+  address:
+    $ref: ./fields/local-client-address.yaml
+  port:
+    $ref: ./fields/local-client-port.yaml
+  machineIdentifier:
+    $ref: ./fields/local-client-machine-identifier.yaml
+  version:
+    $ref: ./fields/local-client-version.yaml
+  protocol:
+    $ref: ./fields/local-client-protocol.yaml
+  product:
+    $ref: ./fields/local-client-product.yaml
+  deviceClass:
+    $ref: ./fields/local-client-device-class.yaml
+  protocolVersion:
+    $ref: ./fields/local-client-protocol-version.yaml
+  protocolCapabilities:
+    $ref: ./fields/local-client-protocol-capabilities.yaml
