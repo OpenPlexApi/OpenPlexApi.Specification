@@ -1,0 +1,6 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/action-id.yaml
+  key:
+    $ref: ../server/Key.yaml

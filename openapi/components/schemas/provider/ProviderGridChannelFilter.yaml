@@ -1,0 +1,8 @@
+type: object
+properties:
+  key:
+    $ref: ../server/Key.yaml
+  title:
+    $ref: ../server/fields/server-provider-title.yaml
+  genreRatingKey:
+    $ref: ./fields/filter-genre-rating-key.yaml

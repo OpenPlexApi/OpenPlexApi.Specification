@@ -581,3 +581,15 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Pinned Tracearr initiateOAuth sends POST https://plex.tv/api/v2/pins with URL-encoded strong=true, unlike the already modeled query form used by Python PlexAPI. Added the optional form representation and reused its boolean value for both locations. No precedence/default/length guarantee inferred.
 - Synthetic existing-400 exchange tests form decoding only; no PIN issued or linked. Tracearr explicitly calls its strong-JWT response and refresh fields speculative/unconfirmed; those were rejected as contract evidence and no JWT refresh mode was added. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 223 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports only the optional PIN request-body addition.
 
+
+## Literal section enumeration route boundary
+
+- Tracearr client.ts uses GET /library/sections without a trailing slash; the maintained fallback route is /library/sections/ and the official1.2.5 route is /library/sections/all. Pinned response fixtures and consumer parsing corroborate section contents but do not retain the exact status/redirect exchange for the slashless route. No alias, redirect, access-policy replacement or new success status inferred. Need an exact bounded exchange or pinned route-specific status evidence before registering the missing literal route.
+- The fallback's non-owner description and admin-only security conflict remains unresolved: an owner's successful consumer does not establish non-owner access. Preserve both the route spelling and authorization until role-specific evidence settles the contradiction.
+
+
+## Provider feature actions and grid filters
+
+- Official PMS API1.2.5 provider examples include flavor, scrobbleKey, unscrobbleKey, Action and GridChannelFilter. [Sloplex at 9c8448412532fe3a248c9afee317772459038f05](https://github.com/mtdewwolf/sloplex/blob/9c8448412532fe3a248c9afee317772459038f05/docs/evidence/plex-1.43.4-providers.json) independently records action/flavor/timeline paths on isolated PMS1.43.4 and identifies their shipped-client readers. XML evidence corroborates meanings, while the official JSON examples establish these encodings.
+- Added optional feature fields and named action/filter items. No closed flavor enum, required property, or grid endpoint success contract inferred. Synthetic replay uses invented provider/filter data; no advertised path followed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 224 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly five informational optional additions on provider discovery.
+

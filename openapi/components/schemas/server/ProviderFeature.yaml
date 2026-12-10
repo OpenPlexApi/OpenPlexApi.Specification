@@ -13,3 +13,13 @@ properties:
     $ref: fields/server-providerFeature-key.yaml
   Directory:
     $ref: ../provider/fields/feature-directories.yaml
+  flavor:
+    $ref: ../provider/fields/feature-flavor.yaml
+  scrobbleKey:
+    $ref: ./Key.yaml
+  unscrobbleKey:
+    $ref: ./Key.yaml
+  Action:
+    $ref: ../provider/fields/feature-actions.yaml
+  GridChannelFilter:
+    $ref: ../provider/fields/feature-grid-channel-filters.yaml
