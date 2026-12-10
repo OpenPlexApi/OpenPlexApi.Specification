@@ -1,0 +1,11 @@
+description: Section-listing and section-leaf attributes with the recorded music analysis version encoding.
+allOf:
+  - $ref: ./CommonMetadataFields.yaml
+  - type: object
+    properties:
+      librarySectionID:
+        $ref: ./fields/meta-item-library-section-id.yaml
+      skipCount:
+        $ref: ./fields/meta-item-skip-count.yaml
+      musicAnalysisVersion:
+        $ref: ./fields/listed-music-analysis-version.yaml

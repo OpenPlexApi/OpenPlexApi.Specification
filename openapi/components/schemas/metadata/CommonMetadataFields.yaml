@@ -73,8 +73,6 @@ properties:
     $ref: ./fields/meta-item-last-viewed-at.yaml
   leafCount:
     $ref: ./fields/meta-item-leaf-count.yaml
-  musicAnalysisVersion:
-    $ref: ./fields/meta-item-music-analysis-version.yaml
   originallyAvailableAt:
     $ref: ./fields/meta-item-originally-available-at.yaml
   originalTitle:

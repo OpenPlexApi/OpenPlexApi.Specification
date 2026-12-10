@@ -1,0 +1,15 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Directory:
+            $ref: ../metadata/fields/section-leaf-items.yaml
+          Metadata:
+            $ref: ../metadata/fields/section-leaf-items.yaml
+          Photo:
+            $ref: ../metadata/fields/section-leaf-items.yaml
+          Video:
+            $ref: ../metadata/fields/section-leaf-items.yaml

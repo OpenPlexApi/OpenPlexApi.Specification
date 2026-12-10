@@ -1,6 +1,6 @@
 description: A library item returned by a section listing. Attribute selection can leave empty tag objects or parts with only their size.
 allOf:
-  - $ref: ./MetadataFields.yaml
+  - $ref: ./ListedMetadataFields.yaml
   - type: object
     properties:
       Autotag:
@@ -28,3 +28,9 @@ allOf:
         $ref: ./fields/content-rating-age.yaml
       loudnessAnalysisVersion:
         $ref: ./fields/loudness-analysis-version.yaml
+      parentSlug:
+        $ref: ./fields/meta-item-slug.yaml
+      parentStudio:
+        $ref: ./fields/meta-item-studio.yaml
+      parentYear:
+        $ref: ./fields/meta-item-year.yaml

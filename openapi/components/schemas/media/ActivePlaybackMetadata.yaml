@@ -45,3 +45,5 @@ allOf:
         $ref: ./fields/session-tags.yaml
       UltraBlurColors:
         $ref: ./fields/session-ultrablur-colors.yaml
+      musicAnalysisVersion:
+        $ref: ../metadata/fields/meta-item-music-analysis-version.yaml

@@ -1,0 +1,4 @@
+description: Music analysis version in section listings and section leaves. Pinned Tracearr recorded responses encode it as a string; existing integer support is retained.
+oneOf:
+  - $ref: ./meta-item-music-analysis-version.yaml
+  - type: string

@@ -1106,6 +1106,12 @@ components:
       $ref: ./components/schemas/media/SessionRating.yaml
     SessionTag:
       $ref: ./components/schemas/media/SessionTag.yaml
+    ListedMetadataFields:
+      $ref: ./components/schemas/metadata/ListedMetadataFields.yaml
+    SectionLeafMetadata:
+      $ref: ./components/schemas/metadata/SectionLeafMetadata.yaml
+    SectionLeavesResponse:
+      $ref: ./components/schemas/containers/SectionLeavesResponse.yaml
     ProviderDirectory:
       $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:

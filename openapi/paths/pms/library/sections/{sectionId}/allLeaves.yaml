@@ -1,6 +1,6 @@
 get:
   operationId: getAllLeaves
-  summary: Set section leaves
+  summary: Get section leaves
   tags:
     - Content
   description: Get all leaves in a section (such as episodes in a show section)
@@ -27,7 +27,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+            $ref: ../../../../../components/schemas/containers/SectionLeavesResponse.yaml
           example:
             MediaContainer:
               content: secondary
