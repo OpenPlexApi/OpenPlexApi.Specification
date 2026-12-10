@@ -3,7 +3,13 @@ post:
   summary: Claim Server
   tags:
     - General
-  description: Claim the local PMS server using a claim token obtained from plex.tv.
+  description: |-
+    Claim an unclaimed PMS using a plex.tv claim token in the token query
+    parameter. Returns the server's MyPlex status, not a new claim token.
+    Requires the admin's own token, not a transient token.
+    Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexClaim), PM-6354.
+  security:
+    - token: [admin]
   parameters:
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
@@ -15,24 +21,42 @@ post:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: token
+      in: query
+      required: true
+      description: Claim token obtained from plex.tv for the account that will own the server.
+      schema:
+        type: string
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/authentication/ClaimTokenResponse.yaml
+            $ref: ../../../components/schemas/pms/MyPlexStatusResponse.yaml
           example:
-            token: string value
+            MyPlex:
+              signInState: ok
+              mappingState: mapped
+              mappingError: ''
+              reachabilityPending: true
     '400':
-      description: Bad Request - Invalid parameters or malformed request
+      description: The claim token is blank.
       content:
         text/html:
           schema:
             type: string
     '401':
-      description: Unauthorized - Authentication token is missing or invalid
+      description: No token was supplied, the server is already claimed, or sign-in failed after exchanging the claim token.
       content:
         text/html:
           schema:
             type: string
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: plex.tv did not exchange the claim token.

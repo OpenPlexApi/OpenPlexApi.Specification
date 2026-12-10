@@ -1,0 +1,35 @@
+post:
+  operationId: getMyPlexClaimPin
+  summary: Get a server claim PIN
+  tags:
+    - General
+  description: |-
+    Request the PIN issued by plex.tv for claiming this unclaimed server. The
+    first request can return 503 while PMS obtains the PIN. Requires EnablePinAuth;
+    the official reference lists it as enabled by default on Windows, macOS and
+    WD My Cloud Home, and disabled elsewhere. Requires the admin's own token,
+    not a transient token. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexGetPin), PM-6354.
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: Claim PIN issued.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/pms/MyPlexPinResponse.yaml
+          example:
+            PIN:
+              size: 0
+              code: TEST
+              clientID: synthetic-client
+    '401':
+      description: No token was supplied, or the server is already claimed.
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
+      content:
+        text/html:
+          schema:
+            type: string
+    '503':
+      description: A PIN is not ready. Without EnablePinAuth the server never obtains one. This is separate from startup maintenance.

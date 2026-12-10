@@ -1,0 +1,30 @@
+type: object
+properties:
+  username:
+    $ref: ./fields/myplex-username.yaml
+  signInState:
+    $ref: ./fields/myplex-sign-in-state.yaml
+  mappingState:
+    $ref: ./fields/myplex-mapping-state.yaml
+  mappingError:
+    $ref: ./fields/myplex-mapping-error.yaml
+  reachabilityPending:
+    $ref: ./fields/myplex-reachability-pending.yaml
+  publicAddress:
+    $ref: ./fields/myplex-public-address.yaml
+  publicPort:
+    $ref: ./fields/myplex-public-port.yaml
+  privateAddress:
+    $ref: ./fields/myplex-private-address.yaml
+  privatePort:
+    $ref: ./fields/myplex-private-port.yaml
+  subscriptionActive:
+    $ref: ./fields/myplex-subscription-active.yaml
+  subscriptionState:
+    $ref: ./fields/myplex-subscription-state.yaml
+  subscriptionFeatures:
+    $ref: ./fields/myplex-subscription-features.yaml
+  Error:
+    type: array
+    items:
+      $ref: ./MyPlexError.yaml

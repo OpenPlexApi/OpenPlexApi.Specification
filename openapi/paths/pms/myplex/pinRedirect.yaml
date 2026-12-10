@@ -1,0 +1,41 @@
+get:
+  operationId: redirectMyPlexClaimPin
+  summary: Open the server claim page
+  tags:
+    - General
+  description: |-
+    Browser entry for claiming the server with its PIN. Requires EnablePinAuth
+    and the admin's own token, not a transient token.
+    Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexPinRedirect), PM-6354.
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: PIN is not ready; the HTML page reloads until it is.
+      content:
+        text/html:
+          schema:
+            type: string
+    '301':
+      description: Server is already claimed; redirects to https://app.plex.tv/.
+      headers:
+        Location:
+          description: Browser redirect destination.
+          schema:
+            type: string
+          example: https://app.plex.tv/
+    '302':
+      description: Redirect to the plex.tv page that claims the server.
+      headers:
+        Location:
+          description: Browser redirect destination.
+          schema:
+            type: string
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
+      content:
+        text/html:
+          schema:
+            type: string
+    '503':
+      description: EnablePinAuth is not set.

@@ -1,0 +1,32 @@
+get:
+  operationId: launchMyPlexWebApp
+  summary: Open the server web app
+  tags:
+    - General
+  description: |-
+    Browser entry used by the server tray application. Redirects to the web app,
+    or to PIN claiming when the server is unclaimed and EnablePinAuth is set.
+    A 200 page reloads while a claim PIN is pending. Requires the admin's own
+    token, not a transient token. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexLaunch), PM-6354.
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: PIN is not ready; the HTML page reloads until it is.
+      content:
+        text/html:
+          schema:
+            type: string
+    '302':
+      description: Redirect to the web app or the plex.tv server-claim page.
+      headers:
+        Location:
+          description: Browser redirect destination.
+          schema:
+            type: string
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
+      content:
+        text/html:
+          schema:
+            type: string

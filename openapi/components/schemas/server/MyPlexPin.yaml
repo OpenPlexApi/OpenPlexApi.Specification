@@ -1,0 +1,8 @@
+type: object
+properties:
+  size:
+    $ref: ./fields/myplex-pin-size.yaml
+  code:
+    $ref: ./fields/myplex-pin-code.yaml
+  clientID:
+    $ref: ./fields/myplex-pin-client-id.yaml

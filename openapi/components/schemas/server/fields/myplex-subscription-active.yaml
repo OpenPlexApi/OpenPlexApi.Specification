@@ -1,0 +1,2 @@
+type: boolean
+description: Whether PMS reports an active subscription for its linked account.

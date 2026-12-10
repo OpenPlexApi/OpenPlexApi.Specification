@@ -444,6 +444,14 @@ paths:
     $ref: ./paths/pms/myplex/account.yaml
   /myplex/claim:
     $ref: ./paths/pms/myplex/claim.yaml
+  /myplex/launch:
+    $ref: ./paths/pms/myplex/launch.yaml
+  /myplex/pin:
+    $ref: ./paths/pms/myplex/pin.yaml
+  /myplex/pinRedirect:
+    $ref: ./paths/pms/myplex/pinRedirect.yaml
+  /myplex/refreshFeatures:
+    $ref: ./paths/pms/myplex/refreshFeatures.yaml
   /myplex/refreshReachability:
     $ref: ./paths/pms/myplex/refreshReachability.yaml
   /photo/:/transcode:
@@ -1120,6 +1128,16 @@ components:
       $ref: ./components/schemas/cloud/LegacyShareSelection.yaml
     LegacySharingSettings:
       $ref: ./components/schemas/cloud/LegacySharingSettings.yaml
+    MyPlexStatusResponse:
+      $ref: ./components/schemas/pms/MyPlexStatusResponse.yaml
+    MyPlexStatus:
+      $ref: ./components/schemas/server/MyPlexStatus.yaml
+    MyPlexError:
+      $ref: ./components/schemas/server/MyPlexError.yaml
+    MyPlexPinResponse:
+      $ref: ./components/schemas/pms/MyPlexPinResponse.yaml
+    MyPlexPin:
+      $ref: ./components/schemas/server/MyPlexPin.yaml
     'BadRequestErrorResponse':
       $ref: ./components/schemas/common/BadRequestErrorResponse.yaml
     'Bandwidth':

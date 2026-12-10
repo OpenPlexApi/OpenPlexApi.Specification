@@ -3,19 +3,31 @@ put:
   summary: Refresh Reachability
   tags:
     - General
-  description: Refresh remote access port mapping.
+  description: |-
+    Ask plex.tv to recheck the server's remote-access mapping in the background.
+    Poll GET /myplex/account until reachabilityPending is false. Nothing is
+    checked unless PMS is signed in, online and mapped. Requires X-Plex-Product
+    and the admin's own token; transient tokens are refused.
+    Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexRefreshReachability), PM-6354.
   security:
     - token:
         - admin
+  parameters:
+    - name: X-Plex-Product
+      in: header
+      required: true
+      description: Client product name; requests omitting this header are refused.
+      schema:
+        type: string
+      example: OpenPlex verification
   responses:
     '200':
-      description: OK
+      description: Request accepted; empty HTML response. This does not confirm reachability.
       content:
-        application/json:
+        text/html:
           schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+            type: string
+          example: ''
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -24,6 +36,12 @@ put:
             type: string
     '401':
       description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+    '403':
+      description: Missing X-Plex-Product or a token other than the admin's own token.
       content:
         text/html:
           schema:

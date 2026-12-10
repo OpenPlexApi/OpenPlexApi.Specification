@@ -1,0 +1,5 @@
+type: object
+description: PMS MyPlex sign-in and remote-access status, documented in the official PMS API 1.2.5 reference. This is not a Plex.tv account profile or claim-token issuance response.
+properties:
+  MyPlex:
+    $ref: ../server/MyPlexStatus.yaml

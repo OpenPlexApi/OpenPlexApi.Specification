@@ -3,7 +3,11 @@ get:
   summary: Get MyPlex Account
   tags:
     - Users
-  description: Get linked MyPlex account info on PMS.
+  description: |-
+    Get PMS sign-in and remote-access mapping status in a MyPlex envelope.
+    Remote access is confirmed only when mappingState is mapped, mappingError
+    is empty, and reachabilityPending is false. Requires the admin's own token;
+    transient tokens are refused. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexGetAccount), PM-6210 and PM-6354.
   security:
     - token:
         - admin
@@ -13,10 +17,19 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/server/UserPlexAccount.yaml
-          examples:
-            account:
-              $ref: ../../../components/examples/Account.yaml
+            $ref: ../../../components/schemas/pms/MyPlexStatusResponse.yaml
+          example:
+            MyPlex:
+              signInState: ok
+              mappingState: mapped
+              mappingError: ''
+              reachabilityPending: false
+              publicAddress: 192.0.2.10
+              publicPort: 32400
+              privateAddress: 192.0.2.20
+              privatePort: 32400
+              subscriptionActive: true
+              subscriptionState: Active
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -25,6 +38,36 @@ get:
             type: string
     '401':
       description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
+      content:
+        text/html:
+          schema:
+            type: string
+delete:
+  operationId: unclaimMyPlexAccount
+  summary: Unclaim the server
+  tags:
+    - Users
+  description: |-
+    Sign the server out of plex.tv, forgetting its linked account, certificate
+    and shared users until it is claimed again. Requires the admin's own token,
+    not a transient token. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexDeleteAccount), PM-6354.
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: Server unclaimed; returns its MyPlex status.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/pms/MyPlexStatusResponse.yaml
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
       content:
         text/html:
           schema:

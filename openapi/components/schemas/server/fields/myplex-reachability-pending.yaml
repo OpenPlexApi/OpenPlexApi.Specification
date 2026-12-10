@@ -1,0 +1,3 @@
+type: boolean
+description: Whether Plex is still checking reachability after the mapping was established. Added in PMS API 1.2.4; mapped with no error is not confirmed reachable until this is false.
+example: false

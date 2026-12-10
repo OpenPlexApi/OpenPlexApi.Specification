@@ -1,0 +1,3 @@
+type: string
+description: Server sign-in state reported by PMS. The documented signed-in value is ok; other states are not excluded.
+example: ok

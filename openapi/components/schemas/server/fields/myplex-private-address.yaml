@@ -1,0 +1,3 @@
+type: string
+description: Private address used by the server's remote-access mapping.
+example: 192.0.2.20

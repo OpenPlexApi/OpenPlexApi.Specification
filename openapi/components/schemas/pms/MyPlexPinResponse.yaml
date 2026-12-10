@@ -1,0 +1,4 @@
+type: object
+properties:
+  PIN:
+    $ref: ../server/MyPlexPin.yaml

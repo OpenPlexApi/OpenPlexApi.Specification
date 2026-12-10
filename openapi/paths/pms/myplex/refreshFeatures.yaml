@@ -1,0 +1,27 @@
+put:
+  operationId: refreshMyPlexFeatures
+  summary: Refresh linked account features
+  tags:
+    - General
+  description: |-
+    Fetch the linked account's features from plex.tv and wait for the result.
+    Requires the admin's own token, not a transient token.
+    Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/General/operation/myPlexRefreshFeatures), PM-6354.
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: Features refreshed; empty HTML response.
+      content:
+        text/html:
+          schema:
+            type: string
+          example: ''
+    '403':
+      description: The token is not the admin's own token; transient tokens are refused.
+      content:
+        text/html:
+          schema:
+            type: string
+    '503':
+      description: Features could not be fetched from plex.tv.

@@ -68,6 +68,15 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 - Existing success responses remain unverified and unchanged. Two source-derived synthetic request replays use already documented 401 responses. Missing update/delete share routes, privacy writes and restricted-user PIN POST require successful operation-specific response evidence; do not invent 200 envelopes for them.
 - `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles, 22 PMS and 27 cloud exchanges matched with zero skips/findings. `oasdiff breaking` passed; this batch adds one optional request body and six optional query parameters, with no response changes.
 
+## PMS MyPlex batch
+
+- Official [PMS API 1.2.5 reference](https://developer.plex.tv/pms/) (retrieved 2026-12-10; API 1.2.4/1.2.5 support PMS >= 1.43.6) documents the eight MyPlex operations. Specific anchors: `myPlexGetAccount`, `myPlexDeleteAccount`, `myPlexClaim`, `myPlexLaunch`, `myPlexGetPin`, `myPlexPinRedirect`, `myPlexRefreshFeatures`, `myPlexRefreshReachability`. Changelog PM-6210/PM-6354.
+- Corrected `GET /myplex/account` and `POST /myplex/claim` to `MyPlex` status rather than Plex.tv profile/claim-token issuance models. Added required claim-token query parameter and explicit admin-only security. Corrected reachability to empty HTML acknowledgement, required X-Plex-Product, background semantics and 403 conditions.
+- Added five documented missing operations: `DELETE /myplex/account`, `GET /myplex/launch`, `POST /myplex/pin`, `GET /myplex/pinRedirect`, `PUT /myplex/refreshFeatures`. No live mutation or work-triggering GET was executed. All eight have synthetic offline scenarios from the official descriptions; unclaim is exercised only as a documented 403.
+- Intentional compatibility corrections: required claim query/header inputs, admin-only claim security, two replaced JSON response shapes, and removed JSON success media type for reachability. Existing cloud account and claim-token issuance schemas remain unchanged for their actual consumers.
+- No presence guarantee or closed state enum inferred from examples. New MyPlex projections are separate from account profiles. `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles, 30 PMS and 27 cloud exchanges matched with zero skips/findings. Inventory: 412 (359 PMS, 53 cloud).
+- Compatibility gate intentionally reports 13 errors: removal of ten unrelated required account-profile properties from `GET /myplex/account`, the required claim `token` query, required reachability `X-Plex-Product` header, and removal of the false reachability JSON media type. These are documented wire corrections, not suppressed findings. No ignore/baseline policy changed; release remains on hold. The remaining changelog entries are the documented optional corrections and five added routes.
+
 
 ## Resume procedure
 

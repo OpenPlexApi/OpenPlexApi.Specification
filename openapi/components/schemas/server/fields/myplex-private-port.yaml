@@ -1,0 +1,3 @@
+type: integer
+description: Private port of the server's remote-access mapping.
+example: 32400

@@ -1,0 +1,3 @@
+type: integer
+description: Size attribute returned with the server-claim PIN.
+example: 0
