@@ -556,3 +556,8 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 
 - Tracearr at 9c2277bbbf062f1bc7947800f666e08aa41dd861 getLibraryLeaves sends X-Plex-Container-Start, X-Plex-Container-Size and includeGuids as query parameters on /library/sections/{id}/allLeaves. Added these missing optional inputs without copying client defaults or asserting GUID presence. Synthetic existing-401 replay verifies request serialization only; no live paging or GUID retrieval. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 221 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly three informational optional query additions on section /allLeaves.
 
+
+## Incremental section-leaf sort
+
+- The pinned Tracearr getLibraryLeavesSince delegates to fetchItemsSortedByUpdatedAt with the same /allLeaves route; that helper emits sort=updatedAt:desc. Added the missing optional string sort input and a synthetic existing-401 request replay. No server default, exhaustive sort-key set, stable paging order or live incremental completeness inferred. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 222 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly one informational optional sort query addition.
+

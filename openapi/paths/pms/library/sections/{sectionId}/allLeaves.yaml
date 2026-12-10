@@ -37,6 +37,11 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+    - name: sort
+      description: Sort expression; the pinned Tracearr incremental-leaf consumer sends updatedAt:desc. No default or exhaustive sort-key set is inferred.
+      in: query
+      schema:
+        type: string
   responses:
     '200':
       description: OK
