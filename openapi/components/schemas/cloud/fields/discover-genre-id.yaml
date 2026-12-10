@@ -1,0 +1,2 @@
+type: string
+description: Genre identifier observed as a JSON string in Discover search; distinct from PMS numeric tag identifiers.

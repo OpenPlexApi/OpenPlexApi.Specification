@@ -6,3 +6,7 @@ properties:
     properties:
       SearchResults:
         $ref: ./fields/discover-search-groups.yaml
+      size:
+        $ref: ./fields/discover-search-size.yaml
+      suggestedTerms:
+        $ref: ./fields/discover-search-suggested-terms.yaml

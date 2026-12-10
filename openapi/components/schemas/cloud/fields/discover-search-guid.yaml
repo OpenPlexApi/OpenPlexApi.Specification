@@ -1,0 +1,2 @@
+type: string
+description: Metadata GUID returned by Discover search.

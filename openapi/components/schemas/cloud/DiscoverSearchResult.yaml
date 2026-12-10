@@ -2,3 +2,5 @@ type: object
 properties:
   Metadata:
     $ref: ./DiscoverSearchMetadata.yaml
+  score:
+    $ref: ./fields/discover-search-score.yaml

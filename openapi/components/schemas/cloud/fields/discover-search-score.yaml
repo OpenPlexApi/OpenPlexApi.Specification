@@ -1,0 +1,2 @@
+type: number
+description: Search result score; no range is inferred from the retained observation.

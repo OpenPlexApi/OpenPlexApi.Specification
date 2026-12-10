@@ -1,0 +1,6 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/discover-genre-id.yaml
+  tag:
+    $ref: ./fields/discover-genre-tag.yaml

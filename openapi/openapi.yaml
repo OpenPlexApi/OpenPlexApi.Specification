@@ -1056,6 +1056,8 @@ components:
       $ref: ./components/schemas/cloud/DiscoverSearchResult.yaml
     DiscoverSearchMetadata:
       $ref: ./components/schemas/cloud/DiscoverSearchMetadata.yaml
+    DiscoverSearchGenre:
+      $ref: ./components/schemas/cloud/DiscoverSearchGenre.yaml
     OAuthPinLinkFormRequest:
       $ref: ./components/schemas/cloud/OAuthPinLinkFormRequest.yaml
     PingResponse:

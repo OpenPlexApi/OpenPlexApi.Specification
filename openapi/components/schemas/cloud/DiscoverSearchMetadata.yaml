@@ -3,3 +3,11 @@ type: object
 properties:
   type:
     $ref: ./fields/discover-search-metadata-type.yaml
+  title:
+    $ref: ./fields/discover-search-title.yaml
+  ratingKey:
+    $ref: ./fields/discover-search-rating-key.yaml
+  guid:
+    $ref: ./fields/discover-search-guid.yaml
+  Genre:
+    $ref: ./fields/discover-search-genres.yaml

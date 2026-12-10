@@ -4,3 +4,7 @@ properties:
     $ref: ./fields/discover-search-group-id.yaml
   SearchResult:
     $ref: ./fields/discover-search-results.yaml
+  title:
+    $ref: ./fields/discover-search-title.yaml
+  size:
+    $ref: ./fields/discover-search-size.yaml
