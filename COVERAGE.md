@@ -141,3 +141,18 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Legacy cloud Home observation inspected only for types contains boolean subscription, unlike the maintained hub projection, but retained capture metadata does not establish exact request options/status. Record the mismatch candidate; do not convert an unproven body into a success schema. Password and legacy server-detail success remain evidence-blocked. No account operation was attempted.
 - Verification passed: `bun --no-env-file run test:spec`, five validator regressions, zero active lint findings, strict bundles, 140/140 PMS and 27/27 cloud replays matched with zero skips/findings. oasdiff reports the added diskFull response enum value as a compatibility warning; it is an intentional documented value, not suppressed.
 
+
+## Evidence boundary after the latest pass
+
+- Additional named-model comparisons covered explicit scalar types and enum values in metadata, media, part, stream, hub, librarySection, directory, tag, mediaGrabOperation, transcodeSession, device, lineup and activity. No additional missing explicit enum values were found in that set. Generator diskFull was separately corrected. This is a bounded structural comparison, not a proof of runtime conformance or exhaustive nested-schema equivalence.
+- Pinned Python PlexAPI confirms sharing section IDs are integers, invited IDs can originate from integer account IDs or XML strings, filters are serialized strings, and webhook replacement uses form keys. Those request corrections are already applied. Remaining cloud success uncertainties cannot be settled by consumer fallbacks accepting several HTTP codes or by captures without retained request/status provenance.
+- Current concrete unresolved candidates require the evidence in the blocked ledger: paired owned/shared resource views; verification-code sign-in; legacy Home/server detail/password success; provider discovery and EPG schema/example conflicts; subtitle method conflict; composite-image and lineup response bodies; Media.optimizedForStreaming encoding. No more wire changes are justified by the evidence examined in this pass.
+- No claim is made that every operation or nested field has been reviewed. The inventory intentionally retains unreviewed defaults outside the named scopes. A future pass should extend those scopes rather than rerun unchanged gates or re-audit committed batches.
+
+
+## Nested comparison boundary
+
+- A depth-four common-path JSON response comparison found only already-corrected timeline string/array fields and the known playQueueLastAddedItemID string/integer source disagreement. Existing observed integer queue behavior takes precedence; no reversal.
+- Requiredness comparison surfaced eleven stricter selections: library-person tag, section language/type/uuid, and generator Media/tag/Guid fields. Official omission of requiredness alone is not proof of sparse responses on those operations. They remain unchanged pending an operation-specific sparse capture; do not weaken shared Tag/Media/Guid models by analogy with listing/detail.
+- Explicit parameter enum comparison across matched official operations found no remaining omitted values. Legacy provider-specific and undocumented operations still require evidence; their absence upstream is not deletion evidence.
+
