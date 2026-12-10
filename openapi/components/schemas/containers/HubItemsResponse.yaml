@@ -1,4 +1,9 @@
 type: object
 properties:
   MediaContainer:
-    $ref: ./MediaContainer.yaml
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Metadata:
+            $ref: ../metadata/fields/metadata-items.yaml

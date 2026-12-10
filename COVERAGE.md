@@ -171,3 +171,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Official PMS API1.2.5 documents normalizeLoudness/boostDialog on download-queue add, transcode decision and subtitle transcoding, plus two client-profile headers on download-queue add. Added those eight optional inputs with exact locations and integer boolean encoding. Existing start-transcode options were already corrected.
 - Added three synthetic replay scenarios; no download or transcode operation executed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 143 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff classifies all eight inputs as informational optional-parameter additions. Named response-property and operation-selection omission review continues independently.
 
+
+## Hub item response selection
+
+- Official GET /hubs/items references properties-MediaContainer, which includes a Metadata array. The maintained HubItemsResponse selected only paging fields, so generated consumers had no modeled item collection. Added the existing metadata-items selection and a populated paginated synthetic example/replay. No shared metadata requiredness changed.
+- The remaining apparent section type/sort parameter omissions are already represented through exploded mediaQuery properties; no duplicate literal query parameter was added. Explicit response-header and serialization-setting comparisons found no further omissions among matched official operations.
+- Hub response verified by `bun --no-env-file run test:spec`: five validator regressions, zero active lint findings, strict bundles, 144 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports the change from a direct object reference to allOf composition as an object-to-any warning and removals/additions; the inherited paging fields remain present via MediaContainer and the populated paginated replay passes. No field was removed. Operation-specific response omission research continues.
+

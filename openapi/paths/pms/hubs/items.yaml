@@ -3,7 +3,9 @@ get:
   summary: Get a hub's items
   tags:
     - Hubs
-  description: Get the items within a single hub specified by identifier
+  description: |-
+    Get the items within a single hub specified by identifier. The items are
+    returned in MediaContainer.Metadata, as documented by PMS API 1.2.5.
   parameters:
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
@@ -35,6 +37,11 @@ get:
               offset: 1
               size: 1
               totalSize: 1
+              Metadata:
+                - ratingKey: '42'
+                  key: /library/metadata/42
+                  title: Example hub item
+                  type: movie
     '404':
       description: The specified hub could not be found
       content:
