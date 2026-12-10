@@ -1,0 +1,3 @@
+type: boolean
+description: For audio streams, true means PMS can attempt loudness normalization. Documented by the official PMS API 1.2.5 stream schema; presence is not guaranteed for every stream or projection.
+example: true

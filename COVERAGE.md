@@ -185,3 +185,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Added a named StatusContainer content selection with existing paging/status field values and the documented optional message string, then replaced only the two DVR composition refs. The standalone /sync wrapper remains unchanged because no service-specific evidence established its shape.
 - Two synthetic replay scenarios exercise both DVR projections with sibling status/message/paging/DVR properties. No DVR operation executed live. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 146 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports seven expected allOf-removal warnings and seven additions across the affected DVR operations; replacing the erroneously nested wrapper is an intentional wire correction.
 
+
+## Audio capability and decision-selection omissions
+
+- Official stream.canNormalizeLoudness is an optional boolean for audio streams. Added it to MetadataStream, preserving sparse/detail/full projections and existing requiredness. Replays cover true in a sparse listing and false in a detail stream without a key.
+- The proposed DecisionMedia.selected omission was rejected during integration: MetadataMedia already supplies the exact boolean through inheritance. Removed the duplicate definition and retained the two decision replays to exercise independent Media.selected/Part.selected values. No DecisionMedia contract change is needed.
+- Evidence: pinned official1.2.5 stream property and mediaContainerWithDecision Media selection. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 150 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports only informational optional-property additions for canNormalizeLoudness (103 resolved appearances); no requiredness change. No live playback, refresh, or download request executed.
+
