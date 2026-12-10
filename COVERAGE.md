@@ -219,3 +219,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Other apparent error-media differences came from upstream responses that omit content entirely. An omitted upstream schema does not establish a bodyless error, so existing HTML responses are retained. Parameter default, explicit numeric bound and serialization-setting comparisons found no conflicting matched values.
 - `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 161 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff classifies both media additions as informational. No requests sent to Plex. Explicit response-header type comparisons also found no mismatches in matched documented headers.
 
+
+## Discover watchlist request evidence
+
+- Pinned Python PlexAPI MyPlexAccount.watchlist supplies includeCollections=1 and includeExternalMedia=1, with optional sort and numeric type. The registered Discover GET /library/sections/watchlist/all omitted all four. Added their request contracts without claiming defaults, requiring the flags, or closing sort/type enums.
+- Source-derived query replay uses the pre-existing empty watchlist response projection; it is not a new live observation. Alternate /available and /released paths remain unregistered until response/status evidence is established. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 161 PMS and 28 cloud exchanges matched with zero skips/findings. oasdiff classifies all four query additions as informational. Cloud credentials were not used.
+
