@@ -3,7 +3,11 @@ delete:
   summary: Clear a play queue
   tags:
     - Play Queue
-  description: Deletes all items in the play queue, and increases the version of the play queue.
+  description: |-
+    Clear items from a play queue. Do not assume the result is empty: an isolated
+    admin observation on PMS 1.43.4.10903 retained the selected occurrence while
+    advancing the queue version. Read the returned count and item window.
+    See [versioned queue evidence](https://github.com/mtdewwolf/sloplex/blob/9c8448412532fe3a248c9afee317772459038f05/docs/evidence/plex-1.43.4-queue-runtime.json).
   parameters:
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml

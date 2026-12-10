@@ -605,3 +605,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Official PMS API1.2.5 MediaProvider JSON examples supply integer id/parentID and string providerIdentifier/epgSource/friendlyName. Added these optional discovery values separately from metadata-agent management identifiers, whose meaning is not interchangeable. No provider kind, presence or identifier range inferred.
 - Synthetic discovery replay uses invented IDs/names and preserves the existing response status. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 226 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly five informational optional additions on provider discovery. No EPG access or provider discovery executed.
 
+
+## Versioned queue lifecycle semantics
+
+- Sloplex at 9c8448412532fe3a248c9afee317772459038f05 records isolated local-admin PMS1.43.4.10903 queue lifecycle observations: clearing retains the selected occurrence, timeline selection/offset changes do not advance queue version, and window=0 returns no metadata. Qualified the maintained unconditional clear/version descriptions and documented the zero-window case; no claim that every version behaves identically.
+- Synthetic clear response preserves existing JSON types rather than converting the source's XML attribute strings into JSON evidence. No queue created, cleared or played here. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 227 PMS and 42 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports no shape/parameter change; this is a version-qualified semantic correction, not new runtime verification.
+

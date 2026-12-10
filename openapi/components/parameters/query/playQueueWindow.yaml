@@ -1,5 +1,5 @@
 name: window
-description: How many items on each side of the center of the window.
+description: How many items on each side of the center of the window. In isolated PMS 1.43.4.10903 observations, window=0 returned no metadata items, not the center item alone. Read the returned window rather than assuming a fixed count.
 in: query
 schema:
   type: integer
