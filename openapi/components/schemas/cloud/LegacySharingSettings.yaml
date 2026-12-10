@@ -1,0 +1,14 @@
+type: object
+properties:
+  allowSync:
+    $ref: ./fields/sharing-enabled.yaml
+  allowCameraUpload:
+    $ref: ./fields/sharing-enabled.yaml
+  allowChannels:
+    $ref: ./fields/sharing-enabled.yaml
+  filterMovies:
+    $ref: ./fields/sharing-filter.yaml
+  filterTelevision:
+    $ref: ./fields/sharing-filter.yaml
+  filterMusic:
+    $ref: ./fields/sharing-filter.yaml

@@ -1,0 +1,8 @@
+type: object
+properties:
+  library_section_ids:
+    $ref: ./fields/sharing-section-ids.yaml
+  invited_email:
+    $ref: ./fields/invited-account.yaml
+  invited_id:
+    $ref: ./fields/sharing-invited-id.yaml

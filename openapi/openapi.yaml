@@ -1114,6 +1114,12 @@ components:
       $ref: ./components/schemas/authentication/AuthTokenResponse.yaml
     JWTExchangeResponse:
       $ref: ./components/schemas/authentication/JWTExchangeResponse.yaml
+    LegacyShareRequest:
+      $ref: ./components/schemas/cloud/LegacyShareRequest.yaml
+    LegacyShareSelection:
+      $ref: ./components/schemas/cloud/LegacyShareSelection.yaml
+    LegacySharingSettings:
+      $ref: ./components/schemas/cloud/LegacySharingSettings.yaml
     'BadRequestErrorResponse':
       $ref: ./components/schemas/common/BadRequestErrorResponse.yaml
     'Bandwidth':

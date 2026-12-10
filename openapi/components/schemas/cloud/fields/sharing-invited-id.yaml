@@ -1,0 +1,3 @@
+description: Account identifier of an existing or newly created Home user. The pinned consumer passes either an integer user ID or a string read from the XML creation response.
+type: [integer, string]
+example: 42

@@ -1,0 +1,3 @@
+type: string
+description: Serialized sharing filter produced by the Plex account client. An empty string clears the filter; this is not a JSON object.
+example: ''

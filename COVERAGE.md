@@ -61,6 +61,13 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 - Existing success responses are not promoted to verified. Source-derived request replay uses the already documented synthetic 401 HTML error; no successful Home mutation or switch was observed. Managed-user POST PIN actions remain separate missing-operation candidates until response evidence is available.
 - `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles and both drift gates (22 PMS and 25 cloud exchanges; all matched, zero skips/findings). `oasdiff breaking` passed; five new optional query parameters explain this batch's additions. No success-response correction was inferred from an error fixture. Next: sharing JSON body/query omissions, then PMS findings.
 
+## Sharing request batch
+
+- `POST https://plex.tv/api/servers/{machineId}/shared_servers`: adds the JSON body used by pinned Python PlexAPI `inviteFriend`, `createHomeUser`, `createExistingUser` and `updateFriend`. `server_id` is a machine identifier; `shared_server.library_section_ids` selects libraries; recipient is `invited_email` or `invited_id`. `sharing_settings` uses string-encoded booleans and serialized filter strings. No requiredness inferred from a single consumer.
+- `PUT https://plex.tv/api/v2/sharings/{userId}`: adds the six query inputs emitted by `updateFriend`, including empty filter clearing. Source includes a suspicious client-side condition around filterMusic; it still constructs that wire key, but no universal Plex acceptance claim is made.
+- Existing success responses remain unverified and unchanged. Two source-derived synthetic request replays use already documented 401 responses. Missing update/delete share routes, privacy writes and restricted-user PIN POST require successful operation-specific response evidence; do not invent 200 envelopes for them.
+- `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles, 22 PMS and 27 cloud exchanges matched with zero skips/findings. `oasdiff breaking` passed; this batch adds one optional request body and six optional query parameters, with no response changes.
+
 
 ## Resume procedure
 

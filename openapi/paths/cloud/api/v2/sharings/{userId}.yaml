@@ -49,7 +49,10 @@ put:
   summary: Update Share
   tags:
     - Plex.tv v2 - Users
-  description: Update friend filters (allowSync, filterMovies, etc.).
+  description: |-
+    Update sharing permissions and serialized media filters. Send these values
+    in the query string, not a JSON body. Request encoding follows
+    [Python PlexAPI 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
   servers:
     - url: https://plex.tv/api/v2
   parameters:
@@ -69,6 +72,39 @@ put:
       required: true
       schema:
         type: integer
+    - name: allowSync
+      in: query
+      description: Whether the account may sync shared media, encoded as 0 or 1.
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/sharing-enabled.yaml
+    - name: allowCameraUpload
+      in: query
+      description: Camera upload permission, encoded as 0 or 1.
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/sharing-enabled.yaml
+    - name: allowChannels
+      in: query
+      description: Channel access permission, encoded as 0 or 1.
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/sharing-enabled.yaml
+    - name: filterMovies
+      in: query
+      description: Serialized movie sharing filter; an empty value clears it.
+      allowEmptyValue: true
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/sharing-filter.yaml
+    - name: filterTelevision
+      in: query
+      description: Serialized television sharing filter; an empty value clears it.
+      allowEmptyValue: true
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/sharing-filter.yaml
+    - name: filterMusic
+      in: query
+      description: Serialized music sharing filter; an empty value clears it.
+      allowEmptyValue: true
+      schema:
+        $ref: ../../../../../components/schemas/cloud/fields/sharing-filter.yaml
   responses:
     '200':
       description: OK

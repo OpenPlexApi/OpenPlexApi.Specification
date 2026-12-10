@@ -3,7 +3,10 @@ post:
   summary: Share Server (Legacy v1)
   tags:
     - Plex.tv v1 - Users
-  description: Share a library with a friend (legacy v1 XML endpoint).
+  description: |-
+    Share library sections with an account using the legacy server-sharing route.
+    The request body is JSON, as sent by [Python PlexAPI 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py).
+    This request evidence does not verify the existing success response.
   servers:
     - url: https://plex.tv/api
   parameters:
@@ -23,6 +26,24 @@ post:
       required: true
       schema:
         type: string
+  requestBody:
+    description: Server, recipient and selected sections, with optional sharing permissions and filters.
+    content:
+      application/json:
+        schema:
+          $ref: ../../../../../../components/schemas/cloud/LegacyShareRequest.yaml
+        example:
+          server_id: synthetic-server
+          shared_server:
+            library_section_ids: [1, 2]
+            invited_email: alex@example.test
+          sharing_settings:
+            allowSync: '1'
+            allowCameraUpload: '0'
+            allowChannels: '0'
+            filterMovies: ''
+            filterTelevision: ''
+            filterMusic: ''
   responses:
     '200':
       description: OK

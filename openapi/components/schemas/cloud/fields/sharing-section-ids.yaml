@@ -1,0 +1,5 @@
+type: array
+description: Identifiers of library sections selected for the share.
+items:
+  type: integer
+example: [1, 2]
