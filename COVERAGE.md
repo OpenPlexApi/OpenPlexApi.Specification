@@ -212,3 +212,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Resolved official reusable success components establish actual JSON bodies for section creation, stopping all section refreshes, and DVR creation. Replaced invented success:true models with the existing section-detail and corrected DVR selections, or a single empty MediaContainer respectively.
 - Added three synthetic scenarios; no library/DVR creation or refresh cancellation executed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 159 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports three optional success-property removals and three actual envelope additions, all intentional. Queue reset remains separate because the reused playlist component is not sufficient evidence for queue-specific details.
 
+
+## Explicit error representation omissions
+
+- Official1.2.5 explicitly declares HTML for artwork retrieval 404 and security-resource 401; maintained status descriptions omitted their bodies. Added text/html strings and two exact synthetic error-body cases without altering status/access semantics.
+- Other apparent error-media differences came from upstream responses that omit content entirely. An omitted upstream schema does not establish a bodyless error, so existing HTML responses are retained. Parameter default, explicit numeric bound and serialization-setting comparisons found no conflicting matched values.
+- `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 161 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff classifies both media additions as informational. No requests sent to Plex. Explicit response-header type comparisons also found no mismatches in matched documented headers.
+

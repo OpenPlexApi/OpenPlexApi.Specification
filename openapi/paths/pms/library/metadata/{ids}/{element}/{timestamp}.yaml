@@ -75,3 +75,7 @@ get:
             type: string
     '404':
       description: The requested asset is unavailable, including when its stored reference is neither an HTTP(S) URL nor a supported bundle file (Plex PMS changelog SUBS-6640).
+      content:
+        text/html:
+          schema:
+            type: string

@@ -60,6 +60,10 @@ get:
             type: string
     '401':
       description: No valid token was supplied (Plex PMS changelog SUBS-6404).
+      content:
+        text/html:
+          schema:
+            type: string
     '403':
       description: The token is valid but does not permit this operation (Plex PMS changelog SUBS-6404).
       content:
