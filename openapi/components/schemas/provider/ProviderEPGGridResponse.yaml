@@ -1,0 +1,17 @@
+type: object
+properties:
+  MediaContainer:
+    type: object
+    properties:
+      identifier:
+        $ref: ../containers/fields/container-identifier.yaml
+      size:
+        $ref: ./fields/grid-size.yaml
+      offset:
+        $ref: ../containers/fields/container-offset.yaml
+      totalSize:
+        $ref: ../containers/fields/container-total-size.yaml
+      Metadata:
+        type: array
+        items:
+          $ref: ./ProviderEPGProgramme.yaml

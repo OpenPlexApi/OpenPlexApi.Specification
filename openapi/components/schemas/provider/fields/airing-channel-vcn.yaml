@@ -1,0 +1,2 @@
+type: string
+description: Virtual channel number on the airing. Recorded grid values are strings, including dotted numbers.

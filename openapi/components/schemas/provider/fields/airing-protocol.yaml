@@ -1,0 +1,2 @@
+type: string
+description: Protocol advertised for this airing, for example livetv; no exhaustive set is inferred.

@@ -1,0 +1,82 @@
+get:
+  operationId: mediaProviderEpgGrid
+  summary: Get programme airings from a provider grid
+  tags:
+    - EPG
+  description: |-
+    Read the guide grid advertised by a PMS EPG provider. Official PMS API1.2.5
+    documents channelGridKey plus date. Recorded owner-server observations and
+    the JSON consumer in
+    [MyPlexPlayer at ed88cbc4993a5537435c14a8989c11cc182c4ac6](https://github.com/biskyt/MyPlexPlayer/blob/ed88cbc4993a5537435c14a8989c11cc182c4ac6/docs/plex-api.md)
+    establish another mode: endsAt> and beginsAt< select overlapping airings
+    across channels without channelGridKey or date. Supply the pair appropriate
+    to the mode; precedence when mixing modes is not established.
+  parameters:
+    - name: identifier
+      in: path
+      required: true
+      description: EPG provider type documented by PMS API1.2.5.
+      schema:
+        type: string
+        enum: [xmltv, cloud, custom]
+    - name: deviceId
+      in: path
+      required: true
+      description: Numeric provider instance identifier from the advertised provider path.
+      schema:
+        type: integer
+    - name: channelGridKey
+      in: query
+      description: Channel key for the documented channel/date mode; supply with date.
+      schema:
+        type: string
+    - name: date
+      in: query
+      description: Date for the documented channel/date mode; supply with channelGridKey.
+      schema:
+        type: string
+        format: date
+    - name: endsAt>
+      in: query
+      description: Lower window boundary in Unix epoch seconds; request airings ending after this time. Supply with beginsAt< for the recorded window mode.
+      schema:
+        type: integer
+        format: int64
+    - name: beginsAt<
+      in: query
+      description: Upper window boundary in Unix epoch seconds; request airings beginning before this time. Supply with endsAt> for the recorded window mode.
+      schema:
+        type: integer
+        format: int64
+  responses:
+    '200':
+      description: Programme metadata with scheduled Media airings.
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../../components/headers/X-Plex-Container-Total-Size.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/provider/ProviderEPGGridResponse.yaml
+          example:
+            MediaContainer:
+              size: 1
+              Metadata:
+                - ratingKey: example-programme
+                  title: Example Programme
+                  type: episode
+                  Media:
+                    - id: 1
+                      beginsAt: 1700000000
+                      endsAt: 1700003600
+                      channelIdentifier: example-channel
+                      channelVcn: '6.1'
+                      protocol: livetv
+    '404':
+      description: No provider with the identifier was found.
+      content:
+        text/html:
+          schema:
+            type: string

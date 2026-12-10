@@ -1,0 +1,11 @@
+description: Programme metadata and its scheduled airings, not a library file/part hierarchy.
+allOf:
+  - $ref: ../metadata/MetadataFields.yaml
+  - type: object
+    properties:
+      Media:
+        $ref: ./fields/grid-airings.yaml
+      Channel:
+        $ref: ../metadata/fields/listed-tags.yaml
+      Genre:
+        $ref: ../metadata/fields/listed-tags.yaml

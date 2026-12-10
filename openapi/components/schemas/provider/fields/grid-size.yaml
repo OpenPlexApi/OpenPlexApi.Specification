@@ -1,0 +1,2 @@
+description: Number of grid metadata records. Recorded JSON supplies an integer; the official API1.2.5 JSON example also shows a string.
+type: [integer, string]

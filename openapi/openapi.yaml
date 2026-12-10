@@ -956,6 +956,8 @@ paths:
     $ref: ./paths/pms/library/streams/{streamId}.{ext}.yaml
   /tv.plex.providers.epg.{identifier}:{deviceId}/lineups/dvr/channels:
     $ref: ./paths/pms/tv.plex.providers.epg.{identifier}_colon/{deviceId}/lineups/dvr/channels.yaml
+  /tv.plex.providers.epg.{identifier}:{deviceId}/grid:
+    $ref: ./paths/pms/tv.plex.providers.epg.{identifier}_colon/{deviceId}/grid.yaml
   /livetv/dvrs/{dvrId}/channels/{channel}/tune:
     $ref: ./paths/pms/livetv/dvrs/{dvrId}/channels/{channel}/tune.yaml
   /livetv/dvrs/{dvrId}/devices/{deviceId}:
@@ -1130,6 +1132,12 @@ components:
       $ref: ./components/schemas/provider/ProviderEPGChannel.yaml
     ProviderEPGChannelsResponse:
       $ref: ./components/schemas/provider/ProviderEPGChannelsResponse.yaml
+    ProviderEPGAiring:
+      $ref: ./components/schemas/provider/ProviderEPGAiring.yaml
+    ProviderEPGProgramme:
+      $ref: ./components/schemas/provider/ProviderEPGProgramme.yaml
+    ProviderEPGGridResponse:
+      $ref: ./components/schemas/provider/ProviderEPGGridResponse.yaml
     DVRListResponse:
       $ref: ./components/schemas/tv/DVRListResponse.yaml
     DVRDeviceMutationResponse:

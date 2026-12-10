@@ -1,0 +1,3 @@
+description: Scheduled airing end, in Unix epoch seconds.
+type: integer
+format: int64

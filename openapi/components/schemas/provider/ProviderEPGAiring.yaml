@@ -1,0 +1,30 @@
+type: object
+properties:
+  id:
+    $ref: ../media/fields/media-id.yaml
+  beginsAt:
+    $ref: ./fields/airing-begins-at.yaml
+  endsAt:
+    $ref: ./fields/airing-ends-at.yaml
+  channelID:
+    $ref: ./fields/airing-channel-id.yaml
+  channelIdentifier:
+    $ref: ./fields/epg-channel-id.yaml
+  channelVcn:
+    $ref: ./fields/airing-channel-vcn.yaml
+  channelTitle:
+    $ref: ../tv/fields/channel-title.yaml
+  channelCallSign:
+    $ref: ../tv/fields/channel-call-sign.yaml
+  channelThumb:
+    $ref: ../tv/fields/channel-thumb.yaml
+  gridKey:
+    $ref: ./fields/epg-channel-grid-key.yaml
+  protocol:
+    $ref: ./fields/airing-protocol.yaml
+  audioChannels:
+    $ref: ../media/fields/media-audioChannels.yaml
+  duration:
+    $ref: ../media/fields/media-duration.yaml
+  videoResolution:
+    $ref: ../media/fields/media-videoResolution.yaml

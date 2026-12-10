@@ -1,0 +1,3 @@
+description: Scheduled airing start, in Unix epoch seconds.
+type: integer
+format: int64
