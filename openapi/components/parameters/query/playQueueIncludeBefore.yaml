@@ -2,5 +2,8 @@ name: includeBefore
 description: Whether to include the items before the center; if 0, the center is not included either. Defaults to 1.
 in: query
 schema:
-  $ref: ../../schemas/common/BoolInt.yaml
+  type: integer
+  format: int32
+  enum: [0, 1]
+  default: 1
 example: 1

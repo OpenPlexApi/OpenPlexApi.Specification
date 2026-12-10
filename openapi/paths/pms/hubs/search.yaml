@@ -33,6 +33,12 @@ get:
     - $ref: ../../../components/parameters/query/hubSearchSectionId.yaml
     - $ref: ../../../components/parameters/query/hubSearchLimit.yaml
     - $ref: ../../../components/parameters/query/hubSearchIncludeCollections.yaml
+    - name: includeExternalMedia
+      description: External-media selector sent as 1 by PlexServer.search in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd; no server default is established.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
   responses:
     '200':
       description: OK

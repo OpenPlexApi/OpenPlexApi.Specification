@@ -79,6 +79,21 @@ get:
       schema:
         type: integer
       x-speakeasy-name-override: mediaType
+    - name: sectionID
+      description: Library section identifier used by PlexServer.playlists in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd.
+      in: query
+      schema:
+        type: integer
+    - name: title
+      description: Partial playlist title filter used by the same pinned consumer.
+      in: query
+      schema:
+        type: string
+    - name: sort
+      description: Comma-separated field orderings with optional asc or desc direction after a colon, as emitted by the pinned consumer.
+      in: query
+      schema:
+        type: string
   responses:
     '200':
       description: OK

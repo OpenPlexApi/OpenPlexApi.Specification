@@ -50,6 +50,8 @@ get:
     - name: sort
       description: The field on which to sort.  Multiple orderings can be specified separated by `,` and the direction specified following a `:` (`desc` or `asc`; `asc` is assumed if not provided).  Note `metadataItemID` may not be used here.
       in: query
+      style: form
+      explode: false
       schema:
         type: array
         items:
