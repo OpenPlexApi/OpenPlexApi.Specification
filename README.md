@@ -99,6 +99,8 @@ On the same PMS build, `GET /livetv/sessions` returned `403 text/html` with a to
 
 Prioritize Plex.tv v2 `GET /resources` next: [Reaparr's server discovery](https://github.com/Reaparr/Reaparr/blob/3727dc99bcd3096f456831e1e858886a8018d419/src/PlexApi/PlexAccount/GetAccessiblePlexServers/GetAccessiblePlexServersCommandHandler.cs) uses a default view and a second view requesting HTTPS, relay, and IPv6, then combines their connection data. Verify both views with a disposable account that has owned and shared servers, especially optional server access tokens and connection fields. Follow with [Reaparr's account sign-in flow](https://github.com/Reaparr/Reaparr/blob/3727dc99bcd3096f456831e1e858886a8018d419/src/PlexApi/PlexAccount/PlexSignIn/PlexSignInCommandHandler.cs), including the verification-code case, using a separate authorized account. This is prioritization from consumer source, not a usage-frequency ranking or a new cloud conformance result.
 
+Resource discovery also exposes an optional boolean `searchEnabled`, observed on 2026-12-05 for a shared server reporting PMS `1.43.5.11079-b3b13e506`. The synthetic cloud replay covers this field without claiming that the original request's connection flags were retained. Paired default/HTTPS/relay/IPv6 live coverage remains outstanding; see [the maintenance ledger](COVERAGE.md).
+
 ### Optional live check: Prism and curl
 
 After bundling, set `PMS_URL` to the origin of an authorized PMS (scheme, host and port only; no token). Start the installed proxy in one terminal:

@@ -74,6 +74,8 @@ properties:
     $ref: ./fields/plexDevice-publicAddressMatches.yaml
   relay:
     $ref: ./fields/plexDevice-relay.yaml
+  searchEnabled:
+    $ref: ./fields/plexDevice-searchEnabled.yaml
   sourceTitle:
     $ref: ./fields/plexDevice-sourceTitle.yaml
   synced:

@@ -1,0 +1,52 @@
+# Contract maintenance coverage
+
+## Resume checkpoint
+
+Baseline: `bcfc79d98051f8d1ef65c7b3b33faba8a17127c5` (clean worktree at start). Review date: 2026-12-10. Maintained input: `openapi/openapi.yaml`. No publication authorized. Local commits are authorized after verification.
+
+Inventory identity is effective server/base path + HTTP method + literal path. The baseline has 407 operations, including 53 Plex-hosted operations. PMS uses all three server templates declared at the root; these are alternative deployments, not three separate capabilities. The path registry and referenced Path Items at the baseline commit are the authoritative complete inventory. The per-operation ledger is being materialized from Redocly's resolved baseline (`dist/maintenance-baseline.json`, ignored, reproducible from that commit). Do not count a tag or an operation ID as a destination.
+
+Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope), **blocked** (specific missing evidence or permission). An offline replay is not live verification. A reviewed request does not establish all response fields. Missing operations are tracked separately from malformed existing operations.
+
+## Priority and capability ledger
+
+| Priority | Capability | Baseline operations | Status | Scope / next action |
+| --- | --- | ---: | --- | --- |
+| 1 | Plex.tv v2 resources | 1 | in progress | Default request and `includeHttps=1&includeRelay=1&includeIPv6=1`; owned/shared resources, omitted access token, connection fields |
+| 2 | Plex.tv v2 authentication | 10 | in progress | Sign-in verification code, PIN linking, token lifecycle; compare pinned consumers |
+| 2 | Client identity authentication | 4 | in progress | JWK registration, keys, nonce, JWT exchange |
+| 3 | PMS General / Users | 31 | in progress | Security resources, transient tokens, MyPlex account/claim/reachability, startup responses |
+| 3 | PMS Play Queue / Download Queue / Transcoder | 27 | in progress | Account boundaries, media response selection, stream/manifest formats |
+| 4 | Plex.tv v2 users / general | 15 | in progress | Home, sharing, view-state, webhooks; errors do not establish success schemas |
+| 4 | Plex.tv v1 authentication / users | 11 | in progress | Effective base paths, XML representation, sharing request bodies |
+| 4 | Plex.tv root authentication / general / users | 6 | in progress | Legacy PIN, account, invitation and catalog contracts |
+| 4 | Discover | 4 | in progress | Search selectors, watchlist projection and mutation contracts |
+| 5 | PMS Library / Content | 140 | unreviewed | Compare documented default/sparse projections and field ownership |
+| 5 | PMS Hubs / Search | 18 | unreviewed | Child envelopes, expansion and pagination |
+| 5 | PMS Collections / Library Collections | 4 | unreviewed | Membership, ordering and artwork |
+| 5 | PMS Playlist / Playlists / Library Playlists | 17 | unreviewed | Enumeration, items, generators and mutations |
+| 6 | PMS Playback / Timeline / Rate | 31 | unreviewed | Destination, state reporting and playback commands; no live execution |
+| 6 | PMS Status / Events | 9 | unreviewed | Session projections, SSE and WebSocket distinctions |
+| 7 | PMS DVRs / EPG / Live TV / Devices / Subscriptions | 57 | unreviewed | Hardware/role/version boundaries; no tuning or scanning |
+| 8 | PMS Activities / Butler / Preferences / Provider / Log / UltraBlur / Updater | 22 | unreviewed | Administration and supporting capabilities |
+
+## Resource evidence
+
+- Consumer: [Reaparr discovery at `3727dc99bcd3096f456831e1e858886a8018d419`](https://github.com/Reaparr/Reaparr/blob/3727dc99bcd3096f456831e1e858886a8018d419/src/PlexApi/PlexAccount/GetAccessiblePlexServers/GetAccessiblePlexServersCommandHandler.cs). Makes both resource requests and merges connections. Its handling of empty tokens is not proof that the wire property is omitted or null.
+- Existing private observation inspected only through value-free field/type summaries: 2026-12-05 throwaway account, one shared server reporting PMS `1.43.5.11079-b3b13e506`; JSON included boolean `searchEnabled`, an access token, and three HTTPS connections with `IPv6: false` and `relay: false`. The capture alone does not recover the exact query options. No private values copied into this ledger.
+- Paired live default/expanded requests, owned servers, missing tokens and actual relay/IPv6 connections: **blocked** pending an explicitly authorized disposable account covering those cases and a service-scoped credential source. Existing `.env` credentials are not assumed to be an account token or new authorization.
+- Keep current requiredness unchanged until a versioned observation or explicit service-specific guarantee settles omitted/null fields. Do not interpret consumer defaults as wire evidence.
+
+## Tooling and verification
+
+- Read repository instructions, README and architecture before review. Skills used: redocly-cli, ponytail, hunter; navigating-code for semantic-tool capability assessment.
+- `bun install --frozen-lockfile`: passed, no dependency changes.
+- Before-edit strict Redocly bundle: passed; canonical baseline saved as ignored `dist/maintenance-baseline.json`.
+- YAML LSP does not implement references; WebStorm unavailable; Rider has no open project. User authorized installing/configuring needed tooling. Codebase Memory index created for this exact repository, without persistent repository artifacts. Redocly resolves OpenAPI references; JSON-pointer inspection of the resolved baseline is available for contract dependencies.
+- Resource batch adds only optional `PlexDevice.searchEnabled`, corrects the relay description, and adds a synthetic cloud replay. Existing requiredness is unchanged. Resolved references show `CloudResourcesResponse` and the existing PMS `ClientListResponse` both use `PlexDevice`.
+- Resource verification: `bun --no-env-file run test:spec` passed (zero active lint findings, strict bundles, nonempty PMS/cloud drift with all exchanges matched and zero skips/findings). `oasdiff breaking` passed; changelog reports exactly two informational optional-property additions (`GET /resources` and `GET /clients`). No breaking changes.
+- Native Kiota could not execute because of filesystem permissions. User then explicitly narrowed this task to YAML specification maintenance and instructed skipping all SDK generation. No generated source was changed; native client verification is not claimed. The unexecuted new C# harness was removed.
+
+## Resume procedure
+
+Continue with client identity bootstrap security and token response casing, then the remaining capabilities in priority order. For a supported correction update the owning field/projection, operation documentation, sanitized replay and this ledger; run `bun --no-env-file run test:spec` and compare candidate against baseline. SDK generation is explicitly out of scope per the user's 2026-12-10 instruction. Commit only verified YAML batches. Never promote unreviewed work to blocked merely because a live account is unavailable.

@@ -3,7 +3,13 @@ get:
   summary: Get Server Resources
   tags:
     - Plex.tv v2 - Plex
-  description: Get Plex server access tokens and server connections
+  description: |-
+    Get resource records, including server access tokens and advertised connections.
+    Reaparr requests this route both without connection flags and with
+    `includeHttps=1&includeRelay=1&includeIPv6=1`, then combines connection data.
+    These flags select connection variants; they do not establish that a resource
+    is reachable or that the account can access every advertised server.
+    See the [pinned consumer](https://github.com/Reaparr/Reaparr/blob/3727dc99bcd3096f456831e1e858886a8018d419/src/PlexApi/PlexAccount/GetAccessiblePlexServers/GetAccessiblePlexServersCommandHandler.cs).
   servers:
     - url: https://plex.tv/api/v2
   parameters:
@@ -18,9 +24,7 @@ get:
             default: 0
       example: 1
     - name: includeRelay
-      description: |-
-        Include Relay addresses in the results
-        E.g: https://10-0-0-25.bbf8e10c7fa20447cacee74cd9914cde.plex.direct:32400
+      description: Include relay connections in the results. An HTTPS connection is not necessarily a relay; inspect its relay flag.
       in: query
       schema:
         allOf:
