@@ -156,3 +156,11 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Requiredness comparison surfaced eleven stricter selections: library-person tag, section language/type/uuid, and generator Media/tag/Guid fields. Official omission of requiredness alone is not proof of sparse responses on those operations. They remain unchanged pending an operation-specific sparse capture; do not weaken shared Tag/Media/Guid models by analogy with listing/detail.
 - Explicit parameter enum comparison across matched official operations found no remaining omitted values. Legacy provider-specific and undocumented operations still require evidence; their absence upstream is not deletion evidence.
 
+
+## Current evidence exhausted
+
+- Extended common-path nested scalar-type and enum comparisons to depth eight. The only enum omission was diskFull, now fixed. Other differences reduce to already-corrected timeline list encodings, the documented queue-ID string/integer disagreement, external Guid.id incorrectly typed integer upstream (maintained strings are supported by prior observations), and the unresolved Media.optimizedForStreaming encoding. No further wire correction follows from those disagreements without new evidence.
+- The actionable discrepancy set from the pinned official1.2.5 snapshot, pinned Reaparr/Python consumers and provenance-preserving prior observations is exhausted for the comparisons recorded here. Broader runtime/version/role coverage and unexamined semantics are not claimed complete; the ledger retains their unreviewed status.
+- Resume prerequisites: an explicitly authorized disposable Plex account with owned/shared resources (plus relay/IPv6 reachability), a separate authorized 2FA account, and a resettable PMS with the relevant DVR/provider/media fixtures for the blocked cases. Alternatively, corrected official schemas or newly pinned consumer/status evidence can unblock individual candidates without live access.
+- Final verification remains the last post-code-edit `bun --no-env-file run test:spec`: five validator regressions, zero active lint findings, strict bundles, 140 PMS and 27 cloud exchanges matched with zero skips/findings. Workflow actionlint passed. Intentional compatibility corrections remain reported; nothing was pushed or released. Latest code commit: `76c429a`.
+
