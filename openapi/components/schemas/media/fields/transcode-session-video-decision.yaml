@@ -1,0 +1,2 @@
+type: string
+description: Video processing decision reported by the transcode session.

@@ -1,0 +1,2 @@
+type: string
+description: Playback identifier reported by the player; distinct from playbackSessionId.

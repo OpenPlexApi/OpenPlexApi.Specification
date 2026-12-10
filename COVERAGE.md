@@ -497,3 +497,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The pinned Tracearr sessions fixture contains part decision/selected/bitrate/height/width and stream decision/location. Added those optional fields to session-only projections using the existing playback decision, selection, dimension and bitrate values; library projections are unchanged.
 - Synthetic transcode replay covers all seven fields without executing playback. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 209 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports exactly seven informational optional additions solely on /status/sessions. Player device/profile/playback identifiers and additional transcode details remain separate response-field review candidates.
 
+
+## Player and transcode detail fields
+
+- Pinned Patina Player decoding and Tracearr JSON corroborate device/profile; Tracearr also supplies distinct playbackId/playbackSessionId strings. Added those four optional fields to Player, whose response use is active playback.
+- Pinned Go TranscodeSession decoding corroborates video/audio/subtitle decisions, output video/audio codecs and hardware decoding/encoding API names; Tracearr JSON independently supplies all except subtitleDecision. Added seven optional fields without closing decision enums or inferring hardware presence. Existing download-queue TranscodeSession consumers inherit optional fields without a promise of presence.
+- Synthetic active-session replay exercises all eleven additions. No live playback, downloading or hardware-transcode test. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 210 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports twenty-five informational optional-property appearances across active sessions and the two download-item response consumers. Remaining numeric transcode offset/time fields need unit-specific evidence before assigning semantics.
+

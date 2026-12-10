@@ -44,3 +44,17 @@ properties:
     $ref: ./fields/transcode-session-hw-full-pipeline.yaml
   transcodeHwRequested:
     $ref: ./fields/transcode-session-hw-requested.yaml
+  videoDecision:
+    $ref: ./fields/transcode-session-video-decision.yaml
+  audioDecision:
+    $ref: ./fields/transcode-session-audio-decision.yaml
+  subtitleDecision:
+    $ref: ./fields/transcode-session-subtitle-decision.yaml
+  videoCodec:
+    $ref: ./fields/media-videoCodec.yaml
+  audioCodec:
+    $ref: ./fields/media-audioCodec.yaml
+  transcodeHwDecoding:
+    $ref: ./fields/transcode-session-hw-decoding.yaml
+  transcodeHwEncoding:
+    $ref: ./fields/transcode-session-hw-encoding.yaml

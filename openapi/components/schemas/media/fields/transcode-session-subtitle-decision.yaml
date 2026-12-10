@@ -1,0 +1,2 @@
+type: string
+description: Subtitle processing decision reported by the transcode session.

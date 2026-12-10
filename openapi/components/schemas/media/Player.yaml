@@ -47,3 +47,11 @@ properties:
     $ref: ./fields/player-vendor.yaml
   version:
     $ref: ./fields/player-version.yaml
+  device:
+    $ref: ./fields/player-device.yaml
+  profile:
+    $ref: ./fields/player-profile.yaml
+  playbackId:
+    $ref: ./fields/player-playback-id.yaml
+  playbackSessionId:
+    $ref: ./fields/player-playback-session-id.yaml

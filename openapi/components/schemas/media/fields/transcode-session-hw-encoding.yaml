@@ -1,0 +1,2 @@
+type: string
+description: Hardware API reported for video encoding, when present.
