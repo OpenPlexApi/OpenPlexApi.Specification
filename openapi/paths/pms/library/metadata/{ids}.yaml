@@ -46,6 +46,10 @@ get:
   description: |-
     Get one or more library items by ID, with the metadata and available expansions for each item.
     On PMS 1.43.5.11079 (JSON, API 1.0.0), `excludeFields=title,summary` omitted those two fields on the tested movie without removing its external IDs or nested media. Field selection is a request, not a guarantee; see [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+    Additional expansion selectors below are emitted by PlexObject._buildDetailsKey
+    and PlexPartialObject._INCLUDES in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/base.py).
+    Their presence does not guarantee a corresponding response field or establish server defaults.
   parameters:
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -155,6 +159,59 @@ get:
       in: query
       schema:
         type: boolean
+    - name: includeAllConcerts
+      description: All-concerts expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeBandwidths
+      description: Bandwidth expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeChildren
+      description: Child-item expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeConcerts
+      description: Concert expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeGeolocation
+      description: Geolocation expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeLoudnessRamps
+      description: Loudness-ramp expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includePreferences
+      description: Preference expansion selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeRelatedCount
+      description: Related-item count selector supported by the pinned consumer.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: includeFields
+      description: Comma-separated field selection supplied by the pinned consumer, for example thumbBlurHash,artBlurHash.
+      in: query
+      schema:
+        type: string
     - name: excludeElements
       description: Comma-separated list of response elements to omit.
       in: query
