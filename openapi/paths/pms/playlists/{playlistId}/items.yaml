@@ -414,6 +414,10 @@ put:
     - Library Playlists
   description: |-
     Add items to a manually managed playlist from a content `uri` or a `playQueueID`. For a smart playlist, a new `uri` replaces its rules. Only the account that owns the play queue or the server owner can use it, and items the caller cannot access are skipped. See the [Plex PMS reference](https://developer.plex.tv/pms/).
+    For the background-processing playlist, Video.optimize in
+    [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/video.py)
+    instead supplies bracketed Item keys, modeled below by their exact wire names.
+    Empty setting values are sent by this consumer and are distinct from omitted keys.
   parameters:
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -441,6 +445,119 @@ put:
       in: query
       schema:
         type: integer
+    - name: Item[type]
+      description: Optimizer generator type; the pinned consumer sends 42.
+      in: query
+      schema:
+        type: integer
+    - name: Item[title]
+      description: Title of the optimized version.
+      in: query
+      schema:
+        type: string
+    - name: Item[target]
+      description: Target profile name, or empty when selecting a target tag.
+      in: query
+      schema:
+        type: string
+    - name: Item[targetTagID]
+      description: Target tag identifier, or an empty value for a custom profile.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[locationID]
+      description: Library location identifier; -1 selects the original item's folder in the pinned consumer.
+      in: query
+      schema:
+        type: integer
+    - name: Item[Location][uri]
+      description: Library URI selecting the source item or directory.
+      in: query
+      schema:
+        type: string
+    - name: Item[Device][profile]
+      description: Device profile for a custom optimization target.
+      in: query
+      schema:
+        type: string
+    - name: Item[Policy][scope]
+      description: Optimization policy scope emitted by the pinned consumer.
+      in: query
+      schema:
+        type: string
+        enum: [all, count]
+    - name: Item[Policy][value]
+      description: Number of items for a count policy; the consumer sends 0 for an unlimited policy.
+      in: query
+      schema:
+        type: integer
+    - name: Item[Policy][unwatched]
+      description: Restrict optimization to unwatched items when 1.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
+    - name: Item[MediaSettings][videoQuality]
+      description: Video quality setting, or empty for original quality.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[MediaSettings][videoResolution]
+      description: Video resolution setting, or empty for original quality.
+      in: query
+      schema:
+        type: string
+    - name: Item[MediaSettings][maxVideoBitrate]
+      description: Maximum video bitrate setting, or empty for original quality.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[MediaSettings][audioBoost]
+      description: Audio boost setting; the pinned video consumer sends an empty value.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[MediaSettings][subtitleSize]
+      description: Subtitle size setting; the pinned video consumer sends an empty value.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[MediaSettings][musicBitrate]
+      description: Music bitrate setting; the pinned video consumer sends an empty value.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[MediaSettings][photoQuality]
+      description: Photo quality setting; the pinned video consumer sends an empty value.
+      in: query
+      schema:
+        oneOf:
+          - type: integer
+          - type: string
+            enum: ['']
+    - name: Item[MediaSettings][photoResolution]
+      description: Photo resolution setting; the pinned video consumer sends an empty value.
+      in: query
+      schema:
+        type: string
   responses:
     '200':
       description: Updated playlist metadata in a MediaContainer, as documented by PMS API 1.2.5.
