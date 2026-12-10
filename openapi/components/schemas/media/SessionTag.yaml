@@ -1,0 +1,26 @@
+description: Active-session credit tag with its session-specific identifier encoding.
+type: object
+properties:
+  confidence:
+    $ref: ../metadata/fields/tag-confidence.yaml
+  context:
+    $ref: ../metadata/fields/tag-context.yaml
+  filter:
+    $ref: ../metadata/fields/tag-filter.yaml
+  id:
+    $ref: ./fields/session-tag-id.yaml
+  ratingKey:
+    $ref: ../metadata/fields/tag-ratingKey.yaml
+  role:
+    $ref: ../metadata/fields/tag-role.yaml
+  tag:
+    $ref: ../metadata/fields/tag-name.yaml
+  tagKey:
+    $ref: ../metadata/fields/tag-key.yaml
+  tagType:
+    $ref: ../metadata/fields/tag-tagType.yaml
+  thumb:
+    $ref: ../metadata/fields/tag-thumb.yaml
+required:
+  - tag
+additionalProperties: true

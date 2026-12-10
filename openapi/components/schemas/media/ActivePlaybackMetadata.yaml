@@ -8,7 +8,7 @@ allOf:
       Country:
         $ref: ../metadata/fields/meta-item-tag-array.yaml
       Director:
-        $ref: ../metadata/fields/meta-item-tag-array.yaml
+        $ref: ./fields/session-tags.yaml
       Genre:
         $ref: ../metadata/fields/meta-item-tag-array.yaml
       Media:
@@ -18,9 +18,9 @@ allOf:
       Rating:
         $ref: ./fields/session-ratings.yaml
       Role:
-        $ref: ../metadata/fields/meta-item-tag-array.yaml
+        $ref: ./fields/session-tags.yaml
       Writer:
-        $ref: ../metadata/fields/meta-item-tag-array.yaml
+        $ref: ./fields/session-tags.yaml
       Player:
         $ref: ./Player.yaml
       Session:
@@ -41,3 +41,7 @@ allOf:
         $ref: ../containers/fields/library-section-title.yaml
       grandparentSlug:
         $ref: ./fields/session-grandparent-slug.yaml
+      Producer:
+        $ref: ./fields/session-tags.yaml
+      UltraBlurColors:
+        $ref: ./fields/session-ultrablur-colors.yaml

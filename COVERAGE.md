@@ -510,3 +510,15 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Tracearr's pinned sessions fixture supplies librarySectionKey/librarySectionTitle/grandparentSlug and hardware decoding/encoding display names. Patina's TranscodeSession decoder and the [Rust fixture at e5492c471008311bf14a6e504efc2de3897e9879](https://github.com/worried-networking/plex-api.rs/blob/e5492c471008311bf14a6e504efc2de3897e9879/crates/plex-api/tests/mocks/transcode/video_sessions.json) corroborate output container/audioChannels/width/height. Added optional fields with existing matching values where available.
 - Synthetic replay exercises all nine additions. No live playback or hardware test. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 211 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports twenty-one informational optional-property appearances across sessions and the two download-item response consumers. minOffsetAvailable/maxOffsetAvailable/timeStamp/remaining remain unmodeled pending exact units and semantics; sample magnitudes alone do not establish them.
 
+
+## Transcode timing evidence boundary
+
+- Pinned Python PlexAPI media.py does not document these transcode timing fields. Patina only converts their numeric values. Rust TranscodeSessionStats at e5492c471008311bf14a6e504efc2de3897e9879 says remaining only "appears" to be seconds and supplies no unit documentation for timeStamp/minOffsetAvailable/maxOffsetAvailable. No timing contract was inferred from casts or sample magnitudes.
+- Required evidence: a pinned authoritative description of each field's units and reference point, or a versioned controlled observation that distinguishes elapsed seconds, milliseconds and timestamps. No live timing experiment is authorized or executed here. This blocks only those four timing fields, not independent session response review.
+
+
+## Active-session credits and color arrays
+
+- The pinned Tracearr sessions fixture encodes Director/Writer/Role/Producer IDs as strings. Added SessionTag using the same tag values and required tag name, but a session-specific quoted/numeric ID. Applied it only to these evidenced credit arrays, preserving unrelated Genre/Country/Autotag and library tags.
+- Added the missing Producer selection and UltraBlurColors array, reusing the existing color object. Synthetic replay covers all four quoted credit IDs and four color strings. No live playback. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 212 PMS and 41 cloud exchanges matched with zero skips/findings. Composition-aware oasdiff reports the intentional shared credit-ID widening and two optional collection additions solely on /status/sessions.
+

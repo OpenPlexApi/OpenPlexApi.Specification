@@ -1104,6 +1104,8 @@ components:
       $ref: ./components/schemas/metadata/CommonMetadataFields.yaml
     SessionRating:
       $ref: ./components/schemas/media/SessionRating.yaml
+    SessionTag:
+      $ref: ./components/schemas/media/SessionTag.yaml
     ProviderDirectory:
       $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:

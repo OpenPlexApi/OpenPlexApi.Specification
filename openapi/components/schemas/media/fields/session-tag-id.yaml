@@ -1,0 +1,4 @@
+description: Tag identifier on active-session credits, accepting quoted and numeric forms.
+oneOf:
+  - $ref: ../../metadata/fields/tag-id.yaml
+  - type: string
