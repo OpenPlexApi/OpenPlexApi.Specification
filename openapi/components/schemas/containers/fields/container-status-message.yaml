@@ -1,0 +1,2 @@
+type: string
+description: Message associated with the container status, typically describing an error.

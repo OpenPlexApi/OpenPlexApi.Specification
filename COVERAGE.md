@@ -178,3 +178,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The remaining apparent section type/sort parameter omissions are already represented through exploded mediaQuery properties; no duplicate literal query parameter was added. Explicit response-header and serialization-setting comparisons found no further omissions among matched official operations.
 - Hub response verified by `bun --no-env-file run test:spec`: five validator regressions, zero active lint findings, strict bundles, 144 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports the change from a direct object reference to allOf composition as an object-to-any warning and removals/additions; the inherited paging fields remain present via MediaContainer and the populated paginated replay passes. No field was removed. Operation-specific response omission research continues.
 
+
+## DVR container composition correction
+
+- Confirmed the operation-selection review's DVR concern: MediaContainerWithStatus is an envelope, not container contents. Both DVRResponse and DVRDeviceMutationResponse embedded that envelope inside MediaContainer, modeling status/paging under an erroneous second MediaContainer.
+- Added a named StatusContainer content selection with existing paging/status field values and the documented optional message string, then replaced only the two DVR composition refs. The standalone /sync wrapper remains unchanged because no service-specific evidence established its shape.
+- Two synthetic replay scenarios exercise both DVR projections with sibling status/message/paging/DVR properties. No DVR operation executed live. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 146 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports seven expected allOf-removal warnings and seven additions across the affected DVR operations; replacing the erroneously nested wrapper is an intentional wire correction.
+

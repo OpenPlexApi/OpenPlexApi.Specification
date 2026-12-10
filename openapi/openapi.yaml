@@ -1220,6 +1220,8 @@ components:
       $ref: ./components/schemas/provider/MetadataAgentProviderGroupItemResponse.yaml
     MetadataAgentType:
       $ref: ./components/schemas/provider/MetadataAgentType.yaml
+    StatusContainer:
+      $ref: ./components/schemas/containers/StatusContainer.yaml
     'BadRequestErrorResponse':
       $ref: ./components/schemas/common/BadRequestErrorResponse.yaml
     'Bandwidth':

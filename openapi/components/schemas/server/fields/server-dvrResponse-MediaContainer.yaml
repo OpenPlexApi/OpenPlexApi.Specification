@@ -1,5 +1,5 @@
 allOf:
-  - $ref: ../../containers/MediaContainerWithStatus.yaml
+  - $ref: ../../containers/StatusContainer.yaml
   - type: object
     properties:
       DVR:

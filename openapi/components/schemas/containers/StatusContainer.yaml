@@ -1,0 +1,9 @@
+description: Container contents with a status and optional message, as selected by the official PMS API 1.2.5 DVR responses. This schema does not introduce another MediaContainer envelope.
+allOf:
+  - $ref: ./MediaContainer.yaml
+  - type: object
+    properties:
+      status:
+        $ref: ./fields/container-status.yaml
+      message:
+        $ref: ./fields/container-status-message.yaml
