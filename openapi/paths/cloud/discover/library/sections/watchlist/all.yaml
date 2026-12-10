@@ -25,13 +25,17 @@ get:
       in: query
       description: Collection expansion selector; the pinned consumer sends 1.
       schema:
-        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+        type: integer
+        format: int32
+        enum: [0, 1]
       example: 1
     - name: includeExternalMedia
       in: query
       description: External-media expansion selector; the pinned consumer sends 1.
       schema:
-        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+        type: integer
+        format: int32
+        enum: [0, 1]
       example: 1
     - name: sort
       in: query
