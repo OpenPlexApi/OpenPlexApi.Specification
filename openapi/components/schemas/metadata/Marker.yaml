@@ -20,3 +20,5 @@ properties:
     $ref: ./fields/marker-id.yaml
   startTimeOffset:
     $ref: ./fields/marker-startTimeOffset.yaml
+  final:
+    $ref: ./fields/marker-final.yaml

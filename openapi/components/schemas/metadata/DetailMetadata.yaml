@@ -32,3 +32,5 @@ allOf:
         $ref: ../containers/fields/library-section-title.yaml
       grandparentSlug:
         $ref: ../media/fields/session-grandparent-slug.yaml
+      Marker:
+        $ref: ./fields/detail-markers.yaml

@@ -1,0 +1,4 @@
+description: Intro, credits and other markers returned when requested and available.
+type: array
+items:
+  $ref: ../Marker.yaml
