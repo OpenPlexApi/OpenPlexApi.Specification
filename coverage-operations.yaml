@@ -426,6 +426,9 @@ reviewScopes:
   - status: verified
     operations: ['pms GET /clients JSON success']
     scope: Pinned Patina JSON transport and ServerDevice decoder corroborate wrapped local client records; corrected projection and populated synthetic replay pass offline drift. Live discovery remains unverified.
+  - status: verified
+    operations: ['pms GET /accounts JSON success']
+    scope: Pinned Go JSON consumer and Patina account selection establish Account records rather than Directory; populated synthetic replay passes offline drift. Live version/role coverage remains unverified.
 missingCandidates:
   - server: PMS
     paths:

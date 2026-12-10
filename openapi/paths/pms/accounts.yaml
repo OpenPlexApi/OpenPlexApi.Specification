@@ -3,7 +3,11 @@ get:
   summary: Get System Accounts
   tags:
     - General
-  description: Get a list of local system accounts.
+  description: |-
+    Get local system accounts. JSON decoding in
+    [cplieger/plexapi at 05d4215a21a4388dcf2bb3e45022a29372ca1ff5](https://github.com/cplieger/plexapi/blob/05d4215a21a4388dcf2bb3e45022a29372ca1ff5/server.go)
+    selects MediaContainer.Account with integer id and string name fields.
+    These are server-local accounts, not Plex.tv profiles.
   security:
     - token:
         - admin
@@ -24,35 +28,13 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/containers/MediaContainerWithDirectory.yaml
+            $ref: ../../components/schemas/pms/SystemAccountsResponse.yaml
           example:
             MediaContainer:
-              identifier: example
-              offset: 1
               size: 1
-              totalSize: 1
-              Directory:
-                - title: string value
-                  type: string value
-                  art: string value
-                  content: true
-                  filter: string value
-                  hasPrefs: true
-                  hasStoreServices: true
-                  hubKey: string value
-                  identifier: string value
-                  key: string value
-                  lastAccessedAt: 1
-                  Pivot:
-                    - title: string value
-                      type: string value
-                      context: string value
-                      id: string value
-                      key: string value
-                      symbol: string value
-                  share: 1
-                  thumb: string value
-                  titleBar: string value
+              Account:
+                - id: 1
+                  name: Example Owner
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

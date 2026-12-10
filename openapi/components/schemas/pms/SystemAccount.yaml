@@ -1,0 +1,7 @@
+description: Server-local system account, distinct from a Plex.tv account profile.
+type: object
+properties:
+  id:
+    $ref: ../server/fields/top-user-id.yaml
+  name:
+    $ref: ./fields/system-account-name.yaml
