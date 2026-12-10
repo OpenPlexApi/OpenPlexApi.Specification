@@ -3,9 +3,9 @@ example:
   city: string value
   coordinates: string value
   country: string value
-  country_code: string value
+  code: ZZ
   subdivisions: string value
-  timezone: string value
+  time_zone: Etc/UTC
 properties:
   city:
     $ref: ./fields/GeoIPResponse-city.yaml
@@ -13,9 +13,19 @@ properties:
     $ref: ./fields/GeoIPResponse-coordinates.yaml
   country:
     $ref: ./fields/GeoIPResponse-country.yaml
-  country_code:
-    $ref: ./fields/GeoIPResponse-country_code.yaml
+  code:
+    $ref: ./fields/GeoIPResponse-code.yaml
   subdivisions:
     $ref: ./fields/GeoIPResponse-subdivisions.yaml
-  timezone:
-    $ref: ./fields/GeoIPResponse-timezone.yaml
+  time_zone:
+    $ref: ./fields/GeoIPResponse-time_zone.yaml
+  continent_code:
+    $ref: ./fields/GeoIPResponse-continent_code.yaml
+  postal_code:
+    $ref: ./fields/GeoIPResponse-postal_code.yaml
+  european_union_member:
+    $ref: ./fields/GeoIPResponse-european_union_member.yaml
+  in_privacy_restricted_country:
+    $ref: ./fields/GeoIPResponse-in_privacy_restricted_country.yaml
+  in_privacy_restricted_region:
+    $ref: ./fields/GeoIPResponse-in_privacy_restricted_region.yaml

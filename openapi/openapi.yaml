@@ -1058,6 +1058,8 @@ components:
       $ref: ./components/schemas/cloud/DiscoverSearchMetadata.yaml
     OAuthPinLinkFormRequest:
       $ref: ./components/schemas/cloud/OAuthPinLinkFormRequest.yaml
+    PingResponse:
+      $ref: ./components/schemas/cloud/PingResponse.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:

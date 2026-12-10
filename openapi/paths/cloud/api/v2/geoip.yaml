@@ -9,6 +9,8 @@ get:
     [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py)
     in MyPlexAccount.geoip. This source proves the selector, not a closed set of
     accepted address formats.
+    JSON wire names and value types are supported by the retained 2026-12-05
+    throwaway-account observation; private location values are not reproduced.
   servers:
     - url: https://plex.tv/api/v2
   parameters:
@@ -39,9 +41,9 @@ get:
             city: string value
             coordinates: string value
             country: string value
-            country_code: string value
+            code: ZZ
             subdivisions: string value
-            timezone: string value
+            time_zone: Etc/UTC
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

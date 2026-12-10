@@ -13,9 +13,9 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
+            $ref: ../../../../components/schemas/cloud/PingResponse.yaml
           example:
-            success: true
+            pong: true
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

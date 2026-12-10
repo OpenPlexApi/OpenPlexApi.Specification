@@ -1,0 +1,4 @@
+type: object
+properties:
+  pong:
+    $ref: ./fields/ping-pong.yaml
