@@ -1,0 +1,17 @@
+description: Metadata provider installed or registered with this PMS. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+type: object
+properties:
+  id:
+    $ref: ./fields/metadata-agent-provider-id.yaml
+  identifier:
+    $ref: ./fields/metadata-agent-provider-identifier.yaml
+  title:
+    $ref: ./fields/metadata-agent-provider-title.yaml
+  uri:
+    $ref: ./fields/metadata-agent-provider-uri.yaml
+  agentType:
+    $ref: ./fields/metadata-agent-provider-agent-type.yaml
+  MetadataType:
+    $ref: ./fields/metadata-agent-provider-types.yaml
+  online:
+    $ref: ./fields/metadata-agent-provider-online.yaml

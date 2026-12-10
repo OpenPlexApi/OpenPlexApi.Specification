@@ -38,17 +38,22 @@ put:
   responses:
     '200':
       description: Successfully updated move hub
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
       headers:
         X-Plex-Container-Start:
           $ref: ../../../../../../components/headers/X-Plex-Container-Start.yaml
         X-Plex-Container-Total-Size:
           $ref: ../../../../../../components/headers/X-Plex-Container-Total-Size.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/library/ManagedHubsResponse.yaml
+          example:
+            MediaContainer:
+              identifier: example
+              offset: 1
+              size: 0
+              totalSize: 0
+              Hub: []
     '403':
       description: Forbidden - User does not have permission to access this resource
       content:

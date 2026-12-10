@@ -49,13 +49,7 @@ delete:
           - UpgradeMediaAnalysis
   responses:
     '200':
-      description: Successfully deleted stop a single butler task
-      content:
-        application/json:
-          schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../components/responses/200.yaml
     '404':
       description: No task with this name was found or no task with this name was running
       content:

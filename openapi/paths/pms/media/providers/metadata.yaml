@@ -1,0 +1,54 @@
+get:
+  operationId: getMetadataAgentProviders
+  summary: Get metadata agent providers
+  tags: [Provider]
+  description: Return metadata providers available to this PMS, optionally filtered by metadata type. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  parameters:
+    - name: metadataTypes
+      in: query
+      required: false
+      description: Comma-separated numeric metadata types used to filter providers; if omitted, no type filter is applied.
+      schema:
+        type: array
+        items:
+          type: integer
+      style: form
+      explode: false
+  responses:
+    '4XX':
+      description: Client request or admin authorization rejected. The official listing operation does not specify individual error status codes or bodies.
+    '200':
+      description: Metadata providers
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/provider/MetadataAgentProviderResponse.yaml
+post:
+  operationId: postMetadataAgentProviders
+  summary: Add a metadata agent provider
+  tags: [Provider]
+  description: Register a metadata provider. The provider URI must respond with a valid MediaProvider response. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  parameters:
+    - name: uri
+      in: query
+      required: true
+      description: URI of the metadata provider to register.
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Registered metadata provider
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/provider/MetadataAgentProviderResponse.yaml
+    '400':
+      $ref: ../../../../components/responses/400.yaml
+    '409':
+      description: A provider with the same identifier already exists
+      content:
+        text/html: {}

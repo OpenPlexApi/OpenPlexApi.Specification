@@ -1,0 +1,14 @@
+type: object
+description: >-
+  Setting ID to desired value. Values are scalar, range objects with both start
+  and end, or ordered list-entry arrays. An omitted list-entry value keeps its
+  current value.
+additionalProperties:
+  oneOf:
+    - type: string
+    - type: number
+    - type: boolean
+    - $ref: ./SettingRange.yaml
+    - type: array
+      items:
+        $ref: ./SettingListUpdate.yaml

@@ -1,0 +1,45 @@
+get:
+  operationId: getMetadataAgentProviderGroups
+  summary: Get metadata agent provider groups
+  tags: [Provider]
+  description: Return metadata provider groups available to this PMS. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  responses:
+    '4XX':
+      description: Client request or admin authorization rejected. The official listing operation does not specify individual error status codes or bodies.
+    '200':
+      description: Metadata provider groups
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/provider/MetadataAgentProviderGroupResponse.yaml
+post:
+  operationId: postMetadataAgentProviderGroups
+  summary: Add a metadata agent provider group
+  tags: [Provider]
+  description: Create a provider group and its item for the provider identified by primaryIdentifier. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  parameters:
+    - name: title
+      in: query
+      required: true
+      description: Title of the provider group.
+      schema:
+        type: string
+    - name: primaryIdentifier
+      in: query
+      required: true
+      description: Identifier of the provider that will be primary for the group.
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Created provider group
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/provider/MetadataAgentProviderGroupResponse.yaml
+    '400':
+      $ref: ../../../../../components/responses/400.yaml

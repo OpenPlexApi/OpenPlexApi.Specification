@@ -40,6 +40,14 @@ get:
           schema:
             $ref: ../../../../../../components/schemas/common/BinaryResponse.yaml
           example: <binary data>
+    '404':
+      description: None of the section's items has artwork that can be served, so there is no image
+      content:
+        text/html:
+          examples:
+            notFound:
+              summary: Not Found
+              value: '<html><head><title>Not Found</title></head><body><h1>404 Not Found</h1></body></html>'
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

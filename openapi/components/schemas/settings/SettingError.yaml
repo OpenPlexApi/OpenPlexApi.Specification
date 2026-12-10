@@ -1,0 +1,7 @@
+type: object
+required: [reason]
+properties:
+  id:
+    $ref: ./fields/setting-error-id.yaml
+  reason:
+    $ref: ./fields/setting-error-reason.yaml

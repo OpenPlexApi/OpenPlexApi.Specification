@@ -6,13 +6,7 @@ post:
   description: Refresh all known media providers. This is useful in case a provider has updated features.
   responses:
     '200':
-      description: Successfully created/executed refresh media providers
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

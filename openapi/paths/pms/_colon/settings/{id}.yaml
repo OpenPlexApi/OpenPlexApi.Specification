@@ -1,0 +1,41 @@
+get:
+  operationId: preferenceSettingsGetId
+  summary: Get a server setting
+  tags: [Preferences]
+  description: >-
+    Get a single setting. A setting the caller may not see is answered for in
+    the same way as one that does not exist.
+    Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/Preferences/operation/preferenceSettingsGetId).
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: The id of the setting to fetch.
+      schema:
+        type: string
+      example: FriendlyName
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../components/schemas/settings/SettingsResponse.yaml
+          example:
+            MediaContainer:
+              size: 1
+              Setting:
+                - id: FriendlyName
+                  type: text
+                  label: Friendly name
+                  summary: This name will be used to identify this media server to other computers on your network. If you leave it blank, your computer's name will be used instead.
+                  value: Living Room
+                  defaultValue: ''
+                  category: identity
+                  group: general
+    '404':
+      description: No setting has this id, or the caller may not see the one that does.
+      content:
+        text/html:
+          schema:
+            type: string

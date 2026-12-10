@@ -54,6 +54,13 @@ get:
           schema:
             type: string
             format: binary
+    '302':
+      description: The asset is stored at an HTTP(S) URL. PMS API 1.2.5 returns its destination in Location.
+      headers:
+        Location:
+          description: Remote artwork or theme destination.
+          schema:
+            type: string
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

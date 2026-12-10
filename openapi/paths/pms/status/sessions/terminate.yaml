@@ -33,13 +33,7 @@ post:
       example: Stop Playing
   responses:
     '200':
-      description: Successfully created/executed terminate a session
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../components/responses/200.yaml
     '401':
       description: Server does not have the feature enabled
       content:

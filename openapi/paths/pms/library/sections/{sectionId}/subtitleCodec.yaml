@@ -1,0 +1,36 @@
+get:
+  operationId: librarySectionGetSubtitleCodecs
+  summary: Get subtitle codecs in a section
+  tags: [Library]
+  description: |-
+    Get the distinct subtitle codecs found in this library section.
+    Media filters are top-level query parameters serialized as a form-style query string with one key per property, such as `type=1&sort=titleSort:asc`. The `mediaQuery` schema models properties, not a literal query-string parameter; Plex also accepts additional query keys for advanced field/operator expressions. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info/Media-Queries). Route definition: [PMS API 1.2.5](https://developer.plex.tv/pms/#operation/librarySectionGetSubtitleCodecs).
+  parameters:
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+    - $ref: ../../../../../components/parameters/query/mediaQuery.yaml
+  responses:
+    '4XX':
+      description: Client request or authentication rejected. The official operation does not specify individual error status codes or bodies.
+    '200':
+      description: The subtitle codecs in the section.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/library/projections/SectionMediaFacetResponse.yaml
+          example:
+            MediaContainer:
+              size: 3
+              title1: Movies
+              title2: By Subtitle Codec
+              Directory:
+                - key: srt
+                  title: srt
+                - key: ass
+                  title: ass
+                - key: subrip
+                  title: subrip

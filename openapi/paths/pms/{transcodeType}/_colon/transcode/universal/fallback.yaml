@@ -19,13 +19,7 @@ post:
     - $ref: ../../../../../../components/parameters/query/transcodeSessionId.yaml
   responses:
     '200':
-      description: Successfully created/executed manually trigger a transcoder fallback
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../../components/responses/200.yaml
     '404':
       description: Session ID does not exist
       content:

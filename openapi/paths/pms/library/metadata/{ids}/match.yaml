@@ -43,13 +43,7 @@ put:
         type: integer
   responses:
     '200':
-      description: Successfully updated match a metadata item
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

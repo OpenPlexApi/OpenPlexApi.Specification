@@ -1,0 +1,57 @@
+parameters:
+  - name: groupId
+    in: path
+    required: true
+    description: Numeric identifier of the metadata provider group.
+    schema:
+      type: integer
+  - name: providerId
+    in: path
+    required: true
+    description: Numeric identifier of the metadata provider.
+    schema:
+      type: integer
+put:
+  operationId: putMetadataAgentProviderGroupItem
+  summary: Modify a metadata agent provider group's items
+  tags: [Provider]
+  description: |-
+    Assign the provider to the group if it is not already present. For an existing item, `after` moves it relative to the item with the specified group-item ID. Use `-1` to move it to the beginning. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  parameters:
+    - name: after
+      in: query
+      required: false
+      description: ID of the group item to place this item after; movement applies only to existing group items; `-1` places it first.
+      schema:
+        type: number
+  responses:
+    '200':
+      description: Provider group item
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../../../components/schemas/provider/MetadataAgentProviderGroupItemResponse.yaml
+    '400':
+      $ref: ../../../../../../../../components/responses/400.yaml
+delete:
+  operationId: deleteMetadataAgentProviderGroupItem
+  summary: Delete a metadata agent provider group item
+  tags: [Provider]
+  description: Delete the specified provider from the group. The primary provider cannot be removed. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      $ref: ../../../../../../../../components/responses/200.yaml
+    '403':
+      description: Cannot delete the primary provider of a group.
+      content:
+        text/html:
+          examples:
+            forbidden:
+              summary: Forbidden
+              value: <html><head><title>Forbidden</title></head><body><h1>403 Forbidden</h1></body></html>
+    '404':
+      $ref: ../../../../../../../../components/responses/404.yaml

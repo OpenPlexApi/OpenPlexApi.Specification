@@ -45,13 +45,7 @@ put:
         type: integer
   responses:
     '200':
-      description: Successfully updated rate an item
-      content:
-        application/json:
-          schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../components/responses/200.yaml
     '400':
       description: Bad Request.  Can occur when parameters are of the wrong type, missing, or if the `ratedAt` is in the future
       content:

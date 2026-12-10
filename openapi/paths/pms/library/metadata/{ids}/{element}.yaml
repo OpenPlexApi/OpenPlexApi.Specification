@@ -51,13 +51,7 @@ post:
           format: binary
   responses:
     '200':
-      description: Successfully created/executed set an item's artwork, theme, etc
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -66,6 +60,18 @@ post:
             type: string
     '401':
       description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+    '406':
+      description: Uploaded body is empty or is not the expected media kind (audio for theme, image otherwise). PMS API 1.2.5.
+      content:
+        text/html:
+          schema:
+            type: string
+    '502':
+      description: Remote asset fetch failed, returned empty content, or exceeded the accepted size. PMS API 1.2.5.
       content:
         text/html:
           schema:
@@ -117,13 +123,7 @@ put:
         type: string
   responses:
     '200':
-      description: Successfully updated set an item's artwork, theme, etc
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -136,3 +136,37 @@ put:
         text/html:
           schema:
             type: string
+    '500':
+      description: A non-HTTP(S) choice has no usable fallback, so no asset was set. PMS API 1.2.5.
+      content:
+        text/html:
+          schema:
+            type: string
+delete:
+  operationId: deleteItemArtwork
+  summary: Delete an item's artwork or theme
+  tags:
+    - Library
+  description: |-
+    Delete the selected artwork or theme and lock its field. A video thumb is
+    reset to a screengrab after refresh. Usually requires admin access; the
+    creator may change their own playlist. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/Library/operation/libraryMetadataDeleteElement).
+  parameters:
+    - name: ids
+      in: path
+      required: true
+      description: Comma-separated metadata identifiers supplied as one path value.
+      schema:
+        type: string
+    - name: element
+      in: path
+      required: true
+      description: Artwork or theme field to delete and lock.
+      schema:
+        type: string
+        enum: [thumb, art, clearLogo, squareArt, banner, poster, theme]
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/200.yaml
+    '404':
+      $ref: ../../../../../components/responses/404.yaml

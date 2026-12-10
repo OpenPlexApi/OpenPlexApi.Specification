@@ -1,0 +1,14 @@
+type: object
+properties:
+  Group:
+    $ref: ./fields/setting-meta-groups.yaml
+  Category:
+    $ref: ./fields/setting-meta-categories.yaml
+  ValueType:
+    $ref: ./fields/setting-meta-value-types.yaml
+  Flag:
+    $ref: ./fields/setting-meta-flags.yaml
+  DependencyCondition:
+    $ref: ./fields/setting-meta-dependency-conditions.yaml
+  LimitationType:
+    $ref: ./fields/setting-meta-limitations.yaml

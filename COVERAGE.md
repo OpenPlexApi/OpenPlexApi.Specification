@@ -4,7 +4,7 @@
 
 Baseline: `bcfc79d98051f8d1ef65c7b3b33faba8a17127c5` (clean worktree at start). Review date: 2026-12-10. Maintained input: `openapi/openapi.yaml`. No publication authorized. Local commits are authorized after verification.
 
-Inventory identity is effective server/base path + HTTP method + literal path. The baseline has 407 operations, including 53 Plex-hosted operations. PMS uses all three server templates declared at the root; these are alternative deployments, not three separate capabilities. The path registry and referenced Path Items at the baseline commit are the authoritative complete inventory. The per-operation ledger is being materialized from Redocly's resolved baseline (`dist/maintenance-baseline.json`, ignored, reproducible from that commit). Do not count a tag or an operation ID as a destination.
+Inventory identity is effective server/base path + HTTP method + literal path. The baseline has 407 operations (354 PMS, 53 Plex-hosted); the candidate has 436 (383 PMS, 53 Plex-hosted). [coverage-operations.yaml](coverage-operations.yaml) explicitly inventories every method/path and effective server. Exact set comparison against the candidate bundle returned 436/436 with no missing or extra identities. The ledger's default remains unreviewed for full wire behavior; named review scopes and blocked scenarios override that default. Root PMS templates are alternative deployments, not three separate capabilities.
 
 Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope), **blocked** (specific missing evidence or permission). An offline replay is not live verification. A reviewed request does not establish all response fields. Missing operations are tracked separately from malformed existing operations.
 
@@ -12,23 +12,23 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 
 | Priority | Capability | Baseline operations | Status | Scope / next action |
 | --- | --- | ---: | --- | --- |
-| 1 | Plex.tv v2 resources | 1 | in progress | Default request and `includeHttps=1&includeRelay=1&includeIPv6=1`; owned/shared resources, omitted access token, connection fields |
-| 2 | Plex.tv v2 authentication | 10 | in progress | Sign-in verification code, PIN linking, token lifecycle; compare pinned consumers |
-| 2 | Client identity authentication | 4 | in progress | JWK registration, keys, nonce, JWT exchange |
-| 3 | PMS General / Users | 31 | in progress | Security resources, transient tokens, MyPlex account/claim/reachability, startup responses |
-| 3 | PMS Play Queue / Download Queue / Transcoder | 27 | in progress | Account boundaries, media response selection, stream/manifest formats |
-| 4 | Plex.tv v2 users / general | 15 | in progress | Home, sharing, view-state, webhooks; errors do not establish success schemas |
-| 4 | Plex.tv v1 authentication / users | 11 | in progress | Effective base paths, XML representation, sharing request bodies |
-| 4 | Plex.tv root authentication / general / users | 6 | in progress | Legacy PIN, account, invitation and catalog contracts |
-| 4 | Discover | 4 | in progress | Search selectors, watchlist projection and mutation contracts |
-| 5 | PMS Library / Content | 140 | unreviewed | Compare documented default/sparse projections and field ownership |
-| 5 | PMS Hubs / Search | 18 | unreviewed | Child envelopes, expansion and pagination |
-| 5 | PMS Collections / Library Collections | 4 | unreviewed | Membership, ordering and artwork |
-| 5 | PMS Playlist / Playlists / Library Playlists | 17 | unreviewed | Enumeration, items, generators and mutations |
-| 6 | PMS Playback / Timeline / Rate | 31 | unreviewed | Destination, state reporting and playback commands; no live execution |
-| 6 | PMS Status / Events | 9 | unreviewed | Session projections, SSE and WebSocket distinctions |
-| 7 | PMS DVRs / EPG / Live TV / Devices / Subscriptions | 57 | unreviewed | Hardware/role/version boundaries; no tuning or scanning |
-| 8 | PMS Activities / Butler / Preferences / Provider / Log / UltraBlur / Updater | 22 | unreviewed | Administration and supporting capabilities |
+| 1 | Plex.tv v2 resources | 1 | verified / blocked | Optional searchEnabled and replay verified; paired live views, missing tokens, owned/relay/IPv6 scenarios blocked |
+| 2 | Plex.tv v2 authentication | 10 | verified / blocked | Pinned sign-in request encoding reviewed; exact verification challenge and new live success cases blocked |
+| 2 | Client identity authentication | 4 | verified | Source-backed token-header, key and exchange casing corrections; offline replay only |
+| 3 | PMS General / Users | 31 | verified | MyPlex family, security-resource access rule and transient token request inspected; named scenarios only |
+| 3 | PMS Play Queue / Download Queue / Transcoder | 27 | verified | Official method/parameter/media/status comparison; acknowledgements and transcode flags replayed, no streaming runtime |
+| 4 | Plex.tv v2 users / general | 15 | verified / blocked | Sharing query fixes and prior replay retained; Home/webhook success and mutations require account evidence |
+| 4 | Plex.tv v1 authentication / users | 11 | verified / blocked | Home/PIN and sharing requests corrected from pinned source; success schemas remain unverified |
+| 4 | Plex.tv root authentication / general / users | 6 | blocked | Prior observed error/XML evidence retained; new success guarantees require operation-specific evidence |
+| 4 | Discover | 4 | verified | Existing synthetic observed scenarios preserved; no new live verification |
+| 5 | PMS Library / Content | 140 | verified / blocked | Cross-cutting request/status/media review, facets, loudness, mutation replies; nested shape review incomplete and conflicts retained |
+| 5 | PMS Hubs / Search | 18 | verified | Popular hub added, managed-hub move and acknowledgement corrections; scoped offline cases |
+| 5 | PMS Collections / Library Collections | 4 | verified | Required creation title and documented mutation acknowledgement review |
+| 5 | PMS Playlist / Playlists / Library Playlists | 17 | verified | Integer smart filter, upload/action acknowledgements; undocumented extra routes remain unreviewed |
+| 6 | PMS Playback / Timeline / Rate | 31 | verified / blocked | Scrobble selector alternatives and acknowledgements; legacy player commands need source/runtime evidence |
+| 6 | PMS Status / Events | 9 | verified | Termination acknowledgement and protocol exceptions retained; no event runtime verification |
+| 7 | PMS DVRs / EPG / Live TV / Devices / Subscriptions | 57 | verified / blocked | Discovery method and mutation replies corrected; provider EPG inconsistencies explicitly blocked |
+| 8 | PMS Activities / Butler / Preferences / Provider / Log / UltraBlur / Updater | 22 | verified | Settings/provider additions, log text body, documented replies/errors; source and replay scope only |
 
 ## Resource evidence
 
@@ -77,7 +77,36 @@ Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope),
 - No presence guarantee or closed state enum inferred from examples. New MyPlex projections are separate from account profiles. `bun --no-env-file run test:spec` passed: zero active lint findings, strict bundles, 30 PMS and 27 cloud exchanges matched with zero skips/findings. Inventory: 412 (359 PMS, 53 cloud).
 - Compatibility gate intentionally reports 13 errors: removal of ten unrelated required account-profile properties from `GET /myplex/account`, the required claim `token` query, required reachability `X-Plex-Product` header, and removal of the false reachability JSON media type. These are documented wire corrections, not suppressed findings. No ignore/baseline policy changed; release remains on hold. The remaining changelog entries are the documented optional corrections and five added routes.
 
+## Transcode-start request batch
+
+- Official API 1.2.5 `transcodeStart` defines wildcard `start.*`, binary HTTP streaming as well as HLS/DASH, and integer `normalizeLoudness`/`boostDialog` flags. Removed the unsupported closed extension enum and added those flags. Preserved literal registered `start.{extension}` template and operationId.
+- The review suggestion that `audio`/`subtitles` types were missing was rejected: the maintained shared transcodeType already contains all four official values. DASH remains text/html as in the official reference; no MIME correction inferred without wire evidence.
+- Synthetic audio HLS replay added. No playback/transcoding request sent. Included in the integrated PMS verification batch below.
+
+## Integrated PMS contract batch
+
+- Official normalized source: `dist/official-pms-1.2.5.json`, extracted from the embedded reference document on 2026-12-10 using existing crawler/JSON tooling. SHA-256: `3f67381d8eb6a3ad9abd103e677a2a3133263a56973c71e7d7df4d50d25fc67f`. Bulk source remains ignored. Direct oasdiff against upstream failed on malformed adjacent `$ref`/schema content; the upstream snapshot was not rewritten to hide that failure.
+- Added three server-settings operations, six codec/language/layout section facets, loudness analysis, popular-library hubs, artwork deletion, and twelve metadata-provider management operations. Settings include scalar/range/list updates, metadata, dependencies, limitations and atomic error responses. Requiredness and closed settings enums come from explicit official schemas, not examples.
+- Corrected documented generic mutation acknowledgements from invented JSON success/binary bodies to the existing shared empty HTML response. Library, administration, playback/download and DVR cases are exercised in `tests/fixtures/pms/mutations.har`. Concrete JSON responses (including hub move and play queues) remain concrete. Hub move's previous success:true response is corrected to its documented managed-hub container.
+- Corrected discovery from GET to POST while preserving operationId. Corrected playlist-list smart to integer 0/1 without changing collection creation's boolean. Removed the library listing's incorrect admin-only override. Added three officially required library query parameters and documented artwork/queue/UltraBlur/extras/composite failure cases.
+- Removed the unsupported closed set of media-query property names: official examples include dynamic field/operator keys. The object remains form/explode, not a literal mediaQuery string. Existing six query consumers and new facets share this correction.
+- CI/local PMS drift now reads the fixture directory, so library, mutation, provider and facet corpora all participate in the existing nonempty/all-matched/zero-skip/zero-finding gate. No validation severity or exception policy changed. SDK work remains excluded by user instruction.
+- Integration checks passed: zero active lint findings, strict referenced/dereferenced bundles, 134/134 PMS and 27/27 cloud exchanges matched with zero skips/findings. Workflow actionlint passed. The patched validator's five tests passed, including a real-CLI test proving invalid array/object values and missing required data still fail. No live Plex operation was executed.
+- Compatibility accounting: 86 reported breaking findings against the initial baseline, all intentional: 64 response-media removals, ten removed required account-profile fields, five required query/header corrections, two playlist smart encoding restrictions, three removed JSON log properties, one GET-to-POST discovery correction, and one shared-user authorization scope correction. No compatibility finding was suppressed and no release is authorized.
+- Validator correction: Redocly 2.87.0 dropped explode metadata and did not decode exploded form objects/comma arrays. A Bun dependency patch fixes decoding before ordinary validation, with no Plex-specific key exceptions. Version 2.89.0 release notes did not contain this fix. The positive wire cases remain unchanged; negative CLI regressions reject bad values and missing fields. User explicitly authorized tool repair.
+
+## Source conflicts and blocked candidates
+
+- Four missing provider-specific EPG GET routes (`/tv.plex.providers.epg.{identifier}:{deviceId}/lineups/dvr/channels`, `/grid`, `/watchnow`, `/watchnow/all`) are blocked on inconsistent official success schemas/examples: boolean vs string isHd, numeric vs string size, and a missing MediaContainer wrapper. Need versioned sanitized responses for the exact provider/role/options or corrected official documentation.
+- Subtitle upload: official method GET conflicts with its Post operationId and posted-body/error descriptions; maintained POST is unchanged. Need an isolated authorized upload or corrected reference. No GET upload route invented.
+- Section composite image success: official empty-HTML response conflicts with image semantics, while maintained JSON success is also suspect. Success representation is blocked on actual response headers/body; documented 404 was added independently.
+- EPG lineup compute: official describes an activity header but no success body; existing JSON lineup body remains unverified. Need authorized device/lineup observation. Omission of schema alone does not establish a bodyless response.
+- `sectionId` on section listing: official string vs maintained numeric identifiers; no nonnumeric observation. No broad path type migration. Comma-separated metadata IDs retain the earlier evidence-backed string path representation.
+- Official SSE/octet-stream and WebSocket/200 declarations conflict with protocol-specific maintained evidence. Preserve text/event-stream and HTTP101. Preserve bodyless204 despite upstream's HTML entry.
+- Missing cloud share update/delete, privacy update, managed-user PIN POST and client-identity PIN operations have pinned request-side evidence but insufficient operation-specific response evidence. Need disposable authorized account/service responses; do not copy PMS schemas or infer successful response from an error.
+- Legacy/unofficial maintained routes absent from the PMS reference are not deleted. They require pinned service-specific consumers or authorized observations before correction. Licensing mismatch (MIT LICENSE vs Apache entry-point declaration) remains a maintainer/legal decision; no licensing change inferred.
+
 
 ## Resume procedure
 
-Continue with client identity bootstrap security and token response casing, then the remaining capabilities in priority order. For a supported correction update the owning field/projection, operation documentation, sanitized replay and this ledger; run `bun --no-env-file run test:spec` and compare candidate against baseline. SDK generation is explicitly out of scope per the user's 2026-12-10 instruction. Commit only verified YAML batches. Never promote unreviewed work to blocked merely because a live account is unavailable.
+Resume from the explicit operation inventory and this record, not from scratch. Finish any pending check/commit recorded below first. Full nested-schema and version/role coverage remains unreviewed outside the named scenarios; use targeted official schema comparisons, pinned consumer evidence, or newly authorized captures. Prioritize unresolved source conflicts only when the missing evidence is available. SDK generation remains explicitly out of scope. Never call the specification error-free or label unreviewed work verified because lint passes.

@@ -1,0 +1,2 @@
+type: string
+enum: [unknownSetting, typeMismatch, valueNotAllowed, writeFailed, invalidBody, limited]

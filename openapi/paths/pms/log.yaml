@@ -12,21 +12,14 @@ post:
     required: true
     content:
       text/plain:
-        example:
-          level: DEBUG
-          message: string value
-          source: string value
+        example: |
+          level=2&message=Synthetic%20message&source=offline
+          level=0&message=Synthetic%20error&source=offline
         schema:
-          $ref: ../../components/schemas/server/LogMessageRequest.yaml
+          type: string
   responses:
     '200':
-      description: Successfully created/executed logging a multi-line message to the plex media server log
-      content:
-        application/json:
-          schema:
-            $ref: ../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -85,13 +78,7 @@ put:
         type: string
   responses:
     '200':
-      description: Successfully updated logging a single-line message to the plex media server log
-      content:
-        application/json:
-          schema:
-            $ref: ../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

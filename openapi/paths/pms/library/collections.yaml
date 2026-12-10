@@ -15,7 +15,12 @@ post:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - $ref: ../../../components/parameters/query/title.yaml
+    - name: title
+      description: The title to assign to the collection
+      in: query
+      required: true
+      schema:
+        type: string
     - $ref: ../../../components/parameters/query/smart.yaml
     - $ref: ../../../components/parameters/query/type.yaml
     - $ref: ../../../components/parameters/query/collectionSectionId.yaml

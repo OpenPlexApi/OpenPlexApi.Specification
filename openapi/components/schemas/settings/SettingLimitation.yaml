@@ -1,0 +1,5 @@
+type: object
+required: [type]
+properties:
+  type:
+    $ref: ./fields/setting-limitation-type.yaml

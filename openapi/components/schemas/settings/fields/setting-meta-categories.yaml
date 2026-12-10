@@ -1,0 +1,4 @@
+type: array
+description: Categories in order of first appearance among settings.
+items:
+  $ref: ../SettingLabelValue.yaml

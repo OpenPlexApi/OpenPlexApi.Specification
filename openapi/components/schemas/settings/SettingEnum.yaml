@@ -1,0 +1,7 @@
+type: object
+required: [value, label]
+properties:
+  value:
+    $ref: ./fields/setting-enum-value.yaml
+  label:
+    $ref: ./fields/setting-enum-label.yaml

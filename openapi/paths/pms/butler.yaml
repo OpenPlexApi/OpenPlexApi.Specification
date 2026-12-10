@@ -9,13 +9,7 @@ delete:
         - admin
   responses:
     '200':
-      description: Successfully deleted stop all butler tasks
-      content:
-        application/json:
-          schema:
-            $ref: ../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -82,13 +76,7 @@ post:
         - admin
   responses:
     '200':
-      description: Successfully created/executed start all butler tasks
-      content:
-        application/json:
-          schema:
-            $ref: ../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

@@ -4,7 +4,11 @@ get:
   tags:
     - Transcoder
   x-speakeasy-usage-example: true
-  description: Starts the transcoder and returns the corresponding streaming resource document.
+  description: |-
+    Start the transcoder and return a streaming manifest or binary HTTP stream.
+    The [PMS API 1.2.5 reference](https://developer.plex.tv/pms/#tag/Transcoder/operation/transcodeStart)
+    documents start.* for HLS, DASH and HTTP streaming; the extension is not
+    restricted to manifest formats. Audio enhancement flags use integer 0/1.
   parameters:
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -25,14 +29,11 @@ get:
       schema:
         type: string
     - name: extension
-      description: Extension
+      description: Requested streaming resource extension, such as m3u8 or mpd for manifests; HTTP streaming can return a media container instead.
       in: path
       required: true
       schema:
         type: string
-        enum:
-          - m3u8
-          - mpd
     - name: audioBoost
       description: Percentage of original audio loudness to use when transcoding (100 is equivalent to original volume, 50 is half, 200 is double, etc)
       in: query
@@ -48,6 +49,18 @@ get:
         minimum: 1
         maximum: 8
       example: 5
+    - name: normalizeLoudness
+      description: Normalize audio loudness using the track's loudness analysis results.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: boostDialog
+      description: Boost dialog in the audio track.
+      in: query
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
     - name: autoAdjustQuality
       description: Indicates the client supports ABR.
       in: query

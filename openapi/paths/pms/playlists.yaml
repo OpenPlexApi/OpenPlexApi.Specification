@@ -57,7 +57,11 @@ get:
     - $ref: ../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - $ref: ../../components/parameters/query/smart.yaml
+    - name: smart
+      in: query
+      description: Filter smart playlists with 1 or non-smart playlists with 0; omit to return both. PMS API 1.2.5 documents integer encoding for listing, distinct from collection creation.
+      schema:
+        $ref: ../../components/schemas/common/BoolInt.yaml
     - name: playlistType
       description: Limit to a type of playlist
       in: query

@@ -1,0 +1,5 @@
+oneOf:
+  - type: string
+  - type: number
+  - type: boolean
+description: Value compared against the named setting's value in force.

@@ -1,0 +1,36 @@
+get:
+  operationId: librarySectionGetSubtitleLanguages
+  summary: Get subtitle languages in a section
+  tags: [Library]
+  description: |-
+    Get distinct subtitle stream languages found in this library section, sorted by title. Each language is listed once, keyed by its regional tag: a stream language without a region is listed under its likely region, so streams tagged `en` and `en-US` share the `en-US` entry while `en-CA` has its own. Filtering with `subtitleLanguage` on a key matches every stream language that shares its regional tag.
+    Media filters are top-level query parameters serialized as a form-style query string with one key per property, such as `type=1&sort=titleSort:asc`. The `mediaQuery` schema models properties, not a literal query-string parameter; Plex also accepts additional query keys for advanced field/operator expressions. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info/Media-Queries). Route definition: [PMS API 1.2.5](https://developer.plex.tv/pms/#operation/librarySectionGetSubtitleLanguages).
+  parameters:
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+    - $ref: ../../../../../components/parameters/query/mediaQuery.yaml
+  responses:
+    '4XX':
+      description: Client request or authentication rejected. The official operation does not specify individual error status codes or bodies.
+    '200':
+      description: The subtitle languages in the section.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/library/projections/SectionMediaFacetResponse.yaml
+          example:
+            MediaContainer:
+              size: 3
+              title1: Movies
+              title2: By Subtitle Language
+              Directory:
+                - key: en-US
+                  title: English
+                - key: fr-FR
+                  title: French
+                - key: fr-CA
+                  title: French (Canada)

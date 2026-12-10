@@ -1,0 +1,5 @@
+type: string
+enum: [bool, int, double, text, list, range]
+description: >-
+  Setting value type. A list stores values in Item entries, and a range value
+  has start and end.

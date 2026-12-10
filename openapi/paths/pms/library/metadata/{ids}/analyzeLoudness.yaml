@@ -1,0 +1,46 @@
+put:
+  operationId: libraryMetadataPutAnalyzeLoudness
+  summary: Detect loudness of audio streams
+  tags: [Library]
+  description: |-
+    Detect loudness properties of audio streams for the selected metadata items.
+    Requires an administrator token. Success is an empty HTML acknowledgement;
+    404 also covers unavailable loudness analysis. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#operation/libraryMetadataPutAnalyzeLoudness).
+  security:
+    - token: [admin]
+  parameters:
+    - name: ids
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Metadata item ID or comma-separated IDs.
+      example: '42,43'
+    - name: force
+      in: query
+      required: false
+      description: Set to 1 to request that loudness detection be run again.
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: manual
+      in: query
+      required: false
+      description: Set to 1 when detection is manually run.
+      schema:
+        $ref: ../../../../../components/schemas/common/BoolInt.yaml
+  responses:
+    '403':
+      description: The media is not accessible to the user.
+      content:
+        text/html:
+          example: '<html><head><title>Forbidden</title></head><body><h1>403 Forbidden</h1></body></html>'
+    '404':
+      description: The stream does not exist, or loudness analysis is unavailable on this PMS.
+      content:
+        text/html:
+          example: '<html><head><title>Not Found</title></head><body><h1>404 Not Found</h1></body></html>'
+    '200':
+      description: Loudness detection was accepted; the response body is empty.
+      content:
+        text/html:
+          example: ''

@@ -1,0 +1,5 @@
+oneOf:
+  - type: string
+  - type: number
+  - type: boolean
+description: A value the setting accepts.

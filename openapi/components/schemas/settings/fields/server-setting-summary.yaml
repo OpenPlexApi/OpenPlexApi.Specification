@@ -1,0 +1,2 @@
+type: string
+description: Description in the language requested; absent where there is nothing to add to the label.

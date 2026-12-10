@@ -1,6 +1,6 @@
 post:
   operationId: uploadPlaylist
-  summary: Upload media art
+  summary: Import server-side playlists
   tags:
     - Library Playlists
   description: Imports m3u playlists by passing a path on the server to scan for m3u-formatted playlist files, or a path to a single playlist file.
@@ -31,13 +31,7 @@ post:
         $ref: ../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully created/executed upload media art
-      content:
-        application/json:
-          schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../components/responses/200.yaml
     '403':
       description: Forbidden - User does not have permission to access this resource
       content:

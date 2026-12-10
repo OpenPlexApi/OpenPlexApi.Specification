@@ -1,0 +1,2 @@
+type: string
+description: Setting named by the batch; absent for a batch-wide invalidBody error.

@@ -1,0 +1,11 @@
+description: A metadata provider group containing ordered provider group items. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+type: object
+properties:
+  id:
+    $ref: ./fields/metadata-agent-provider-group-id.yaml
+  title:
+    $ref: ./fields/metadata-agent-provider-title.yaml
+  primaryIdentifier:
+    $ref: ./fields/metadata-agent-provider-identifier.yaml
+  MetadataAgentGroupItem:
+    $ref: ./fields/metadata-agent-provider-group-items.yaml

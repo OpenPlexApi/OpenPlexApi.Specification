@@ -1,13 +1,15 @@
 description: |-
-  A querystring-based filtering language used to select subsets of media. When provided as an object, properties are serialized as a querystring using form style with explode.
-
-  Only the defined properties below are allowed. The object serializes to a querystring format like: `type=4&sourceType=2&sort=duration:desc,index`
+  Plex media-query keys serialized as top-level query parameters using form
+  style with explode. Named fields below cover common selectors; dynamic media
+  fields and operator-suffixed keys such as title=, rating, push, or and pop
+  are also supported by the PMS API 1.2.5 media-query language. This is not a
+  literal mediaQuery string parameter.
 type: object
 example:
   type: 4
   sourceType: 2
   sort: duration:desc,index
-additionalProperties: false
+additionalProperties: true
 properties:
   type:
     $ref: ../media/MediaType.yaml

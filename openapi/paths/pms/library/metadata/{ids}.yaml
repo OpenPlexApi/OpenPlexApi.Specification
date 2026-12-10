@@ -31,13 +31,7 @@ delete:
         $ref: ../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Metadata item deleted.
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../components/responses/200.yaml
     '400':
       description: Media items could not be deleted
       content:
@@ -276,13 +270,7 @@ put:
         type: object
   responses:
     '200':
-      description: Successfully updated edit a metadata item
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../components/responses/200.yaml
     '400':
       description: One or more metadata edit parameters are invalid.
       content:

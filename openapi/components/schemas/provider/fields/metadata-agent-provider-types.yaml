@@ -1,0 +1,4 @@
+description: Metadata types supported by a provider.
+type: array
+items:
+  $ref: ../MetadataAgentType.yaml

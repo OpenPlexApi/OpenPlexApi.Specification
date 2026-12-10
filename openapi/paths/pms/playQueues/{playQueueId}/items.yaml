@@ -41,3 +41,9 @@ delete:
         text/html:
           schema:
             type: string
+    '404':
+      description: Play queue not found or belongs to another account, unless requested by the server owner (PMS API 1.2.5, PM-6295).
+      content:
+        text/html:
+          schema:
+            type: string

@@ -1,0 +1,36 @@
+title: ServerSetting
+type: object
+required: [id, type]
+properties:
+  id:
+    $ref: ./fields/server-setting-id.yaml
+  type:
+    $ref: ./fields/server-setting-type.yaml
+  elementType:
+    $ref: ./fields/setting-element-type.yaml
+  rangeElementType:
+    $ref: ./fields/setting-range-element-type.yaml
+  label:
+    $ref: ./fields/server-setting-label.yaml
+  summary:
+    $ref: ./fields/server-setting-summary.yaml
+  value:
+    $ref: ./fields/server-setting-value.yaml
+  defaultValue:
+    $ref: ./fields/setting-default-value.yaml
+  acceptsUnlistedValues:
+    $ref: ./fields/setting-accepts-unlisted-values.yaml
+  group:
+    $ref: ./fields/server-setting-group.yaml
+  category:
+    $ref: ./fields/setting-category.yaml
+  Flags:
+    $ref: ./SettingFlags.yaml
+  Limitation:
+    $ref: ./fields/setting-limitation.yaml
+  DependsOn:
+    $ref: ./fields/setting-depends-on.yaml
+  Enum:
+    $ref: ./fields/setting-enum.yaml
+  Item:
+    $ref: ./fields/setting-items.yaml

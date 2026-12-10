@@ -32,18 +32,12 @@ put:
     - name: uri
       description: URI of the item to scrobble. Format is `library://<section-uuid>/item/<url-encoded-key>` or `plex://movie/<guid>` or `plex://episode/<guid>`.
       in: query
-      required: true
+      required: false
       schema:
         type: string
   responses:
     '200':
-      description: Successfully updated mark an item as played
-      content:
-        application/json:
-          schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../components/responses/200.yaml
     '400':
       description: Bad Request.  Can occur when parameters are of the wrong type, or missing
       content:

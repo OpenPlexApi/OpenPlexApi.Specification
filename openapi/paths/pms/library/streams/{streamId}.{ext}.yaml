@@ -29,11 +29,7 @@ delete:
         type: string
   responses:
     '200':
-      description: Successfully deleted delete a stream
-      content:
-        application/octet-stream:
-          schema:
-            $ref: ../../../../components/schemas/common/BinaryResponse.yaml
+      $ref: ../../../../components/responses/200.yaml
     '403':
       description: This user cannot delete this stream
       content:

@@ -20,7 +20,12 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - $ref: ../../../components/parameters/query/type.yaml
+    - name: type
+      description: The metadata type to match against
+      in: query
+      required: true
+      schema:
+        type: integer
     - $ref: ../../../components/parameters/query/title.yaml
     - name: includeFullMetadata
       description: Request the richest available metadata if the best match scores above 85. Less information in a match does not imply the underlying item lacks those fields.

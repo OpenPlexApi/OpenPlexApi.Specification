@@ -1,0 +1,8 @@
+type: object
+description: Range value; endpoints are preserved as supplied and may be in either order.
+required: [start, end]
+properties:
+  start:
+    $ref: ./fields/setting-range-start.yaml
+  end:
+    $ref: ./fields/setting-range-end.yaml

@@ -1,0 +1,7 @@
+type: object
+required: [id]
+properties:
+  id:
+    $ref: ./fields/server-setting-id.yaml
+  value:
+    $ref: ./fields/setting-update-value.yaml

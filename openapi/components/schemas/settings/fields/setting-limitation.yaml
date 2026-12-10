@@ -1,0 +1,4 @@
+type: array
+description: Reasons the setting cannot be used on this server now.
+items:
+  $ref: ../SettingLimitation.yaml

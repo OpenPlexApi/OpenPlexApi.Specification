@@ -1,0 +1,4 @@
+type: array
+description: Accepted values, or presets when acceptsUnlistedValues is true.
+items:
+  $ref: ../SettingEnum.yaml

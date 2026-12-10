@@ -1,0 +1,4 @@
+description: Provider group items associated with a metadata provider group.
+type: array
+items:
+  $ref: ../MetadataAgentProviderGroupItem.yaml

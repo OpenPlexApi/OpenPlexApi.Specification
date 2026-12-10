@@ -1,0 +1,125 @@
+get:
+  operationId: preferenceSettingsGetSlash
+  summary: Get the server settings
+  tags: [Preferences]
+  description: >-
+    Get every setting the caller may see, in settings UI order. Admins see all;
+    other callers see only settings they may read.
+    Available in PMS API 1.2.4 and later. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/Preferences/operation/preferenceSettingsGetSlash).
+  parameters:
+    - name: group
+      in: query
+      required: false
+      description: Comma-separated groups; an empty value selects settings in no group.
+      allowEmptyValue: true
+      schema:
+        type: string
+    - name: includeMeta
+      in: query
+      required: false
+      description: Include metadata describing setting groups, categories, value types, flags, dependency conditions, and limitation types.
+      schema:
+        type: integer
+        enum: [0, 1]
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/settings/SettingsResponse.yaml
+          examples:
+            someSettings:
+              value:
+                MediaContainer:
+                  size: 2
+                  Setting:
+                    - id: FriendlyName
+                      type: text
+                      label: Friendly name
+                      value: Living Room
+                      defaultValue: ''
+                      category: identity
+                      group: general
+                    - id: ScheduledLibraryUpdateInterval
+                      type: int
+                      label: Library scan interval
+                      summary: Trigger library scans at regular intervals.
+                      defaultValue: 0
+                      category: scanning
+                      group: library
+                      Enum:
+                        - {value: 0, label: never}
+                        - {value: 86400, label: daily}
+    '400':
+      description: A requested group is not available on the server.
+      content:
+        text/html:
+          schema:
+            type: string
+patch:
+  operationId: preferenceSettingsPatchSlash
+  summary: Change server settings
+  tags: [Preferences]
+  description: >-
+    Changes a batch atomically. Values are judged together; only settings visible
+    to an admin may be changed, except protected settings. Dependency rules do
+    not prevent a batch update of the named settings. Settings with a Limitation
+    are rejected. A range requires both start and end; list entries retain their
+    current values when an entry omits value.
+    Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/Preferences/operation/preferenceSettingsPatchSlash), PM-5779, PM-6330 and PM-6329.
+  security:
+    - token:
+        - admin
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../../components/schemas/settings/SettingsPatchRequest.yaml
+        examples:
+          twoSettings:
+            value:
+              FriendlyName: Living Room
+              ScheduledLibraryUpdateInterval: 86400
+          aRange:
+            value:
+              ButlerSchedule:
+                start: 5400
+                end: 18900
+  responses:
+    '200':
+      description: Every change was made; named settings are returned as they now stand.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/settings/SettingsResponse.yaml
+          example:
+            MediaContainer:
+              size: 1
+              Setting:
+                - id: FriendlyName
+                  type: text
+                  label: Friendly name
+                  value: Living Room
+                  defaultValue: ''
+                  category: identity
+                  group: general
+    '400':
+      description: Nothing changed; rejected settings or one invalidBody error are returned.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/settings/SettingsErrorResponse.yaml
+    '403':
+      description: Caller is not an admin or batch names a protected setting; nothing changed.
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: Changes could not be persisted; nothing was kept.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/settings/SettingsErrorResponse.yaml

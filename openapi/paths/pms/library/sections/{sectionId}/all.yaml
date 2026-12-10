@@ -11,9 +11,6 @@ get:
     Plex also accepts advanced field/operator expressions as additional query keys.
 
     For pagination, send `X-Plex-Container-Start` and `X-Plex-Container-Size` together. Check the returned offset and item count rather than assuming the requested size was honored. `totalSize`, when present, describes the result set, not the current page. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
-  security:
-    - token:
-        - admin
   parameters:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -514,13 +511,7 @@ put:
         type: string
   responses:
     '200':
-      description: Successfully updated set the fields of the filtered items
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: The set of parameters are inconsistent or invalid values
       content:

@@ -48,7 +48,7 @@ Pull requests compare the merged result with the exact base commit and block bre
 
 To reproduce the comparison after bundling, use `bash scripts/check-contract.sh /path/to/base-checkout`. It uses `jq` and `oasdiff` (on Linux x86-64 it downloads a checksum-pinned CLI if none is installed).
 
-PR validation also runs the installed [Redocly `drift` CLI](https://redocly.com/docs/cli/commands/drift) against the [synthetic PMS exchanges](tests/fixtures/pms/library.har). It reads HAR locally, without contacting a server or needing credentials. CI checks the JSON report as well as the command's exit status: an empty capture, an unmatched exchange, or a finding must not pass. From the repository root, run the full offline check (lint, bundle, and fixture drift; requires `jq`):
+PR validation also runs the installed [Redocly `drift` CLI](https://redocly.com/docs/cli/commands/drift) against the [synthetic PMS corpus](tests/fixtures/pms). It reads HAR locally, without contacting a server or needing credentials. CI checks the JSON report as well as the command's exit status: an empty capture, an unmatched exchange, or a finding must not pass. From the repository root, run the full offline check (validator regressions, lint, bundle, and fixture drift; requires `jq`):
 
 ```sh
 bun --no-env-file run test:spec
@@ -102,6 +102,10 @@ Prioritize Plex.tv v2 `GET /resources` next: [Reaparr's server discovery](https:
 Resource discovery also exposes an optional boolean `searchEnabled`, observed on 2026-12-05 for a shared server reporting PMS `1.43.5.11079-b3b13e506`. The synthetic cloud replay covers this field without claiming that the original request's connection flags were retained. Paired default/HTTPS/relay/IPv6 live coverage remains outstanding; see [the maintenance ledger](COVERAGE.md).
 
 Client identity bootstrap and JWT exchange use no account-token header in [Python PlexAPI revision `2423fbfff7cb293b58dc2007806dfdeb3233e2bd`](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/myplex.py); device JWK registration still requires one. Exchange returns `auth_token`, distinct from account `authToken`. Public key responses observed on 2026-12-05 contain `crv` and `x` for Ed25519 keys. Offline fixtures cover these shapes; the exchange fixture is source-derived, not a successful live exchange.
+
+Maintenance coverage and compatibility decisions are recorded in [COVERAGE.md](COVERAGE.md) and the [effective-server operation inventory](coverage-operations.yaml). The current maintenance candidate includes source-backed PMS settings, metadata-provider management, section facets, loudness analysis, and MyPlex operations. Documented empty HTML acknowledgements replace invented JSON success objects. These are intentional wire corrections; compatibility checks report them and releases remain separate decisions.
+
+The installed Redocly 2.87.0 has a reproducible Bun patch for query serialization in drift: comma-separated arrays and exploded form objects are decoded before normal schema validation. `bun run test:validator` includes positive wire cases and real-CLI negative cases. Keep the patch while this upstream limitation exists; remove it only when an upstream release passes those same regressions. No findings or replay cases are suppressed.
 
 ### Optional live check: Prism and curl
 

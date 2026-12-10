@@ -27,13 +27,7 @@ delete:
       example: d6199ba1-fb5e-4cae-bf17-1a5369c1cf1e
   responses:
     '200':
-      description: Successfully deleted cancel a running activity
-      content:
-        application/json:
-          schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../components/responses/200.yaml
     '400':
       description: Activity is not cancellable
       content:

@@ -1,0 +1,68 @@
+parameters:
+  - name: providerId
+    in: path
+    required: true
+    description: Numeric identifier of the metadata provider.
+    schema:
+      type: integer
+get:
+  operationId: getMetadataAgentProvider
+  summary: Get a metadata agent provider
+  tags: [Provider]
+  description: Return the metadata provider with the specified identifier. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: Metadata provider
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/provider/MetadataAgentProviderResponse.yaml
+    '404':
+      $ref: ../../../../../components/responses/404.yaml
+put:
+  operationId: putMetadataAgentProvider
+  summary: Modify a metadata agent provider
+  tags: [Provider]
+  description: Update the provider URI; the provider's response at that URI supplies its other properties. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  parameters:
+    - name: uri
+      in: query
+      required: false
+      description: New URI of the metadata provider.
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Updated metadata provider
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/provider/MetadataAgentProviderResponse.yaml
+    '400':
+      $ref: ../../../../../components/responses/400.yaml
+delete:
+  operationId: deleteMetadataAgentProvider
+  summary: Delete a metadata agent provider
+  tags: [Provider]
+  description: Delete the provider. The request fails when the provider is used by a metadata provider group. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/200.yaml
+    '400':
+      $ref: ../../../../../components/responses/400.yaml
+    '403':
+      description: Cannot delete a provider currently used in a group
+      content:
+        text/html:
+          examples:
+            forbidden:
+              summary: Forbidden
+              value: <html><head><title>Forbidden</title></head><body><h1>403 Forbidden</h1></body></html>
+    '404':
+      $ref: ../../../../../components/responses/404.yaml

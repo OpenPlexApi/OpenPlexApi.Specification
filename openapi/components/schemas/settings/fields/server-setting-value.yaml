@@ -1,0 +1,8 @@
+oneOf:
+  - type: string
+  - type: number
+  - type: boolean
+  - $ref: ../SettingRange.yaml
+description: >-
+  Chosen value. Absent while the setting stands at its default, when defaultValue
+  is in force, and never present for a list.

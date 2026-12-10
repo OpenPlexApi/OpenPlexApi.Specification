@@ -32,13 +32,7 @@ delete:
         type: string
   responses:
     '200':
-      description: Successfully deleted delete a custom hub
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../../components/responses/200.yaml
     '400':
       description: The hub is not a custom hub
       content:
@@ -106,13 +100,7 @@ put:
         $ref: ../../../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully updated change hub visibility
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../../components/responses/200.yaml
     '403':
       description: Forbidden - User does not have permission to access this resource
       content:

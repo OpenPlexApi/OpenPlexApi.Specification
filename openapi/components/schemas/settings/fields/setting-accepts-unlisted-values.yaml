@@ -1,0 +1,2 @@
+type: boolean
+description: When true, Enum values are presets rather than the only values accepted.

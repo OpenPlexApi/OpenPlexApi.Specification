@@ -1,0 +1,9 @@
+type: object
+required: [id, value]
+properties:
+  id:
+    $ref: ./fields/setting-dependency-id.yaml
+  value:
+    $ref: ./fields/setting-dependency-value.yaml
+  condition:
+    $ref: ./fields/setting-dependency-condition.yaml

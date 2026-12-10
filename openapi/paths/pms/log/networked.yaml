@@ -28,13 +28,7 @@ post:
         type: integer
   responses:
     '200':
-      description: Successfully created/executed enabling papertrail
-      content:
-        application/json:
-          schema:
-            $ref: ../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../components/responses/200.yaml
     '403':
       description: User doesn't have permission
       content:

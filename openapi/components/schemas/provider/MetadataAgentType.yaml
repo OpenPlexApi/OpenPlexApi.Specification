@@ -1,0 +1,5 @@
+description: Metadata type supported by a provider. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+type: object
+properties:
+  type:
+    $ref: ./fields/metadata-agent-type.yaml

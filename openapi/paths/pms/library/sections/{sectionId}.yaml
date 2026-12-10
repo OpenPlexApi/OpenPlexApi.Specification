@@ -31,13 +31,7 @@ delete:
         $ref: ../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully deleted delete a library section
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
@@ -184,13 +178,7 @@ put:
         hidden: 0
   responses:
     '200':
-      description: Successfully updated edit a library section
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../components/responses/200.yaml
     '400':
       description: Section cannot be created due to bad parameters in request
       content:

@@ -25,13 +25,7 @@ delete:
         type: string
   responses:
     '200':
-      description: Successfully deleted cancel an existing grab
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../components/responses/200.yaml
     '403':
       description: User is not owner of the grab and not the admin
       content:

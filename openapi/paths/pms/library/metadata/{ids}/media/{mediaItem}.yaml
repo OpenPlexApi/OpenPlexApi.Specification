@@ -37,13 +37,7 @@ delete:
         $ref: ../../../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully deleted delete a media item
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../../components/responses/200.yaml
     '400':
       description: Media item could not be deleted
       content:

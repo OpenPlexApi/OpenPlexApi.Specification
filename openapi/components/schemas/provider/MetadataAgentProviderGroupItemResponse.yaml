@@ -1,0 +1,12 @@
+description: Metadata provider group item response envelope.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          MetadataAgentProviderGroupItem:
+            type: array
+            items:
+              $ref: ./MetadataAgentProviderGroupItem.yaml

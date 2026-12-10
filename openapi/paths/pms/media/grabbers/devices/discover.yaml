@@ -1,4 +1,4 @@
-get:
+post:
   operationId: discoverDevices
   summary: Tell grabbers to discover devices
   tags:

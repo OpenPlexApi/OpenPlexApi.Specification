@@ -26,13 +26,7 @@ delete:
         type: integer
   responses:
     '200':
-      description: Successfully deleted tell a dvr to stop reloading program guide
-      content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

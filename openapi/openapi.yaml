@@ -272,6 +272,10 @@ paths:
     $ref: ./paths/pms/_colon/prefs.yaml
   /:/prefs/get:
     $ref: ./paths/pms/_colon/prefs/get.yaml
+  /:/settings:
+    $ref: ./paths/pms/_colon/settings.yaml
+  /:/settings/{id}:
+    $ref: ./paths/pms/_colon/settings/{id}.yaml
   /:/progress:
     $ref: ./paths/pms/_colon/progress.yaml
   /:/rate:
@@ -348,6 +352,8 @@ paths:
     $ref: ./paths/pms/hubs/home/recentlyAdded.yaml
   /hubs/items:
     $ref: ./paths/pms/hubs/items.yaml
+  /hubs/popularInLibraries:
+    $ref: ./paths/pms/hubs/popularInLibraries.yaml
   /hubs/promoted:
     $ref: ./paths/pms/hubs/promoted.yaml
   /hubs/search:
@@ -428,6 +434,16 @@ paths:
     $ref: ./paths/pms/media/grabbers/devices/discover.yaml
   /media/providers:
     $ref: ./paths/pms/media/providers.yaml
+  /media/providers/metadata:
+    $ref: ./paths/pms/media/providers/metadata.yaml
+  /media/providers/metadata/group:
+    $ref: ./paths/pms/media/providers/metadata/group.yaml
+  /media/providers/metadata/group/{groupId}:
+    $ref: ./paths/pms/media/providers/metadata/group/{groupId}.yaml
+  /media/providers/metadata/group/{groupId}/items/{providerId}:
+    $ref: ./paths/pms/media/providers/metadata/group/{groupId}/items/{providerId}.yaml
+  /media/providers/metadata/{providerId}:
+    $ref: ./paths/pms/media/providers/metadata/{providerId}.yaml
   /media/providers/refresh:
     $ref: ./paths/pms/media/providers/refresh.yaml
   /media/subscriptions:
@@ -666,6 +682,8 @@ paths:
     $ref: ./paths/pms/library/metadata/{ids}/allLeaves.yaml
   /library/metadata/{ids}/analyze:
     $ref: ./paths/pms/library/metadata/{ids}/analyze.yaml
+  /library/metadata/{ids}/analyzeLoudness:
+    $ref: ./paths/pms/library/metadata/{ids}/analyzeLoudness.yaml
   /library/metadata/{ids}/chapterThumbs:
     $ref: ./paths/pms/library/metadata/{ids}/chapterThumbs.yaml
   /library/metadata/{ids}/credits:
@@ -730,6 +748,18 @@ paths:
     $ref: ./paths/pms/library/sections/{sectionId}/artists.yaml
   /library/sections/{sectionId}/arts:
     $ref: ./paths/pms/library/sections/{sectionId}/arts.yaml
+  /library/sections/{sectionId}/audioCodec:
+    $ref: ./paths/pms/library/sections/{sectionId}/audioCodec.yaml
+  /library/sections/{sectionId}/audioLanguage:
+    $ref: ./paths/pms/library/sections/{sectionId}/audioLanguage.yaml
+  /library/sections/{sectionId}/audioLayout:
+    $ref: ./paths/pms/library/sections/{sectionId}/audioLayout.yaml
+  /library/sections/{sectionId}/subtitleCodec:
+    $ref: ./paths/pms/library/sections/{sectionId}/subtitleCodec.yaml
+  /library/sections/{sectionId}/subtitleLanguage:
+    $ref: ./paths/pms/library/sections/{sectionId}/subtitleLanguage.yaml
+  /library/sections/{sectionId}/videoCodec:
+    $ref: ./paths/pms/library/sections/{sectionId}/videoCodec.yaml
   /library/sections/{sectionId}/autocomplete:
     $ref: ./paths/pms/library/sections/{sectionId}/autocomplete.yaml
   /library/sections/{sectionId}/byContentRating:
@@ -1138,6 +1168,56 @@ components:
       $ref: ./components/schemas/pms/MyPlexPinResponse.yaml
     MyPlexPin:
       $ref: ./components/schemas/server/MyPlexPin.yaml
+    SectionMediaFacet:
+      $ref: ./components/schemas/library/SectionMediaFacet.yaml
+    SectionMediaFacetResponse:
+      $ref: ./components/schemas/library/projections/SectionMediaFacetResponse.yaml
+    SettingsResponse:
+      $ref: ./components/schemas/settings/SettingsResponse.yaml
+    SettingsErrorResponse:
+      $ref: ./components/schemas/settings/SettingsErrorResponse.yaml
+    SettingsPatchRequest:
+      $ref: ./components/schemas/settings/SettingsPatchRequest.yaml
+    SettingsMeta:
+      $ref: ./components/schemas/settings/SettingsMeta.yaml
+    ServerSetting:
+      $ref: ./components/schemas/settings/ServerSetting.yaml
+    SettingRange:
+      $ref: ./components/schemas/settings/SettingRange.yaml
+    SettingFlags:
+      $ref: ./components/schemas/settings/SettingFlags.yaml
+    SettingDependency:
+      $ref: ./components/schemas/settings/SettingDependency.yaml
+    SettingLimitation:
+      $ref: ./components/schemas/settings/SettingLimitation.yaml
+    SettingEnum:
+      $ref: ./components/schemas/settings/SettingEnum.yaml
+    SettingItem:
+      $ref: ./components/schemas/settings/SettingItem.yaml
+    SettingError:
+      $ref: ./components/schemas/settings/SettingError.yaml
+    SettingListUpdate:
+      $ref: ./components/schemas/settings/SettingListUpdate.yaml
+    SettingLabelValue:
+      $ref: ./components/schemas/settings/SettingLabelValue.yaml
+    SettingValue:
+      $ref: ./components/schemas/settings/SettingValue.yaml
+    SettingValueType:
+      $ref: ./components/schemas/settings/SettingValueType.yaml
+    MetadataAgentProvider:
+      $ref: ./components/schemas/provider/MetadataAgentProvider.yaml
+    MetadataAgentProviderGroup:
+      $ref: ./components/schemas/provider/MetadataAgentProviderGroup.yaml
+    MetadataAgentProviderGroupItem:
+      $ref: ./components/schemas/provider/MetadataAgentProviderGroupItem.yaml
+    MetadataAgentProviderResponse:
+      $ref: ./components/schemas/provider/MetadataAgentProviderResponse.yaml
+    MetadataAgentProviderGroupResponse:
+      $ref: ./components/schemas/provider/MetadataAgentProviderGroupResponse.yaml
+    MetadataAgentProviderGroupItemResponse:
+      $ref: ./components/schemas/provider/MetadataAgentProviderGroupItemResponse.yaml
+    MetadataAgentType:
+      $ref: ./components/schemas/provider/MetadataAgentType.yaml
     'BadRequestErrorResponse':
       $ref: ./components/schemas/common/BadRequestErrorResponse.yaml
     'Bandwidth':
@@ -1252,8 +1332,6 @@ components:
       $ref: ./components/schemas/containers/LibrarySectionListingResponse.yaml
     'Lineup':
       $ref: ./components/schemas/server/Lineup.yaml
-    'LogMessageRequest':
-      $ref: ./components/schemas/server/LogMessageRequest.yaml
     'ManagedHub':
       $ref: ./components/schemas/library/ManagedHub.yaml
     'Marker':

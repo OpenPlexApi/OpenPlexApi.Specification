@@ -1,0 +1,36 @@
+get:
+  operationId: librarySectionGetAudioLayouts
+  summary: Get audio layouts in a section
+  tags: [Library]
+  description: |-
+    Get the distinct audio layouts (for example, stereo, 5.1, and 7.1) found in this library section.
+    Media filters are top-level query parameters serialized as a form-style query string with one key per property, such as `type=1&sort=titleSort:asc`. The `mediaQuery` schema models properties, not a literal query-string parameter; Plex also accepts additional query keys for advanced field/operator expressions. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info/Media-Queries). Route definition: [PMS API 1.2.5](https://developer.plex.tv/pms/#operation/librarySectionGetAudioLayouts).
+  parameters:
+    - name: sectionId
+      description: Section identifier
+      in: path
+      required: true
+      schema:
+        type: integer
+    - $ref: ../../../../../components/parameters/query/mediaQuery.yaml
+  responses:
+    '4XX':
+      description: Client request or authentication rejected. The official operation does not specify individual error status codes or bodies.
+    '200':
+      description: The audio layouts in the section.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/library/projections/SectionMediaFacetResponse.yaml
+          example:
+            MediaContainer:
+              size: 3
+              title1: Movies
+              title2: By Audio Layout
+              Directory:
+                - key: stereo
+                  title: stereo
+                - key: '5.1'
+                  title: '5.1'
+                - key: '7.1'
+                  title: '7.1'

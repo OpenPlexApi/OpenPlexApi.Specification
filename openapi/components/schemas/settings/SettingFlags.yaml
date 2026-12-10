@@ -1,0 +1,8 @@
+type: object
+properties:
+  advanced:
+    $ref: ./fields/setting-flag-advanced.yaml
+  hidden:
+    $ref: ./fields/setting-flag-hidden.yaml
+  plexPass:
+    $ref: ./fields/setting-flag-plex-pass.yaml

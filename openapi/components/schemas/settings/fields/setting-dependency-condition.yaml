@@ -1,0 +1,3 @@
+type: string
+enum: [equal, notEqual]
+description: How values compare; defaults to equal when absent.

@@ -32,11 +32,7 @@ put:
         $ref: ../../../../../components/schemas/common/BoolInt.yaml
   responses:
     '200':
-      description: Successfully updated generate thumbs of chapters for an item
-      content:
-        application/octet-stream:
-          schema:
-            $ref: ../../../../../components/schemas/common/BinaryResponse.yaml
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

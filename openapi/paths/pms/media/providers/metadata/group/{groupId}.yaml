@@ -1,0 +1,58 @@
+parameters:
+  - name: groupId
+    in: path
+    required: true
+    description: Numeric identifier of the metadata provider group.
+    schema:
+      type: integer
+get:
+  operationId: getMetadataAgentProviderGroup
+  summary: Get a metadata agent provider group
+  tags: [Provider]
+  description: Return the metadata provider group with the specified identifier. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      description: Metadata provider group
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/provider/MetadataAgentProviderGroupResponse.yaml
+    '404':
+      $ref: ../../../../../../components/responses/404.yaml
+put:
+  operationId: putMetadataAgentProviderGroup
+  summary: Modify a metadata agent provider group
+  tags: [Provider]
+  description: Update the title of the specified metadata provider group. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  parameters:
+    - name: title
+      in: query
+      required: false
+      description: New title of the provider group.
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Updated provider group
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../../components/schemas/provider/MetadataAgentProviderGroupResponse.yaml
+    '400':
+      $ref: ../../../../../../components/responses/400.yaml
+delete:
+  operationId: deleteMetadataAgentProviderGroup
+  summary: Delete a metadata agent provider group
+  tags: [Provider]
+  description: Delete the group and any provider group items associated with it. Based on the [PMS API reference 1.2.5](https://developer.plex.tv/pms/).
+  security:
+    - token: [admin]
+  responses:
+    '200':
+      $ref: ../../../../../../components/responses/200.yaml
+    '404':
+      $ref: ../../../../../../components/responses/404.yaml

@@ -1,0 +1,4 @@
+type: array
+description: All rules that must hold for this setting to apply.
+items:
+  $ref: ../SettingDependency.yaml

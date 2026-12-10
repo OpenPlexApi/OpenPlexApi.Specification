@@ -1,0 +1,12 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../containers/MediaContainer.yaml
+      - type: object
+        properties:
+          Error:
+            type: array
+            description: Each rejected setting, or the whole unreadable batch.
+            items:
+              $ref: ./SettingError.yaml

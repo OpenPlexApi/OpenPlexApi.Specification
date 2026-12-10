@@ -20,11 +20,7 @@ delete:
       description: The item id
   responses:
     '200':
-      description: The requested items were removed from the download queue.
-      content:
-        application/octet-stream:
-          schema:
-            $ref: ../../../../../components/schemas/common/BinaryResponse.yaml
+      $ref: ../../../../../components/responses/200.yaml
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

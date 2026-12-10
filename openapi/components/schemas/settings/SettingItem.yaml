@@ -1,0 +1,12 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/server-setting-id.yaml
+  label:
+    $ref: ./fields/server-setting-label.yaml
+  summary:
+    $ref: ./fields/server-setting-summary.yaml
+  value:
+    $ref: ./fields/server-setting-value.yaml
+  defaultValue:
+    $ref: ./fields/setting-default-value.yaml

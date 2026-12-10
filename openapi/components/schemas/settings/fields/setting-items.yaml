@@ -1,0 +1,4 @@
+type: array
+description: Ordered entries for a list-valued setting.
+items:
+  $ref: ../SettingItem.yaml

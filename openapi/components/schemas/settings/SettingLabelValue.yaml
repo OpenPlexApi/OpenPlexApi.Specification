@@ -1,0 +1,6 @@
+type: object
+properties:
+  value:
+    $ref: ./fields/setting-meta-value.yaml
+  label:
+    $ref: ./fields/setting-enum-label.yaml

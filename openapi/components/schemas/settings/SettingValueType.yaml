@@ -1,0 +1,8 @@
+type: object
+properties:
+  value:
+    $ref: ./fields/setting-meta-value.yaml
+  ElementType:
+    $ref: ./fields/setting-value-element-types.yaml
+  RangeElementType:
+    $ref: ./fields/setting-value-range-element-types.yaml

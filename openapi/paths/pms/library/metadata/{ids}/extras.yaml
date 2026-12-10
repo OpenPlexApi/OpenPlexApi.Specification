@@ -389,7 +389,12 @@ post:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
-    - $ref: ../../../../../components/parameters/query/title.yaml
+    - name: title
+      description: The title of the extra
+      in: query
+      required: true
+      schema:
+        type: string
     - name: ids
       description: Comma-separated list of IDs
       in: path
@@ -409,13 +414,15 @@ post:
         type: string
   responses:
     '200':
-      description: Successfully created/executed add to an item's extras
+      $ref: ../../../../../components/responses/200.yaml
+    '503':
+      description: The legacy agent host isn't running, so the URL can't be looked up
       content:
-        application/json:
-          schema:
-            $ref: ../../../../../components/schemas/common/SuccessResponse.yaml
-          example:
-            success: true
+        text/html:
+          examples:
+            notFound:
+              summary: Service Unavailable
+              value: '<html><head><title>Service Unavailable</title></head><body><h1>503 Service Unavailable</h1></body></html>'
     '404':
       description: Either the metadata item is not present or the extra could not be added
       content:

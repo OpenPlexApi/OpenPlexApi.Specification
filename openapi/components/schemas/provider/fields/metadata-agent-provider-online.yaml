@@ -1,0 +1,2 @@
+description: Whether the metadata provider is online.
+type: boolean

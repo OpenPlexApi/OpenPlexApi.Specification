@@ -39,6 +39,12 @@ get:
                   bottomRight: string value
                   topLeft: string value
                   topRight: string value
+    '400':
+      description: The URL is malformed or has a scheme other than HTTP or HTTPS (PMS API 1.2.5).
+      content:
+        text/html:
+          schema:
+            type: string
     '404':
       description: The image url could not be found.
       content:

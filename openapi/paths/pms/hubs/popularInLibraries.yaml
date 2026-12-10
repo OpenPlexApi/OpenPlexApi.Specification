@@ -1,0 +1,37 @@
+get:
+  operationId: getPopularInLibraries
+  summary: Get the popular in your libraries hub
+  tags:
+    - Hubs
+  description: |-
+    Get the global popular-in-your-libraries hub, optionally restricted to
+    selected content directories. Evidence: [PMS API 1.2.5](https://developer.plex.tv/pms/#tag/Hubs/operation/hubsGetPopularInLibraries).
+  parameters:
+    - $ref: ../../../components/parameters/query/count.yaml
+    - name: contentDirectoryID
+      in: query
+      description: Restrict results to these content directory identifiers.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          type: integer
+  responses:
+    '4XX':
+      description: Client request or authentication rejected. The official operation does not specify individual error status codes or bodies.
+    '200':
+      description: Popular library hubs.
+      headers:
+        X-Plex-Container-Start:
+          $ref: ../../../components/headers/X-Plex-Container-Start.yaml
+        X-Plex-Container-Total-Size:
+          $ref: ../../../components/headers/X-Plex-Container-Total-Size.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/containers/MediaContainerWithHubs.yaml
+          example:
+            MediaContainer:
+              size: 0
+              Hub: []
