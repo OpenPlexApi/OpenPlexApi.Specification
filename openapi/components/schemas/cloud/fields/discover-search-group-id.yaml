@@ -1,0 +1,2 @@
+type: string
+description: Search result group identifier. The pinned consumer selects external; other groups are not excluded.

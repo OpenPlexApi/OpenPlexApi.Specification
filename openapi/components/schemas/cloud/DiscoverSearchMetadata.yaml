@@ -1,0 +1,5 @@
+description: Search-result metadata. The pinned JSON consumer distinguishes movie and show by type; additional fields are retained without imposing PMS projection constraints.
+type: object
+properties:
+  type:
+    $ref: ./fields/discover-search-metadata-type.yaml

@@ -1,0 +1,6 @@
+type: object
+properties:
+  id:
+    $ref: ./fields/discover-search-group-id.yaml
+  SearchResult:
+    $ref: ./fields/discover-search-results.yaml

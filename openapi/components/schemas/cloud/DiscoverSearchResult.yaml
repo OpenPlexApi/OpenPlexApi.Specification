@@ -1,0 +1,4 @@
+type: object
+properties:
+  Metadata:
+    $ref: ./DiscoverSearchMetadata.yaml

@@ -1,0 +1,8 @@
+description: JSON search envelope consumed by Python PlexAPI MyPlexAccount.searchDiscover at revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd. Other provider groups and metadata properties may be returned.
+type: object
+properties:
+  MediaContainer:
+    type: object
+    properties:
+      SearchResults:
+        $ref: ./fields/discover-search-groups.yaml

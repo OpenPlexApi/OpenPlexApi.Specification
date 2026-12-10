@@ -1,0 +1,2 @@
+type: string
+description: Metadata kind. The pinned consumer handles movie and show; these are not an exhaustive enum.

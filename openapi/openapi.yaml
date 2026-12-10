@@ -1048,6 +1048,14 @@ components:
       $ref: ./components/schemas/tv/DeviceChannelsResponse.yaml
     DeviceStatusResponse:
       $ref: ./components/schemas/tv/DeviceStatusResponse.yaml
+    DiscoverSearchResponse:
+      $ref: ./components/schemas/cloud/DiscoverSearchResponse.yaml
+    DiscoverSearchGroup:
+      $ref: ./components/schemas/cloud/DiscoverSearchGroup.yaml
+    DiscoverSearchResult:
+      $ref: ./components/schemas/cloud/DiscoverSearchResult.yaml
+    DiscoverSearchMetadata:
+      $ref: ./components/schemas/cloud/DiscoverSearchMetadata.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:
