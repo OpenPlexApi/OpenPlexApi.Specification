@@ -29,12 +29,14 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeStations
       description: Station expansion selector sent by the same pinned consumer; no server default is inferred.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
   responses:
     '200':
       description: OK

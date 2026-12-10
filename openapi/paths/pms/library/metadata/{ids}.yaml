@@ -165,48 +165,56 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeBandwidths
       description: Bandwidth expansion selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeChildren
       description: Child-item expansion selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeConcerts
       description: Concert expansion selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeGeolocation
       description: Geolocation expansion selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeLoudnessRamps
       description: Loudness-ramp expansion selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includePreferences
       description: Preference expansion selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeRelatedCount
       description: Related-item count selector supported by the pinned consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeFields
       description: Comma-separated field selection supplied by the pinned consumer, for example thumbBlurHash,artBlurHash.
       in: query

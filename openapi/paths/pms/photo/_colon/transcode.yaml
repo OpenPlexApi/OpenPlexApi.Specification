@@ -77,6 +77,7 @@ get:
         type: integer
         format: int32
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
         default: 1
     - name: blur
       description: Apply a blur to the image, Defaults to 0 (none)
@@ -117,6 +118,7 @@ get:
           - 1
           - 2
           - 3
+        x-enum-varnames: ["Subsampling411", "Subsampling420", "Subsampling422", "Subsampling444"]
     - name: blendColor
       description: The color to blend with the image.  Defaults to none
       in: query

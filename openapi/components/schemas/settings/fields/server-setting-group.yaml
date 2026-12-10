@@ -1,3 +1,4 @@
 type: string
 enum: [general, library, extras, channels, network, dlna, transcoder, butler]
+x-enum-varnames: ["General", "Library", "Extras", "Channels", "Network", "Dlna", "Transcoder", "Butler"]
 description: Section of settings UI presenting this setting.

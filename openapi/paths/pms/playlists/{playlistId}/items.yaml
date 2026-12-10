@@ -468,6 +468,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[locationID]
       description: Library location identifier; -1 selects the original item's folder in the pinned consumer.
       in: query
@@ -489,6 +490,7 @@ put:
       schema:
         type: string
         enum: [all, count]
+        x-enum-varnames: ["All", "Count"]
     - name: Item[Policy][value]
       description: Number of items for a count policy; the consumer sends 0 for an unlimited policy.
       in: query
@@ -500,6 +502,7 @@ put:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: Item[MediaSettings][videoQuality]
       description: Video quality setting, or empty for original quality.
       in: query
@@ -508,6 +511,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[MediaSettings][videoResolution]
       description: Video resolution setting, or empty for original quality.
       in: query
@@ -521,6 +525,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[MediaSettings][audioBoost]
       description: Audio boost setting; the pinned video consumer sends an empty value.
       in: query
@@ -529,6 +534,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[MediaSettings][subtitleSize]
       description: Subtitle size setting; the pinned video consumer sends an empty value.
       in: query
@@ -537,6 +543,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[MediaSettings][musicBitrate]
       description: Music bitrate setting; the pinned video consumer sends an empty value.
       in: query
@@ -545,6 +552,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[MediaSettings][photoQuality]
       description: Photo quality setting; the pinned video consumer sends an empty value.
       in: query
@@ -553,6 +561,7 @@ put:
           - type: integer
           - type: string
             enum: ['']
+            x-enum-varnames: ["Empty"]
     - name: Item[MediaSettings][photoResolution]
       description: Photo resolution setting; the pinned video consumer sends an empty value.
       in: query

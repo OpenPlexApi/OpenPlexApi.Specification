@@ -1,3 +1,4 @@
 description: Processing result for an optimizer generator, including diskFull as documented by PMS API 1.2.5.
 type: string
 enum: [good, sourceFileUnavailable, sourceFileMetadataError, clientProfileError, ioError, transcoderError, unknownError, mediaAnalysisError, downloadFailed, accessDenied, cannotTranscode, codecInstallError, diskFull]
+x-enum-varnames: ["Good", "SourceFileUnavailable", "SourceFileMetadataError", "ClientProfileError", "IoError", "TranscoderError", "UnknownError", "MediaAnalysisError", "DownloadFailed", "AccessDenied", "CannotTranscode", "CodecInstallError", "DiskFull"]

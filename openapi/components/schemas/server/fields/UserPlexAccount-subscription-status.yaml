@@ -3,4 +3,5 @@ type: string
 enum: [Inactive, Active]
 example: Inactive
 x-speakeasy-enums: [INACTIVE, ACTIVE]
+x-enum-varnames: ["Inactive", "Active"]
 x-speakeasy-unknown-values: allow

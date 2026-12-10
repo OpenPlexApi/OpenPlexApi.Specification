@@ -3,3 +3,4 @@ type: string
 enum: [active, unsubscribed, removed]
 example: active
 x-speakeasy-enums: [ACTIVE, UNSUBSCRIBED, REMOVED]
+x-enum-varnames: ["Active", "Unsubscribed", "Removed"]

@@ -1,3 +1,4 @@
 type: string
 enum: [bool, int, double, text, range]
+x-enum-varnames: ["Bool", "Int", "Double", "Text", "Range"]
 description: Type of each list entry; present only for a list.

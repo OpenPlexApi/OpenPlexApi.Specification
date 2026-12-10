@@ -29,6 +29,7 @@ post:
           - playing
           - paused
           - stopped
+        x-enum-varnames: ["Playing", "Paused", "Stopped"]
   responses:
     '200':
       description: OK

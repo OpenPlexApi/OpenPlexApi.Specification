@@ -36,6 +36,7 @@ get:
           - banner
           - poster
           - theme
+        x-enum-varnames: ["Thumb", "Art", "ClearLogo", "SquareArt", "Banner", "Poster", "Theme"]
     - name: timestamp
       description: A timestamp on the element used for cache management in the client
       in: path

@@ -6,3 +6,4 @@ enum:
   - resume
   - credit
   - credits
+x-enum-varnames: ["Intro", "Commercial", "Bookmark", "Resume", "Credit", "Credits"]

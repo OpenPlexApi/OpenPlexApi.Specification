@@ -2,5 +2,7 @@ description: A boolean encoded as 0 or 1, either as a JSON integer or as its str
 oneOf:
   - type: integer
     enum: [0, 1]
+    x-enum-varnames: ["False", "True"]
   - type: string
     enum: ['0', '1']
+    x-enum-varnames: ["False", "True"]

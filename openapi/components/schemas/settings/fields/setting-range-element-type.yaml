@@ -1,3 +1,4 @@
 type: string
 enum: [int, double]
+x-enum-varnames: ["Int", "Double"]
 description: Type of both ends of a range.

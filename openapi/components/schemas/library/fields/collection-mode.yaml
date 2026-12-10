@@ -5,3 +5,4 @@ enum:
   - hideItems
   - showItems
 example: default
+x-enum-varnames: ["Default", "HideItems", "ShowItems"]

@@ -29,6 +29,7 @@ get:
         type: string
         enum:
           - sd
+        x-enum-varnames: ["SdIndex"]
     - name: interval
       description: The interval between images to return in ms.
       in: query

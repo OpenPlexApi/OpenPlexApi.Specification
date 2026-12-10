@@ -1,3 +1,4 @@
 description: Whether the provider supplies primary identifiers or contributes additional metadata.
 type: string
 enum: [primary, contributor]
+x-enum-varnames: ["Primary", "Contributor"]

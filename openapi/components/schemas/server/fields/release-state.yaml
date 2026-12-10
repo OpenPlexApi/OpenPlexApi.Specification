@@ -9,3 +9,4 @@ enum:
   - error
   - notify
   - done
+x-enum-varnames: ["Available", "Downloading", "Downloaded", "Installing", "Tonight", "Skipped", "Error", "Notify", "Done"]

@@ -28,6 +28,7 @@ get:
         type: integer
         format: int32
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
       example: 1
     - name: includeExternalMedia
       in: query
@@ -36,6 +37,7 @@ get:
         type: integer
         format: int32
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
       example: 1
     - name: sort
       in: query

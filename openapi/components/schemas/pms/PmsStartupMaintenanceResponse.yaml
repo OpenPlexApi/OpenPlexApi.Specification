@@ -8,6 +8,7 @@ properties:
       code:
         type: integer
         const: 503
+        x-enum-varnames: ["ServiceUnavailable"]
       title:
         type: string
         const: Maintenance

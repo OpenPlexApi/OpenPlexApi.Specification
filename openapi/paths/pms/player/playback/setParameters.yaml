@@ -28,6 +28,7 @@ post:
         enum:
           - 0
           - 1
+        x-enum-varnames: ["ShuffleDisabled", "ShuffleEnabled"]
     - name: repeat
       description: The repeat mode to set
       in: query
@@ -37,6 +38,7 @@ post:
           - 0
           - 1
           - 2
+        x-enum-varnames: ["RepeatOff", "RepeatOne", "RepeatAll"]
     - name: volume
       description: The volume level to set
       in: query

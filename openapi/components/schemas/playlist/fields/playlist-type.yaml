@@ -4,3 +4,4 @@ enum:
   - audio
   - video
   - photo
+x-enum-varnames: ["Audio", "Video", "Photo"]

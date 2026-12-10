@@ -37,6 +37,7 @@ post:
           - buffering
           - playing
           - paused
+        x-enum-varnames: ["Stopped", "Buffering", "Playing", "Paused"]
       example: playing
     - name: playQueueItemID
       description: If playing media from a play queue, the play queue's ID.

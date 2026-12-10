@@ -64,6 +64,7 @@ get:
         type: integer
         format: int32
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: playlistType
       description: Limit to a type of playlist
       in: query

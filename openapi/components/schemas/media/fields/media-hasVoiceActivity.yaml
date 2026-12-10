@@ -8,3 +8,4 @@ oneOf:
     enum:
       - '0'
       - '1'
+    x-enum-varnames: ["Unavailable", "Available"]

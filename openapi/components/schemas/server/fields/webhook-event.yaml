@@ -8,3 +8,4 @@ enum:
   - media.rate
   - library.new
   - library.on.deck
+x-enum-varnames: ["MediaPlay", "MediaPause", "MediaResume", "MediaStop", "MediaScrobble", "MediaRate", "LibraryNew", "LibraryOnDeck"]

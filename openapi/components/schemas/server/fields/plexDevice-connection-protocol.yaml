@@ -4,3 +4,4 @@ enum:
   - http
   - https
 example: http
+x-enum-varnames: ["Http", "Https"]

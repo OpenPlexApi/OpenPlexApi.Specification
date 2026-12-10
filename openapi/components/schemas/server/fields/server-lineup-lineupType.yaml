@@ -13,3 +13,4 @@ enum:
   - 2
   - 3
   - 4
+x-enum-varnames: ["NotApplicable", "OverTheAir", "Cable", "Satellite", "Iptv", "Virtual"]

@@ -3,3 +3,4 @@ enum:
   - playing
   - paused
   - stopped
+x-enum-varnames: ["Playing", "Paused", "Stopped"]

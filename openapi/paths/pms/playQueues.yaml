@@ -37,6 +37,7 @@ post:
           - audio
           - video
           - photo
+        x-enum-varnames: ["Audio", "Video", "Photo"]
       x-speakeasy-name-override: mediaType
     - name: key
       description: The key of the first item to play, defaults to the first in the play queue.
@@ -70,6 +71,7 @@ post:
         type: integer
         format: int32
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
         default: 1
     - name: onDeck
       description: Only applies to queues of type show or seasons, whether to return a queue that is started on the On Deck episode if one exists. Otherwise begins the play queue on the beginning of the show or season.
@@ -82,12 +84,14 @@ post:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeRelated
       description: Related-item expansion selector sent by the same pinned queue consumer.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
   responses:
     '200':
       description: OK

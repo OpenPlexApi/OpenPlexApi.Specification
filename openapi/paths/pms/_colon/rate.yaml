@@ -43,6 +43,7 @@ put:
             maximum: 10
           - type: integer
             const: -1
+            x-enum-varnames: ["Reset"]
     - name: ratedAt
       description: The time when the rating occurred.  If not present, interpreted as now.
       in: query

@@ -47,6 +47,7 @@ delete:
           - RefreshLocalMedia
           - RefreshPeriodicMetadata
           - UpgradeMediaAnalysis
+        x-enum-varnames: ["AutomaticUpdates", "BackupDatabase", "GenerateAdMarkers", "GenerateCreditsMarkers", "GenerateIntroMarkers", "GenerateVoiceActivity", "CleanOldBundles", "CleanOldCacheFiles", "DeepMediaAnalysis", "GarbageCollectBlobs", "GarbageCollectLibraryMedia", "GenerateBlurHashes", "GenerateChapterThumbs", "GenerateMediaIndexFiles", "LoudnessAnalysis", "MusicAnalysis", "OptimizeDatabase", "RefreshEpgGuides", "RefreshLibraries", "RefreshLocalMedia", "RefreshPeriodicMetadata", "UpgradeMediaAnalysis"]
   responses:
     '200':
       $ref: ../../../components/responses/200.yaml
@@ -105,6 +106,7 @@ post:
           - RefreshLocalMedia
           - RefreshPeriodicMetadata
           - UpgradeMediaAnalysis
+        x-enum-varnames: ["AutomaticUpdates", "BackupDatabase", "GenerateAdMarkers", "GenerateCreditsMarkers", "GenerateIntroMarkers", "GenerateVoiceActivity", "CleanOldBundles", "CleanOldCacheFiles", "DeepMediaAnalysis", "GarbageCollectBlobs", "GarbageCollectLibraryMedia", "GenerateBlurHashes", "GenerateChapterThumbs", "GenerateMediaIndexFiles", "LoudnessAnalysis", "MusicAnalysis", "OptimizeDatabase", "RefreshEpgGuides", "RefreshLibraries", "RefreshLocalMedia", "RefreshPeriodicMetadata", "UpgradeMediaAnalysis"]
   responses:
     '200':
       description: Task started

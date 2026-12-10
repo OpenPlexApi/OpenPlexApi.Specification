@@ -6,3 +6,4 @@ enum:
   - sidecar
   - embedded
   - segmented
+x-enum-varnames: ["Auto", "Burn", "None", "Sidecar", "Embedded", "Segmented"]

@@ -3,3 +3,4 @@ oneOf:
   - type: boolean
   - type: string
     enum: ['0', '1']
+    x-enum-varnames: ["DoNotSkip", "Skip"]

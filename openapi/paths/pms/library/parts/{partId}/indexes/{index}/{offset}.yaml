@@ -29,6 +29,7 @@ get:
         type: string
         enum:
           - sd
+        x-enum-varnames: ["SdIndex"]
     - name: offset
       description: The offset to seek in ms.
       in: path

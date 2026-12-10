@@ -30,6 +30,7 @@ bun --no-env-file run test:spec
 - `openapi/components/` holds reusable objects. Schemas are grouped by domain under `schemas/`; reusable request parameters are grouped by location under `parameters/`. Register new reusable components and paths in the root document, and reference their files relative to the file that uses them.
 - Follow the [architecture guide](ARCHITECTURE.md#field--selection--operation-projection) when adding data: define values by domain, then select them in a named response or request model. Do not import presence guarantees from another operation.
 - Reference navigation follows the service a client calls, then its capability. Cloud tags are service-qualified in the canonical bundle (for example `Plex.tv v2 - Users` versus PMS `Users`). Clients generated using tags may need to update group/class names; the service prefix does not change request URLs or operation IDs.
+- Numeric and non-descriptive enum values carry `x-enum-varnames` for readable generated members. Keep names double-quoted, unique PascalCase strings in exactly the same order as `enum`; preserve wire values and existing `x-speakeasy-enums`. Inline boolean-integer flags retain their own defaults rather than inheriting a different default solely to reuse a schema.
 
 The layout follows the [Redocly OpenAPI Starter](https://redocly.com/docs/cli/openapi-starter). For changes to what Plex sends or accepts, follow the [upstream review procedure](#review-upstream-changes); do not infer a wire guarantee from an example.
 

@@ -37,6 +37,7 @@ post:
           - banner
           - poster
           - theme
+        x-enum-varnames: ["Thumb", "Art", "ClearLogo", "SquareArt", "Banner", "Poster", "Theme"]
     - name: url
       description: The url of the new asset.  If not provided, the binary of the asset must be provided in the post body.
       in: query
@@ -115,6 +116,7 @@ put:
           - banner
           - poster
           - theme
+        x-enum-varnames: ["Thumb", "Art", "ClearLogo", "SquareArt", "Banner", "Poster", "Theme"]
     - name: url
       description: |-
         An HTTP(S) URL, a `metadata://`, `media://`, or `upload://` reference, `default://` to select the default asset, or a choice listed by the server for this element. The server may store the first usable choice instead. For `theme`, use an HTTP(S) URL; bundle references, `default://`, and choices from `/themes` are not supported. See the [Plex PMS reference](https://developer.plex.tv/pms/).
@@ -165,6 +167,7 @@ delete:
       schema:
         type: string
         enum: [thumb, art, clearLogo, squareArt, banner, poster, theme]
+        x-enum-varnames: ["Thumb", "Art", "ClearLogo", "SquareArt", "Banner", "Poster", "Theme"]
   responses:
     '200':
       $ref: ../../../../../components/responses/200.yaml

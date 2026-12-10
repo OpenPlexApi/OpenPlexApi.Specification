@@ -7,3 +7,4 @@ enum:
   - unavailable
   - ignore
   - none
+x-enum-varnames: ["Copy", "Transcode", "Burn", "Unavailable", "Ignore", "None"]

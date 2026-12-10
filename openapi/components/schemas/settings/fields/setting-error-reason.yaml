@@ -1,2 +1,3 @@
 type: string
 enum: [unknownSetting, typeMismatch, valueNotAllowed, writeFailed, invalidBody, limited]
+x-enum-varnames: ["UnknownSetting", "TypeMismatch", "ValueNotAllowed", "WriteFailed", "InvalidBody", "Limited"]

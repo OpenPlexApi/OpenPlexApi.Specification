@@ -29,18 +29,21 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeMyMixes
       description: Personalized mixes selector documented by the same pinned consumer, which serializes boolean inputs as integer 0 or 1.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: includeLibraryPlaylists
       description: Library-playlist expansion selector sent by Patina sectionHubs at e1294992d19ee98e181a2bec3a273f697e0fdff8; no server default is inferred.
       in: query
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
   responses:
     '200':
       description: OK

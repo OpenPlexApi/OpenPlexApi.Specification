@@ -3,3 +3,4 @@ enum:
   - pending
   - complete
   - failed
+x-enum-varnames: ["Pending", "Complete", "Failed"]

@@ -4,3 +4,4 @@ enum:
   - none
   - admin
   - shared
+x-enum-varnames: ["All", "None", "Admin", "Shared"]

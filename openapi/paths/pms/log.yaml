@@ -66,6 +66,7 @@ put:
           - 2
           - 3
           - 4
+        x-enum-varnames: ["Error", "Warning", "Info", "Debug", "Verbose"]
     - name: message
       description: The text of the message to write to the log.
       in: query

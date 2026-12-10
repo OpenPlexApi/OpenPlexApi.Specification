@@ -1,3 +1,4 @@
 type: string
 enum:
   - transcode
+x-enum-varnames: ["Transcode"]

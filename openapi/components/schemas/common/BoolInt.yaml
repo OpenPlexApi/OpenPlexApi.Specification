@@ -5,6 +5,9 @@ enum:
   - 1
 default: 0
 example: 1
+x-enum-varnames:
+  - "False"
+  - "True"
 x-speakeasy-enums:
   - false
   - true

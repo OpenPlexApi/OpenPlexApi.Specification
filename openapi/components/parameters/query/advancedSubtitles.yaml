@@ -7,4 +7,5 @@ schema:
     - burn
     - text
     - unknown
+  x-enum-varnames: ["Burn", "Text", "Unknown"]
 example: burn

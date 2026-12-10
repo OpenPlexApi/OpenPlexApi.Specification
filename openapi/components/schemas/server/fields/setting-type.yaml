@@ -5,3 +5,4 @@ enum:
   - int
   - text
   - double
+x-enum-varnames: ["Bool", "Int", "Text", "Double"]

@@ -1,3 +1,4 @@
 type: string
 enum: [equal, notEqual]
+x-enum-varnames: ["Equal", "NotEqual"]
 description: How values compare; defaults to equal when absent.

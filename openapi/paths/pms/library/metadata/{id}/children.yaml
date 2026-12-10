@@ -38,6 +38,7 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: index
       description: Child index selector; the pinned episode consumer supplies the season number.
       in: query
@@ -49,6 +50,7 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
   responses:
     '200':
       description: OK

@@ -1,2 +1,3 @@
 type: string
 enum: [hardware, plexPass, signIn]
+x-enum-varnames: ["Hardware", "PlexPass", "SignIn"]

@@ -39,6 +39,7 @@ get:
       schema:
         type: integer
         enum: [0, 1]
+        x-enum-varnames: ["False", "True"]
     - name: extension
       description: Requested streaming resource extension, such as m3u8 or mpd for manifests; HTTP streaming can return a media container instead.
       in: path
@@ -123,6 +124,7 @@ get:
           - lan
           - wan
           - cellular
+        x-enum-varnames: ["Lan", "Wan", "Cellular"]
       example: wan
     - name: mediaBufferSize
       description: Buffer size used in playback (in KB). Clients should specify a lower bound if not known exactly. This value could make the difference between transcoding and direct play on bandwidth constrained networks.
@@ -184,6 +186,7 @@ get:
           - http
           - hls
           - dash
+        x-enum-varnames: ["Http", "Hls", "Dash"]
       example: dash
     - name: secondsPerSegment
       description: Number of seconds to include in each transcoded segment
@@ -211,6 +214,7 @@ get:
           - embedded
           - segmented
           - unknown
+        x-enum-varnames: ["Auto", "Burn", "None", "Sidecar", "Embedded", "Segmented", "Unknown"]
       example: burn
     - name: maxVideoBitrate
       description: Client-side maximum video bitrate cap in kbps

@@ -5,3 +5,4 @@ oneOf:
     enum:
       - '0'
       - '1'
+    x-enum-varnames: ["Disabled", "Enabled"]

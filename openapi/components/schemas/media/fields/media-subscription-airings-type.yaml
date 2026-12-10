@@ -2,3 +2,4 @@ type: string
 enum:
   - New Airings Only
   - New and Repeat Airings
+x-enum-varnames: ["NewAiringsOnly", "NewAndRepeatAirings"]

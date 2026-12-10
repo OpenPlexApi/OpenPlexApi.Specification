@@ -4,3 +4,4 @@ enum:
   - directplay
   - transcode
   - none
+x-enum-varnames: ["DirectPlay", "Transcode", "None"]

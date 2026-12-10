@@ -33,3 +33,4 @@ x-speakeasy-enums:
   - PLAYLIST
   - PLAYLIST_FOLDER
   - COLLECTION
+x-enum-varnames: ["Movie", "TvShow", "Season", "Episode", "Trailer", "Person", "Artist", "Album", "Track", "Clip", "Photo", "PhotoAlbum", "Playlist", "PlaylistFolder", "Collection"]

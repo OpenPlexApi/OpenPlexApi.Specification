@@ -70,6 +70,7 @@ post:
             urls:
               type: string
               const: ''
+              x-enum-varnames: ["Empty"]
           oneOf:
             - required: ['urls[]']
             - required: [urls]

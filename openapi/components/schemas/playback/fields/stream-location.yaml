@@ -8,3 +8,4 @@ enum:
   - segments-subs
   - embedded
   - sidecar
+x-enum-varnames: ["Direct", "SidecarSubs", "SegmentsVideo", "SegmentsAudio", "SegmentsAv", "SegmentsSubs", "Embedded", "Sidecar"]

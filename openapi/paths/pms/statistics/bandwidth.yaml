@@ -49,6 +49,7 @@ get:
         type: integer
         format: int32
         enum: [0, 1]
+        x-enum-varnames: ["Remote", "Local"]
     - name: at
       description: Filter to a time bin by Unix timestamp in seconds.
       in: query
