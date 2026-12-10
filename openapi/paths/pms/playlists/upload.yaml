@@ -24,6 +24,14 @@ post:
       schema:
         type: string
       example: /home/barkley/playlist.m3u
+    - name: sectionID
+      description: |-
+        Library section used for M3U import. Sent by Playlist._createFromM3U in
+        [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/playlist.py).
+        This consumer evidence does not establish that the selector is required for every import mode.
+      in: query
+      schema:
+        type: integer
     - name: force
       description: Force overwriting of duplicate playlists. By default, a playlist file uploaded with the same path will overwrite the existing playlist. The `force` argument is used to disable overwriting. If the `force` argument is set to 0, a new playlist will be created suffixed with the date and time that the duplicate was uploaded.
       in: query
