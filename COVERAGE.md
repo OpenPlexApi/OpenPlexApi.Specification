@@ -164,3 +164,10 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Resume prerequisites: an explicitly authorized disposable Plex account with owned/shared resources (plus relay/IPv6 reachability), a separate authorized 2FA account, and a resettable PMS with the relevant DVR/provider/media fixtures for the blocked cases. Alternatively, corrected official schemas or newly pinned consumer/status evidence can unblock individual candidates without live access.
 - Final verification remains the last post-code-edit `bun --no-env-file run test:spec`: five validator regressions, zero active lint findings, strict bundles, 140 PMS and 27 cloud exchanges matched with zero skips/findings. Workflow actionlint passed. Intentional compatibility corrections remain reported; nothing was pushed or released. Latest code commit: `76c429a`.
 
+
+## Continued review: omitted request options
+
+- The earlier evidence-exhausted wording was too broad: independent review categories remained. Resumed with optional request-parameter omissions and missing response properties, without repeating completed comparisons.
+- Official PMS API1.2.5 documents normalizeLoudness/boostDialog on download-queue add, transcode decision and subtitle transcoding, plus two client-profile headers on download-queue add. Added those eight optional inputs with exact locations and integer boolean encoding. Existing start-transcode options were already corrected.
+- Added three synthetic replay scenarios; no download or transcode operation executed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 143 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff classifies all eight inputs as informational optional-parameter additions. Named response-property and operation-selection omission review continues independently.
+

@@ -18,6 +18,18 @@ get:
     - $ref: ../../../../../../components/parameters/path/transcodeType.yaml
     - $ref: ../../../../../../components/parameters/query/transcodeSessionId.yaml
     - $ref: ../../../../../../components/parameters/query/advancedSubtitles.yaml
+    - name: normalizeLoudness
+      in: query
+      description: Audio loudness normalization option accepted in the shared transcoding request parameters (PMS API 1.2.5).
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: boostDialog
+      in: query
+      description: Dialog enhancement option accepted in the shared transcoding request parameters (PMS API 1.2.5).
+      schema:
+        $ref: ../../../../../../components/schemas/common/BoolInt.yaml
+      example: 1
     - name: platform
       description: Client platform (some clients send this in addition to headers).
       in: query

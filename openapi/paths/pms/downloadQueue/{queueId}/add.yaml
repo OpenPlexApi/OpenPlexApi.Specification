@@ -7,6 +7,8 @@ post:
     Available: 0.2.0
 
     Add items to the download queue
+    The audio enhancement flags and client-profile headers below are documented
+    by the [PMS API 1.2.5 reference](https://developer.plex.tv/pms/).
   parameters:
     - $ref: ../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -18,9 +20,33 @@ post:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - name: X-Plex-Client-Profile-Extra
+      in: header
+      description: Client profile augmentations applied when deciding how to prepare the download.
+      schema:
+        type: string
+      example: add-limitation(scope=videoCodec&scopeName=*&type=upperBound&name=video.frameRate&value=60&replace=true)
+    - name: X-Plex-Client-Profile-Name
+      in: header
+      description: Built-in client profile used for the decision, normally generic when explicitly selected.
+      schema:
+        type: string
+      example: generic
     - $ref: ../../../../components/parameters/query/advancedSubtitles.yaml
     - $ref: ../../../../components/parameters/query/audioBoost.yaml
     - $ref: ../../../../components/parameters/query/audioChannelCount.yaml
+    - name: normalizeLoudness
+      in: query
+      description: Normalize audio loudness using the track's loudness analysis results.
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+      example: 1
+    - name: boostDialog
+      in: query
+      description: Boost dialog in the audio track.
+      schema:
+        $ref: ../../../../components/schemas/common/BoolInt.yaml
+      example: 1
     - $ref: ../../../../components/parameters/query/autoAdjustQuality.yaml
     - $ref: ../../../../components/parameters/query/autoAdjustSubtitle.yaml
     - $ref: ../../../../components/parameters/query/directPlay.yaml
