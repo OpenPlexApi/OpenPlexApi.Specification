@@ -1,0 +1,2 @@
+type: boolean
+description: Whether the optimizer generator boosts audio dialog. JSON boolean in MediaSettings, unlike the integer query option (PMS API 1.2.5).

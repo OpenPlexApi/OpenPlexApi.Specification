@@ -6,6 +6,10 @@ properties:
     $ref: ./fields/generator-setting-audio-boost.yaml
   audioChannelCount:
     $ref: ./fields/generator-setting-audio-channel-count.yaml
+  normalizeLoudness:
+    $ref: ./fields/generator-setting-normalize-loudness.yaml
+  boostDialog:
+    $ref: ./fields/generator-setting-boost-dialog.yaml
   autoAdjustQuality:
     $ref: ./fields/generator-setting-auto-adjust-quality.yaml
   autoAdjustSubtitle:

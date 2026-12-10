@@ -192,3 +192,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - The proposed DecisionMedia.selected omission was rejected during integration: MetadataMedia already supplies the exact boolean through inheritance. Removed the duplicate definition and retained the two decision replays to exercise independent Media.selected/Part.selected values. No DecisionMedia contract change is needed.
 - Evidence: pinned official1.2.5 stream property and mediaContainerWithDecision Media selection. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 150 PMS and 27 cloud exchanges matched with zero skips/findings. oasdiff reports only informational optional-property additions for canNormalizeLoudness (103 resolved appearances); no requiredness change. No live playback, refresh, or download request executed.
 
+
+## Optimizer persisted audio settings
+
+- The deeper omitted-property comparison found normalizeLoudness and boostDialog missing from PlaylistGeneratorSettings. Unlike similarly named query flags, the official GET /playlists/{playlistId}/items/{generatorId} MediaSettings schema defines JSON booleans. Added separate owning field values without reusing integer query schemas.
+- Populated generator replay preserves true/false and the already documented videoQuality upper boundary 100. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 151 PMS and 27 cloud exchanges matched with zero skips/findings. Both additions are informational optional response fields in oasdiff. Inspection of referenced playlist mutation response components also found further concrete response-selection work; continue there next.
+
