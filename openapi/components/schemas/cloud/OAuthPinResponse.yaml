@@ -22,3 +22,5 @@ properties:
     $ref: ../common/fields/oauth-pin-qr.yaml
   trusted:
     $ref: ../common/fields/oauth-pin-trusted.yaml
+  location:
+    $ref: ../server/GeoIPResponse.yaml

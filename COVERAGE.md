@@ -382,3 +382,9 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Retained GET /user JSON contains boolean profile.mediaPostsVisibility and profile.clearLogosVisibility, absent from UserProfile. Added optional owning field values without deriving defaults or requiredness from the account sample. Existing nullable language/profile values already accommodate the inspected capture.
 - UserPlexAccount owns the profile selection; sign-in and legacy account responses reuse it, so additions are optional there without claiming operation-specific presence. Added a sanitized GET /user replay with synthetic identity and both boolean values. No account request or preference mutation executed. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 37 cloud exchanges matched with zero skips/findings. oasdiff reports eight informational optional-property appearances across the four account response consumers.
 
+
+## PIN location projection
+
+- Retained final PIN creation and unlinked polling JSON both contain location objects with the same eleven wire names/types as the corrected GeoIP response. Added optional location to both PIN models using that existing selection; reuse is supported by direct same-service JSON evidence, not by field-name analogy.
+- Two synthetic creation/poll replays preserve known 201/200 statuses and null authToken/newRegistration. Locations and PIN identifiers are invented. No new PIN issued, linked or polled; no presence guarantee added. `bun --no-env-file run test:spec` passed: five validator regressions, zero active lint findings, strict bundles, 193 PMS and 39 cloud exchanges matched with zero skips/findings. oasdiff reports both location additions as informational.
+
