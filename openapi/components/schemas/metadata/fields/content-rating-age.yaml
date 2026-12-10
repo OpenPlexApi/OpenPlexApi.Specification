@@ -1,0 +1,2 @@
+type: integer
+description: Age associated with the content rating, when supplied in a library listing. No universal range or presence guarantee is inferred from the recorded fixture.

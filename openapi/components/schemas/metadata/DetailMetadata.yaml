@@ -22,3 +22,7 @@ allOf:
         $ref: ./fields/meta-item-tag-array.yaml
       Writer:
         $ref: ./fields/meta-item-tag-array.yaml
+      Producer:
+        $ref: ./fields/meta-item-tag-array.yaml
+      UltraBlurColors:
+        $ref: ../media/UltraBlurColors.yaml

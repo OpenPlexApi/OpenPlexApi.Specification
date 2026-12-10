@@ -22,3 +22,9 @@ allOf:
         $ref: ./fields/listed-tags.yaml
       Writer:
         $ref: ./fields/listed-tags.yaml
+      UltraBlurColors:
+        $ref: ../media/UltraBlurColors.yaml
+      contentRatingAge:
+        $ref: ./fields/content-rating-age.yaml
+      loudnessAnalysisVersion:
+        $ref: ./fields/loudness-analysis-version.yaml

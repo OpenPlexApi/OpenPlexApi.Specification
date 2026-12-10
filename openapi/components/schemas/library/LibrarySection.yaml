@@ -67,6 +67,8 @@ properties:
   uuid:
     $ref: ../containers/fields/library-section-uuid.yaml
     example: e69655a2-ef48-4aba-bb19-d3cc3401e7d6
+  metadataAgentProviderGroupId:
+    $ref: ../provider/fields/metadata-agent-provider-group-id.yaml
 required:
   - uuid
   - language
