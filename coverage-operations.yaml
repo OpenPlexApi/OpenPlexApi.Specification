@@ -411,9 +411,9 @@ reviewScopes:
   - status: blocked
     operations: ['pms POST /library/metadata/{ids}/subtitles']
     prerequisite: Resolve official GET versus posted-body/POST naming contradiction through corrected docs or authorized isolated observation.
-  - status: blocked
+  - status: verified
     operations: ['pms GET /media/providers']
-    prerequisite: Official schema and example disagree on provider nesting; need versioned authorized capture or corrected documentation before replacing the maintained projection.
+    scope: Independent pinned Go JSON decoding corroborates official example nesting; corrected provider hierarchy and populated/sparse directory replay pass offline drift. Live discovery/version coverage remains unverified.
   - status: verified
     operations: ['pms GET /statistics/bandwidth', 'pms GET /statistics/resources', 'pms GET /player/timeline/poll']
     scope: Pinned Python PlexAPI request selectors corrected; four synthetic 401 exchanges pass offline drift. Success representations remain unverified.

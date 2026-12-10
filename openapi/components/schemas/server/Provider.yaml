@@ -3,14 +3,16 @@ type: object
 example:
   title: string value
   identifier: string value
-  Protocol: string value
+  protocols: stream
   types: string value
 properties:
   title:
     $ref: fields/server-provider-title.yaml
   identifier:
     $ref: fields/server-provider-identifier.yaml
-  Protocol:
-    $ref: fields/server-provider-Protocol.yaml
+  protocols:
+    $ref: ../provider/fields/protocols.yaml
   types:
     $ref: fields/server-provider-types.yaml
+  Feature:
+    $ref: ../provider/fields/features.yaml

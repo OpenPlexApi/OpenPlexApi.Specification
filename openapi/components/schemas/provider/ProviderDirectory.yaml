@@ -1,0 +1,15 @@
+description: Sparse directory within a media-provider content feature; not a full library-section response.
+type: object
+properties:
+  id:
+    $ref: ./fields/directory-id.yaml
+  title:
+    $ref: ../server/fields/server-provider-title.yaml
+  type:
+    $ref: ../server/fields/server-providerFeature-type.yaml
+  key:
+    $ref: ../server/Key.yaml
+  durationTotal:
+    $ref: ./fields/directory-duration-total.yaml
+  storageTotal:
+    $ref: ./fields/directory-storage-total.yaml

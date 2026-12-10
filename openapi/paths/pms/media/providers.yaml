@@ -3,10 +3,15 @@ get:
   summary: Get the list of available media providers
   tags:
     - Provider
-  description: Get the list of all available media providers for this PMS.  This will generally include the library provider and possibly EPG if DVR is set up.
+  description: |-
+    Get available media providers for this PMS, generally the library and EPG
+    when DVR is configured. The official PMS API 1.2.5 example's nesting is
+    independently corroborated by the JSON Providers decoder in
+    [cplieger/plexapi at 05d4215a21a4388dcf2bb3e45022a29372ca1ff5](https://github.com/cplieger/plexapi/blob/05d4215a21a4388dcf2bb3e45022a29372ca1ff5/server.go)
+    and its MediaProviders/MediaProvider/ProviderFeature models in types.go.
   parameters:
     - name: includeStorage
-      description: Request library duration/storage totals, as sent by LibrarySection._getTotalDurationStorage in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd. Response nesting remains independently unverified.
+      description: Request library duration/storage totals, as sent by LibrarySection._getTotalDurationStorage in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd.
       in: query
       schema:
         type: integer
@@ -20,14 +25,22 @@ get:
             $ref: ../../../components/schemas/tv/ProvidersResponse.yaml
           example:
             MediaContainer:
-              Provider:
-                - title: string value
-                  identifier: string value
-                  Protocol: string value
-                  types: string value
-            title: string value
-            type: string value
-            key: search
+              size: 1
+              MediaProvider:
+                - title: Library
+                  identifier: com.plexapp.plugins.library
+                  protocols: stream
+                  types: video,audio,photo
+                  Feature:
+                    - type: content
+                      key: /library/sections
+                      Directory:
+                        - id: '1'
+                          title: Example Library
+                          type: movie
+                          key: /library/sections/1
+                          durationTotal: 7200000
+                          storageTotal: 4294967296
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

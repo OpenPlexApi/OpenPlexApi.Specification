@@ -1,0 +1,2 @@
+type: string
+description: Provider protocols value, observed as a string in the official PMS API 1.2.5 example.

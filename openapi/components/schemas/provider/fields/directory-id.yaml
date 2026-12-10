@@ -1,0 +1,2 @@
+type: string
+description: Provider directory identifier, decoded as a JSON string by the pinned consumer.

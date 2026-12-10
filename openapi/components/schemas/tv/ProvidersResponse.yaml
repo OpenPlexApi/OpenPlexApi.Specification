@@ -1,11 +1,11 @@
-allOf:
-  - type: object
-    properties:
-      MediaContainer:
-        type: object
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../server/PmsServerConfiguration.yaml
+      - type: object
         properties:
-          Provider:
+          MediaProvider:
             type: array
             items:
               $ref: ../server/Provider.yaml
-  - $ref: ../server/ProviderFeature.yaml

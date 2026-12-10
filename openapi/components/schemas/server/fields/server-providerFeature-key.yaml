@@ -1,21 +1,3 @@
-description: Feature key identifier.
+description: Request path for the feature, such as /library/sections or /hubs/search (PMS API 1.2.5). This is not the feature type discriminator.
 type: string
-enum:
-  - search
-  - metadata
-  - content
-  - match
-  - manage
-  - timeline
-  - rate
-  - playqueue
-  - playlist
-  - subscribe
-  - promoted
-  - continuewatching
-  - collection
-  - actions
-  - imagetranscoder
-  - queryParser
-  - grid
-example: search
+example: /library/sections

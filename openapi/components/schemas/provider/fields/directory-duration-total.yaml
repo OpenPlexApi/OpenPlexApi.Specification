@@ -1,0 +1,3 @@
+type: integer
+format: int64
+description: Total library duration in milliseconds when requested with includeStorage.

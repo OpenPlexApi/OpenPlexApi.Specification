@@ -1078,6 +1078,8 @@ components:
       $ref: ./components/schemas/pms/LocalClient.yaml
     LocalServerListResponse:
       $ref: ./components/schemas/pms/LocalServerListResponse.yaml
+    ProviderDirectory:
+      $ref: ./components/schemas/provider/ProviderDirectory.yaml
     DownloadItemsResponse:
       $ref: ./components/schemas/downloadqueue/DownloadItemsResponse.yaml
     DownloadQueuesResponse:

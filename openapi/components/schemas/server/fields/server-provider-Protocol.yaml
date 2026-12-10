@@ -1,3 +1,0 @@
-description: Protocol version used by the provider.
-type: string
-example: '1.0'

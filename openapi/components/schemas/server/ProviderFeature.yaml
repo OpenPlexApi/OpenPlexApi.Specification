@@ -3,7 +3,7 @@ type: object
 example:
   title: string value
   type: string value
-  key: search
+  key: /library/sections
 properties:
   title:
     $ref: fields/server-providerFeature-title.yaml
@@ -11,3 +11,5 @@ properties:
     $ref: fields/server-providerFeature-type.yaml
   key:
     $ref: fields/server-providerFeature-key.yaml
+  Directory:
+    $ref: ../provider/fields/feature-directories.yaml
