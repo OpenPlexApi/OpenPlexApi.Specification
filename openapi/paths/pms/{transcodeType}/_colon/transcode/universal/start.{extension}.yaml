@@ -28,6 +28,17 @@ get:
       in: query
       schema:
         type: string
+    - name: X-Plex-Platform
+      description: Platform query form emitted by Playable.getStreamURL in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd for external-player URLs; distinct from the header and lowercase platform selector.
+      in: query
+      schema:
+        type: string
+    - name: fastSeek
+      description: Fast-seek selector emitted as integer 0 or 1 by the same pinned streaming URL consumer. No server default is established.
+      in: query
+      schema:
+        type: integer
+        enum: [0, 1]
     - name: extension
       description: Requested streaming resource extension, such as m3u8 or mpd for manifests; HTTP streaming can return a media container instead.
       in: path
