@@ -3,7 +3,11 @@ get:
   summary: Download Log Bundle
   tags:
     - General
-  description: Download server logs bundle.
+  description: |-
+    Download a server logs ZIP bundle. PlexServer.downloadLogs and utils.download
+    in [Python PlexAPI at 2423fbfff7cb293b58dc2007806dfdeb3233e2bd](https://github.com/pkkid/python-plexapi/blob/2423fbfff7cb293b58dc2007806dfdeb3233e2bd/plexapi/server.py)
+    stream the raw response and optionally unpack it as ZIP. The source does not
+    establish an exact Content-Type, so no JSON or fixed ZIP media type is asserted.
   security:
     - token:
         - admin
@@ -21,11 +25,15 @@ get:
   responses:
     '200':
       description: OK
+      headers:
+        Content-Disposition:
+          description: Optional download filename used by the pinned consumer when supplied.
+          schema:
+            type: string
       content:
-        application/json:
+        '*/*':
           schema:
             $ref: ../../../components/schemas/common/BinaryResponse.yaml
-          example: <binary data>
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:
