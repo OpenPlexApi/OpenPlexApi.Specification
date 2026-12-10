@@ -1,8 +1,8 @@
-allOf:
-  - description: Indicates if the user is allowed to use tuners.
-  - type: integer
-    format: int32
-    enum: [0, 1]
-    default: 0
-    example: 1
-    x-speakeasy-enums: [DISABLE, ENABLE]
+description: Indicates if the user is allowed to use tuners.
+type: integer
+format: int32
+enum: [0, 1]
+default: 0
+example: 1
+x-speakeasy-enums: [DISABLE, ENABLE]
+x-enum-varnames: ["Disable", "Enable"]

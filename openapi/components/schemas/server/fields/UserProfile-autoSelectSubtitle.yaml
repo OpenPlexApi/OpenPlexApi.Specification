@@ -1,8 +1,8 @@
-allOf:
-  - type: integer
-    format: int32
-    enum: [0, 1, 2]
-    default: 0
-    example: 1
-    x-speakeasy-enums: [MANUALLY_SELECTED, SHOWN_WITH_FOREIGN_AUDIO, ALWAYS_ENABLED]
-  - description: The auto-select subtitle mode (0 = Manually selected, 1 = Shown with foreign audio, 2 = Always enabled)
+type: integer
+format: int32
+enum: [0, 1, 2]
+default: 0
+example: 1
+x-speakeasy-enums: [MANUALLY_SELECTED, SHOWN_WITH_FOREIGN_AUDIO, ALWAYS_ENABLED]
+x-enum-varnames: ["ManuallySelected", "ShownWithForeignAudio", "AlwaysEnabled"]
+description: The auto-select subtitle mode (0 = Manually selected, 1 = Shown with foreign audio, 2 = Always enabled)

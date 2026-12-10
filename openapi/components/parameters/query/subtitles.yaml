@@ -11,4 +11,4 @@ schema:
     - embedded
     - segmented
     - unknown
-example: burn
+  x-enum-varnames: ["Auto", "Burn", "None", "Sidecar", "Embedded", "Segmented", "Unknown"]

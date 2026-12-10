@@ -2,4 +2,4 @@ description: Metadata type supported by a provider. Based on the [PMS API refere
 type: object
 properties:
   type:
-    $ref: ./fields/metadata-agent-type.yaml
+    $ref: ./fields/metadata-agent-type-code.yaml

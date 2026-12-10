@@ -1,8 +1,8 @@
-allOf:
-  - description: Indicates whether the account is protected.
-  - type: integer
-    format: int32
-    enum: [0, 1]
-    default: 0
-    example: 1
-    x-speakeasy-enums: [DISABLE, ENABLE]
+description: Indicates whether the account is protected.
+type: integer
+format: int32
+enum: [0, 1]
+default: 0
+example: 1
+x-speakeasy-enums: [DISABLE, ENABLE]
+x-enum-varnames: ["Disable", "Enable"]

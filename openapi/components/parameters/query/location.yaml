@@ -7,4 +7,4 @@ schema:
     - lan
     - wan
     - cellular
-example: wan
+  x-enum-varnames: ["Lan", "Wan", "Cellular"]

@@ -1,17 +1,9 @@
-allOf:
-  - type: integer
-    format: int32
-    enum:
-      - 1
-      - 2
-      - 3
-    example: 1
-    x-speakeasy-enums:
-      - VIDEO
-      - AUDIO
-      - SUBTITLE
-  - description: |-
-      Stream type:
-        - VIDEO = 1 (Video stream)
-        - AUDIO = 2 (Audio stream)
-        - SUBTITLE = 3 (Subtitle stream)
+type: integer
+format: int32
+example: 1
+description: |-
+  Stream type:
+    - VIDEO = 1 (Video stream)
+    - AUDIO = 2 (Audio stream)
+    - SUBTITLE = 3 (Subtitle stream)
+    - LYRICS = 4 (Lyrics stream)

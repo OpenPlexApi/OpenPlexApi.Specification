@@ -7,3 +7,4 @@ schema:
   example: abc123
 example: abc123
 x-speakeasy-name-override: Client-Identifier
+x-plex-client-identifier: true

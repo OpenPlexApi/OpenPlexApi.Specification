@@ -7,4 +7,4 @@ schema:
     - http
     - hls
     - dash
-example: dash
+  x-enum-varnames: ["Http", "Hls", "Dash"]

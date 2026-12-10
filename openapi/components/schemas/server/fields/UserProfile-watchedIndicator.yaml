@@ -1,8 +1,8 @@
-allOf:
-  - type: integer
-    format: int32
-    enum: [0, 1, 2, 3]
-    default: 0
-    example: 1
-    x-speakeasy-enums: [NONE, MOVIES_AND_TV_SHOWS, MOVIES, TV_SHOWS]
-  - description: Whether or not media watched indicators are enabled (little orange dot on media)
+type: integer
+format: int32
+enum: [0, 1, 2, 3]
+default: 0
+example: 1
+x-speakeasy-enums: [NONE, MOVIES_AND_TV_SHOWS, MOVIES, TV_SHOWS]
+x-enum-varnames: ["None", "MoviesAndTvShows", "Movies", "TvShows"]
+description: Whether or not media watched indicators are enabled (little orange dot on media)
