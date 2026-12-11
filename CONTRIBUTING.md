@@ -172,5 +172,5 @@ Enable Actions to create pull requests and protect master with the Conventional 
 
 SDK completion workflows send `sdk-result` events. `sdk-results.yml` accepts only four allowlisted repositories, verifies the completed workflow through GitHub, downloads its result artifact, and appends an immutable record under `reports/<sdk-repository>/<run-id>.json` on the `sdk-status` branch. Records retain independent SDK versions and spec tags; duplicate records must match. Failed runs remain visible, and late callbacks never overwrite later records. The branch is an append-only manifest history, not a claim that all SDKs are published.
 
-No scheduled polling or external webhook receiver is required. Missing App/registry provisioning fails explicitly. Do not trigger real publication to test setup; first exercise candidate generation and callback reporting, then obtain explicit publication authorization.
+No scheduled polling or external webhook receiver is required. Missing release-token or registry configuration fails explicitly. Do not trigger real publication to test setup; first exercise candidate generation and callback reporting, then obtain explicit publication authorization.
 
