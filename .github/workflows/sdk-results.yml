@@ -38,7 +38,7 @@ jobs:
           if [[ "$conclusion" == success ]]; then
             gh run download "$RUN_ID" --repo "$SDK_REPOSITORY" --name "sdk-result-$RUN_ATTEMPT" --dir result
             jq -e '.spec_tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")' result/result.json
-            jq -e '.sdk_version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")' result/result.json
+            jq -e '.sdk_version | test("^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$")' result/result.json
             jq -e '.sdk_sha | test("^[0-9a-f]{40}$")' result/result.json
             spec_tag=$(jq -r '.spec_tag' result/result.json)
             test "$(gh release view "$spec_tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false

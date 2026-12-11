@@ -28,7 +28,7 @@ const repository = "OpenPlexApi/OpenPlexApi.Python.SDK";
 const sha = "1".repeat(40);
 function verify(root, attempt, conclusion, overrides = {}) {
   writeFileSync(join(root, "run-fixture.json"), JSON.stringify({ run_attempt: Number(attempt), head_branch: "master", repository: { full_name: repository }, status: "completed", event: "workflow_dispatch", path: ".github/workflows/candidate.yml", conclusion, head_sha: sha, html_url: "https://github.com/example/run", ...overrides }));
-  writeFileSync(join(root, "result-fixture.json"), JSON.stringify({ spec_tag: "v0.5.0", sdk_version: "2.3.1", sdk_sha: sha, state: "ready" }));
+  writeFileSync(join(root, "result-fixture.json"), JSON.stringify({ spec_tag: "v0.5.0", sdk_version: "2.3.1-preview.2", sdk_sha: sha, state: "ready" }));
   return run(root, `
     gh() {
       case "$*" in
@@ -50,7 +50,7 @@ test("failed attempt and successful retry retain independent identities and SDK 
   expect(readFileSync(join(failed, "env"), "utf8")).toContain("/123/1.json");
   const ready = fixture();
   success(verify(ready, "2", "success"));
-  expect(JSON.parse(readFileSync(join(ready, "record.json"), "utf8"))).toMatchObject({ state: "ready", spec_tag: "v0.5.0", sdk_version: "2.3.1", run_attempt: "2" });
+  expect(JSON.parse(readFileSync(join(ready, "record.json"), "utf8"))).toMatchObject({ state: "ready", spec_tag: "v0.5.0", sdk_version: "2.3.1-preview.2", run_attempt: "2" });
   expect(readFileSync(join(ready, "env"), "utf8")).toContain("/123/2.json");
 });
 
