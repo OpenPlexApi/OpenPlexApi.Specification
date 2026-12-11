@@ -5,7 +5,7 @@ on:
     types: [sdk-result]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sdk-result-${{ github.event.client_payload.sdk_repository }}-${{ github.event.client_payload.run_id }}-${{ github.event.client_payload.run_attempt }}
@@ -52,33 +52,11 @@ jobs:
           else
             jq --arg repository "$SDK_REPOSITORY" --arg run "$RUN_ID" --arg attempt "$RUN_ATTEMPT" '{sdk_repository:$repository,run_id:$run,run_attempt:$attempt,run_url:.html_url,state:"failed",conclusion:.conclusion,workflow:.path,workflow_sha:.head_sha}' run.json > record.json
           fi
-          echo "RESULT_PATH=reports/${SDK_REPOSITORY#*/}/$RUN_ID/$RUN_ATTEMPT.json" >> "$GITHUB_ENV"
-      - name: Append immutable result record
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-        run: |
-          set -euo pipefail
-          gh auth setup-git
-          git clone --no-checkout "https://github.com/$GITHUB_REPOSITORY.git" registry
-          if git -C registry show-ref --verify --quiet refs/remotes/origin/sdk-status; then
-            git -C registry checkout -b sdk-status origin/sdk-status
-          else
-            git -C registry checkout --orphan sdk-status
-            git -C registry rm -rf --ignore-unmatch .
-          fi
-          for attempt in 1 2 3 4 5; do
-            if [[ -f "registry/$RESULT_PATH" ]]; then
-              diff -u <(jq -S . "registry/$RESULT_PATH") <(jq -S . record.json)
-              break
-            fi
-            mkdir -p "registry/$(dirname "$RESULT_PATH")"
-            cp record.json "registry/$RESULT_PATH"
-            git -C registry add -- "$RESULT_PATH"
-            git -C registry -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "chore: record SDK generation result"
-            if git -C registry push origin HEAD:refs/heads/sdk-status; then break; fi
-            # Concurrent callbacks append distinct records; retry against the new head.
-            test "$attempt" -lt 5
-            git -C registry fetch origin sdk-status
-            git -C registry reset --hard FETCH_HEAD
-          done
-          echo "Recorded [$RESULT_PATH](https://github.com/$GITHUB_REPOSITORY/blob/sdk-status/$RESULT_PATH). Historical records are never overwritten." >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"SDK result: \(.sdk_repository) — \(.state)\n\nRun: \(.run_url)"' record.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain verified result
+        uses: actions/upload-artifact@v7
+        with:
+          name: verified-sdk-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: record.json
+          if-no-files-found: error
+          retention-days: 90

@@ -5,7 +5,6 @@ import { join } from "node:path";
 
 const workflow = Bun.YAML.parse(readFileSync(new URL("../../.github/workflows/sdk-results.yml", import.meta.url), "utf8"));
 const verification = workflow.jobs.record.steps.find(step => step.name === "Verify source run and result").run;
-const append = workflow.jobs.record.steps.find(step => step.name === "Append immutable result record").run;
 const directories = [];
 afterEach(() => { for (const directory of directories.splice(0)) rmSync(directory, { recursive: true, force: true }); });
 
@@ -47,11 +46,11 @@ test("failed attempt and successful retry retain independent identities and SDK 
   const failed = fixture();
   success(verify(failed, "1", "failure"));
   expect(JSON.parse(readFileSync(join(failed, "record.json"), "utf8"))).toMatchObject({ state: "failed", run_id: "123", run_attempt: "1" });
-  expect(readFileSync(join(failed, "env"), "utf8")).toContain("/123/1.json");
+  expect(readFileSync(join(failed, "summary"), "utf8")).toContain("Python.SDK — failed");
   const ready = fixture();
   success(verify(ready, "2", "success"));
   expect(JSON.parse(readFileSync(join(ready, "record.json"), "utf8"))).toMatchObject({ state: "ready", spec_tag: "v0.5.0", sdk_version: "2.3.1-preview.2", run_attempt: "2" });
-  expect(readFileSync(join(ready, "env"), "utf8")).toContain("/123/2.json");
+  expect(readFileSync(join(ready, "summary"), "utf8")).toContain("/actions/runs/123/attempts/2");
 });
 
 test("review-required remains visible without being accepted as publication", () => {
@@ -70,48 +69,3 @@ test.each([
   expect(verify(root, "1", "success", override).exitCode).not.toBe(0);
 });
 
-function remote(root) {
-  const bare = join(root, "remote.git");
-  success(run(root, `git init --bare "$REMOTE"; git init -b master seed; git -C seed -c user.name=test -c user.email=test@example.test commit --allow-empty -m initial; git -C seed push "$REMOTE" master`, { REMOTE: bare }));
-  return bare;
-}
-function appendRecord(root, bare, path, record, race = false) {
-  writeFileSync(join(root, "record.json"), JSON.stringify(record));
-  return run(root, `
-    gh() { test "$*" = "auth setup-git"; }
-    git() {
-      if [[ "$1" == clone ]]; then command git clone --no-checkout "$REMOTE" registry; return; fi
-      if [[ "$RACE" == true && "$*" == "-C registry push origin HEAD:refs/heads/sdk-status" && ! -f raced ]]; then
-        touch raced
-        command git clone "$REMOTE" competitor
-        command git -C competitor checkout --orphan sdk-status
-        mkdir -p competitor/reports
-        echo '{"state":"failed"}' > competitor/reports/other.json
-        command git -C competitor add reports
-        command git -C competitor -c user.name=test -c user.email=test@example.test commit -m competitor
-        command git -C competitor push origin sdk-status
-      fi
-      command git "$@"
-    }
-    ${append}
-  `, { REMOTE: bare, RESULT_PATH: path, RACE: String(race) });
-}
-
-test("concurrent append retries preserve both records, duplicates are idempotent and conflicts fail", () => {
-  const base = fixture();
-  const bare = remote(base);
-  const path = "reports/OpenPlexApi.Python.SDK/123/2.json";
-  const record = { state: "ready", sdk_version: "2.3.1" };
-  success(appendRecord(fixture(), bare, path, record, true));
-  const before = run(base, 'git --git-dir="$REMOTE" rev-parse sdk-status', { REMOTE: bare }).stdout.toString();
-  success(appendRecord(fixture(), bare, path, record));
-  const after = run(base, 'git --git-dir="$REMOTE" rev-parse sdk-status', { REMOTE: bare }).stdout.toString();
-  expect(after).toBe(before);
-  expect(appendRecord(fixture(), bare, path, { state: "published" }).exitCode).not.toBe(0);
-  const own = run(base, `git --git-dir="$REMOTE" show sdk-status:${path}`, { REMOTE: bare });
-  success(own);
-  expect(JSON.parse(own.stdout.toString())).toEqual(record);
-  const other = run(base, 'git --git-dir="$REMOTE" show sdk-status:reports/other.json', { REMOTE: bare });
-  success(other);
-  expect(JSON.parse(other.stdout.toString())).toEqual({ state: "failed" });
-});

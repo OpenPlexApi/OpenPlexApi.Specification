@@ -92,6 +92,8 @@ Event payloads identify the spec version/commit/checksum, SDK input revision and
 
 Candidate states: queued → generating → testing → ready → published, with explicit failed, superseded and no-change outcomes. Dispatch acceptance is only queued, never published. Validate callbacks and reject stale callbacks that would overwrite a newer candidate. Duplicate dispatch/completion events must be idempotent using the full input identity, not only the spec version.
 
+Keep verified cross-repository results in GitHub Actions summaries and retained artifacts. Do not create a generated status branch or commit status records; each SDK's published manifest and candidate artifacts provide its durable provenance.
+
 No ordinary merge auto-publishes. Generation-on-merge may be used for previews but must be clearly separated from release publication. The existing validation notification workflow, if present, is not automatically a compliant release orchestrator; assess and migrate it explicitly.
 
 ## 6. Publish and recover
