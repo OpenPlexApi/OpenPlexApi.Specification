@@ -1,0 +1,40 @@
+name: Notify SDK repositories
+
+on:
+  workflow_call:
+    inputs:
+      spec_tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      spec_tag:
+        description: Published immutable spec tag to generate SDK candidates from
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: [OpenPlexApi.CSharp.SDK, OpenPlexApi.TypeScript.SDK, OpenPlexApi.Python.SDK, OpenPlexApi.Go.SDK]
+    steps:
+      - name: Dispatch immutable spec input
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          SPEC_TAG: ${{ inputs.spec_tag }}
+          TARGET: ${{ matrix.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$SPEC_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$(gh release view "$SPEC_TAG" --repo OpenPlexApi/OpenPlexApi.Specification --json isDraft --jq .isDraft)" = false
+          branch=$(gh api "repos/OpenPlexApi/$TARGET" --jq .default_branch)
+          sha=$(gh api "repos/OpenPlexApi/$TARGET/commits/$branch" --jq .sha)
+          gh workflow run candidate.yml --repo "OpenPlexApi/$TARGET" --ref "$branch" -f spec_tag="$SPEC_TAG" -f sdk_sha="$sha"
+          echo "Dispatched $TARGET at $sha for $SPEC_TAG. Acceptance is not publication." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,49 @@
+name: Prepare spec release candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - run: bun install --frozen-lockfile
+      - run: bun --no-env-file run test:spec
+      - name: Seal candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat version.txt)
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$(jq -r '."."' .release-please-manifest.json)" = "$version"
+          bunx --no-install redocly bundle plex --output "$RUNNER_TEMP/spec.json"
+          test "$(jq -r '.info.version' "$RUNNER_TEMP/spec.json")" = "$version"
+          test -s CHANGELOG.md
+          mkdir candidate
+          cp dist/plex-open-api.yaml dist/plex-open-api.dereferenced.yaml candidate/
+          cp CHANGELOG.md candidate/CHANGELOG.md
+          digest=$(sha256sum candidate/plex-open-api.yaml | cut -d ' ' -f1)
+          jq -n --arg version "$version" --arg sha "$GITHUB_SHA" --arg repository "$GITHUB_REPOSITORY" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" --arg digest "$digest" \
+            '{schemaVersion:1,spec:{version:$version,tag:("v"+$version),commit:$sha,repository:$repository,bundleSha256:$digest},candidateRun:$run,candidateAttempt:$attempt}' > candidate/spec-manifest.json
+          (cd candidate && sha256sum plex-open-api.yaml > plex-open-api.yaml.sha256 && sha256sum plex-open-api.dereferenced.yaml > plex-open-api.dereferenced.yaml.sha256 && sha256sum plex-open-api.yaml plex-open-api.dereferenced.yaml CHANGELOG.md spec-manifest.json > SHA256SUMS)
+          echo "Candidate v$version from $GITHUB_SHA; publish with candidate_run=$GITHUB_RUN_ID, candidate_attempt=$GITHUB_RUN_ATTEMPT and candidate_sha=$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: spec-release-candidate-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 90

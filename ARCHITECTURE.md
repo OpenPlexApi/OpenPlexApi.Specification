@@ -2,7 +2,7 @@
 
 **Decision: organize operations by service and capability; author their data types field first.** A Plex field has one definition within its domain. An operation selects the fields it can return and owns the conditions under which they appear. The files that make authoring precise should not force SDK users to unwrap a class for every field.
 
-This is the maintenance standard and migration target, not a claim that every existing operation meets it. [The README](README.md) describes today's edit, validation and release commands. [The glossary](GLOSSARY.md) defines the Plex terms used here.
+This is the maintenance standard and migration target, not a claim that every existing operation meets it. [The contributor guide](CONTRIBUTING.md) describes today's edit, validation and release commands. [The glossary](GLOSSARY.md) defines the Plex terms used here.
 
 ## Where an operation belongs
 
@@ -74,7 +74,7 @@ Prefer an example that teaches the operation over a dump of every optional field
 
 ## Validation and coverage
 
-**Current proof boundary:** CI resolves and lints the contract, checks diffs, and compares a synthetic PMS HAR with the referenced bundle. The C# library pilot checks selected generated-client behavior. Neither establishes that every schema matches a live Plex server; live scenarios remain separately evidenced and scoped. See [README validation details](README.md#validate-and-bundle) for current commands and coverage.
+**Current proof boundary:** CI resolves and lints the contract, checks diffs, and compares a synthetic PMS HAR with the referenced bundle. The C# library pilot checks selected generated-client behavior. Neither establishes that every schema matches a live Plex server; live scenarios remain separately evidenced and scoped. See [contributor validation details](CONTRIBUTING.md#validate-and-bundle) for current commands and coverage.
 
 | Layer | What it should prove |
 | --- | --- |

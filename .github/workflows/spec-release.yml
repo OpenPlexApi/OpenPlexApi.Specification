@@ -1,12 +1,18 @@
 name: Publish spec bundles
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
-      spec_tag:
-        description: Published spec release tag (vMAJOR.MINOR.PATCH)
+      candidate_run:
+        description: Successful Prepare spec release candidate run ID
+        required: true
+        type: string
+      candidate_attempt:
+        description: Exact successful candidate attempt being approved
+        required: true
+        type: string
+      candidate_sha:
+        description: Full candidate commit SHA being approved
         required: true
         type: string
 
@@ -14,50 +20,77 @@ permissions:
   contents: read
 
 concurrency:
-  group: spec-release-${{ inputs.spec_tag || github.event.release.tag_name }}
+  group: spec-publication
   cancel-in-progress: false
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    environment: spec-release
     permissions:
       contents: write
+      actions: read
+    outputs:
+      spec_tag: ${{ steps.publish.outputs.spec_tag }}
     steps:
-      - name: Check release tag
-        env:
-          SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [[ "$SPEC_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-          [[ "$(gh release view "$SPEC_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == false ]]
-      - uses: actions/checkout@v7
-        with:
-          ref: refs/tags/${{ inputs.spec_tag || github.event.release.tag_name }}
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.4.5'
-      - run: bun install --frozen-lockfile
-      - run: bun run lint && bun run bundle
-      - name: Publish bundles and checksums
+      - name: Verify and download approved candidate
         env:
           GH_TOKEN: ${{ github.token }}
-          SPEC_TAG: ${{ inputs.spec_tag || github.event.release.tag_name }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          CANDIDATE_ATTEMPT: ${{ inputs.candidate_attempt }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
         run: |
-          cd dist
-          bundles=(plex-open-api.yaml plex-open-api.dereferenced.yaml)
-          for bundle in "${bundles[@]}"; do
-            sha256sum "$bundle" > "$bundle.sha256"
-          done
-          assets=$(gh release view "$SPEC_TAG" --json assets --jq '.assets[].name')
-          for name in "${bundles[@]}" "${bundles[@]/%/.sha256}"; do
-            if grep -Fxq "$name" <<< "$assets"; then
-              gh release download "$SPEC_TAG" --pattern "$name" --output "$RUNNER_TEMP/$name"
-              cmp "$name" "$RUNNER_TEMP/$name"
+          set -euo pipefail
+          [[ "$CANDIDATE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$CANDIDATE_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN/attempts/$CANDIDATE_ATTEMPT" > run.json
+          jq -e --arg sha "$CANDIDATE_SHA" --argjson attempt "$CANDIDATE_ATTEMPT" '.status == "completed" and .conclusion == "success" and .run_attempt == $attempt and .event == "workflow_dispatch" and .head_branch == "master" and .head_sha == $sha and .path == ".github/workflows/spec-candidate.yml"' run.json
+          gh run download "$CANDIDATE_RUN" --repo "$GITHUB_REPOSITORY" --name "spec-release-candidate-$CANDIDATE_ATTEMPT" --dir candidate
+          (cd candidate && sha256sum --check SHA256SUMS)
+          jq -e --arg sha "$CANDIDATE_SHA" --arg run "$CANDIDATE_RUN" --arg attempt "$CANDIDATE_ATTEMPT" --arg repo "$GITHUB_REPOSITORY" '.schemaVersion == 1 and .spec.commit == $sha and .candidateRun == $run and .candidateAttempt == $attempt and .spec.repository == $repo' candidate/spec-manifest.json
+          test "$(sha256sum candidate/plex-open-api.yaml | cut -d ' ' -f1)" = "$(jq -r '.spec.bundleSha256' candidate/spec-manifest.json)"
+      - name: Publish exact candidate assets
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          tag=$(jq -r '.spec.tag' candidate/spec-manifest.json)
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$tag" = "v$(jq -r '.spec.version' candidate/spec-manifest.json)"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft > release.json; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$CANDIDATE_SHA"
+          else
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)" = "$CANDIDATE_SHA"
+            latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+            test "$latest" != "$tag"
+            test "$(printf '%s\n%s\n' "${latest#v}" "${tag#v}" | sort -V | tail -n 1)" = "${tag#v}"
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" > tag.json; then
+              test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$CANDIDATE_SHA"
             else
-              gh release upload "$SPEC_TAG" "$name"
+              gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$CANDIDATE_SHA"
+            fi
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "$tag" --notes-file candidate/CHANGELOG.md
+          fi
+          for file in candidate/*; do
+            name=$(basename "$file")
+            assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+            if grep -Fxq "$name" <<< "$assets"; then
+              gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$name" --output "$RUNNER_TEMP/$name"
+              cmp "$file" "$RUNNER_TEMP/$name"
+            else
+              test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+              gh release upload "$tag" "$file" --repo "$GITHUB_REPOSITORY"
             fi
           done
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
+          echo "spec_tag=$tag" >> "$GITHUB_OUTPUT"
+  notify:
+    needs: publish
+    uses: ./.github/workflows/notify-sdks.yml
+    with:
+      spec_tag: ${{ needs.publish.outputs.spec_tag }}
+    secrets: inherit

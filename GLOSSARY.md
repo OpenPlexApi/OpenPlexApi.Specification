@@ -18,4 +18,4 @@
 
 **Media item, part, and stream:** A metadata item can describe multiple playable media versions (`Media`). A version has one or more files or playable units (`Part`); a file can contain tracks (`Stream`). A sparse library response can retain these child objects without all their attributes.
 
-For editing guidance, current validation, and evidence boundaries, see [README](README.md) and [architecture](ARCHITECTURE.md).
+For editing guidance, current validation, and evidence boundaries, see [the contributor guide](CONTRIBUTING.md) and [architecture](ARCHITECTURE.md).

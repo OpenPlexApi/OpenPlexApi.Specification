@@ -2,7 +2,7 @@
 
 ## Start here
 
-- [README](README.md): setup, exact validation commands, upstream review, and release procedure. [ARCHITECTURE](ARCHITECTURE.md): how to choose fields and projections, weigh evidence, and assess compatibility. [GLOSSARY](GLOSSARY.md): what a Plex service, expansion, and projection mean here.
+- [README](README.md): project overview and SDK links. [CONTRIBUTING](CONTRIBUTING.md): setup, exact validation commands, upstream review, and release procedure. [ARCHITECTURE](ARCHITECTURE.md): how to choose fields and projections, weigh evidence, and assess compatibility. [GLOSSARY](GLOSSARY.md): what a Plex service, expansion, and projection mean here.
 - The maintained input is [`openapi/openapi.yaml`](openapi/openapi.yaml). Follow its `$ref` to the owning module. Edit `openapi/`, not `dist/`, generated SDK sources, or ignored `import/` snapshots.
 - Use established tools directly. Do **not** create custom scripts for editing, crawling, validation, or converting traffic. If a capability is missing, research the tools’ primary documentation and propose a choice before adding infrastructure. For a live request, use curl through the installed Prism proxy; for offline traffic, use Redocly drift.
 
@@ -19,6 +19,12 @@
 
 - This repository owns the OpenAPI wire contract. Downstream SDK repositories choose their generators, configuration, templates, naming, project layout, packaging strategy, and release workflows. Change the wire contract only to match evidence; never alter it merely to accommodate a generator or obtain a particular SDK shape.
 - Non-wire vendor extensions such as `x-enum-varnames` and `x-speakeasy-enums` are allowed. Enum naming extensions must preserve every wire value and match the enum's length and ordering exactly. Every `x-enum-varnames` entry must be double-quoted and use a meaningful, unique PascalCase name.
+- The spec and each SDK use **independent Semantic Versioning**. Spec releases describe wire-contract compatibility; SDK releases describe that language's public API compatibility. Never force SDK versions to equal `info.version`. Record the exact spec version, commit and bundle checksum implemented by each SDK release.
+- Conventional Commits drive proposed versions and changelogs in each repository (`fix` → patch, `feat` → minor, `!`/`BREAKING CHANGE` → major, including before 1.0). Validate branch commits; compatibility findings can require a larger bump than the commit label. Include generator, template, configuration, dependency and runtime changes when assessing SDK compatibility.
+- Ordinary merges and generation runs must not publish. Accumulate changes in release proposals; spec and SDK publication require explicit manual approval of exact tested candidates. SDK-only fixes may release against an unchanged spec. A generation run with no meaningful output change needs no package release.
+- Freeze the inputs and artifacts of **each candidate run**, not every attempt for a spec version. A corrected SDK candidate may use the same spec with new SDK inputs and new provenance. Published packages and tags are immutable; transient publication retries reuse the approved artifacts. A defective published package requires a new SDK version.
+- Coordinate through authenticated GitHub events/dispatch, not scheduled polling. Maintain a central spec-to-SDK compatibility manifest with per-language candidate/publication status. A failed SDK does not block unrelated ready SDKs or permanently consume an unpublished package version. Dispatch acceptance is not evidence of publication success.
+- SDK repositories share observable wire behavior and quality gates, not identical language-level APIs. Prefer idiomatic stock generation; justify and version minimal templates/configuration when needed. Never hand-edit or post-process generated source to repair generation. Keep spec, SDK and generation-run change reports distinct.
 
 ## Verify the change
 
@@ -26,7 +32,7 @@
 - Use `dist/plex-open-api.yaml` (internal refs) for SDK generation, drift, and `bash scripts/check-contract.sh /path/to/base-checkout`. The second output, `dist/plex-open-api.dereferenced.yaml`, is for inspection. The `openapi` dialect and project `info.version` are separate version numbers.
 - For changed behavior update the [synthetic HAR](tests/fixtures/pms/library.har). Run the [same drift gate as CI](.github/workflows/validate.yml): require a nonempty corpus, all exchanges matched, zero skipped and zero findings. Example validation, wire diff, live conformance, and SDK decoding answer different questions. Do not report one as proof of the others.
 - When downstream SDK verification is requested, follow the target repository's workflow using the **candidate referenced bundle**. Verify affected operation coverage by method, literal path, and destination; check affected request serialization, credential isolation, response decoding, and HTTP streaming separately from compilation. Keep XML and WebSocket wire contracts accurate and report the target SDK's support or limitations without changing the contract to suit it.
-- For workflow changes, run `actionlint .github/workflows/validate.yml .github/workflows/spec-release.yml`.
+- For workflow changes, run `actionlint .github/workflows/*.yml`. For SDK lifecycle work, follow the blueprint's separate contract, generated-public-API, behavioral and artifact verification gates; compilation alone is not release acceptance.
 
 ## Live checks and larger migrations
 
@@ -40,3 +46,4 @@
 - **OpenAPI authoring, bundling, preview, or diagnostics:** read [redocly-cli](.agents/skills/redocly-cli/SKILL.md).
 - **Lint policy, configurable rules, or plugins:** read [redocly-lint-rules](.agents/skills/redocly-lint-rules/SKILL.md).
 - **Markdown lint setup:** use [recheck-config](.agents/skills/recheck-config/SKILL.md) only when configuring Recheck. Use [recheck-lint](.agents/skills/recheck-lint/SKILL.md) once the project enables it.
+- **Creating an SDK, changing generation/templates, planning versions, implementing dispatch, or preparing/publishing/retrying SDK releases:** read [openplex-sdk-blueprint](.agents/skills/openplex-sdk-blueprint/SKILL.md) before acting. It defines the shared repository and release requirements; implementation status must be verified separately.
