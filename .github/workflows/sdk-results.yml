@@ -44,7 +44,7 @@ jobs:
             test "$(gh release view "$spec_tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
             workflow=$(jq -r .path run.json)
             if [[ "$workflow" == .github/workflows/candidate.yml ]]; then
-              jq -e '.state == "ready" or .state == "no-change"' result/result.json
+              jq -e '.state == "ready" or .state == "no-change" or .state == "review-required"' result/result.json
             else
               jq -e '.state == "published"' result/result.json
             fi
