@@ -23,6 +23,12 @@ bun --no-env-file run test:spec
 
 `test:spec` lints and bundles the combined contract and checks both PMS and Plex-hosted synthetic HAR fixtures; it requires `jq`. See [`package.json`](package.json) for the individual checks. CI does not make live Plex requests. The [live validation sections](#optional-live-check-schemathesis) explain how to opt in locally with an authorized PMS.
 
+## Preview the API reference
+
+After `bun run bundle`, run `bun --no-env-file run docs` and open `dist/pages/index.html`. The root redirects to `docs/`. Redocly renders the referenced bundle with the [site configuration](docs/redocly.yaml) and [API Info guide](docs/api-info.md). The YAML download is the unmodified bundle, not the site-specific description.
+
+The validation workflow builds the reference on pushes and pull requests. Only successful pushes to `master` deploy to [GitHub Pages](https://openplexapi.github.io/OpenPlexApi.Specification/docs/). The source link identifies the build commit, not necessarily a published release.
+
 ## Edit the specification
 
 - `openapi/paths/pms/` contains PMS paths. `openapi/paths/cloud/` groups cloud paths by their declared server, including `api/v1/`, `api/v2/`, `clients/api/v2/`, and `discover/`. Keep all HTTP methods for a path in the same file. File placement does not change the path or server URL in the contract.

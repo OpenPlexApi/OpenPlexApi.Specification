@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="Search Plex Media Server and plex.tv operations, inspect requests and responses, and download the OpenPlex OpenAPI specification.">
+    {{{redocHead}}}
+    <style>
+      body { margin: 0; font-family: var(--font-family-base); }
+      :root {
+        --font-family-base: "Segoe UI", Arial, "Liberation Sans", sans-serif;
+        --sidebar-width: 290px;
+        --panel-samples-width: 42%;
+        --h1-font-size: clamp(1.625rem, 2.2vw, 2rem);
+        --h1-line-height: 1.2;
+        --h2-margin-top: 1.75rem;
+        --h3-margin-top: 1.5rem;
+      }
+      :root:has(.redoc.light) {
+        --color-primary-base: #8a4900;
+        --color-primary-text: #743b00;
+        --color-primary-bg: #fff1d2;
+        --link-color-primary: #834500;
+        --link-color-primary-hover: #5e3000;
+        --sidebar-bg-color: #f6f7f8;
+      }
+      :root:has(.redoc.dark) {
+        --color-primary-base: #ffbf52;
+        --color-primary-text: #ffd58a;
+        --color-primary-bg: #473216;
+        --link-color-primary: #ffca70;
+        --link-color-primary-hover: #ffdfaa;
+        --sidebar-bg-color: #191c21;
+      }
+      #redoc pre:not(:has(*)) {
+        background: #191c21;
+        color: #f6f7f8;
+        padding: 1rem;
+        border-radius: .375rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .project {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+        padding: .375rem clamp(1rem, 3vw, 2rem);
+        color: #fff;
+        background: #191c21;
+        font-size: .9375rem;
+      }
+      .project nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+      .project a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      .project .brand { color: #ffbf52; font-size: 1.25rem; font-weight: 700; }
+      .project a:hover { text-decoration: underline; text-underline-offset: .25em; }
+      .project a:focus-visible { outline: 2px solid #ffbf52; outline-offset: 2px; }
+      .project code { margin-inline-start: .5em; color: #d7dbe0; }
+    </style>
+  </head>
+  <body>
+    <header class="project">
+      <a class="brand" href="./">OpenPlex</a>
+      <nav aria-label="Specification">
+        <a href="./plex-open-api.yaml" download>Download YAML</a>
+        <a href="https://github.com/OpenPlexApi/OpenPlexApi.Specification/commit/{{templateOptions.revision}}">Source <code>{{templateOptions.revision}}</code></a>
+      </nav>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to search and browse operations, or download the YAML above.</noscript>
+      {{{redocHTML}}}
+    </main>
+  </body>
+</html>

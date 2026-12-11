@@ -1,0 +1,15 @@
+telemetry: off
+
+decorators:
+  info-override:
+    title: OpenPlex API Reference
+  info-description-override:
+    filePath: ./api-info.md
+
+openapi:
+  layout: three-panel
+  hideDownloadButtons: true
+  hideReplay: true
+  navigation:
+    actions:
+      hide: true

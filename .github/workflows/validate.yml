@@ -43,3 +43,26 @@ jobs:
             dist/plex-open-api.yaml
             dist/plex-open-api.dereferenced.yaml
           if-no-files-found: error
+      - name: Build API reference
+        run: bun --no-env-file run docs
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        with:
+          path: dist/pages
+
+  pages:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}docs/
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

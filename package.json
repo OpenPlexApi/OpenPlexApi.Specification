@@ -1,6 +1,7 @@
 {
   "scripts": {
     "lint": "redocly lint",
+    "docs": "redocly build-docs dist/plex-open-api.yaml --config docs/redocly.yaml --template docs/reference.hbs --templateOptions.revision=$(git rev-parse --short=12 HEAD) --inlineBundle --output dist/pages/docs/index.html && cp dist/plex-open-api.yaml dist/pages/docs/ && cp docs/index.html dist/pages/",
     "test:validator": "bun test tests/drift-serialization",
     "test:release": "bun test tests/release-workflows",
     "test:spec": "bun --no-env-file run test:validator && bun --no-env-file run lint && bun --no-env-file run bundle && bun --no-env-file run test:drift && bun --no-env-file run test:drift:cloud",
