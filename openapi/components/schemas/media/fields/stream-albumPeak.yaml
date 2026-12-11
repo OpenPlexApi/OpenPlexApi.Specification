@@ -1,3 +1,6 @@
-description: ReplayGain album peak amplitude.
-type: number
-example: 0.95
+description: ReplayGain album peak amplitude, encoded as a number or a numeric string.
+oneOf:
+  - type: number
+  - type: string
+    pattern: '^-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?$'
+example: "1.000000"
