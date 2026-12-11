@@ -1,3 +1,6 @@
-description: ID of the user who added the subtitle.
-type: integer
-example: 12345
+description: ID of the user who added the subtitle, encoded as an integer or a numeric string.
+oneOf:
+  - type: integer
+  - type: string
+    pattern: '^[0-9]+$'
+example: "119239044"

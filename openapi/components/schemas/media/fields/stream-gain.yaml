@@ -1,3 +1,6 @@
-description: Track replay gain in dB.
-type: number
-example: -6.2
+description: Track replay gain in dB, encoded as a number or a numeric string.
+oneOf:
+  - type: number
+  - type: string
+    pattern: '^-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?$'
+example: "-12.20"

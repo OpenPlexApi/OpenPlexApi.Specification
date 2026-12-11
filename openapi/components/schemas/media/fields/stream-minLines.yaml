@@ -1,3 +1,6 @@
-description: Minimum lines in the lyric file.
-type: integer
-example: 10
+description: Minimum lines in the lyric file, encoded as an integer or a numeric string.
+oneOf:
+  - type: integer
+  - type: string
+    pattern: '^[0-9]+$'
+example: "3"
