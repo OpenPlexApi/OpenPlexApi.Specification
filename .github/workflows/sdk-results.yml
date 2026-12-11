@@ -33,7 +33,7 @@ jobs:
           jq -e --argjson attempt "$RUN_ATTEMPT" '.run_attempt == $attempt' run.json
           default_branch=$(gh api "repos/$SDK_REPOSITORY" --jq .default_branch)
           jq -e --arg branch "$default_branch" '.head_branch == $branch' run.json
-          jq -e --arg repo "$SDK_REPOSITORY" '.repository.full_name == $repo and .status == "completed" and .event == "workflow_dispatch" and (.path == ".github/workflows/candidate.yml" or .path == ".github/workflows/publish.yml")' run.json
+          jq -e --arg repo "$SDK_REPOSITORY" '.repository.full_name == $repo and .status == "completed" and .event == "workflow_dispatch" and (.path == ".github/workflows/candidate.yml" or .path == ".github/workflows/publish.yml" or ($repo == "OpenPlexApi/OpenPlexApi.CSharp.SDK" and .path == ".github/workflows/release.yml"))' run.json
           conclusion=$(jq -r .conclusion run.json)
           if [[ "$conclusion" == success ]]; then
             gh run download "$RUN_ID" --repo "$SDK_REPOSITORY" --name "sdk-result-$RUN_ATTEMPT" --dir result
