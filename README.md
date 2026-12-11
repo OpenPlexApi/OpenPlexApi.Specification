@@ -17,6 +17,8 @@ All four SDK repositories generate from this specification with OpenAPI Generato
 
 ## Use the specification
 
+Browse the [API reference](https://openplexapi.github.io/OpenPlexApi.Specification/docs/) for operations, parameters, and schemas.
+
 Download the bundles from the [latest release](https://github.com/OpenPlexApi/OpenPlexApi.Specification/releases/latest):
 
 | File | Purpose |
