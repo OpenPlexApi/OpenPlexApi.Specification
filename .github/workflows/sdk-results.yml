@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sdk-result-registry
+  group: sdk-result-${{ github.event.client_payload.sdk_repository }}-${{ github.event.client_payload.run_id }}-${{ github.event.client_payload.run_attempt }}
   cancel-in-progress: false
 
 jobs:
@@ -20,20 +20,23 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           SDK_REPOSITORY: ${{ github.event.client_payload.sdk_repository }}
           RUN_ID: ${{ github.event.client_payload.run_id }}
+          RUN_ATTEMPT: ${{ github.event.client_payload.run_attempt }}
         run: |
           set -euo pipefail
           case "$SDK_REPOSITORY" in
             OpenPlexApi/OpenPlexApi.CSharp.SDK|OpenPlexApi/OpenPlexApi.TypeScript.SDK|OpenPlexApi/OpenPlexApi.Python.SDK|OpenPlexApi/OpenPlexApi.Go.SDK) ;;
             *) exit 1 ;;
           esac
-          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
-          gh api "repos/$SDK_REPOSITORY/actions/runs/$RUN_ID" > run.json
+          [[ "$RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$SDK_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT" > run.json
+          jq -e --argjson attempt "$RUN_ATTEMPT" '.run_attempt == $attempt' run.json
           default_branch=$(gh api "repos/$SDK_REPOSITORY" --jq .default_branch)
           jq -e --arg branch "$default_branch" '.head_branch == $branch' run.json
           jq -e --arg repo "$SDK_REPOSITORY" '.repository.full_name == $repo and .status == "completed" and .event == "workflow_dispatch" and (.path == ".github/workflows/candidate.yml" or .path == ".github/workflows/publish.yml")' run.json
           conclusion=$(jq -r .conclusion run.json)
           if [[ "$conclusion" == success ]]; then
-            gh run download "$RUN_ID" --repo "$SDK_REPOSITORY" --name sdk-result --dir result
+            gh run download "$RUN_ID" --repo "$SDK_REPOSITORY" --name "sdk-result-$RUN_ATTEMPT" --dir result
             jq -e '.spec_tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")' result/result.json
             jq -e '.sdk_version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")' result/result.json
             jq -e '.sdk_sha | test("^[0-9a-f]{40}$")' result/result.json
@@ -45,25 +48,37 @@ jobs:
             else
               jq -e '.state == "published"' result/result.json
             fi
-            jq --arg repository "$SDK_REPOSITORY" --arg run "$RUN_ID" --arg url "https://github.com/$SDK_REPOSITORY/actions/runs/$RUN_ID" '. + {sdk_repository:$repository,run_id:$run,run_url:$url}' result/result.json > record.json
+            jq --arg repository "$SDK_REPOSITORY" --arg run "$RUN_ID" --arg attempt "$RUN_ATTEMPT" --arg url "https://github.com/$SDK_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT" '. + {sdk_repository:$repository,run_id:$run,run_attempt:$attempt,run_url:$url}' result/result.json > record.json
           else
-            jq --arg repository "$SDK_REPOSITORY" --arg run "$RUN_ID" '{sdk_repository:$repository,run_id:$run,run_url:.html_url,state:"failed",conclusion:.conclusion,workflow:.path,workflow_sha:.head_sha}' run.json > record.json
+            jq --arg repository "$SDK_REPOSITORY" --arg run "$RUN_ID" --arg attempt "$RUN_ATTEMPT" '{sdk_repository:$repository,run_id:$run,run_attempt:$attempt,run_url:.html_url,state:"failed",conclusion:.conclusion,workflow:.path,workflow_sha:.head_sha}' run.json > record.json
           fi
-          echo "RESULT_PATH=reports/${SDK_REPOSITORY#*/}/$RUN_ID.json" >> "$GITHUB_ENV"
+          echo "RESULT_PATH=reports/${SDK_REPOSITORY#*/}/$RUN_ID/$RUN_ATTEMPT.json" >> "$GITHUB_ENV"
       - name: Append immutable result record
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           set -euo pipefail
-          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/sdk-status" > branch.json; then
-            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
-            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/sdk-status -f sha="$sha"
-          fi
-          if gh api "repos/$GITHUB_REPOSITORY/contents/$RESULT_PATH?ref=sdk-status" > existing.json; then
-            jq -r .content existing.json | base64 --decode > existing-record.json
-            diff -u <(jq -S . existing-record.json) <(jq -S . record.json)
+          gh auth setup-git
+          git clone --no-checkout "https://github.com/$GITHUB_REPOSITORY.git" registry
+          if git -C registry show-ref --verify --quiet refs/remotes/origin/sdk-status; then
+            git -C registry checkout -b sdk-status origin/sdk-status
           else
-            jq -n --arg message "chore: record SDK generation result" --arg content "$(base64 -w0 record.json)" '{message:$message,branch:"sdk-status",content:$content}' > request.json
-            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$RESULT_PATH" --input request.json
+            git -C registry checkout --orphan sdk-status
+            git -C registry rm -rf --ignore-unmatch .
           fi
+          for attempt in 1 2 3 4 5; do
+            if [[ -f "registry/$RESULT_PATH" ]]; then
+              diff -u <(jq -S . "registry/$RESULT_PATH") <(jq -S . record.json)
+              break
+            fi
+            mkdir -p "registry/$(dirname "$RESULT_PATH")"
+            cp record.json "registry/$RESULT_PATH"
+            git -C registry add -- "$RESULT_PATH"
+            git -C registry -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "chore: record SDK generation result"
+            if git -C registry push origin HEAD:refs/heads/sdk-status; then break; fi
+            # Concurrent callbacks append distinct records; retry against the new head.
+            test "$attempt" -lt 5
+            git -C registry fetch origin sdk-status
+            git -C registry reset --hard FETCH_HEAD
+          done
           echo "Recorded [$RESULT_PATH](https://github.com/$GITHUB_REPOSITORY/blob/sdk-status/$RESULT_PATH). Historical records are never overwritten." >> "$GITHUB_STEP_SUMMARY"

@@ -7,6 +7,10 @@ on:
         description: Successful Prepare spec release candidate run ID
         required: true
         type: string
+      candidate_attempt:
+        description: Exact successful candidate attempt being approved
+        required: true
+        type: string
       candidate_sha:
         description: Full candidate commit SHA being approved
         required: true
@@ -34,16 +38,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          CANDIDATE_ATTEMPT: ${{ inputs.candidate_attempt }}
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
         run: |
           set -euo pipefail
           [[ "$CANDIDATE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$CANDIDATE_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
           [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN" > run.json
-          jq -e --arg sha "$CANDIDATE_SHA" '.conclusion == "success" and .event == "workflow_dispatch" and .head_branch == "master" and .head_sha == $sha and .path == ".github/workflows/spec-candidate.yml"' run.json
-          gh run download "$CANDIDATE_RUN" --repo "$GITHUB_REPOSITORY" --name spec-release-candidate --dir candidate
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN/attempts/$CANDIDATE_ATTEMPT" > run.json
+          jq -e --arg sha "$CANDIDATE_SHA" --argjson attempt "$CANDIDATE_ATTEMPT" '.status == "completed" and .conclusion == "success" and .run_attempt == $attempt and .event == "workflow_dispatch" and .head_branch == "master" and .head_sha == $sha and .path == ".github/workflows/spec-candidate.yml"' run.json
+          gh run download "$CANDIDATE_RUN" --repo "$GITHUB_REPOSITORY" --name "spec-release-candidate-$CANDIDATE_ATTEMPT" --dir candidate
           (cd candidate && sha256sum --check SHA256SUMS)
-          jq -e --arg sha "$CANDIDATE_SHA" --arg run "$CANDIDATE_RUN" --arg repo "$GITHUB_REPOSITORY" '.schemaVersion == 1 and .spec.commit == $sha and .candidateRun == $run and .spec.repository == $repo' candidate/spec-manifest.json
+          jq -e --arg sha "$CANDIDATE_SHA" --arg run "$CANDIDATE_RUN" --arg attempt "$CANDIDATE_ATTEMPT" --arg repo "$GITHUB_REPOSITORY" '.schemaVersion == 1 and .spec.commit == $sha and .candidateRun == $run and .candidateAttempt == $attempt and .spec.repository == $repo' candidate/spec-manifest.json
           test "$(sha256sum candidate/plex-open-api.yaml | cut -d ' ' -f1)" = "$(jq -r '.spec.bundleSha256' candidate/spec-manifest.json)"
       - name: Publish exact candidate assets
         id: publish
