@@ -25,16 +25,9 @@ jobs:
       matrix:
         repository: [OpenPlexApi.CSharp.SDK, OpenPlexApi.TypeScript.SDK, OpenPlexApi.Python.SDK, OpenPlexApi.Go.SDK]
     steps:
-      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
-        id: app
-        with:
-          app-id: ${{ vars.RELEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          owner: OpenPlexApi
-          repositories: ${{ matrix.repository }}
       - name: Dispatch immutable spec input
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           SPEC_TAG: ${{ inputs.spec_tag }}
           TARGET: ${{ matrix.repository }}
         run: |

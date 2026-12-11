@@ -45,7 +45,7 @@ This runs validator tests, lint, strict bundling, and offline PMS/cloud replay c
 
 ## SDK updates
 
-Manual spec publication dispatches generation of SDK candidates from the immutable release. Ordinary merges do not trigger SDK releases. SDK packages require separate approval of tested candidates; no scheduled polling is required. See [SDK automation setup](CONTRIBUTING.md#event-driven-sdk-validation) for GitHub App and registry prerequisites.
+Manual spec publication dispatches generation of SDK candidates from the immutable release. Ordinary merges do not trigger SDK releases. SDK packages require separate approval of tested candidates; no scheduled polling is required. See [SDK automation setup](CONTRIBUTING.md#event-driven-sdk-validation) for scoped release-token and registry prerequisites.
 
 The spec and SDKs follow independent versioning: spec releases describe wire changes, while SDK releases describe each language's public API changes. Every SDK release records its exact spec input. The [release blueprint](CONTRIBUTING.md#sdk-lifecycle-policy) defines manually approved candidates, separate changelogs and generation provenance. Workflows require operator credential/protection setup before activation.
 

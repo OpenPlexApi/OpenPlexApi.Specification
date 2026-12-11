@@ -160,13 +160,13 @@ The target pipeline is immutable spec input → generation proposal → public A
 
 Keep three reports: the **spec changelog** explains wire changes, the **SDK changelog** explains user-visible package changes and migration steps, and the **generation report** records exact inputs, results and artifacts, including failed/no-change runs. Shared behavior and acceptance gates matter more than identical API shapes across languages.
 
-The [SDK blueprint](.agents/skills/openplex-sdk-blueprint/SKILL.md) contains the repository-creation, acceptance, security, dispatch, provenance and recovery requirements. Workflow source is not proof of activation: GitHub App installation, repository/environment protections and registry trusted publishers must be configured and end-to-end runs verified before production publication.
+The [SDK blueprint](.agents/skills/openplex-sdk-blueprint/SKILL.md) contains the repository-creation, acceptance, security, dispatch, provenance and recovery requirements. Workflow source is not proof of activation: scoped release credentials, repository/environment protections and registry trusted publishers must be configured and end-to-end runs verified before production publication.
 
 ## Event-driven SDK validation
 
 `notify-sdks.yml` is called after successful manual spec publication, or manually for a published spec tag. It resolves each SDK default branch to an exact SHA and dispatches `candidate.yml` with `spec_tag` and `sdk_sha`. It no longer runs after ordinary master validation, preventing per-merge generation storms.
 
-Configure a dedicated GitHub App installed only on the specification and four SDK repositories. Required repository permissions: Contents write, Actions write and Pull requests write; grant no organization administration permission. Set organization/repository variable `RELEASE_APP_ID` and secret `RELEASE_APP_PRIVATE_KEY` for these repositories. The workflows mint short-lived installation tokens; do not use an operator's interactive token as a permanent CI credential. The old `SDK_DISPATCH_TOKEN` is no longer used.
+Configure `RELEASE_TOKEN` as an organization Actions secret restricted to the specification and four SDK repositories. Use a dedicated fine-grained PAT restricted to those repositories, with Contents write, Actions write and Pull requests write permissions; grant no organization administration permission. Rotate it before expiry. Do not copy an operator's interactive login token into CI. No GitHub App, App ID or private key is required. Registry publication credentials remain separate.
 
 Enable Actions to create pull requests and protect master with the Conventional Commits and validation checks. Configure the `spec-release` environment with authorized reviewers. Configure each SDK's publication environment and registry trusted publisher separately. No registry credentials belong in the spec repository.
 

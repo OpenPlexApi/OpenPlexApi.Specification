@@ -15,21 +15,9 @@ jobs:
   record:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
-        id: app
-        with:
-          app-id: ${{ vars.RELEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          owner: OpenPlexApi
-          repositories: |
-            OpenPlexApi.Specification
-            OpenPlexApi.CSharp.SDK
-            OpenPlexApi.TypeScript.SDK
-            OpenPlexApi.Python.SDK
-            OpenPlexApi.Go.SDK
       - name: Verify source run and result
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           SDK_REPOSITORY: ${{ github.event.client_payload.sdk_repository }}
           RUN_ID: ${{ github.event.client_payload.run_id }}
         run: |
@@ -40,6 +28,8 @@ jobs:
           esac
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
           gh api "repos/$SDK_REPOSITORY/actions/runs/$RUN_ID" > run.json
+          default_branch=$(gh api "repos/$SDK_REPOSITORY" --jq .default_branch)
+          jq -e --arg branch "$default_branch" '.head_branch == $branch' run.json
           jq -e --arg repo "$SDK_REPOSITORY" '.repository.full_name == $repo and .status == "completed" and .event == "workflow_dispatch" and (.path == ".github/workflows/candidate.yml" or .path == ".github/workflows/publish.yml")' run.json
           conclusion=$(jq -r .conclusion run.json)
           if [[ "$conclusion" == success ]]; then
@@ -47,6 +37,8 @@ jobs:
             jq -e '.spec_tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")' result/result.json
             jq -e '.sdk_version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")' result/result.json
             jq -e '.sdk_sha | test("^[0-9a-f]{40}$")' result/result.json
+            spec_tag=$(jq -r '.spec_tag' result/result.json)
+            test "$(gh release view "$spec_tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
             workflow=$(jq -r .path run.json)
             if [[ "$workflow" == .github/workflows/candidate.yml ]]; then
               jq -e '.state == "ready" or .state == "no-change"' result/result.json
@@ -60,7 +52,7 @@ jobs:
           echo "RESULT_PATH=reports/${SDK_REPOSITORY#*/}/$RUN_ID.json" >> "$GITHUB_ENV"
       - name: Append immutable result record
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           set -euo pipefail
           if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/sdk-status" > branch.json; then
