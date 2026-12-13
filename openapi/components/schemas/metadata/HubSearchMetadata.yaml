@@ -1,0 +1,7 @@
+description: A library item returned by PMS hub search. Field selection can omit the match score.
+allOf:
+  - $ref: ./BrowseMetadata.yaml
+  - type: object
+    properties:
+      score:
+        $ref: ./fields/search-score.yaml

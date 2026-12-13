@@ -1,0 +1,9 @@
+description: One entry in a section's first-character index.
+type: object
+properties:
+  title:
+    $ref: ./fields/directory-title.yaml
+  key:
+    $ref: ./fields/directory-key.yaml
+  size:
+    $ref: ./fields/directory-size.yaml

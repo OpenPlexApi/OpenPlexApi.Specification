@@ -1,32 +1,8 @@
-description: Section leaves retain the full media and tag selection with a listing-specific music analysis version encoding.
+description: A selectable section leaf with the section-specific music analysis version encoding.
 allOf:
   - $ref: ./ListedMetadataFields.yaml
+  - $ref: ./BrowseItemFields.yaml
   - type: object
     properties:
-      Autotag:
-        $ref: ./fields/meta-item-tag-array.yaml
-      Country:
-        $ref: ./fields/meta-item-tag-array.yaml
-      Director:
-        $ref: ./fields/meta-item-tag-array.yaml
-      Genre:
-        $ref: ./fields/meta-item-tag-array.yaml
-      Media:
-        $ref: ./fields/meta-item-media-array.yaml
-      rating:
-        $ref: ./fields/meta-item-rating.yaml
-      Rating:
-        $ref: ./fields/meta-item-tag-array.yaml
-        x-speakeasy-name-override: RatingArray
-      Role:
-        $ref: ./fields/meta-item-tag-array.yaml
-      Writer:
-        $ref: ./fields/meta-item-tag-array.yaml
       UltraBlurColors:
         $ref: ../media/UltraBlurColors.yaml
-      grandparentSlug:
-        $ref: ../media/fields/session-grandparent-slug.yaml
-      parentStudio:
-        $ref: ./fields/meta-item-studio.yaml
-      parentYear:
-        $ref: ./fields/meta-item-year.yaml

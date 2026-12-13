@@ -1,0 +1,2 @@
+type: boolean
+description: Whether this option is active for the current result, when reported.

@@ -3,7 +3,7 @@ get:
   summary: Get By Decade
   tags:
     - Library
-  description: Browse items in a library section grouped by decade.
+  description: Browse items by decade. If this shortcut returns 404, use `GET /library/sections/{sectionId}/decade` for choices and `/all?decade=1990` for matching items.
   security:
     - token:
         - admin
@@ -366,3 +366,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

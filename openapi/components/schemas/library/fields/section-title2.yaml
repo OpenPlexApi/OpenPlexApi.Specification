@@ -1,0 +1,3 @@
+type: string
+description: Secondary page title identifying the selected filter.
+example: By Year

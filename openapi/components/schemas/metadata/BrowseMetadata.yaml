@@ -1,0 +1,13 @@
+description: A selectable library item in a listing, search result, collection or hub.
+type: object
+allOf:
+  - $ref: ./MetadataAttributes.yaml
+  - $ref: ./BrowseItemFields.yaml
+properties:
+  librarySectionID:
+    $ref: ./fields/meta-item-library-section-id.yaml
+  skipCount:
+    $ref: ./fields/meta-item-skip-count.yaml
+  musicAnalysisVersion:
+    $ref: ./fields/meta-item-music-analysis-version.yaml
+x-speakeasy-unknown-fields: true

@@ -3,8 +3,17 @@ properties:
   MediaContainer:
     allOf:
       - $ref: ../../containers/MediaContainer.yaml
+      - $ref: ../SectionNavigationFields.yaml
       - type: object
         properties:
+          title2:
+            $ref: ../fields/section-title2.yaml
+          art:
+            $ref: ../fields/library-section-art.yaml
+          thumb:
+            $ref: ../fields/section-thumb.yaml
+          nocache:
+            $ref: ../fields/section-nocache.yaml
           Directory:
             type: array
             items:

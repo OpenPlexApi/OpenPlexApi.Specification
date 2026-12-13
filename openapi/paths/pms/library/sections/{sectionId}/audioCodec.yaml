@@ -6,12 +6,11 @@ get:
     Get the distinct audio codecs found in this library section.
     Media filters are top-level query parameters serialized as a form-style query string with one key per property, such as `type=1&sort=titleSort:asc`. The `mediaQuery` schema models properties, not a literal query-string parameter; Plex also accepts additional query keys for advanced field/operator expressions. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info/Media-Queries). Route definition: [PMS API 1.2.5](https://developer.plex.tv/pms/#operation/librarySectionGetAudioCodecs).
   parameters:
-    - name: sectionId
-      description: Section identifier
-      in: path
-      required: true
-      schema:
-        type: integer
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
     - $ref: ../../../../../components/parameters/query/mediaQuery.yaml
   responses:
     '4XX':

@@ -44,6 +44,12 @@ get:
         text/html:
           schema:
             type: string
+    '403':
+      description: Access to library locations was denied on PMS 1.43.6.11212 despite access to section listings.
+      content:
+        text/html:
+          schema:
+            type: string
     '401':
       description: Unauthorized - Authentication token is missing or invalid
       content:

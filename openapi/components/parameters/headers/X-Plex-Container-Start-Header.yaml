@@ -1,0 +1,6 @@
+name: X-Plex-Container-Start
+in: header
+description: Requested page offset. Send with `X-Plex-Container-Size` and check the returned offset. Use only one pagination form per request.
+schema:
+  type: integer
+example: 0

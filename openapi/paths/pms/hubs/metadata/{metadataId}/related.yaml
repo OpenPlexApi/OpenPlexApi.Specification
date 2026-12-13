@@ -3,7 +3,10 @@ get:
   summary: Get related hubs
   tags:
     - Hubs
-  description: Get the hubs for a metadata related to the provided metadata item
+  description: |-
+    Get hubs related to a library item. On PMS 1.43.6.11212 (API 1.0.0), the movie hub
+    returned external `Rating` objects and streams without keys even with no expansion
+    flags. A page with no related results can omit `Hub`.
   parameters:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -15,6 +18,15 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/includeFields.yaml
+    - $ref: ../../../../../components/parameters/query/excludeFields.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalElements.yaml
+    - $ref: ../../../../../components/parameters/query/includeGuids.yaml
+    - $ref: ../../../../../components/parameters/query/includeBandwidths.yaml
     - $ref: ../../../../../components/parameters/query/count.yaml
     - name: metadataId
       description: The metadata ID for the hubs to fetch
@@ -29,7 +41,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithHubs.yaml
+            $ref: ../../../../../components/schemas/containers/RelatedHubsResponse.yaml
           example:
             MediaContainer:
               identifier: example
@@ -277,16 +289,9 @@ get:
                       prompt: string value
                       rating: 1
                       Rating:
-                        - confidence: 1
-                          context: string value
-                          filter: string value
-                          id: 1
-                          ratingKey: string value
-                          role: string value
-                          tag: string value
-                          tagKey: string value
-                          tagType: 1
-                          thumb: string value
+                        - type: audience
+                          value: 8.2
+                          image: 'imdb://image.rating'
                       ratingCount: 1
                       ratingImage: string value
                       ratingKey: string value

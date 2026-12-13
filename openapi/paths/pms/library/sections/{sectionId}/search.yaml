@@ -3,7 +3,11 @@ get:
   summary: Search Section
   tags:
     - Library
-  description: Search within a specific library section.
+  description: |-
+    Search one section by numeric media type. For example, use `type=1&query=the` for movies.
+    On PMS 1.43.6.11212 (API 1.0.0), movie, show and music searches without `type`
+    returned HTML 400, even with a query. With `type`, an unmatched query returned
+    JSON 200 with `size: 0` and no `Metadata` array.
   security:
     - token:
         - admin
@@ -18,19 +22,41 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/includeFields.yaml
+    - $ref: ../../../../../components/parameters/query/excludeFields.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalElements.yaml
+    - $ref: ../../../../../components/parameters/query/includeGuids.yaml
+    - $ref: ../../../../../components/parameters/query/includeBandwidths.yaml
     - name: sectionId
       description: The unique identifier of the library section
       in: path
       required: true
       schema:
         type: integer
+    - name: type
+      in: query
+      required: true
+      description: Numeric media type to return, such as 1 for movies, 2 for shows or 8 for artists.
+      schema:
+        $ref: ../../../../../components/schemas/media/MediaType.yaml
+      example: 1
+    - name: query
+      in: query
+      description: Search term. Omit to list items of the requested type without a text filter.
+      schema:
+        type: string
+      example: the
   responses:
     '200':
       description: OK
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+            $ref: ../../../../../components/schemas/containers/MetadataBrowseResponse.yaml
           example:
             MediaContainer:
               identifier: example

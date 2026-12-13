@@ -1,0 +1,19 @@
+description: One media type in a result, with its available filters, sort options and query fields.
+type: object
+properties:
+  type:
+    $ref: ../containers/fields/result-type-name.yaml
+  title:
+    $ref: ../containers/fields/result-type-title.yaml
+  key:
+    $ref: ../containers/fields/result-type-key.yaml
+  active:
+    $ref: ./fields/query-active.yaml
+  Filter:
+    $ref: ../metadata/fields/meta-item-filter-array.yaml
+  Sort:
+    $ref: ../metadata/fields/meta-item-sort-array.yaml
+  Field:
+    type: array
+    items:
+      $ref: ./LibraryQueryField.yaml

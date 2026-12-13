@@ -4,12 +4,8 @@ properties:
   Type:
     type: array
     items:
-      type: object
-      description: A type represented in this result.
-      properties:
-        type:
-          $ref: ./result-type-name.yaml
-        title:
-          $ref: ./result-type-title.yaml
-        key:
-          $ref: ./result-type-key.yaml
+      $ref: ../../library/LibraryQueryType.yaml
+  FieldType:
+    type: array
+    items:
+      $ref: ../../library/LibraryQueryFieldType.yaml

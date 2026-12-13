@@ -1,0 +1,5 @@
+name: X-Plex-Client-Identifier
+in: header
+description: An opaque identifier for the requesting client.
+schema:
+  type: string

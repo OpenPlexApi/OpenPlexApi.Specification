@@ -5,6 +5,8 @@ properties:
       - $ref: ./MediaContainer.yaml
       - type: object
         properties:
+          viewGroup:
+            $ref: ./fields/view-group.yaml
           Directory:
             $ref: ../metadata/fields/section-leaf-items.yaml
           Metadata:

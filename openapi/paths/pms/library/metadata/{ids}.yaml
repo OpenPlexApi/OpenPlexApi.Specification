@@ -62,6 +62,8 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
     - name: ids
       description: Comma-separated list of IDs
       in: path
@@ -166,13 +168,7 @@ get:
         type: integer
         enum: [0, 1]
         x-enum-varnames: ["False", "True"]
-    - name: includeBandwidths
-      description: Bandwidth expansion selector supported by the pinned consumer.
-      in: query
-      schema:
-        type: integer
-        enum: [0, 1]
-        x-enum-varnames: ["False", "True"]
+    - $ref: ../../../../components/parameters/query/includeBandwidths.yaml
     - name: includeChildren
       description: Child-item expansion selector supported by the pinned consumer.
       in: query
@@ -216,20 +212,22 @@ get:
         enum: [0, 1]
         x-enum-varnames: ["False", "True"]
     - name: includeFields
-      description: Comma-separated field selection supplied by the pinned consumer, for example thumbBlurHash,artBlurHash.
+      description: |-
+        Restrict attributes throughout the response, including nested objects. On PMS 1.43.6.11212
+        with API 1.0.0, selecting `ratingKey,type,title,size,offset,totalSize` left empty `Guid`
+        and tag objects, parts with only `size` and `Stream`, and streams without IDs or types.
+        See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
       in: query
       schema:
         type: string
+    - $ref: ../../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../../components/parameters/query/includeElements.yaml
     - name: excludeElements
       description: Comma-separated list of response elements to omit.
       in: query
       schema:
         type: string
-    - name: excludeFields
-      description: Comma-separated list of metadata fields to omit.
-      in: query
-      schema:
-        type: string
+    - $ref: ../../../../components/parameters/query/excludeFields.yaml
   responses:
     '200':
       description: Metadata for the requested items, with library section context when available.
@@ -274,6 +272,36 @@ get:
                                   streamType: 1
                                   codec: h264
                                   displayTitle: 1080p
+            sparseDetail:
+              summary: Selected fields on a movie with nested elements retained
+              value:
+                MediaContainer:
+                  size: 1
+                  Metadata:
+                    - type: movie
+                      title: Example film
+                      ratingKey: '42'
+                      Guid: [{}]
+                      Genre: [{}]
+                      Media:
+                        - Part:
+                            - size: 1048576
+                              Stream: [{}, {title: Example audio}]
+            withBandwidths:
+              summary: Part attributes with includeBandwidths=1
+              value:
+                MediaContainer:
+                  size: 1
+                  Metadata:
+                    - ratingKey: '42'
+                      type: movie
+                      Media:
+                        - id: 1
+                          Part:
+                            - id: 2
+                              key: /library/parts/2/file.mkv
+                              deepAnalysisVersion: '2'
+                              requiredBandwidths: '8000,6000,4000'
             noExternalIds:
               summary: Detail for an item without external IDs
               value:

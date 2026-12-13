@@ -1,0 +1,9 @@
+description: A field available to a library query. The type identifies the corresponding FieldType entry.
+type: object
+properties:
+  key:
+    $ref: ../containers/fields/result-type-key.yaml
+  title:
+    $ref: ../containers/fields/result-type-title.yaml
+  type:
+    $ref: ../containers/fields/result-type-name.yaml

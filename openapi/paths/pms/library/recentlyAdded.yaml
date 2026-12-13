@@ -3,7 +3,10 @@ get:
   summary: Get Global Recently Added
   tags:
     - Library
-  description: Get recently added items across all library sections.
+  description: |-
+    Get recently added items across library sections. On PMS 1.43.6.11212 (API 1.0.0),
+    the sampled movie included `librarySectionID` on the item. Restricting fields could
+    leave empty tags and size-only parts. `includeBandwidths=1` added part bandwidths.
   security:
     - token:
         - admin
@@ -18,13 +21,22 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../components/parameters/query/includeFields.yaml
+    - $ref: ../../../components/parameters/query/excludeFields.yaml
+    - $ref: ../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../components/parameters/query/includeOptionalElements.yaml
+    - $ref: ../../../components/parameters/query/includeGuids.yaml
+    - $ref: ../../../components/parameters/query/includeBandwidths.yaml
   responses:
     '200':
       description: Recently added items
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+            $ref: ../../../components/schemas/containers/MetadataBrowseResponse.yaml
           example:
             MediaContainer:
               identifier: example

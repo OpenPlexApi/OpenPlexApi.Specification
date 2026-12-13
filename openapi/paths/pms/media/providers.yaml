@@ -10,8 +10,15 @@ get:
     [cplieger/plexapi at 05d4215a21a4388dcf2bb3e45022a29372ca1ff5](https://github.com/cplieger/plexapi/blob/05d4215a21a4388dcf2bb3e45022a29372ca1ff5/server.go)
     and its MediaProviders/MediaProvider/ProviderFeature models in types.go.
   parameters:
+    - $ref: ../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
     - name: includeStorage
-      description: Request library duration/storage totals, as sent by LibrarySection._getTotalDurationStorage in Python PlexAPI revision 2423fbfff7cb293b58dc2007806dfdeb3233e2bd.
+      description: |-
+        Request duration and storage totals. PMS 1.43.6.11212 (API 1.0.0) returned
+        `durationTotal` and `storageTotal` on the content feature with `includeStorage=1`,
+        but not with `0` or omission. Individual directories can also carry totals.
       in: query
       schema:
         type: integer
@@ -35,6 +42,8 @@ get:
                   Feature:
                     - type: content
                       key: /library/sections
+                      durationTotal: 7200000
+                      storageTotal: 4294967296
                       Directory:
                         - id: '1'
                           title: Example Library

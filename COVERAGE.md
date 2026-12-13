@@ -4,7 +4,7 @@
 
 Baseline: `bcfc79d98051f8d1ef65c7b3b33faba8a17127c5` (clean worktree at start). Review date: 2026-12-10. Maintained input: `openapi/openapi.yaml`. No publication authorized. Local commits are authorized after verification.
 
-Inventory identity is effective server/base path + HTTP method + literal path. The baseline has 407 operations (354 PMS, 53 Plex-hosted); the candidate has 436 (383 PMS, 53 Plex-hosted). [coverage-operations.yaml](coverage-operations.yaml) explicitly inventories every method/path and effective server. Exact set comparison against the candidate bundle returned 436/436 with no missing or extra identities. The ledger's default remains unreviewed for full wire behavior; named review scopes and blocked scenarios override that default. Root PMS templates are alternative deployments, not three separate capabilities.
+Inventory identity is effective server/base path + HTTP method + literal path. The baseline has 407 operations (354 PMS, 53 Plex-hosted). [coverage-operations.yaml](coverage-operations.yaml) inventories the current candidate. The contract tests compare that inventory with the bundle. The ledger's default remains unreviewed for full wire behavior; named review scopes and blocked scenarios override that default. Root PMS templates are alternative deployments, not three separate capabilities.
 
 Statuses: **unreviewed**, **in progress**, **verified** (only the stated scope), **blocked** (specific missing evidence or permission). An offline replay is not live verification. A reviewed request does not establish all response fields. Missing operations are tracked separately from malformed existing operations.
 
@@ -667,3 +667,98 @@ Resume from the explicit operation inventory and this record, not from scratch. 
 - Updated the shared stream score field to accept numeric strings alongside existing numbers, following the stream lra pattern. Removed the unsupported 0-100 description without assigning a replacement scale, range or default. Requiredness and other stream fields are unchanged.
 - The synthetic library-listing replay covers all seven observed string values and the retained numeric representation. This is contract validation, not proof of generated C# decoding. The installed SDK still requires regeneration and decoding verification; no SDK files, package versions or release workflows were changed.
 
+## Anonymized PMS response sampling
+
+On 2026-12-12 an authorized PMS `1.43.6.11212-fa660d0cd` returned JSON for 91 retained read-only scenarios across 30 route templates. The client requested API `1.0.0` and one-item pages through strict loopback Prism. The account role was not independently established. Only schema-allowlisted projections were retained, with substitute values, bounded arrays and normalized request headers. No captured credentials, raw bodies or identifier map are part of the fixtures. The 88 [replay exchanges](tests/fixtures/pms/observed-1.43.6.har) test shape and encoding, not exact values or full property coverage.
+
+- On the same movie and show per section, `Guid` was absent from default listings and present with `includeGuids=1`. For the sampled artist, it remained absent. Sparse movie selection preserved empty genre objects and a size-only part. Detail reads used `skipRefresh=1`. The track detail exposed string `albumGain`, `albumPeak`, `albumRange`, `gain`, `loudness`, `lra` and `peak`. Movie detail contained typed streams without `key`.
+- Three [listing responses](tests/fixtures/pms/includeOptionalFields.har) returned 200 with `includeOptionalFields=summary` for movie, show and artist. The [PMS 1.2.5 reference](https://developer.plex.tv/pms/#section/API-Info) distinguishes additive selection from `includeFields` on API 1.0 and later. The optional string parameter is now documented and the three observations are in normal replay. The successful requests alone do not prove that `summary` was added.
+- The sampling runs returned four upstream 403s, one 400, one 404 and two 500s. No error bodies were exported. The movie listing produced a matching `includeOptionalElements=Stream` sample; the show and artist runs did not retain a matching case. Aggregate error counts do not identify the failing URLs.
+
+### Typed listings and optional fields
+
+On 2026-12-12, two additional read-only passes on the same PMS build and API version retained 113 [typed listing, child and detail exchanges](tests/fixtures/pms/observed-typed-1.43.6.har) and 191 [paging, selection and sorting exchanges](tests/fixtures/pms/observed-pages-1.43.6.har). Each file uses its own substitute identifiers. The comparison used the original item ID in memory, a fixed page of one and one changed selector. Neither raw identifiers nor their mappings were saved.
+
+- `includeOptionalFields=summary,tagline` retained titles on all seven matched items without adding a previously absent requested field. `includeFields=ratingKey,summary,tagline,size,totalSize,offset` omitted titles on those items.
+- On the next page, `includeOptionalFields=thumbBlurHash,artBlurHash` added both attributes to the sampled movie, show and season, only `thumbBlurHash` to the episode and album, and neither to the artist and track. All retained their titles. These are individual observations, not availability guarantees by type.
+- The passes made 371 requests including identity and section selection controls. Strict Prism rejected eight detail responses. Four ancestor and eight section reads returned 404, one section read returned 403, and two global reads timed out. These cases are not in the passing corpus. Anonymous projections exclude unknown fields, replace scalar values and bound arrays. They test selected encodings, not full responses.
+
+### Sparse detail, bandwidth and library shortcuts
+
+On 2026-12-12, PMS `1.43.6.11212-fa660d0cd`, `Accept: application/json`, API `1.0.0`, account role not independently established. The [21 anonymized follow-up exchanges](tests/fixtures/pms/observed-detail-shortcuts-1.43.6.har) retain selected nested shapes and HTTP outcomes. All IDs, scalar values and error text are substitutes.
+
+- Compared each default detail with `skipRefresh=1` against the same item plus a single selector. With `includeFields=ratingKey,type,title,size,offset,totalSize`, movie, show, season, episode and track responses were HTTP 200 from PMS but failed Prism requiredness checks. The selection can omit `Guid[].id`, tag text, media and part IDs, part keys and stream identifiers/types. The detail projection accepts the observed empty objects and title-only streams. Full `Tag`, `Part` and `Stream` keep their original required fields.
+- Movie, episode and track detail with `includeBandwidths=1` returned `deepAnalysisVersion` as a digit string and `requiredBandwidths` as a comma-separated string. The detail part still accepts integer versions. After correction all eight detail responses passed strict Prism. This changes previously required response fields and the analysis-version type for SDK consumers.
+- For an episode and a track, `/library/metadata/{id}/parent` and `/grandparent` returned HTML 404. Fetching `parentRatingKey` and `grandparentRatingKey` directly via `GET /library/metadata/{ids}` returned JSON 200 with the expected identity in all four cases.
+- On the same accessible movie section, `byYear`, `byDecade`, `byFolder`, `tags`, `hubs`, `movies`, `byResolution` and `byContentRating` returned HTML 404. The section's `location` returned HTML 403. The typed `/all?type=1` listing, `/folder`, `/filters` and `/hubs/sections/{sectionId}?count=1` returned JSON 200. No universal route removal is inferred. Separate `group=resolution` and `group=genre` probes returned upstream 500; these are not verified alternatives.
+
+### Section listing selectors and movie grouping
+
+On 2026-12-12, [118 anonymized exchanges](tests/fixtures/pms/observed-selectors-1.43.6.har) from PMS `1.43.6.11212-fa660d0cd` cover `GET /library/sections/{sectionId}/all` and `GET /library/metadata/{ids}`. The client requested JSON, API `1.0.0` and one-item pages. The account role is unknown. The fixture keeps selected fields, caps arrays and substitutes identifiers, private values and error bodies.
+
+Strict Prism rejected 23 HTTP 200 listings before the correction:
+
+- Eight movie, show, season and episode listings returned `Guid: [{}]` when `includeGuids=1` was combined with `excludeFields=id` or an `includeFields` list without `id`.
+- Nine movie, episode and track listings with `includeOptionalElements=Stream` omitted `Stream[].id`, `Stream[].streamType` or both, depending on field selection.
+- Six listings for those same three types returned `deepAnalysisVersion` as a digit string with `includeBandwidths=1`, both with and without explicit stream expansion.
+
+The listing now shares the selectable ID, media and stream schemas with detail. With `allOf` flattened, oasdiff flagged four breaking response changes on `/all`: three fields became optional and the version accepts digit strings as well as integers. The next comparison checked section leaves separately.
+
+`includeElements=Metadata,Genre` did not remove `Media` from the sampled movie, episode or track in either operation. In detail, `includeOptionalFields=thumbBlurHash,artBlurHash` added both fields to the movie and show, only `thumbBlurHash` to the season, episode and album, and neither to the artist and track. All seven retained their titles.
+
+On the same movie section, `group=title`, `year`, `contentRating` and `decade` returned JSON 200. This does not establish how PMS grouped the results. `group=resolution` and `group=genre` returned HTML 500 from PMS itself. The live retest excluded those two errors. All 74 successful listings and 42 detail cases passed strict Prism after the correction, as did 20 control reads.
+
+### Children, leaves, collection items and section hubs
+
+On 2026-12-12, PMS `1.43.6.11212-fa660d0cd` returned HTTP 200 JSON for 209 read-only requests, including 47 controls. The client sent `X-Plex-Pms-Api-Version: 1.0.0` and the two pagination headers for one-item pages. The account role is unknown. The [129 browse exchanges](tests/fixtures/pms/observed-browse-1.43.6.har) and [33 second-page hub exchanges](tests/fixtures/pms/observed-hubs-1.43.6.har) keep selected fields and types. IDs, titles, paths, counts and bandwidth values are substitutes. The comparison checked each item's original rating key in memory before retaining a selector variant.
+
+Strict Prism rejected 93 responses before the correction. Each row counts responses, not individual missing properties. All 209 reads passed the live retest, including all 162 retained cases.
+
+| GET operation | Retained | Rejected before correction |
+| --- | ---: | ---: |
+| `/library/sections/{sectionId}/allLeaves` | 33 | 24 |
+| `/library/metadata/{id}/children` | 34 | 17 |
+| `/library/metadata/{id}/grandchildren` | 22 | 16 |
+| `/library/metadata/{ids}/allLeaves` | 22 | 14 |
+| `/library/collections/{collectionId}/items` | 11 | 7 |
+| `/hubs/sections/{sectionId}` | 36 | 15 |
+| `/library/sections/{sectionId}/collections` | 3 | 0 |
+| `/playlists?type=15` | 1 | 0 |
+
+- `includeFields=ratingKey,type,title,offset,size,totalSize` and `excludeFields=id,tag,key,streamType` affected nested objects. Tags and external IDs could be empty, media and part IDs could disappear, and parts could omit `key`. The server returned a numeric `grandparentRatingKey` on the season and album children containers but strings on their items.
+- `includeOptionalElements=Stream` added streams to section leaves, children of seasons and albums, and grandchildren of shows and artists. Some streams lacked `key`; restrictive selection left empty or title-only objects. Item-level `/allLeaves`, movie collection items and the sampled hubs accepted the selector without adding streams. The [Plex API reference](https://developer.plex.tv/pms/#section/API-Info) describes selectors as requests, not guarantees.
+- With `includeBandwidths=1`, parts returned digit strings for `deepAnalysisVersion`. Both the part and its expanded streams could carry `requiredBandwidths` as a comma-separated string. `includeOptionalFields=thumbBlurHash,artBlurHash` added available hashes without dropping the title.
+- With `count=1`, the first movie, show and music hubs had no items. Header offset 1 returned a movie, an episode and an album respectively. The flat playlist list was empty, so this run did not exercise playlist contents.
+
+The default oasdiff comparison flagged five changed `allOf` compositions. With `allOf` flattened, it reported 60 optionality changes and six type widenings across the first six operations. Existing SDKs may still require the omitted fields or expect an integer version. The tests keep full folder metadata and non-section hubs separate from these corrections.
+
+### Recent items, search and related hubs
+
+On 2026-12-12, PMS `1.43.6.11212-fa660d0cd` returned JSON for [112 recent, global and detail cases](tests/fixtures/pms/observed-recent-1.43.6.har), [65 discovery cases](tests/fixtures/pms/observed-discovery-1.43.6.har) and [29 section searches](tests/fixtures/pms/observed-search-1.43.6.har). Each request used API `1.0.0` and one-item pagination headers. The account role is unknown. The fixtures retain selected fields and types, with substitute values and bounded arrays. Comparisons used the original rating keys in memory. An initial projection truncated deeply nested streams; the discovery fixture comes from a fresh pass that retained the stream objects.
+
+Strict Prism rejected 100 successful responses before correction: 21 global library queries, seven global recent items, 15 section recent items, 15 section newest items, ten section searches, ten hub searches and 11 on each related-items route. All 206 retained cases and 69 controls passed the live retest. These counts exclude untyped search errors, additional diagnostic reads and repeated samples.
+
+- `GET /library/sections/{sectionId}/search` returned HTML 400 without `type` in the movie, show and music sections, with or without a search term. Adding `type=1`, `type=2` or `type=8` respectively returned JSON 200. With the type unchanged, `query=the` returned a match and `query=openplexzzzzfixture` returned `size: 0` without `Metadata`. The request regression covers the missing type outside the valid replay corpus. `GET /hubs/search` instead requires `query`; matches carried a string `score` unless field selection omitted it.
+- Global `/library/all` and `/library/recentlyAdded` returned `librarySectionID` on items. Section `/recentlyAdded` and `/newest` returned it on the page. Sparse selections could leave empty tags and external IDs or size-only parts. `includeBandwidths=1` returned digit strings for `deepAnalysisVersion` on playable items.
+- `GET /hubs/home/recentlyAdded?type=1&count=1` returned `MediaContainer.Metadata` directly. The old schema accepted that undeclared property without validating it. The grouped `Hub` form remains supported. The sampled type 4 and type 9 pages were empty.
+- `/library/metadata/{ids}/related` and `/hubs/metadata/{metadataId}/related` returned external ratings and keyless embedded streams for the movie, even without expansion flags. Selecting fields left type-only ratings and empty or title-only streams. Episode and track related pages were empty, as were all three extras pages. The sampled movie and episode detail requests did not establish populated marker or chapter shapes.
+
+The default oasdiff comparison flagged the new required section-search parameter and 34 response warnings. With `allOf` flattened, it flagged the same parameter, 80 changes to optional response fields, eight wider analysis-version types and removal of the required rating tag on two related routes. Existing SDKs may need changes before they can decode these results.
+
+### Section navigation, query metadata and provider totals
+
+PMS `1.43.6.11212-fa660d0cd`, API `1.0.0`, JSON, one-item pages, account role not independently established. The [84 navigation cases](tests/fixtures/pms/observed-navigation-1.43.6.har), [12 sort and field cases](tests/fixtures/pms/observed-facets-1.43.6.har) and [12 index cases](tests/fixtures/pms/observed-index-1.43.6.har) retain selected properties and their types, not private values, actual counts or complete arrays. The operation inventory now has 439 entries (386 PMS, 53 cloud).
+
+- `GET /library/sections/{sectionId}/firstCharacter` was advertised by `Meta.Type[].Sort[].firstCharacterKey` for movie, show and music sections. The singular path returned JSON 200 with `Directory` buckets and integer sizes without parameters, with `type` alone and with each of `sort=titleSort:asc` and `sort=titleSort:desc` plus the type. The reference's plural `firstCharacters` returned HTML 404 on all three sections without parameters, with type alone and with type plus ascending sort. Both paths remain documented. The singular index is not the `firstCharacter` query flag on `/all`.
+- `includeMeta=1` exposed `Type[].Filter`, `Sort`, `Field`, active flags and `FieldType[].Operator`. Restricting the response to `ratingKey,type,key,active,offset,size,totalSize` omitted titles and left key-only operators. The `/filters` directories carried string `filterType` values. `includeStorage=1` returned integer `durationTotal` and `storageTotal` on the provider's content feature itself, absent with omission or `0`.
+- Strict Prism rejected six movie and three show responses from `/unwatched` before correction. Field selection can leave empty tags and IDs or parts with only a size. Bandwidth expansion can return a digit string for the part analysis version. The corrected projection keeps full `Directory`, `Photo` and `Video` items, tag-based `Rating` and integer `musicAnalysisVersion`. A scoped flattened comparison with the former `MediaContainerWithMetadata` response flagged ten optionality changes and one wider analysis version, all under `Metadata`.
+- Active sessions and the two metadata-agent listings returned HTML 403. Playback history returned empty JSON pages, including with query and header pagination. No populated history, active playback or play queue was verified. The successful retest covered the 108 retained cases plus 66 controls. All 17 unwatched cases passed again after narrowing that projection.
+
+### Section filter values and matching items
+
+PMS `1.43.6.11212-fa660d0cd`, API `1.0.0`, JSON, authenticated read access, role not independently verified. Requests used one-item pages and an explicit client identifier. The fixtures keep selected fields and headers, with substituted identifiers, titles, links, counts and query values. They do not establish whether a header can be omitted. The inventory now has 458 operations (405 PMS, 53 cloud).
+
+- [45 filter pages](tests/fixtures/pms/observed-filter-values-1.43.6.har) and [60 comparison pages](tests/fixtures/pms/observed-filter-pages-1.43.6.har) cover 19 section filter paths with and without `type`, 13 codec, language and layout controls and 10 requests at offset 1. All returned JSON 200. Empty pages omitted `Directory`. Show director, writer and producer choices were populated without `type` but absent with `type=2`. Only empty edition title pages were observed.
+- Filter entries had string `key` and `title` values. Some had `fastKey`, a thumbnail or a genre `type`. Pages could include `title2`, artwork and a Boolean `nocache`. The `year`, `decade`, `resolution` and `contentRating` paths return choices, not the items expected from the unavailable `by…` shortcuts.
+- [23 listing cases](tests/fixtures/pms/observed-filter-queries-1.43.6.har) cover choice keys and no-match controls. For movie and show studios the key was already percent-encoded. Sending it once matched the same first result and total as encoding the display name once. Encoding the key again returned empty pages. Album studio keys were numeric strings. The track rating choices were populated, but filtering by the selected rating returned no tracks. No matching edition was verified.
+- Twelve requests to advertised `hdr`, `dovi`, `atmos`, `inProgress`, `unmatched` and `unwatchedLeaves` paths returned HTML 404. These are not documented as working value lists. The [28 Boolean queries](tests/fixtures/pms/observed-filter-flags-1.43.6.har) used `filter` as a top-level key on `/all`, including `hdr10plus`. Across 14 pairs, changing only `0` to `1` changed both the total and first item or its presence. The paired queries covered movies, shows, episodes and artists. They do not verify every item's underlying media characteristics.

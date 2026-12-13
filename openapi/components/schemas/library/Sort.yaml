@@ -8,6 +8,8 @@ allOf:
   - description: Each `Sort` object contains a description of the sort field.
     type: object
     properties:
+      active:
+        $ref: ./fields/query-active.yaml
       title:
         $ref: ./fields/sort-title.yaml
       default:
@@ -15,7 +17,7 @@ allOf:
         description: If present, this sort is the default and in this direction
       defaultDirection:
         $ref: ./fields/sort-default-direction.yaml
-        description: This default diction of this sort
+        description: The default direction for this sort.
       descKey:
         $ref: ./fields/sort-desc-key.yaml
         description: The key for sorting this field in reverse order

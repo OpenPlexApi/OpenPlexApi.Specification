@@ -1,0 +1,5 @@
+description: An external ID in selectable library metadata. Field selection can omit the identifier and leave an empty object.
+type: object
+properties:
+  id:
+    $ref: ./fields/externalGuid-id.yaml

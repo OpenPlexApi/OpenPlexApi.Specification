@@ -1,0 +1,11 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Hub:
+            type: array
+            items:
+              $ref: ../library/SearchHub.yaml

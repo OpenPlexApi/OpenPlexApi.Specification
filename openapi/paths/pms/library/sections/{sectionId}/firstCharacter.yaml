@@ -1,0 +1,41 @@
+get:
+  operationId: getFirstCharacterIndex
+  summary: Get the section's first-character index
+  tags:
+    - Library
+  description: |-
+    Get character buckets and their item counts. On PMS 1.43.6.11212 (API 1.0.0),
+    `Meta.Type[].Sort[].firstCharacterKey` advertised this singular path in movie,
+    show and music libraries. The plural `/firstCharacters` returned HTML 404 on
+    those sections. This index is distinct from filtering an `/all` listing.
+  parameters:
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+    - name: sort
+      in: query
+      description: Sort expression for the index, such as `titleSort:asc` or `titleSort:desc`.
+      schema:
+        type: string
+      example: titleSort:asc
+  responses:
+    '200':
+      description: Each Directory entry describes a character bucket. Its size counts items, not buckets.
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../../components/schemas/library/projections/LibraryFirstCharactersResponse.yaml
+          example:
+            MediaContainer:
+              size: 1
+              offset: 0
+              totalSize: 2
+              Directory:
+                - key: A
+                  title: A
+                  size: 7
+    '4XX':
+      description: Client request or authorization error. No specific error body was verified on the singular path.

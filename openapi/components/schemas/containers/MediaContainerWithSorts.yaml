@@ -8,6 +8,7 @@ properties:
   MediaContainer:
     allOf:
       - $ref: ./MediaContainer.yaml
+      - $ref: ../library/SectionNavigationFields.yaml
       - type: object
         properties:
           Directory:

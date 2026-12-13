@@ -3,7 +3,7 @@ get:
   summary: Get Section Movies
   tags:
     - Library
-  description: Get movies for a movie library section.
+  description: List movies in a section. If unavailable, use `GET /library/sections/{sectionId}/all?type=1`.
   security:
     - token:
         - admin
@@ -366,3 +366,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

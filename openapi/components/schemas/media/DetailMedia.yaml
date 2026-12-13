@@ -1,9 +1,9 @@
 allOf:
-  - $ref: ./MetadataMedia.yaml
+  - $ref: ./MediaFields.yaml
   - type: object
-    required:
-      - id
     properties:
+      id:
+        $ref: ./fields/media-id.yaml
       Part:
         type: array
         items:

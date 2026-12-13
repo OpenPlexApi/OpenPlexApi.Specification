@@ -13,6 +13,10 @@ properties:
     $ref: fields/server-providerFeature-key.yaml
   Directory:
     $ref: ../provider/fields/feature-directories.yaml
+  durationTotal:
+    $ref: ../provider/fields/directory-duration-total.yaml
+  storageTotal:
+    $ref: ../provider/fields/directory-storage-total.yaml
   flavor:
     $ref: ../provider/fields/feature-flavor.yaml
   scrobbleKey:

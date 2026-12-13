@@ -1,0 +1,5 @@
+description: PMS denied access to this operation. The observed response on PMS 1.43.6.11212 was HTML, not a JSON result.
+content:
+  text/html:
+    schema:
+      type: string

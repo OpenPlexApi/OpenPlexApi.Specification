@@ -1,0 +1,9 @@
+description: A library section hub. Item selection also applies to the nested metadata in the hub.
+type: object
+allOf:
+  - $ref: ./HubFields.yaml
+properties:
+  Metadata:
+    $ref: ../metadata/fields/browse-items.yaml
+additionalProperties: true
+x-speakeasy-unknown-fields: true

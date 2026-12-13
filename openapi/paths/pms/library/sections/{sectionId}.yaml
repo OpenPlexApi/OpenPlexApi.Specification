@@ -61,6 +61,9 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
     - name: sectionId
       description: The section identifier
       in: path
@@ -68,7 +71,10 @@ get:
       schema:
         type: string
     - name: includeDetails
-      description: Whether or not to include details for a section (types, filters, and sorts). Only exists for backwards compatibility, media providers other than the server libraries have it on always.
+      description: |-
+        Request section details for backwards compatibility. On PMS 1.43.6.11212 (API 1.0.0),
+        the first page did not expose a `Meta` object with this flag. For typed filters
+        and sorts, request `/library/sections/{sectionId}/all?includeMeta=1`.
       in: query
       schema:
         $ref: ../../../../components/schemas/common/BoolInt.yaml

@@ -1,0 +1,6 @@
+name: X-Plex-Container-Size
+in: header
+description: Requested page size. Send with `X-Plex-Container-Start`. Check the returned item count rather than assuming the server honored the request.
+schema:
+  type: integer
+example: 1

@@ -1,0 +1,10 @@
+name: includeBandwidths
+in: query
+description: |-
+  Request bandwidth information. On PMS 1.43.6.11212 (API 1.0.0), movie, episode and track
+  parts returned a digit string for `deepAnalysisVersion`. `requiredBandwidths` can be a
+  comma-separated string on the part and separately on its streams.
+schema:
+  type: integer
+  enum: [0, 1]
+  x-enum-varnames: ["False", "True"]

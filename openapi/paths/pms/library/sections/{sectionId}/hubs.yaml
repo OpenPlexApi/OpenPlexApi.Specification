@@ -3,7 +3,7 @@ get:
   summary: Get Section Hubs
   tags:
     - Library
-  description: Get hubs for a library section.
+  description: Get hubs for a library section. If unavailable, use `GET /hubs/sections/{sectionId}`.
   security:
     - token:
         - admin
@@ -383,3 +383,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

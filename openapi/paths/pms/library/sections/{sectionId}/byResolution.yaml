@@ -3,7 +3,7 @@ get:
   summary: Get By Resolution
   tags:
     - Library
-  description: Browse items in a library section grouped by resolution.
+  description: Browse by resolution. If this shortcut returns 404, use `GET /library/sections/{sectionId}/resolution` for choices and pass the selected key as `resolution` on `/all`.
   security:
     - token:
         - admin
@@ -366,3 +366,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

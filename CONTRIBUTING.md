@@ -23,6 +23,8 @@ bun --no-env-file run test:spec
 
 `test:spec` lints and bundles the combined contract and checks both PMS and Plex-hosted synthetic HAR fixtures; it requires `jq`. See [`package.json`](package.json) for the individual checks. CI does not make live Plex requests. The [live validation sections](#optional-live-check-schemathesis) explain how to opt in locally with an authorized PMS.
 
+After `bun run bundle`, run `bun --no-env-file run test:contract` to test the current bundle and its `dist/bundle-meta.json` dependency list. Rebuild after changing any source YAML. The [contract tests](tests/contract/) compare operation destinations and paths with [the inventory](coverage-operations.yaml), check schema registration and enum mappings, and exercise request and response encodings. For a wire correction, pair a known-good case with a minimally different invalid case. Use the actual operation response schema so that a change to the selected projection cannot silently bypass the test.
+
 ## Preview the API reference
 
 After `bun run bundle`, run `bun --no-env-file run docs` and open `dist/pages/index.html`. The root redirects to `docs/`. Redocly renders the referenced bundle with the [site configuration](docs/redocly.yaml) and [API Info guide](docs/api-info.md). The YAML download is the unmodified bundle, not the site-specific description.
@@ -60,6 +62,12 @@ PR validation also runs the installed [Redocly `drift` CLI](https://redocly.com/
 ```sh
 bun --no-env-file run test:spec
 ```
+
+**Fixture privacy:** Never put a real export in the checkout, even temporarily. Write synthetic examples from public field descriptions, using invented titles and IDs, `example.test` hosts, documentation addresses and obviously unusable credential values. Only the request origin for cloud matching should use a real public service URL. Check query strings, headers, form fields, nested bodies, XML, comments and encoded values locally before staging. Do not copy real values into issue reports or CI output.
+
+Run `bun --no-env-file run test:fixtures` before staging. Both drift commands require the exact file set and SHA-256 digests in [the fixture allowlist](tests/fixture-privacy.test.js). For an intentional change, review the entire affected file first, then use `sha256sum` on that file and update its entry. Never refresh the allowlist automatically. This check detects unreviewed changes, not personal data in a file someone approves. CI runs after a push and cannot undo disclosure.
+
+The [observed PMS corpus](tests/fixtures/pms/observed-1.43.6.har) and [optional-field cases](tests/fixtures/pms/includeOptionalFields.har) contain anonymized projections of live responses, not raw captures. The creator version identifies the server build. Only approved schema fields were retained. Values, identifiers, array lengths and paging totals are not evidence of the original data. See [the evidence ledger](COVERAGE.md#anonymized-pms-response-sampling).
 
 **Live evidence is separate.** On PMS `1.43.5.11079-b3b13e506`, section discovery returned numeric `0` for `Directory[].hidden` on all 21 sections. Sparse movie and show listings retained tag objects with no attributes; a movie part retained just `size`. Default movie detail included streams without `key` and external `Rating` objects with `image`, `type`, and numeric `value`. The listing and detail projections describe these separately from full media and tag objects. The HAR exercises these shapes with synthetic data, not private server captures.
 

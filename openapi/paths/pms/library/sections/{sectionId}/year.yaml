@@ -1,0 +1,17 @@
+get:
+  operationId: librarySectionGetYears
+  summary: List year filters in a section
+  tags: [Library]
+  description: Get year choices for the selected media type. Use a year on `/all`, for example `type=1&year=2020`, to get items rather than choices.
+  parameters:
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/SectionFilterValues.yaml
+    '4XX':
+      description: Client request or authorization error.

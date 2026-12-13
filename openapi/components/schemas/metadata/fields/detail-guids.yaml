@@ -1,0 +1,4 @@
+type: array
+items:
+  $ref: ../DetailGuid.yaml
+x-speakeasy-name-override: guids

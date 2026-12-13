@@ -1,0 +1,3 @@
+description: Search result score. PMS 1.43.6.11212 returned this as a string on movie, show and artist matches. The scale is unknown.
+type: string
+example: '1.5'

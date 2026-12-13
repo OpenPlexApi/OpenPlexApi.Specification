@@ -334,52 +334,9 @@ example:
   subtype: string value
   totalSize: 1
 additionalProperties: true
+allOf:
+  - $ref: ./HubFields.yaml
 properties:
-  title:
-    description: A title for this grouping of content
-    $ref: ./fields/hub-title.yaml
-  type:
-    description: The type of the items contained in this hub, or possibly `mixed` if there are multiple types
-    $ref: ./fields/hub-type.yaml
-  context:
-    $ref: ./fields/hub-context.yaml
-  hubIdentifier:
-    description: A unique identifier for the hub
-    $ref: ./fields/hub-identifier.yaml
-  hubKey:
-    description: A key at which the exact content currently displayed can be fetched again. This is particularly important when a hub is marked as random and requesting the `key` may get different results. It's otherwise optional.
-    $ref: ./fields/hub-key.yaml
-  key:
-    description: The key at which all of the content for this hub can be retrieved
-    $ref: ./fields/hub-content-key.yaml
   Metadata:
     $ref: ../metadata/fields/metadata-items.yaml
-  more:
-    description: '"A boolean indicating that the hub contains more than what''s included in the current response."'
-    $ref: ./fields/hub-more.yaml
-  promoted:
-    description: Indicating if the hub should be promoted to the user's homescreen
-    $ref: ./fields/hub-promoted.yaml
-  random:
-    description: Indicating that the contents of the hub may change on each request
-    $ref: ./fields/hub-random.yaml
-  reason:
-    description: Reason for hub inclusion (e.g. "because you watched").
-    $ref: ./fields/hub-reason.yaml
-  reasonID:
-    description: ID of the item that triggered the reason.
-    $ref: ./fields/hub-reason-id.yaml
-  reasonTitle:
-    description: Human-readable reason title.
-    $ref: ./fields/hub-reason-title.yaml
-  size:
-    $ref: ./fields/hub-size.yaml
-  style:
-    description: A suggestion on how this hub's contents might be displayed by a client. Some examples include `hero`, `list`, `spotlight`, and `upsell`
-    $ref: ./fields/hub-style.yaml
-  subtype:
-    description: The subtype of the items contained in this hub, or possibly `mixed` if there are multiple types
-    $ref: ./fields/hub-subtype.yaml
-  totalSize:
-    $ref: ./fields/hub-total-size.yaml
 x-speakeasy-unknown-fields: true

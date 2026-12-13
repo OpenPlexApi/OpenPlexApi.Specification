@@ -351,3 +351,5 @@ get:
         text/html:
           schema:
             type: string
+    '403':
+      $ref: ../../../components/responses/PmsAccessDenied.yaml

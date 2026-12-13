@@ -1,0 +1,17 @@
+description: A section page where field selection can leave sparse items under Metadata.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ../../containers/LibraryMetadataContext.yaml
+      - $ref: ../SectionNavigationFields.yaml
+      - type: object
+        properties:
+          Metadata:
+            $ref: ../../metadata/fields/browse-items.yaml
+          Directory:
+            $ref: ../../metadata/fields/metadata-items.yaml
+          Photo:
+            $ref: ../../metadata/fields/metadata-items.yaml
+          Video:
+            $ref: ../../metadata/fields/metadata-items.yaml

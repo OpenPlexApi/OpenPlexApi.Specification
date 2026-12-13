@@ -1,0 +1,13 @@
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          librarySectionID:
+            $ref: ./fields/library-section-id.yaml
+          Hub:
+            type: array
+            items:
+              $ref: ../library/RelatedHub.yaml

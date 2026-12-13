@@ -18,6 +18,8 @@ get:
     - `reasonID`: The ID of the item associated with the reason for the result. This might be a section ID, a tag ID, an artist ID, or a show ID.
 
     This request is intended to be very fast, and called as the user types.
+    On PMS 1.43.6.11212 (API 1.0.0), movie, show and artist matches had a string `score`.
+    Restricting `includeFields` could omit the score, tag text and nested media IDs.
   parameters:
     - $ref: ../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Product.yaml
@@ -29,6 +31,15 @@ get:
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../components/parameters/query/includeFields.yaml
+    - $ref: ../../../components/parameters/query/excludeFields.yaml
+    - $ref: ../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../components/parameters/query/includeOptionalElements.yaml
+    - $ref: ../../../components/parameters/query/includeGuids.yaml
+    - $ref: ../../../components/parameters/query/includeBandwidths.yaml
     - $ref: ../../../components/parameters/query/hubSearchQuery.yaml
     - $ref: ../../../components/parameters/query/hubSearchSectionId.yaml
     - $ref: ../../../components/parameters/query/hubSearchLimit.yaml
@@ -51,7 +62,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../components/schemas/containers/MediaContainerWithHubs.yaml
+            $ref: ../../../components/schemas/containers/HubSearchResponse.yaml
           example:
             MediaContainer:
               identifier: example

@@ -3,7 +3,7 @@ get:
   summary: Get By Folder
   tags:
     - Library
-  description: Browse items in a library section by underlying filesystem folder.
+  description: Browse section folders. If unavailable, use `GET /library/sections/{sectionId}/folder` with the same section ID.
   security:
     - token:
         - admin
@@ -366,3 +366,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

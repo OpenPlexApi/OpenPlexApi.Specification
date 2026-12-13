@@ -9,6 +9,8 @@ extends:
 rules:
   struct: error
   no-unresolved-refs: error
+  operation-operationId: error
+  no-unused-components: error
   spec-ref-siblings: error
   # Only the four documented Plex path exceptions are exempt (.redocly.lint-ignore.yaml).
   no-path-trailing-slash: error

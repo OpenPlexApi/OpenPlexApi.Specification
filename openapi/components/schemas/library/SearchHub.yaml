@@ -1,0 +1,10 @@
+type: object
+allOf:
+  - $ref: ./HubFields.yaml
+properties:
+  Metadata:
+    type: array
+    items:
+      $ref: ../metadata/HubSearchMetadata.yaml
+additionalProperties: true
+x-speakeasy-unknown-fields: true

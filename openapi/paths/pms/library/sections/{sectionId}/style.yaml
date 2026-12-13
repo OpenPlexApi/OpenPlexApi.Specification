@@ -1,0 +1,17 @@
+get:
+  operationId: librarySectionGetStyles
+  summary: List style filters in a music section
+  tags: [Library]
+  description: Get style keys and labels for artists (`type=8`) or albums (`type=9`). Styles are separate from genres and moods.
+  parameters:
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/SectionFilterValues.yaml
+    '4XX':
+      description: Client request or authorization error.

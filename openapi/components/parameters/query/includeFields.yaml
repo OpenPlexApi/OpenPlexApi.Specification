@@ -1,0 +1,9 @@
+name: includeFields
+in: query
+description: |-
+  On PMS API 1.0 or later, restrict attributes throughout the response to a comma-separated
+  list. Include `offset,size,totalSize` for paging. Selecting no attributes from a nested
+  object can leave `{}` even for a tag, external ID or stream. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+schema:
+  type: string
+example: ratingKey,type,title,offset,size,totalSize

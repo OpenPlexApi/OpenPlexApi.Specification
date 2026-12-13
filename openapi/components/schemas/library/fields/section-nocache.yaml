@@ -1,0 +1,2 @@
+type: boolean
+description: Cache hint on a section navigation response, distinct from the integer `nocache` request flag.

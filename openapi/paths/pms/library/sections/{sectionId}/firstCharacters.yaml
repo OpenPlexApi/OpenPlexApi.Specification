@@ -3,7 +3,11 @@ get:
   summary: Get list of first characters
   tags:
     - Library
-  description: Get list of first characters in this section
+  description: |-
+    Get the section's first-character index using the plural path in the PMS reference.
+    On PMS 1.43.6.11212 (API 1.0.0), this path returned HTML 404 in movie, show and
+    music sections. Use the singular `/library/sections/{sectionId}/firstCharacter`
+    when advertised by `Meta.Type[].Sort[].firstCharacterKey`.
   parameters:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -51,3 +55,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

@@ -1,9 +1,12 @@
 allOf:
-  - $ref: ./MetadataPart.yaml
+  - $ref: ./PartAttributes.yaml
   - type: object
-    required:
-      - id
-      - key
     properties:
+      id:
+        $ref: ./fields/part-id.yaml
+      deepAnalysisVersion:
+        $ref: ./fields/detail-part-analysis-version.yaml
       Stream:
-        $ref: ./fields/metadata-streams.yaml
+        type: array
+        items:
+          $ref: ./DetailStream.yaml

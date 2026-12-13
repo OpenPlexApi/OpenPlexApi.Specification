@@ -1,8 +1,10 @@
-description: A library item returned by a section listing. Attribute selection can leave empty tag objects or parts with only their size.
+description: A library item returned by a section listing. Field selection can leave empty tags, external IDs and streams, or parts with only their size.
 allOf:
   - $ref: ./ListedMetadataFields.yaml
   - type: object
     properties:
+      Guid:
+        $ref: ./fields/detail-guids.yaml
       Autotag:
         $ref: ./fields/listed-tags.yaml
       Country:
@@ -12,7 +14,7 @@ allOf:
       Genre:
         $ref: ./fields/listed-tags.yaml
       Media:
-        $ref: ./fields/listed-media.yaml
+        $ref: ./fields/detail-media.yaml
       rating:
         $ref: ./fields/meta-item-rating.yaml
       Rating:

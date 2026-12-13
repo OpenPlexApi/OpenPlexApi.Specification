@@ -1,0 +1,28 @@
+description: A page of selectable library items. Section views can return a shared librarySectionID, while global views can return it on each item.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          librarySectionID:
+            $ref: ./fields/library-section-id.yaml
+          Metadata:
+            $ref: ../metadata/fields/browse-items.yaml
+          Directory:
+            $ref: ../metadata/fields/metadata-items.yaml
+          Photo:
+            $ref: ../metadata/fields/metadata-items.yaml
+          Video:
+            $ref: ../metadata/fields/metadata-items.yaml
+          viewGroup:
+            $ref: ./fields/view-group.yaml
+          key:
+            $ref: ../metadata/fields/metadata-key.yaml
+          parentYear:
+            $ref: ../metadata/fields/meta-item-year.yaml
+          grandparentRatingKey:
+            $ref: ./fields/container-grandparent-rating-key.yaml
+          Meta:
+            $ref: ./fields/result-meta.yaml

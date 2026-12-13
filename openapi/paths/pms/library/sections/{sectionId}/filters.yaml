@@ -3,7 +3,7 @@ get:
   summary: Get section filters
   tags:
     - Library
-  description: Get common filters on a section
+  description: Get section filters. PMS 1.43.6.11212 returned `filterType` on filter directories. The same kind of entry appears in `Meta.Type[].Filter` on listings with `includeMeta=1`.
   security:
     - token:
         - admin
@@ -18,6 +18,10 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
     - name: sectionId
       description: Section identifier
       in: path
@@ -30,35 +34,15 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithDirectory.yaml
+            $ref: ../../../../../components/schemas/library/projections/LibraryFiltersResponse.yaml
           example:
             MediaContainer:
-              identifier: example
-              offset: 1
               size: 1
-              totalSize: 1
               Directory:
-                - title: string value
-                  type: string value
-                  art: string value
-                  content: true
-                  filter: string value
-                  hasPrefs: true
-                  hasStoreServices: true
-                  hubKey: string value
-                  identifier: string value
-                  key: string value
-                  lastAccessedAt: 1
-                  Pivot:
-                    - title: string value
-                      type: string value
-                      context: string value
-                      id: string value
-                      key: string value
-                      symbol: string value
-                  share: 1
-                  thumb: string value
-                  titleBar: string value
+                - title: Genre
+                  key: genre
+                  filter: genre
+                  filterType: string
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

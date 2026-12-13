@@ -1,0 +1,17 @@
+get:
+  operationId: librarySectionGetDirectors
+  summary: List director filters in a section
+  tags: [Library]
+  description: Get director keys and display names. Movie entries can include a portrait in `thumb` and a filtered listing path in `fastKey`.
+  parameters:
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/SectionFilterValues.yaml
+    '4XX':
+      description: Client request or authorization error.

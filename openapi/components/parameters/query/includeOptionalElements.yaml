@@ -1,0 +1,10 @@
+name: includeOptionalElements
+in: query
+description: |-
+  Request additional child elements by comma-separated name. `Stream` requests streams
+  under each media part. Some operations accept the request without returning the element.
+  See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+required: false
+schema:
+  type: string
+example: Stream

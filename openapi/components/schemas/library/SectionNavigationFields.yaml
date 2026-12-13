@@ -1,0 +1,13 @@
+description: Display and navigation attributes shared by section filter, sort and character pages.
+type: object
+properties:
+  allowSync:
+    $ref: ../server/AllowSync.yaml
+  content:
+    $ref: ./fields/section-detail-content.yaml
+  title1:
+    $ref: ./fields/section-title1.yaml
+  viewGroup:
+    $ref: ../containers/fields/view-group.yaml
+  viewMode:
+    $ref: ./fields/section-view-mode.yaml

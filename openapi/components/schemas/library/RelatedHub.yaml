@@ -1,0 +1,9 @@
+description: A related-items hub with detail metadata, including external ratings and embedded streams when available.
+type: object
+allOf:
+  - $ref: ./HubFields.yaml
+properties:
+  Metadata:
+    $ref: ../metadata/fields/detail-metadata-items.yaml
+additionalProperties: true
+x-speakeasy-unknown-fields: true

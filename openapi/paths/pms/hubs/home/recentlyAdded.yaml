@@ -3,7 +3,10 @@ get:
   summary: Get home hubs Recently Added
   tags:
     - Hubs
-  description: Get the recently added hub for the home screen.
+  description: |-
+    Get recently added items for the home screen. Check `MediaContainer.Metadata` as well
+    as `MediaContainer.Hub`. PMS 1.43.6.11212 (API 1.0.0) returned movies directly in
+    `Metadata` with `type=1&count=1`. An empty result can omit both arrays.
   security:
     - token:
         - admin
@@ -18,6 +21,15 @@ get:
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../components/parameters/query/includeFields.yaml
+    - $ref: ../../../../components/parameters/query/excludeFields.yaml
+    - $ref: ../../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../../components/parameters/query/includeOptionalElements.yaml
+    - $ref: ../../../../components/parameters/query/includeGuids.yaml
+    - $ref: ../../../../components/parameters/query/includeBandwidths.yaml
     - name: type
       description: Numeric media type selector; type=1 was exercised for movies on PMS 1.43.4.10903 in the pinned Sloplex hub observation. No default or exhaustive value set is inferred.
       in: query
@@ -30,7 +42,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../components/schemas/containers/MediaContainerWithHubs.yaml
+            $ref: ../../../../components/schemas/containers/HomeRecentlyAddedResponse.yaml
           example:
             MediaContainer:
               identifier: example

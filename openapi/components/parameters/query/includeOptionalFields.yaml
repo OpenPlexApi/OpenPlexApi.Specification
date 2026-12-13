@@ -1,0 +1,11 @@
+name: includeOptionalFields
+in: query
+description: |-
+  Request additional attributes by name, separated by commas. Unlike `includeFields`
+  on PMS API 1.0 or later, this does not restrict the response to the named fields.
+  On PMS 1.43.6.11212 (API 1.0.0), requesting `thumbBlurHash,artBlurHash` added
+  both fields to movie listings and detail without removing the title. Other items
+  can omit either field. See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+schema:
+  type: string
+example: thumbBlurHash,artBlurHash

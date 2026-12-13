@@ -927,6 +927,44 @@ paths:
     $ref: ./paths/pms/library/sections/{sectionId}/artists.yaml
   /library/sections/{sectionId}/arts:
     $ref: ./paths/pms/library/sections/{sectionId}/arts.yaml
+  /library/sections/{sectionId}/actor:
+    $ref: ./paths/pms/library/sections/{sectionId}/actor.yaml
+  /library/sections/{sectionId}/collection:
+    $ref: ./paths/pms/library/sections/{sectionId}/collection.yaml
+  /library/sections/{sectionId}/contentRating:
+    $ref: ./paths/pms/library/sections/{sectionId}/contentRating.yaml
+  /library/sections/{sectionId}/country:
+    $ref: ./paths/pms/library/sections/{sectionId}/country.yaml
+  /library/sections/{sectionId}/decade:
+    $ref: ./paths/pms/library/sections/{sectionId}/decade.yaml
+  /library/sections/{sectionId}/director:
+    $ref: ./paths/pms/library/sections/{sectionId}/director.yaml
+  /library/sections/{sectionId}/editionTitle:
+    $ref: ./paths/pms/library/sections/{sectionId}/editionTitle.yaml
+  /library/sections/{sectionId}/format:
+    $ref: ./paths/pms/library/sections/{sectionId}/format.yaml
+  /library/sections/{sectionId}/genre:
+    $ref: ./paths/pms/library/sections/{sectionId}/genre.yaml
+  /library/sections/{sectionId}/mood:
+    $ref: ./paths/pms/library/sections/{sectionId}/mood.yaml
+  /library/sections/{sectionId}/network:
+    $ref: ./paths/pms/library/sections/{sectionId}/network.yaml
+  /library/sections/{sectionId}/producer:
+    $ref: ./paths/pms/library/sections/{sectionId}/producer.yaml
+  /library/sections/{sectionId}/resolution:
+    $ref: ./paths/pms/library/sections/{sectionId}/resolution.yaml
+  /library/sections/{sectionId}/studio:
+    $ref: ./paths/pms/library/sections/{sectionId}/studio.yaml
+  /library/sections/{sectionId}/style:
+    $ref: ./paths/pms/library/sections/{sectionId}/style.yaml
+  /library/sections/{sectionId}/subformat:
+    $ref: ./paths/pms/library/sections/{sectionId}/subformat.yaml
+  /library/sections/{sectionId}/userRating:
+    $ref: ./paths/pms/library/sections/{sectionId}/userRating.yaml
+  /library/sections/{sectionId}/writer:
+    $ref: ./paths/pms/library/sections/{sectionId}/writer.yaml
+  /library/sections/{sectionId}/year:
+    $ref: ./paths/pms/library/sections/{sectionId}/year.yaml
   /library/sections/{sectionId}/audioCodec:
     $ref: ./paths/pms/library/sections/{sectionId}/audioCodec.yaml
   /library/sections/{sectionId}/audioLanguage:
@@ -971,6 +1009,8 @@ paths:
     $ref: ./paths/pms/library/sections/{sectionId}/episodes.yaml
   /library/sections/{sectionId}/filters:
     $ref: ./paths/pms/library/sections/{sectionId}/filters.yaml
+  /library/sections/{sectionId}/firstCharacter:
+    $ref: ./paths/pms/library/sections/{sectionId}/firstCharacter.yaml
   /library/sections/{sectionId}/firstCharacters:
     $ref: ./paths/pms/library/sections/{sectionId}/firstCharacters.yaml
   /library/sections/{sectionId}/folder:
@@ -1286,10 +1326,14 @@ components:
       $ref: ./components/schemas/media/SessionStream.yaml
     MediaFields:
       $ref: ./components/schemas/media/MediaFields.yaml
+    PartAttributes:
+      $ref: ./components/schemas/media/PartAttributes.yaml
     PartFields:
       $ref: ./components/schemas/media/PartFields.yaml
     StreamFields:
       $ref: ./components/schemas/media/StreamFields.yaml
+    MetadataAttributes:
+      $ref: ./components/schemas/metadata/MetadataAttributes.yaml
     CommonMetadataFields:
       $ref: ./components/schemas/metadata/CommonMetadataFields.yaml
     SessionRating:
@@ -1298,6 +1342,30 @@ components:
       $ref: ./components/schemas/media/SessionTag.yaml
     ListedMetadataFields:
       $ref: ./components/schemas/metadata/ListedMetadataFields.yaml
+    BrowseItemFields:
+      $ref: ./components/schemas/metadata/BrowseItemFields.yaml
+    BrowseMetadata:
+      $ref: ./components/schemas/metadata/BrowseMetadata.yaml
+    MetadataBrowseResponse:
+      $ref: ./components/schemas/containers/MetadataBrowseResponse.yaml
+    HubFields:
+      $ref: ./components/schemas/library/HubFields.yaml
+    SectionHub:
+      $ref: ./components/schemas/library/SectionHub.yaml
+    SectionHubsResponse:
+      $ref: ./components/schemas/containers/SectionHubsResponse.yaml
+    HomeRecentlyAddedResponse:
+      $ref: ./components/schemas/containers/HomeRecentlyAddedResponse.yaml
+    HubSearchMetadata:
+      $ref: ./components/schemas/metadata/HubSearchMetadata.yaml
+    SearchHub:
+      $ref: ./components/schemas/library/SearchHub.yaml
+    HubSearchResponse:
+      $ref: ./components/schemas/containers/HubSearchResponse.yaml
+    RelatedHub:
+      $ref: ./components/schemas/library/RelatedHub.yaml
+    RelatedHubsResponse:
+      $ref: ./components/schemas/containers/RelatedHubsResponse.yaml
     SectionLeafMetadata:
       $ref: ./components/schemas/metadata/SectionLeafMetadata.yaml
     SectionLeavesResponse:
@@ -1348,6 +1416,22 @@ components:
       $ref: ./components/schemas/cloud/LegacyInvitationResponse.yaml
     LegacyUsersResponse:
       $ref: ./components/schemas/cloud/LegacyUsersResponse.yaml
+    LibraryCharacterBucket:
+      $ref: ./components/schemas/library/LibraryCharacterBucket.yaml
+    LibraryFiltersResponse:
+      $ref: ./components/schemas/library/projections/LibraryFiltersResponse.yaml
+    LibraryQueryType:
+      $ref: ./components/schemas/library/LibraryQueryType.yaml
+    LibraryQueryField:
+      $ref: ./components/schemas/library/LibraryQueryField.yaml
+    LibraryQueryFieldType:
+      $ref: ./components/schemas/library/LibraryQueryFieldType.yaml
+    LibraryQueryOperator:
+      $ref: ./components/schemas/library/LibraryQueryOperator.yaml
+    SectionNavigationFields:
+      $ref: ./components/schemas/library/SectionNavigationFields.yaml
+    LibraryUnwatchedResponse:
+      $ref: ./components/schemas/library/projections/LibraryUnwatchedResponse.yaml
     LibraryFirstCharactersResponse:
       $ref: >-
         ./components/schemas/library/projections/LibraryFirstCharactersResponse.yaml
@@ -1510,6 +1594,10 @@ components:
       $ref: ./components/schemas/common/BoolInt.yaml
     BoolIntOrString:
       $ref: ./components/schemas/common/BoolIntOrString.yaml
+    DetailGuid:
+      $ref: ./components/schemas/metadata/DetailGuid.yaml
+    DetailStream:
+      $ref: ./components/schemas/media/DetailStream.yaml
     DetailMedia:
       $ref: ./components/schemas/media/DetailMedia.yaml
     DetailPart:
@@ -1781,10 +1869,14 @@ components:
       $ref: ./components/responses/403.yaml
     '404':
       $ref: ./components/responses/404.yaml
+    PmsAccessDenied:
+      $ref: ./components/responses/PmsAccessDenied.yaml
     PmsStartupMaintenance:
       $ref: ./components/responses/PmsStartupMaintenance.yaml
     LibrarySections:
       $ref: ./components/responses/LibrarySections.yaml
+    SectionFilterValues:
+      $ref: ./components/responses/SectionFilterValues.yaml
     dvrRequestHandler_slash-get-responses-200:
       $ref: ./components/responses/dvrRequestHandler_slash-get-responses-200.yaml
     get-responses-200:
@@ -1836,10 +1928,16 @@ components:
       $ref: ./components/parameters/query/hubSearchSectionId.yaml
     X-Plex-Client-Identifier:
       $ref: ./components/parameters/headers/X-Plex-Client-Identifier.yaml
+    OptionalClientIdentifier:
+      $ref: ./components/parameters/headers/OptionalClientIdentifier.yaml
     X-Plex-Container-Size:
       $ref: ./components/parameters/query/X-Plex-Container-Size.yaml
     X-Plex-Container-Start:
       $ref: ./components/parameters/query/X-Plex-Container-Start.yaml
+    X-Plex-Container-Size-Header:
+      $ref: ./components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    X-Plex-Container-Start-Header:
+      $ref: ./components/parameters/headers/X-Plex-Container-Start-Header.yaml
     X-Plex-Device-Name:
       $ref: ./components/parameters/headers/X-Plex-Device-Name.yaml
     X-Plex-Device-Vendor:
@@ -1898,8 +1996,22 @@ components:
       $ref: ./components/parameters/query/mediaBufferSize.yaml
     mediaIndex:
       $ref: ./components/parameters/query/mediaIndex.yaml
+    excludeFields:
+      $ref: ./components/parameters/query/excludeFields.yaml
+    includeBandwidths:
+      $ref: ./components/parameters/query/includeBandwidths.yaml
+    includeElements:
+      $ref: ./components/parameters/query/includeElements.yaml
+    includeFields:
+      $ref: ./components/parameters/query/includeFields.yaml
+    includeGuids:
+      $ref: ./components/parameters/query/includeGuids.yaml
     includeMeta:
       $ref: ./components/parameters/query/includeMeta.yaml
+    includeOptionalElements:
+      $ref: ./components/parameters/query/includeOptionalElements.yaml
+    includeOptionalFields:
+      $ref: ./components/parameters/query/includeOptionalFields.yaml
     mediaQuery:
       $ref: ./components/parameters/query/mediaQuery.yaml
     musicBitrate:

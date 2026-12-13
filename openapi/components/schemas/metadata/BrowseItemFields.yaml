@@ -1,0 +1,30 @@
+description: Nested items and parent context in browsable metadata. Field selection can leave empty IDs, tags and streams or a part with only its size.
+type: object
+properties:
+  Guid:
+    $ref: ./fields/detail-guids.yaml
+  Autotag:
+    $ref: ./fields/meta-item-tag-array.yaml
+  Country:
+    $ref: ./fields/listed-tags.yaml
+  Director:
+    $ref: ./fields/listed-tags.yaml
+  Genre:
+    $ref: ./fields/listed-tags.yaml
+  Media:
+    $ref: ./fields/detail-media.yaml
+  rating:
+    $ref: ./fields/meta-item-rating.yaml
+  Rating:
+    $ref: ./fields/meta-item-tag-array.yaml
+    x-speakeasy-name-override: RatingArray
+  Role:
+    $ref: ./fields/listed-tags.yaml
+  Writer:
+    $ref: ./fields/listed-tags.yaml
+  grandparentSlug:
+    $ref: ../media/fields/session-grandparent-slug.yaml
+  parentStudio:
+    $ref: ./fields/meta-item-studio.yaml
+  parentYear:
+    $ref: ./fields/meta-item-year.yaml

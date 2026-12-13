@@ -1,0 +1,7 @@
+description: An operator supported by a library query field type. Attribute selection can leave an empty object.
+type: object
+properties:
+  key:
+    $ref: ../containers/fields/result-type-key.yaml
+  title:
+    $ref: ../containers/fields/result-type-title.yaml

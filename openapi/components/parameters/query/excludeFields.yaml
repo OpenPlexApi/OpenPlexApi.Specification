@@ -1,0 +1,6 @@
+name: excludeFields
+in: query
+description: Comma-separated attribute names to omit, including on nested objects. Excluding `id` can remove both media and part identifiers.
+schema:
+  type: string
+example: id,tag,key,streamType

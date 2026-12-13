@@ -15,6 +15,16 @@ get:
     type-filtered listings by Tracearr revision 9c2277bbbf062f1bc7947800f666e08aa41dd861.
     Use one pagination form per request; precedence when both forms are supplied
     is not established by this evidence.
+
+    Request `includeMeta=1` for the available types, filters, sorts, fields and operators.
+    On PMS 1.43.6.11212 (API 1.0.0), field selection also applied inside `Meta`.
+    Keep `firstCharacterKey` in the selection to discover the server's character index.
+
+    For a filter advertised in `Meta.Type[].Filter`, use `filter` as the query name.
+    For example, get genre choices from the section's `/genre` path and pass a
+    `Directory[].key` as `genre`. Encode the value only once. For Boolean filters,
+    use `0` or `1` directly. On PMS 1.43.6.11212, `/hdr` returned HTML 404 but
+    `/all?type=1&hdr=1` returned a filtered movie page.
   parameters:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Client-Identifier.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Product.yaml
@@ -29,16 +39,8 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
     - $ref: ../../../../../components/parameters/query/X-Plex-Container-Start.yaml
     - $ref: ../../../../../components/parameters/query/X-Plex-Container-Size.yaml
-    - name: X-Plex-Container-Start
-      description: Requested page offset using the header pagination form.
-      in: header
-      schema:
-        type: integer
-    - name: X-Plex-Container-Size
-      description: Requested page size using the header pagination form.
-      in: header
-      schema:
-        type: integer
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
     - $ref: ../../../../../components/parameters/query/type.yaml
     - name: sort
       in: query
@@ -53,7 +55,11 @@ get:
         type: integer
     - name: group
       in: query
-      description: Field to group results by.
+      description: |-
+        Group by a metadata field. On PMS 1.43.6.11212, movie queries with `title`,
+        `year`, `contentRating` or `decade` returned 200, but `resolution` and `genre`
+        returned 500. For those two, omit `group` and group the returned items by
+        `Media[].videoResolution` or `Genre[].tag` when present.
       schema:
         type: string
     - name: limit
@@ -181,7 +187,7 @@ get:
       schema:
         $ref: ../../../../../components/schemas/common/BoolInt.yaml
     - name: includeBandwidths
-      description: Include bandwidth info
+      description: Request bandwidth data. On PMS 1.43.6.11212, movie, episode and track listings returned `deepAnalysisVersion` as a digit string alongside `requiredBandwidths`.
       in: query
       schema:
         $ref: ../../../../../components/schemas/common/BoolInt.yaml
@@ -237,15 +243,14 @@ get:
         Include size,totalSize,offset alongside item fields when paging, for example ratingKey,updatedAt,size,totalSize,offset.
         Otherwise the response may omit the pagination attributes needed to determine whether the complete result has been retrieved.
         This filters attributes on nested objects too. For example, Genre can contain an empty object, and Media can contain only Part with its size. Use excludeElements to omit the elements themselves.
+        With `includeGuids=1`, omitting `id` can leave `Guid` entries as empty objects.
+        With `includeOptionalElements=Stream`, even `id` and `streamType` can be omitted.
       in: query
       schema:
         type: string
       example: ratingKey,updatedAt,size,totalSize,offset
-    - name: excludeFields
-      description: Blacklist of fields to omit
-      in: query
-      schema:
-        type: string
+    - $ref: ../../../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../../../components/parameters/query/excludeFields.yaml
     - name: asyncAugmentMetadata
       description: Async metadata augmentation
       in: query
@@ -266,16 +271,8 @@ get:
       in: query
       schema:
         $ref: ../../../../../components/schemas/common/BoolInt.yaml
-    - name: includeOptionalElements
-      description: |-
-        Comma-separated list of optional elements to add to the response.
-        Use `Stream` to request stream metadata within returned media parts.
-        Unlike `includeElements`, this adds optional elements without excluding the normal response elements.
-      in: query
-      required: false
-      schema:
-        type: string
-      example: Stream
+    - $ref: ../../../../../components/parameters/query/includeElements.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalElements.yaml
     - name: excludeElements
       description: Comma-separated list of elements to exclude from the response
       in: query
@@ -291,13 +288,48 @@ get:
       in: query
       schema:
         $ref: ../../../../../components/schemas/common/BoolInt.yaml
+    - name: hdr
+      in: query
+      description: Filter movies or episodes by HDR video.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
+    - name: hdr10plus
+      in: query
+      description: Filter movies or episodes by HDR10+ video.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
+    - name: dovi
+      in: query
+      description: Filter movies or episodes by Dolby Vision video.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
+    - name: atmos
+      in: query
+      description: Filter movies or episodes by Dolby Atmos audio.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
+    - name: inProgress
+      in: query
+      description: Filter movies or episodes by whether playback is in progress.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
+    - name: unmatched
+      in: query
+      description: Filter by whether the item lacks a metadata match.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
+    - name: unwatchedLeaves
+      in: query
+      description: Filter shows by whether they have unwatched episodes.
+      schema:
+        $ref: ../../../../../components/schemas/library/fields/boolean-filter.yaml
     - name: genre
       description: Filter by genre.
       in: query
       schema:
         type: string
     - name: studio
-      description: Filter by studio.
+      description: Filter by studio. A `/studio` key can already contain percent escapes. Decode those before passing the value to a client that encodes query parameters.
       in: query
       schema:
         type: string
@@ -316,8 +348,78 @@ get:
       in: query
       schema:
         type: integer
+    - name: decade
+      in: query
+      description: First year of the decade, for example `1990` for 1990 through 1999.
+      schema:
+        type: integer
+    - name: collection
+      in: query
+      description: Collection key from the section's `/collection` filter. This selects members, unlike `includeCollections`.
+      schema:
+        type: string
+    - name: actor
+      in: query
+      description: Actor key from the section's `/actor` filter.
+      schema:
+        type: string
+    - name: director
+      in: query
+      description: Director key from the section's `/director` filter.
+      schema:
+        type: string
+    - name: writer
+      in: query
+      description: Writer key from the section's `/writer` filter.
+      schema:
+        type: string
+    - name: producer
+      in: query
+      description: Producer key from the section's `/producer` filter.
+      schema:
+        type: string
+    - name: country
+      in: query
+      description: Country key from the section's `/country` filter.
+      schema:
+        type: string
+    - name: network
+      in: query
+      description: Network key from the section's `/network` filter for shows.
+      schema:
+        type: string
+    - name: editionTitle
+      in: query
+      description: Filter by edition title. Only a no-match movie query was verified.
+      schema:
+        type: string
+    - name: mood
+      in: query
+      description: Music mood key from the section's `/mood` filter.
+      schema:
+        type: string
+    - name: style
+      in: query
+      description: Music style key from the section's `/style` filter.
+      schema:
+        type: string
+    - name: format
+      in: query
+      description: Album format key from the section's `/format` filter.
+      schema:
+        type: string
+    - name: subformat
+      in: query
+      description: Album subformat key from the section's `/subformat` filter.
+      schema:
+        type: string
+    - name: userRating
+      in: query
+      description: Rating key from the section's `/userRating` filter. Only empty track results were verified.
+      schema:
+        type: string
     - name: firstCharacter
-      description: Filter by first character of title.
+      description: Request a title-initial filter. On PMS 1.43.6.11212, `firstCharacter=A` did not reliably restrict the first result to A. For counts, use the index advertised by `Meta.Type[].Sort[].firstCharacterKey`.
       in: query
       schema:
         type: string
@@ -363,6 +465,34 @@ get:
                       guid: plex://movie/example
                       Guid:
                         - id: tmdb://123
+            queryOptions:
+              summary: Selected query options with includeMeta=1
+              value:
+                MediaContainer:
+                  size: 1
+                  Metadata:
+                    - type: movie
+                      title: Example film
+                  Meta:
+                    Type:
+                      - type: movie
+                        active: true
+                        Filter:
+                          - filter: genre
+                            filterType: string
+                        Sort:
+                          - key: titleSort
+                            active: true
+                            firstCharacterKey: /library/sections/1/firstCharacter?type=1
+                        Field:
+                          - key: title
+                            type: string
+                            title: Title
+                    FieldType:
+                      - type: string
+                        Operator:
+                          - key: '='
+                            title: Equals
             selectedFields:
               summary: Sparse page with includeFields=ratingKey,updatedAt,size,totalSize,offset (API 1.0 or later)
               value:
@@ -385,6 +515,12 @@ get:
             type: string
     '401':
       description: Unauthorized - Authentication token is missing or invalid
+      content:
+        text/html:
+          schema:
+            type: string
+    '500':
+      description: PMS 1.43.6.11212 returned an HTML error for movie listings with `group=resolution` or `group=genre` (API 1.0.0).
       content:
         text/html:
           schema:

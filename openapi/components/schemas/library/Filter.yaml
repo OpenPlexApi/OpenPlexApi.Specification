@@ -1,6 +1,7 @@
 example:
-  filter: genre=action
+  filter: genre
   filterType: string
+  key: /library/sections/1/genre
 allOf:
   - $ref: ./Directory.yaml
   - description: Each `Filter` object contains a description of the filter. Note that it is not an exhaustive list of the full media query language, but an important subset useful for top-level API.

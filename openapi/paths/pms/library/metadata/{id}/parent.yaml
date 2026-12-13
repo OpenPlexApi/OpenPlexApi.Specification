@@ -3,7 +3,10 @@ get:
   summary: Get Metadata Parent
   tags:
     - Library
-  description: Get parent metadata shortcut.
+  description: |-
+    Get parent metadata using the shortcut. On PMS 1.43.6.11212 the shortcut returned
+    404 for an episode and a track. When `parentRatingKey` is present, pass it to
+    `GET /library/metadata/{ids}` instead (verified for both items).
   security:
     - token:
         - admin
@@ -366,3 +369,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

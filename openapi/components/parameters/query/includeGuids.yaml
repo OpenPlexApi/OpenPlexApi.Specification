@@ -1,0 +1,7 @@
+name: includeGuids
+in: query
+description: Request external IDs in `Guid` when available. Selecting fields without `id` can leave empty ID objects. The scalar `guid` is a separate field.
+schema:
+  type: integer
+  enum: [0, 1]
+  x-enum-varnames: ["False", "True"]

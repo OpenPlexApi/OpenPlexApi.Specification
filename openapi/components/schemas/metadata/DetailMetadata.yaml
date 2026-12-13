@@ -1,16 +1,24 @@
-description: Library metadata detail. External ratings are distinct from tags; media streams may not have their own key.
+description: Library metadata detail. Field selection can leave empty external IDs, tags and streams. A missing attribute does not clear a cached value.
 allOf:
-  - $ref: ./MetadataFields.yaml
+  - $ref: ./MetadataAttributes.yaml
   - type: object
     properties:
+      librarySectionID:
+        $ref: ./fields/meta-item-library-section-id.yaml
+      skipCount:
+        $ref: ./fields/meta-item-skip-count.yaml
+      musicAnalysisVersion:
+        $ref: ./fields/meta-item-music-analysis-version.yaml
+      Guid:
+        $ref: ./fields/detail-guids.yaml
       Autotag:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       Country:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       Director:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       Genre:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       Media:
         $ref: ./fields/detail-media.yaml
       rating:
@@ -19,11 +27,11 @@ allOf:
         $ref: ./fields/external-ratings.yaml
         x-speakeasy-name-override: RatingArray
       Role:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       Writer:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       Producer:
-        $ref: ./fields/meta-item-tag-array.yaml
+        $ref: ./fields/listed-tags.yaml
       UltraBlurColors:
         $ref: ../media/UltraBlurColors.yaml
       librarySectionKey:

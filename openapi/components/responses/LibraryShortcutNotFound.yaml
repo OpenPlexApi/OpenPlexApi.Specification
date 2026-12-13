@@ -1,0 +1,5 @@
+description: This shortcut was unavailable on PMS 1.43.6.11212 (API 1.0.0) even though the underlying item or library section was accessible. See the operation description for an alternative.
+content:
+  text/html:
+    schema:
+      type: string

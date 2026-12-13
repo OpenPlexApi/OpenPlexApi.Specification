@@ -3,7 +3,7 @@ get:
   summary: Get By Content Rating
   tags:
     - Library
-  description: Browse items in a library section grouped by content rating.
+  description: Browse by content rating. If this shortcut returns 404, use `GET /library/sections/{sectionId}/contentRating` for choices and pass the selected key as `contentRating` on `/all`.
   security:
     - token:
         - admin
@@ -366,3 +366,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

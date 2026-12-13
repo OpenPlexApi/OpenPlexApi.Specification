@@ -1,0 +1,9 @@
+description: A field type and the operators PMS advertises for it.
+type: object
+properties:
+  type:
+    $ref: ../containers/fields/result-type-name.yaml
+  Operator:
+    type: array
+    items:
+      $ref: ./LibraryQueryOperator.yaml

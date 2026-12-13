@@ -1,6 +1,6 @@
 description: Section-listing and section-leaf attributes with the recorded music analysis version encoding.
 allOf:
-  - $ref: ./CommonMetadataFields.yaml
+  - $ref: ./MetadataAttributes.yaml
   - type: object
     properties:
       librarySectionID:

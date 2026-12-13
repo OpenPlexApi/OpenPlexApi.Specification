@@ -6,6 +6,8 @@ get:
   security:
     - token: [admin]
   responses:
+    '403':
+      $ref: ../../../../../components/responses/PmsAccessDenied.yaml
     '4XX':
       description: Client request or admin authorization rejected. The official listing operation does not specify individual error status codes or bodies.
     '200':

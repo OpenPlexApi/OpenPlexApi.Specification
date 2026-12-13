@@ -1,0 +1,6 @@
+description: Deep analysis version for a part in selectable library metadata. PMS 1.43.6.11212 returned digits as a string with includeBandwidths=1.
+oneOf:
+  - $ref: ./part-deepAnalysisVersion.yaml
+  - type: string
+    pattern: '^[0-9]+$'
+example: '2'

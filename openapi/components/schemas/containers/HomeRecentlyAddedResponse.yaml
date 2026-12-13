@@ -1,0 +1,12 @@
+description: Home results can list items directly in Metadata or group them under Hub. Neither array is guaranteed on an empty page.
+type: object
+properties:
+  MediaContainer:
+    allOf:
+      - $ref: ./MediaContainer.yaml
+      - type: object
+        properties:
+          Metadata:
+            $ref: ../metadata/fields/browse-items.yaml
+          Hub:
+            $ref: ./fields/container-hubs.yaml

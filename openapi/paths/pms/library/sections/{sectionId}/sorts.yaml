@@ -1,6 +1,6 @@
 get:
   operationId: getAvailableSorts
-  summary: Get a section sorts
+  summary: Get section sort options
   tags:
     - Library
   description: Get the sort mechanisms available in a section
@@ -15,6 +15,10 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
     - name: sectionId
       description: Section identifier
       in: path
@@ -30,11 +34,13 @@ get:
             $ref: ../../../../../components/schemas/containers/MediaContainerWithSorts.yaml
           example:
             MediaContainer:
-              identifier: example
-              offset: 1
               size: 1
-              totalSize: 1
-              Directory: []
+              Directory:
+                - title: Title
+                  key: titleSort
+                  descKey: titleSort:desc
+                  defaultDirection: asc
+                  firstCharacterKey: /library/sections/1/firstCharacter?type=1
     '400':
       description: Bad Request - Invalid parameters or malformed request
       content:

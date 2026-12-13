@@ -1,0 +1,17 @@
+get:
+  operationId: librarySectionGetActors
+  summary: List actor filters in a section
+  tags: [Library]
+  description: Get actor keys and display names. Use the key as `actor` on `/all`. The page can omit `content` even when entries have thumbnails.
+  parameters:
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/SectionFilterValues.yaml
+    '4XX':
+      description: Client request or authorization error.

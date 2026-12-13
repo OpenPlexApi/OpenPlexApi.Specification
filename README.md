@@ -40,7 +40,7 @@ bun install --frozen-lockfile
 bun --no-env-file run test:spec
 ```
 
-This runs validator tests, lint, strict bundling, and offline PMS/cloud replay checks. Live requests require explicit authorization.
+This runs validator tests, lint, strict bundling, contract regression tests, and offline PMS/cloud replay checks. Live requests require explicit authorization.
 
 - [Contributor guide](CONTRIBUTING.md): validation, evidence, live checks, and releases
 - [Architecture](ARCHITECTURE.md): schema ownership and response projections

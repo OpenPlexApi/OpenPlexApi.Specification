@@ -1,0 +1,13 @@
+description: |-
+  A page of filter values, not library items. PMS 1.43.6.11212 (API 1.0.0)
+  returned string keys even for years and omitted `Directory` on empty pages.
+  Use the filter name and selected value on `/library/sections/{sectionId}/all`.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/library/projections/SectionMediaFacetResponse.yaml
+    example:
+      MediaContainer:
+        size: 0
+        offset: 0
+        totalSize: 0

@@ -3,7 +3,7 @@ get:
   summary: Get Section Tags
   tags:
     - Library
-  description: Get tags in a library section.
+  description: Get tags in a library section. If unavailable, use `GET /library/sections/{sectionId}/filters` to discover available filters. The filter list is not a list of tag values.
   security:
     - token:
         - admin
@@ -60,3 +60,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

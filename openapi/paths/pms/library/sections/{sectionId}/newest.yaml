@@ -3,7 +3,10 @@ get:
   summary: Get Newest for Section
   tags:
     - Library
-  description: Get the newest additions for a specific library section.
+  description: |-
+    Get the newest items for one library section. On PMS 1.43.6.11212 (API 1.0.0),
+    `includeGuids=1` with field selection excluding `id` left empty `Guid` objects
+    on the sampled movie, episode and album. The page can carry `librarySectionID`.
   security:
     - token:
         - admin
@@ -18,6 +21,15 @@ get:
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Vendor.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Device-Name.yaml
     - $ref: ../../../../../components/parameters/headers/X-Plex-Marketplace.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/includeFields.yaml
+    - $ref: ../../../../../components/parameters/query/excludeFields.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalFields.yaml
+    - $ref: ../../../../../components/parameters/query/includeOptionalElements.yaml
+    - $ref: ../../../../../components/parameters/query/includeGuids.yaml
+    - $ref: ../../../../../components/parameters/query/includeBandwidths.yaml
     - name: sectionId
       description: The unique identifier of the library section
       in: path
@@ -30,7 +42,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../../../../components/schemas/containers/MediaContainerWithMetadata.yaml
+            $ref: ../../../../../components/schemas/containers/MetadataBrowseResponse.yaml
           example:
             MediaContainer:
               identifier: example

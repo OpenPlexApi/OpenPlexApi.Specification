@@ -3,7 +3,7 @@ get:
   summary: Get By Year
   tags:
     - Library
-  description: Browse items in a library section grouped by year.
+  description: Browse items by year. If this shortcut returns 404, use `GET /library/sections/{sectionId}/year` for choices and `/all?year=2020` for matching items.
   security:
     - token:
         - admin
@@ -366,3 +366,5 @@ get:
         text/html:
           schema:
             type: string
+    '404':
+      $ref: ../../../../../components/responses/LibraryShortcutNotFound.yaml

@@ -1,0 +1,12 @@
+description: A stream in selectable library metadata. Field selection can omit both id and streamType.
+allOf:
+  - $ref: ./StreamFields.yaml
+  - type: object
+    properties:
+      id:
+        $ref: ./fields/stream-id.yaml
+      canNormalizeLoudness:
+        $ref: ./fields/stream-canNormalizeLoudness.yaml
+      requiredBandwidths:
+        $ref: ./fields/part-requiredBandwidths.yaml
+x-speakeasy-unknown-fields: true

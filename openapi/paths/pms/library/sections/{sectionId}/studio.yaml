@@ -1,0 +1,21 @@
+get:
+  operationId: librarySectionGetStudios
+  summary: List studio filters in a section
+  tags: [Library]
+  description: |-
+    Movie and show keys can be percent-encoded. For example, pass `Example Studio`
+    to a query builder that handles encoding, not `Example%20Studio`. Encoding
+    the key twice returned no matches on PMS 1.43.6.11212. Album keys can be
+    numeric strings instead.
+  parameters:
+    - $ref: ../../../../../components/parameters/path/librarySectionId.yaml
+    - $ref: ../../../../../components/parameters/headers/OptionalClientIdentifier.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Pms-Api-Version.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Start-Header.yaml
+    - $ref: ../../../../../components/parameters/headers/X-Plex-Container-Size-Header.yaml
+    - $ref: ../../../../../components/parameters/query/type.yaml
+  responses:
+    '200':
+      $ref: ../../../../../components/responses/SectionFilterValues.yaml
+    '4XX':
+      description: Client request or authorization error.

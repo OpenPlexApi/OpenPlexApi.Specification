@@ -1,0 +1,3 @@
+description: Grandparent rating key shared by the children on this page. PMS 1.43.6.11212 returned a number here and a string on the individual items.
+type: integer
+example: 21

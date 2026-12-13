@@ -4,6 +4,7 @@ properties:
   MediaContainer:
     allOf:
       - $ref: ./LibraryMetadataContext.yaml
+      - $ref: ../library/SectionNavigationFields.yaml
       - type: object
         properties:
           Metadata:
@@ -16,5 +17,3 @@ properties:
             $ref: ../metadata/fields/listed-metadata-items.yaml
           Meta:
             $ref: ./fields/result-meta.yaml
-          viewGroup:
-            $ref: ./fields/view-group.yaml

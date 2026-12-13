@@ -1,0 +1,11 @@
+name: includeElements
+in: query
+description: |-
+  Request child elements by comma-separated name. This selects elements rather than
+  attributes (`includeFields`). Do not assume that unlisted nested elements are absent:
+  PMS 1.43.6.11212 (API 1.0.0) still included `Media` inside movie metadata with
+  `includeElements=Metadata,Genre` in both listings and detail.
+  See [Plex API Info](https://developer.plex.tv/pms/#section/API-Info).
+schema:
+  type: string
+example: Metadata,Genre
