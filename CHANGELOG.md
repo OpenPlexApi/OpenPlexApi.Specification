@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0](https://github.com/OpenPlexApi/OpenPlexApi.Specification/compare/v0.3.2...v1.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **pms:** section search requires type. Selected metadata can omit previously required nested IDs and tags, and deepAnalysisVersion can be a digit string.
+
+### Features
+
+* **pms:** document library filters and validate observed responses ([a085005](https://github.com/OpenPlexApi/OpenPlexApi.Specification/commit/a085005dc8db451f63a5da275e5ab764b74d451f))
+
+
+### Bug Fixes
+
+* **pms:** use int64 format for mediaId and partId path parameters ([8567ffc](https://github.com/OpenPlexApi/OpenPlexApi.Specification/commit/8567ffc09ee68933572fb7ccd58ec43f09396ca2))
+
 ## [0.3.2](https://github.com/OpenPlexApi/OpenPlexApi.Specification/compare/v0.3.1...v0.3.2) (2026-12-11)
 
 
