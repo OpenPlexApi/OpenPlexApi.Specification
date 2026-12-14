@@ -24,6 +24,7 @@ get:
       required: true
       schema:
         type: integer
+        format: int64
     - name: changestamp
       description: The changestamp of the part; used for busting potential caches.  Provided in the `key` for the part
       in: path

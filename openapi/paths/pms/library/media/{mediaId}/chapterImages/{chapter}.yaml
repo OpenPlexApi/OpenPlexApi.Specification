@@ -21,6 +21,7 @@ get:
       required: true
       schema:
         type: integer
+        format: int64
     - name: chapter
       description: The index of the chapter
       in: path

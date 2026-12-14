@@ -21,6 +21,7 @@ get:
       required: true
       schema:
         type: integer
+        format: int64
     - name: index
       description: The type of index to grab.
       in: path

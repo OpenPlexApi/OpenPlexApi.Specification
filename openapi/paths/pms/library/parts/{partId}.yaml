@@ -21,6 +21,7 @@ put:
       required: true
       schema:
         type: integer
+        format: int64
     - name: audioStreamID
       description: The id of the audio stream to select in this part
       in: query
