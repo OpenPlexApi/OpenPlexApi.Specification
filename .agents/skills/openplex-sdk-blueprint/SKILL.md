@@ -1,6 +1,6 @@
 ---
 name: openplex-sdk-blueprint
-description: Use when creating an OpenPlex SDK repository, changing generation or templates, assessing SDK versions, implementing cross-repository dispatch, or preparing, publishing, and retrying SDK releases.
+description: Use when creating an OpenPlex SDK repository, configuring registry ownership or trusted publishing, changing generation or package documentation, assessing SDK versions, implementing dispatch, or preparing and recovering releases.
 ---
 
 # OpenPlex SDK blueprint
@@ -29,6 +29,8 @@ The spec owns wire semantics. SDK repositories own language APIs, generation con
 5. Document installation, runtime support, implemented spec version, separate service clients/credentials, basic usage, errors, streaming, limitations, migration instructions and issue reporting.
 6. Use standard build, test, versioning and publishing tools. Prefer reusable workflows and small language-specific jobs over a bespoke orchestration service. Introduce dependencies or infrastructure only with authorization.
 
+Before provisioning registry accounts, organization ownership, or publishing credentials, follow [Publishing setup and recovery](publishing-setup.md). It records the distinct npm bootstrap, PyPI pending-publisher, NuGet identity, and Go tag requirements. Recheck current provider documentation before applying commands; configured trust is not proof of a successful upload.
+
 ## 2. Define immutable generation inputs
 
 Use dist/plex-open-api.yaml, the referenced combined bundle; do not generate from ignored upstream imports or the dereferenced inspection bundle. A release candidate uses an immutable published spec tag/commit and verifies its checksum. A PR preview may use a candidate bundle but must be visibly non-publishable until approved release inputs are resolved.
@@ -54,6 +56,8 @@ Do not include secrets, private server URLs or raw live captures. A manifest rec
 3. Compare output to the previous released SDK. Separate public API changes, implementation changes and incidental generator churn. If no meaningful change exists, report a no-change run rather than publishing an empty release.
 4. Open/update a generated-source release proposal with the candidate version, spec mapping, changes, compatibility impact and test evidence. Do not regenerate from moving branches after approval.
 5. Build the distributable from the exact candidate source. Source tags and package contents must correspond. Generated source is committed and tagged as part of an authorized release; a failed publication retry must not regenerate or create a different source tree.
+
+Treat the maintained root README as a release input. Freeze it before packing, include it in candidate checksums and documentation-sensitive change detection, and verify the packaged description against that snapshot. During publication, compare the snapshot with the README at the exact approved source commit, not the current default branch. See [Package-page documentation](publishing-setup.md#package-page-documentation) for each registry's representation.
 
 ## 4. Acceptance contract
 
@@ -84,6 +88,8 @@ Each SDK implements equivalent observable scenarios using its language-native te
 
 Real Plex credentials never enter public PR CI. Live checks are optional additional evidence, explicitly authorized and scoped; synthetic success is not a live conformance claim. Never weaken a test/schema or suppress failures to produce a release.
 
+Exercise default effective destinations, not only overridden loopback URLs: an in-process transport can capture the real PMS, Plex.tv v2, and hosted-service URLs without contacting Plex. Include query serialization and numeric/string union roundtrips when those contracts change. Validate fresh generator output and the installed distributable; modified or stale local generated files are not release evidence.
+
 ## 5. Event-driven lifecycle
 
 Spec publication dispatches generation to supported SDK repositories. SDK-only changes may initiate their own candidate using a pinned spec. GitHub workflow_dispatch or repository_dispatch and authenticated completion callbacks are sufficient; avoid scheduled polling and a separate webhook server unless a demonstrated need exists.
@@ -105,6 +111,8 @@ No ordinary merge auto-publishes. Generation-on-merge may be used for previews b
 5. Registry publication is not atomic across languages. Ready SDKs may publish independently. Record partial status visibly; do not advertise every SDK as available because the spec release exists.
 6. Retry transient upload failures with the same approved artifacts. If a version exists, verify it matches; never overwrite it. If code/config must change before publication, create a new candidate and approval. If the package is already public, fix it in a new SDK release.
 7. A failed SDK does not block unrelated SDKs or future spec releases. Preserve failure history and last-known-good package links; a generation failure does not permanently reserve a package version.
+
+An accepted upload and public availability are separate states. If upload succeeded but registry lookup returns 404, preserve the approved artifacts and check processing before retrying any upload. Finalize the GitHub release only after registry integrity verification. Use [Recovery checkpoints](publishing-setup.md#recovery-checkpoints) for delayed visibility, tag permissions, draft assets, and release-proposal reconciliation.
 
 ## 7. User-facing release information
 
