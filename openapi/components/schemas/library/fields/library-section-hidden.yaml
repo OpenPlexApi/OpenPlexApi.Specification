@@ -1,1 +1,7 @@
-$ref: ../../common/BoolIntOrString.yaml
+description: Library visibility code. In addition to numeric or quoted 0 and 1, PMS can return the integer 2.
+oneOf:
+  - $ref: ../../common/BoolIntOrString.yaml
+  - type: integer
+    const: 2
+    x-enum-varnames: ["ExtendedVisibility"]
+example: 2
