@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/OpenPlexApi/OpenPlexApi.Specification/compare/v1.0.0...v1.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **spec:** accept Plex playback IDs, optional resource flags and library visibility code 2 ([#6](https://github.com/OpenPlexApi/OpenPlexApi.Specification/issues/6)) ([c53c984](https://github.com/OpenPlexApi/OpenPlexApi.Specification/commit/c53c984caf24dd597dc8eae59839dc47523cee05))
+
 ## [1.0.0](https://github.com/OpenPlexApi/OpenPlexApi.Specification/compare/v0.3.2...v1.0.0) (2026-12-14)
 
 
