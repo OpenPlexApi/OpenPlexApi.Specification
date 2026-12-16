@@ -73,6 +73,12 @@ test('section visibility also accepts integer 2 without widening boolean flags',
 });
 
 for (const [name, validate] of [['listing', listing], ['detail', detail]]) {
+  test(`${name} accepts the original title sentinel without widening boolean flags`, () => {
+    for (const useOriginalTitle of [false, true, '0', '1', '-1']) validate(page({ useOriginalTitle }));
+    for (const useOriginalTitle of [null, -1, 0, 1, '2', 'false', '']) validate(page({ useOriginalTitle }), false);
+    validator(spec.components.schemas.BoolIntOrString)('-1', false);
+  });
+
   test(`${name} preserves wire casing and distinguishes omitted, empty and null external IDs`, () => {
     validate(page({ guid: 'local://42' }));
     validate(page({ Guid: [] }));

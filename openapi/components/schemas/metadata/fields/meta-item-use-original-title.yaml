@@ -1,4 +1,4 @@
-description: Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
+description: Whether to display the original title. PMS can return a boolean, '0' (false), '1' (true), or the sentinel string '-1'.
 example: false
 oneOf:
   - type: boolean
@@ -7,3 +7,6 @@ oneOf:
       - '0'
       - '1'
     x-enum-varnames: ["False", "True"]
+  - type: string
+    const: '-1'
+    x-enum-varnames: ["Unspecified"]
