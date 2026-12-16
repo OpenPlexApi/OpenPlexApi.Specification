@@ -49,12 +49,27 @@ for (const [field, streamType] of [['streamIdentifier', 2], ['minLines', 4], ['u
   });
 }
 
-test('section visibility is optional and accepts only integer or quoted 0 and 1', () => {
+test('playback decisions accept decimal section ID strings without widening library metadata', () => {
+  const decision = jsonResponse(spec.paths['/{transcodeType}/:/transcode/universal/decision'].get);
+  decision(page({}));
+  for (const librarySectionID of [1, '1', '123']) decision(page({ librarySectionID }));
+  for (const librarySectionID of ['', '3a', '1.5', 1.5, null, true]) decision(page({ librarySectionID }), false);
+  for (const item of [{ Genre: [{}] }, { Guid: [{}] }, { Media: [{ Part: [part] }] }, { skipCount: '1' }]) {
+    decision(page(item), false);
+  }
+  for (const validate of [listing, detail, jsonResponse(spec.paths['/library/sections/{sectionId}/folder'].get)]) {
+    validate(page({ librarySectionID: 1 }));
+    validate(page({ librarySectionID: '1' }), false);
+  }
+});
+
+test('section visibility also accepts integer 2 without widening boolean flags', () => {
   const sections = jsonResponse(spec.paths['/library/sections/all'].get);
   const section = fields => ({ MediaContainer: { size: 1, Directory: [{ type: 'movie', language: 'en', uuid: 'section-1', ...fields }] } });
   sections(section({}));
-  for (const hidden of [0, 1, '0', '1']) sections(section({ hidden }));
-  for (const hidden of [null, true, false, 2, 'false', '2']) sections(section({ hidden }), false);
+  for (const hidden of [0, 1, 2, '0', '1']) sections(section({ hidden }));
+  for (const hidden of [null, true, false, 3, 'false', '2']) sections(section({ hidden }), false);
+  validator(spec.components.schemas.BoolIntOrString)(2, false);
 });
 
 for (const [name, validate] of [['listing', listing], ['detail', detail]]) {
@@ -311,6 +326,21 @@ test('startup 503 responses use the maintenance envelope, not a media container'
   maintenance({ Response: { ...response, progress: 101 } }, false);
   maintenance({ Response: { ...response, code: 200 } }, false);
   maintenance({ MediaContainer: response }, false);
+});
+
+test('plex.tv resources may omit either network flag but present flags must be booleans', () => {
+  const operation = spec.paths['/resources'].get;
+  const resources = jsonResponse(operation);
+  const [{ dnsRebindingProtection, natLoopbackSupported, ...device }] = operation.responses[200].content['application/json'].example;
+  resources([device]);
+  resources([{ ...device, dnsRebindingProtection: false }]);
+  resources([{ ...device, natLoopbackSupported: true }]);
+  resources([{ ...device, dnsRebindingProtection, natLoopbackSupported }]);
+  for (const flag of ['dnsRebindingProtection', 'natLoopbackSupported']) {
+    for (const invalid of [null, 0, 'false']) resources([{ ...device, [flag]: invalid }], false);
+  }
+  const { connections, ...withoutConnections } = device;
+  resources([withoutConnections], false);
 });
 
 test('a pending PIN can have null credentials, not arbitrary token or registration types', () => {

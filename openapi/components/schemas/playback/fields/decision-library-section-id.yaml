@@ -1,0 +1,6 @@
+description: Library section identifier in a playback decision, returned as an integer or a quoted decimal identifier.
+oneOf:
+  - $ref: ../../metadata/fields/meta-item-library-section-id.yaml
+  - type: string
+    pattern: '^[0-9]+$'
+    example: '3'

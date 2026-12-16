@@ -99,6 +99,4 @@ required:
   - presence
   - httpsRequired
   - publicAddressMatches
-  - dnsRebindingProtection
-  - natLoopbackSupported
   - connections

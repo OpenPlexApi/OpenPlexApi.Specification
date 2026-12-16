@@ -1,0 +1,20 @@
+description: Full tags and ratings shared by library metadata and playback decisions.
+type: object
+properties:
+  Autotag:
+    $ref: ./fields/meta-item-tag-array.yaml
+  Country:
+    $ref: ./fields/meta-item-tag-array.yaml
+  Director:
+    $ref: ./fields/meta-item-tag-array.yaml
+  Genre:
+    $ref: ./fields/meta-item-tag-array.yaml
+  rating:
+    $ref: ./fields/meta-item-rating.yaml
+  Rating:
+    $ref: ./fields/meta-item-tag-array.yaml
+    x-speakeasy-name-override: RatingArray
+  Role:
+    $ref: ./fields/meta-item-tag-array.yaml
+  Writer:
+    $ref: ./fields/meta-item-tag-array.yaml

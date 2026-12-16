@@ -1,7 +1,16 @@
+description: Playback metadata with the section identifier and media selected for the decision.
+x-speakeasy-unknown-fields: true
 allOf:
-  - $ref: ../metadata/Metadata.yaml
+  - $ref: ../metadata/CommonMetadataFields.yaml
+  - $ref: ../metadata/FullMetadataTags.yaml
   - type: object
     properties:
+      librarySectionID:
+        $ref: ./fields/decision-library-section-id.yaml
+      skipCount:
+        $ref: ../metadata/fields/meta-item-skip-count.yaml
+      musicAnalysisVersion:
+        $ref: ../metadata/fields/meta-item-music-analysis-version.yaml
       Media:
         type: array
         items:
