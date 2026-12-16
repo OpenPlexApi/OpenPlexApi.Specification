@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/OpenPlexApi/OpenPlexApi.Specification/compare/v1.0.1...v1.0.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **spec:** accept the quoted -1 sentinel for useOriginalTitle ([#8](https://github.com/OpenPlexApi/OpenPlexApi.Specification/issues/8)) ([6afe4e6](https://github.com/OpenPlexApi/OpenPlexApi.Specification/commit/6afe4e685c68d4be408bc805841cf148f34bceab))
+
 ## [1.0.1](https://github.com/OpenPlexApi/OpenPlexApi.Specification/compare/v1.0.0...v1.0.1) (2026-12-16)
 
 
